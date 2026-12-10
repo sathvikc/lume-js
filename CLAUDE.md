@@ -4,7 +4,7 @@
 
 ## What this is
 
-Lume.js is a reactive state-management library whose entire pitch is **standards-only**: plain JavaScript `Proxy` state + `data-*` attributes in valid HTML. No custom syntax, no build step, no virtual DOM. The product is *trust in a tiny core*: a <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gz universal kernel (`lume-js/state` — works in Node/Deno/Bun/workers), <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB with DOM binding (`lume-js`), everything else opt-in via `lume-js/addons` and `lume-js/handlers`. Published on npm as `lume-js` (v<!-- lume:version -->2.4.0<!-- /lume:version -->), MIT, docs site at https://sathvikc.github.io/lume-js/.
+Lume.js is a reactive state-management library whose entire pitch is **standards-only**: plain JavaScript `Proxy` state + `data-*` attributes in valid HTML. No custom syntax, no build step, no virtual DOM. The product is *trust in a tiny core*: a <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gz universal kernel (`lume-js/state` — works in Node/Deno/Bun/workers), <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB with DOM binding (`lume-js`), everything else opt-in via `lume-js/addons` and `lume-js/handlers`. Published on npm as `lume-js` (v<!-- lume:version -->2.5.0<!-- /lume:version -->), MIT, docs site at https://sathvikc.github.io/lume-js/.
 
 ## Formatting rule — never hard-wrap prose (STRICT)
 
