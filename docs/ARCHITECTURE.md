@@ -10,11 +10,11 @@ Modern reactivity typically costs a build step, custom template syntax, and 15�
 
 | Entry | Contents | Size (gz) | Budget |
 |---|---|---|---|
-| `lume-js/state` | `state`, `batch`, `withReadObserver` — DOM-free kernel | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | ≤ 1.75 KB |
-| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | ≤ 3 KB |
-| `lume-js/handlers` | opt-in attribute handlers | <!-- lume:size-handlers -->1.23<!-- /lume:size-handlers --> KB | ≤ 2 KB |
-| `lume-js/addons` | opt-in pattern helpers | pay-per-import | ≤ 6 KB |
-| CDN `lume.global.js` | IIFE all-in-one | 7.40 KB | ≤ 8 KB |
+| `lume-js/state` | `state`, `batch`, `withReadObserver` — DOM-free kernel | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
+| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js/handlers` | opt-in attribute handlers | <!-- lume:size-handlers -->1.23<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
+| `lume-js/addons` | opt-in pattern helpers | <!-- lume:size-addons -->5.03<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->7.96<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
 
 ## System diagram
 

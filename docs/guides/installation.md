@@ -14,12 +14,11 @@ Import it in a module script:
 
 A URL without a version gets the latest release. For anything you ship, pin the exact version so a new release can't change your page:
 
-```js
-import { state, bindDom } from
 <!-- lume:pin-url -->
-'https://cdn.jsdelivr.net/npm/lume-js@2.5.0/dist/index.min.mjs'
-<!-- /lume:pin-url -->
+```js
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.5.0/dist/index.min.mjs';
 ```
+<!-- /lume:pin-url -->
 
 jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x releases without crossing into 3.0. The examples below use that form; swap in an exact version when you ship.
 

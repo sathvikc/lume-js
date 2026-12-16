@@ -112,7 +112,7 @@ Before writing code, please read [DESIGN_DECISIONS.md](docs/design/design-decisi
 
 - **Standards-Only**: Use `data-*` attributes and standard JS APIs. No custom syntax.
 - **No Build Step**: Core library must run directly in the browser.
-- **Minimal Size**: Keep the core bundle (`dist/index.mjs`) ≤ 3 KB gzipped. Run `npm run size` after any change to the source.
+- **Minimal Size**: Keep the core bundle (`dist/index.mjs`) ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB gzipped. Run `npm run size` after any change to the source.
 - **TypeScript**: We use JSDoc and `index.d.ts` for types. Do not write `.ts` source files for the core library. Update `index.d.ts` if you change the public API.
 
 ### 2. Documentation

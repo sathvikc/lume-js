@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const PAIR_RE = /<!--\s*(lume:[\w-]+)\s*-->([\s\S]*?)<!--\s*\/\1\s*-->/g;
 const KEY_MENTION_RE = /<!--\s*(\/?)(lume:[\w-]+)\s*-->/g;
+const AFTER_VERSION_RE = /\bafter (\d+\.\d+\.\d+)\b/gi;
 
 // docs/README.md is the docs-tree index — a virtual manifest head ("Introduction")
 // that every content page's nav chain starts from, without being a content entry itself.
@@ -96,6 +97,7 @@ export function createEngine(metrics, manifest, { root, readFileSync = fs.readFi
     'lume:budget-index': metrics.budgets.index,
     'lume:budget-handlers': metrics.budgets.handlers,
     'lume:budget-addons': metrics.budgets.addons,
+    'lume:budget-global': metrics.budgets.global,
     'lume:browser-chrome': metrics.browserFloor.chrome,
     'lume:browser-firefox': metrics.browserFloor.firefox,
     'lume:browser-safari': metrics.browserFloor.safari,
@@ -113,12 +115,15 @@ export function createEngine(metrics, manifest, { root, readFileSync = fs.readFi
       `\n    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-${metrics.sizes.state}KB-blue.svg" alt="universal core ${metrics.sizes.state}KB"></a>\n`,
     'lume:badge-size-index': () =>
       `\n    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-${metrics.sizes.index}KB-blue.svg" alt="core + DOM ${metrics.sizes.index}KB"></a>\n`,
+    // Code examples are generated whole, fence included, so the markers sit
+    // outside the fence: GitHub hides a comment in prose but prints one that
+    // sits inside a code block.
     'lume:pin-url': () =>
-      `\n'https://cdn.jsdelivr.net/npm/lume-js@${metrics.version}/dist/index.min.mjs'\n`,
+      `\n\`\`\`js\nimport { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@${metrics.version}/dist/index.min.mjs';\n\`\`\`\n`,
     'lume:comment-size-state': () =>
-      `\nimport { state, batch } from 'lume-js/state';    // Node/CLI/workers: ${metrics.sizes.state} KB kernel\n`,
+      `\n\`\`\`js\nimport { state, batch } from 'lume-js/state';    // Node/CLI/workers: ${metrics.sizes.state} KB kernel\n\`\`\`\n`,
     'lume:comment-size-index': () =>
-      `\nimport { state, bindDom, effect, batch } from 'lume-js';   // ${metrics.sizes.index} KB\n`,
+      `\n\`\`\`js\nimport { state, bindDom, effect, batch } from 'lume-js';   // ${metrics.sizes.index} KB\n\`\`\`\n`,
   };
 
   // Block generators — structure, computed per the file they're written into.
@@ -155,10 +160,26 @@ export function createEngine(metrics, manifest, { root, readFileSync = fs.readFi
     }
   }
 
+  // Notes such as "Added after 2.4.0" describe changes on main that no
+  // release has shipped yet. A marker can't fill in the version, because the
+  // note must say "in 2.5.0" for good once 2.5.0 ships. So once package.json
+  // has moved past the version a note names, fail until the note is reworded.
+  function checkUnreleasedNotes(content, filePath) {
+    const stale = new Set();
+    for (const [, version] of content.matchAll(AFTER_VERSION_RE)) {
+      if (version !== metrics.version) stale.add(version);
+    }
+    if (stale.size > 0) {
+      const names = [...stale].join(', ');
+      throw new Error(`${filePath} says "after ${names}", but the version is now ${metrics.version}. Reword those notes to name the release that shipped the change, such as "Added in ${metrics.version}".`);
+    }
+  }
+
   function syncFile(filePath) {
     const abs = path.join(root, filePath);
     const original = readFileSync(abs, 'utf8');
     checkKnownKeys(original, filePath);
+    checkUnreleasedNotes(original, filePath);
 
     const updated = original.replace(PAIR_RE, (whole, key) => {
       const value = resolveValue(key, filePath);
@@ -174,6 +195,9 @@ export function createEngine(metrics, manifest, { root, readFileSync = fs.readFi
       'AGENT_GUIDE.md',
       'AGENTS.md',
       'CLAUDE.md',
+      'CONTRIBUTING.md',
+      '.github/pull_request_template.md',
+      '.github/RELEASE_TEMPLATE.md',
       'docs/README.md',
       'docs/ARCHITECTURE.md',
       'docs/design/VISION.md',
@@ -181,7 +205,7 @@ export function createEngine(metrics, manifest, { root, readFileSync = fs.readFi
     ]),
   ];
 
-  return { flatEntries, spine, relLink, navFooter, docIndexBlock, VALUES, GENERATORS, resolveValue, checkKnownKeys, syncFile, MANAGED_FILES };
+  return { flatEntries, spine, relLink, navFooter, docIndexBlock, VALUES, GENERATORS, resolveValue, checkKnownKeys, checkUnreleasedNotes, syncFile, MANAGED_FILES };
 }
 
 function main() {

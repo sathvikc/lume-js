@@ -12,7 +12,7 @@ That matters when markup comes from somewhere you don't fully control, such as a
 - a `data-bind` on an injected form control can write a string, number or boolean to such a key;
 - `data-onclick` (from the optional `on()` handler) can attach a function that is already in the store as a listener. It can't create one.
 
-So treat the HTML you pass to `bindDom()` as trusted, or keep sensitive values and functions out of the store that untrusted markup is bound to. `data-bind-scope` (added after 2.4.0) lets you give an embedded region its own, smaller store.
+So treat the HTML you pass to `bindDom()` as trusted, or keep sensitive values and functions out of the store that untrusted markup is bound to. `data-bind-scope` (added in 2.5.0) lets you give an embedded region its own, smaller store.
 
 ## Text is set as text
 
@@ -31,7 +31,7 @@ el.querySelector('span').textContent = item.text;
 
 ## URL attributes are filtered
 
-`stringAttr()`, including the string handlers in `htmlAttrs()`, removes the attribute instead of setting it when a URL attribute (`href`, `src`, `action`, `srcset`, `poster`, `formaction`, and after 2.4.0 also `data`) would get a `javascript:`, `vbscript:` or `data:text/html` value. It first strips the characters a browser ignores when it parses a URL, so `"\tjava\nscript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not.
+`stringAttr()`, including the string handlers in `htmlAttrs()`, removes the attribute instead of setting it when a URL attribute (`href`, `src`, `action`, `srcset`, `poster`, `formaction`, and since 2.5.0 also `data`) would get a `javascript:`, `vbscript:` or `data:text/html` value. It first strips the characters a browser ignores when it parses a URL, so `"\tjava\nscript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not.
 
 Other `data:` URLs, including images and `data:image/svg+xml`, are allowed. Browsers load them in a separate origin, cut off from your page, so treat a user-supplied `data:` URL in `<object data>` like any other untrusted embed rather than relying on this filter.
 

@@ -182,7 +182,7 @@ If the key holds something other than an array, a warning is logged and the list
 
 ## Selection
 
-> Added after 2.4.0. Earlier versions ignore `select`.
+> Added in 2.5.0. Earlier versions ignore `select`.
 
 `select` puts a class on the row whose key equals a store value, and moves it when the value changes:
 
