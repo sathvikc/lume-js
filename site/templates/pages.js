@@ -31,7 +31,7 @@ export function docsPage({ article, headings, nav, page, pageUrl, version, lates
  */
 export function homePage({ base, latest, metrics, demo, gettingStarted }) {
   const sizeRows = [
-    ['lume-js/state', 'state(), batch(). No DOM; runs in Node, Deno, Bun and workers.', metrics.sizes.state],
+    ['lume-js/state', 'state(), batch(). No DOM code, so it also runs outside the browser, in Node for example.', metrics.sizes.state],
     ['lume-js', 'Everything in lume-js/state, plus bindDom() and effect().', metrics.sizes.index],
     ['lume-js/handlers', 'Extra data-* attributes: show, classToggle, stringAttr, boolAttr, ariaAttr, className, on, htmlAttrs.', metrics.sizes.handlers],
     ['lume-js/addons', 'computed, watch, repeat, persist, hydrateState, createCleanupGroup, withPlugins, createDebugPlugin, isReactive.', metrics.sizes.addons],
@@ -58,7 +58,7 @@ export function homePage({ base, latest, metrics, demo, gettingStarted }) {
 
   <section class="demo" aria-labelledby="demo-heading">
     <h2 id="demo-heading">A small example</h2>
-    <p>The form below is running Lume.js. Change a field and the total recalculates. The code next to it is the exact code on this page.</p>
+    <p>The form below is running Lume.js. Change a field and each person's share updates. The code next to it is the markup and script that run it.</p>
     <div class="demo-grid">
       <div class="demo-live">
         ${raw(demo.markup)}
@@ -73,7 +73,7 @@ export function homePage({ base, latest, metrics, demo, gettingStarted }) {
 
   <section aria-labelledby="sizes-heading">
     <h2 id="sizes-heading">Import only what you use</h2>
-    <p>Each entry point is a separate file. Sizes are minified and gzipped, measured by the build that produced this site.</p>
+    <p>Sizes are for Lume.js ${metrics.version}, minified and gzipped. Each figure is that file on its own, including the core it needs, so the figures don't add up: with a bundler the core is included once.</p>
     <div class="table-scroll">
       <table class="sizes">
         <thead><tr><th scope="col">Import</th><th scope="col">Contains</th><th scope="col" class="num">Size</th></tr></thead>
@@ -82,7 +82,7 @@ export function homePage({ base, latest, metrics, demo, gettingStarted }) {
         </tbody>
       </table>
     </div>
-    <p>No runtime dependencies. Works in Chrome ${floor.chrome}, Firefox ${floor.firefox}, Safari ${floor.safari} and Edge ${floor.edge}. Type declarations ship with the package.</p>
+    <p>No runtime dependencies. The code is written for Chrome ${floor.chrome}, Firefox ${floor.firefox}, Safari ${floor.safari} and Edge ${floor.edge}. Type declarations ship with the package.</p>
   </section>
 </main>`;
 }
@@ -91,7 +91,7 @@ export function examplesPage({ base, examples }) {
   return html`
 <main id="main" class="page">
   <h1>Examples</h1>
-  <p class="lede">Each example is a standalone page. They load Lume.js from this site, built from the same commit as these docs, and the source of each is in the <a href="${REPO}/tree/main/examples">examples folder</a> on GitHub.</p>
+  <p class="lede">Each example is a standalone page. They load Lume.js from this site, built from the main branch at the commit shown in the footer. The source of each is in the <a href="${REPO}/tree/main/examples">examples folder</a> on GitHub.</p>
   <dl class="example-list">
     ${examples.map(ex => html`
     <dt><a href="${base}examples/${ex.slug}/">${ex.title}</a></dt>
@@ -137,15 +137,21 @@ export function notFoundPage({ base }) {
 </main>`;
 }
 
-/** A static redirect for addresses the previous site used. */
+/**
+ * A static redirect for addresses the previous site used. The script keeps
+ * any #fragment (old links to a heading); the meta refresh is the fallback
+ * without JavaScript.
+ */
 export function redirectPage(target) {
+  const [path, fragment] = target.split('#');
   return html`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Moved</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${target}">
+<link rel="canonical" href="${path}">
+<script>location.replace(${raw(JSON.stringify(path).replace(/</g, '\\u003c'))} + (location.hash || ${raw(JSON.stringify(fragment ? '#' + fragment : ''))}));</script>
 <meta http-equiv="refresh" content="0; url=${target}">
 </head>
 <body><p>This page moved to <a href="${target}">${target}</a>.</p></body>

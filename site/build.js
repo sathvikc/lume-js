@@ -91,13 +91,19 @@ if (!fs.existsSync(path.join(ROOT, 'dist/index.mjs'))) {
 }
 
 const pkg = readJson('package.json');
-const metrics = readJson(`${DOCS_DIR}/metrics.json`);
 const buildInfo = {
   commit: git('rev-parse', 'HEAD'),
   date: git('log', '-1', '--format=%cs'),
 };
 
 const versions = collectVersions(ROOT, pkg.version, { docsDir: DOCS_DIR });
+
+// The home page presents the latest release, so its size table comes from
+// that release's docs/metrics.json, not from the working tree.
+const latestRelease = versions.find(v => v.kind === 'latest');
+const metrics = latestRelease.source.exists('docs/metrics.json')
+  ? JSON.parse(latestRelease.source.read('docs/metrics.json'))
+  : readJson(`${DOCS_DIR}/metrics.json`);
 const latest = versions.find(v => v.kind === 'latest');
 for (const v of versions) {
   v.date = v.kind === 'next' ? '' : git('log', '-1', '--format=%cs', v.ref);
@@ -181,7 +187,7 @@ fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(SITE_DIR, 'static'), OUT);
 copyDir(path.join(SITE_DIR, 'styles'), path.join(OUT, 'assets'));
 copyDir(path.join(SITE_DIR, 'client'), path.join(OUT, 'assets/client'));
-copyDir(path.join(ROOT, 'dist'), path.join(OUT, 'vendor/lume-js'), src => /\.mjs$/.test(src) && !/\.min\.mjs$/.test(src));
+copyDir(path.join(ROOT, 'dist'), path.join(OUT, 'vendor/lume-js'), src => /\.mjs(\.map)?$/.test(src) && !/\.min\.mjs/.test(src));
 for (const file of ['llms.txt', 'llms-full.txt']) {
   fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
 }
@@ -320,6 +326,7 @@ page('404.html', {
   description: 'There is no page at this address.',
   section: null,
   body: notFoundPage({ base: BASE }),
+  modules: [`${BASE}assets/client/legacy-links.js`],
   noindex: true,
 });
 
@@ -371,7 +378,10 @@ const OLD_SLUGS = {
   faq: 'docs/guides/faq.md',
   'design-decisions': 'docs/design/design-decisions.md',
 };
-const redirects = { compare: `${BASE}` };
+// The old comparison page maps to "When it fits" in the introduction, once
+// the published docs have that section.
+const fitsSection = /^## When it fits$/m.test(latest.source.read('docs/README.md'));
+const redirects = { compare: fitsSection ? `${pageUrl(latest, 'docs/README.md')}#when-it-fits` : `${BASE}` };
 for (const [slug, file] of Object.entries(OLD_SLUGS)) {
   redirects[`docs/${slug}`] = latest.byFile.has(file) ? pageUrl(latest, file) : `${BASE}docs/`;
 }

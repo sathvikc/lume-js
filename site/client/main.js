@@ -4,8 +4,9 @@
  * Every page is complete HTML before this runs. This module adds: the colour
  * scheme switch, search, the version switch, the mobile contents toggle,
  * copy buttons on code blocks, and highlighting the current heading in the
- * "On this page" list. All of it is one store bound to the page with
- * bindDom(); the markup it drives is in site/templates/components.js.
+ * "On this page" list. All of it is one store, bound with bindDom() to the
+ * header, the footer and the docs layout; the markup it drives is in
+ * site/templates/components.js and site/templates/pages.js.
  */
 
 import { state, bindDom, effect } from 'lume-js';
@@ -32,20 +33,6 @@ const site = state({
     site.navOpen = !site.navOpen;
   },
 
-  async copyCode(event) {
-    const button = event.currentTarget;
-    const code = button.parentElement.querySelector('code');
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Copied';
-      site.status = 'Code copied to the clipboard.';
-    } catch {
-      button.textContent = 'Copy failed';
-      site.status = 'Your browser blocked access to the clipboard.';
-    }
-    setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-  },
-
   // Filled in by createSearch() below.
   openSearch: null,
   onSearchKey: null,
@@ -66,13 +53,34 @@ watch(site, 'versionUrl', url => {
 
 createSearch(site, document.getElementById('search-input'), document.getElementById('search-results'));
 
-bindDom(document.body, site, {
-  handlers: [
-    show,
-    classToggle('is-open'),
-    stringAttr('aria-activedescendant'),
-    on('click', 'keydown', 'focus'),
-  ],
+// Bind the site's own regions, not document.body, so the running example on
+// the home page keeps its own store and isn't bound twice.
+const handlers = [
+  show,
+  classToggle('is-open'),
+  stringAttr('aria-activedescendant'),
+  on('click', 'keydown', 'focus'),
+];
+for (const region of document.querySelectorAll('.site-header, .site-footer, .docs')) {
+  bindDom(region, site, { handlers });
+}
+
+// Copy buttons on code blocks. One listener for the page; the status line is
+// cleared first so a second copy is announced again.
+document.addEventListener('click', async event => {
+  const button = event.target.closest('.copy-button');
+  if (!button) return;
+  const code = button.parentElement.querySelector('code');
+  site.status = '';
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+    site.status = 'Code copied to the clipboard.';
+  } catch {
+    button.textContent = 'Copy failed';
+    site.status = 'Your browser blocked access to the clipboard.';
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 1500);
 });
 
 trackHeadings(document.querySelector('.toc'));

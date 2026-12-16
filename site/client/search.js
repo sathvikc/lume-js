@@ -99,9 +99,12 @@ export function createSearch(site, input, list) {
     preserveScroll: null,
   });
 
-  // aria-selected follows the active row for screen readers.
+  // aria-selected follows the active row for screen readers. Reading
+  // data.items re-runs this when the rows are replaced, even if the active id
+  // ("search-result-0") stays the same.
   effect(() => {
     const activeId = site.activeResultId;
+    void data.items;
     for (const row of list.querySelectorAll('[role="option"]')) {
       row.setAttribute('aria-selected', String(row.id === activeId));
     }
@@ -140,5 +143,10 @@ export function createSearch(site, input, list) {
 
   document.addEventListener('click', event => {
     if (!event.target.closest('.search')) site.searchOpen = false;
+  });
+
+  // Close the results when keyboard focus moves out of the search box.
+  input.closest('.search')?.addEventListener('focusout', event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) site.searchOpen = false;
   });
 }

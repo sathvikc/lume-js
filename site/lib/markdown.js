@@ -45,7 +45,7 @@ export function highlight(code, lang) {
 export function codeBlock(code, lang) {
   const language = LANGUAGE_ALIASES[(lang || '').toLowerCase()];
   return `<div class="code-block"><pre><code${language ? ` class="language-${language}"` : ''}>${highlight(code.replace(/\n$/, ''), lang)}</code></pre>` +
-    '<button type="button" class="copy-button" data-onclick="copyCode">Copy</button></div>';
+    '<button type="button" class="copy-button">Copy</button></div>';
 }
 
 /** GitHub's heading-anchor algorithm, with -1, -2 suffixes for repeats. */
@@ -108,7 +108,7 @@ export function renderMarkdown(source, { resolveLink = href => href } = {}) {
     const id = slug(text);
     if (depth === 1 && !title) title = text;
     if (depth === 2 || depth === 3) headings.push({ id, text, depth });
-    const anchor = depth > 1 ? `<a class="heading-anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>` : '';
+    const anchor = depth > 1 ? `<a class="heading-anchor" href="#${id}" aria-label="Link to the section ${escape(text)}">#</a>` : '';
     return `<h${depth} id="${id}">${inner}${anchor}</h${depth}>\n`;
   };
 

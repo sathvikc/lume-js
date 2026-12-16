@@ -5,8 +5,9 @@ const bill = state({ bill: 84, people: 3, tip: true, share: '', error: false });
 
 effect(() => {
   const total = bill.bill * (bill.tip ? 1.15 : 1);
-  bill.error = !(total >= 0) || !(bill.people >= 1);
-  bill.share = bill.error ? '' : (total / bill.people).toFixed(2);
+  const error = !(total >= 0) || !(bill.people >= 1);
+  bill.error = error;
+  bill.share = error ? '' : (total / bill.people).toFixed(2);
 });
 
 bindDom(document.querySelector('.bill'), bill, { handlers: [show] });
