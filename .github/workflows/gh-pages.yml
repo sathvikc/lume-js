@@ -5,6 +5,10 @@ on:
   push:
     branches:
       - main
+  # A published release rebuilds the site from its tag, so that release's
+  # docs become the default ("latest") version.
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -24,6 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The version picker builds older docs from release tags.
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -37,11 +45,8 @@ jobs:
       - name: Build library
         run: npm run build
 
-      - name: Build site assets
-        run: node scripts/build-site-assets.js
-
       - name: Build website
-        run: npx vite build -c vite.site.config.js
+        run: node site/build.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
@@ -49,7 +54,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: gh-pages/dist
+          path: site/dist
 
   deploy:
     environment:

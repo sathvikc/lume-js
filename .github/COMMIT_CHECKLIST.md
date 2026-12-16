@@ -75,10 +75,10 @@ Body rules:
 | `core` | `src/core/` — state, effect, bindDom |
 | `addons` | `src/addons/` — computed, watch, repeat, debug |
 | `handlers` | `src/handlers/` — show, classToggle, boolAttr, etc. |
-| `docs` | `docs/` or `gh-pages/` content |
+| `docs` | `docs/` content |
 | `ci` | `.github/workflows/` |
 | `bench` | `scripts/bench-*.js` or framework-benchmarks |
-| `gh-pages` | `gh-pages/` site code |
+| `site` | `site/` docs-site generator and client code |
 | `readme` | `README.md` only |
 
 ### Examples
