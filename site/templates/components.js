@@ -16,6 +16,12 @@ const MARK = raw(`<svg class="mark" width="20" height="20" viewBox="0 0 64 64" a
   <path d="M32 18C32 18 24 30 24 40C24 48 28 52 32 54C36 52 40 48 40 40C40 30 32 18 32 18Z" fill="var(--mark-inner)"/>
 </svg>`);
 
+/** Three bars, which turn into a cross while the menu is open (see site.css). */
+const MENU_ICON = raw(`<svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <path class="menu-icon-bars" d="M4 7h16M4 12h16M4 17h16"/>
+  <path class="menu-icon-close" d="M6 6l12 12M18 6L6 18"/>
+</svg>`);
+
 export function searchBox({ indexUrl }) {
   return html`
 <div class="search" role="search">
@@ -62,7 +68,7 @@ export function siteHeader({ base, section, searchIndex, versionOptions }) {
       <a class="wordmark" href="${base}">${MARK}<span>Lume.js</span></a>
       ${versionSelect({ options: versionOptions })}
     </div>
-    <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false" data-aria-expanded="menuOpen" data-onclick="toggleMenu">Menu</button>
+    <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false" data-aria-expanded="menuOpen" data-onclick="toggleMenu"><span class="visually-hidden">Menu</span>${MENU_ICON}</button>
     <div id="site-menu" class="site-menu" data-class-is-open="menuOpen">
       <nav class="site-nav" aria-label="Site">
         <ul>

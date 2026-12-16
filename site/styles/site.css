@@ -561,12 +561,13 @@ html:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--rule); }
 .demo-label { margin: 0 0 var(--space-3); font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); }
 .demo-notes { max-width: 44rem; margin: var(--space-4) auto 0; text-align: center; font-size: var(--text-sm); color: var(--text-muted); }
 
-.bill label { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
-.bill input[type="number"] { width: 7rem; margin-left: auto; }
-.bill label:has(input[type="checkbox"]) { margin-bottom: 0; }
-.bill output { font-weight: 650; font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
-.bill p { margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
-.bill p + p { border-top: 0; padding-top: 0; margin-top: var(--space-2); color: var(--accent); }
+.team input[type="search"] { width: 100%; padding: 0.45rem 0.65rem; font-size: var(--text-base); }
+.team-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.team-list li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.team-list li span { color: var(--text-muted); font-size: var(--text-sm); }
+.team p { margin: var(--space-3) 0 0; }
+.team-count { font-size: var(--text-sm); color: var(--text-muted); }
+.team output { font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
 
 .features {
   list-style: none;
@@ -629,16 +630,21 @@ html:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--rule); }
   .theme-select { display: block; margin-top: var(--space-3); }
 
   .js .menu-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     grid-area: toggle;
-    font: inherit;
-    font-size: var(--text-sm);
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.25rem -0.5rem -0.25rem 0;
     color: var(--text);
     background: none;
-    border: 1px solid var(--rule-strong);
-    border-radius: 999px;
-    padding: 0.2rem 0.85rem;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
   }
+  .menu-icon-close, .menu-toggle[aria-expanded="true"] .menu-icon-bars { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-icon-close { display: inline; }
   .js .site-menu { display: none; }
   .js .site-menu.is-open { display: block; padding: var(--space-2) 0 var(--space-3); border-bottom: 1px solid var(--rule); }
   .js .site-menu .site-nav ul { flex-direction: column; gap: 0; }

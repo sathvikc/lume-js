@@ -72,7 +72,7 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
   <section class="home-section" aria-labelledby="demo-heading">
     <div class="section-head">
       <h2 id="demo-heading">A small example</h2>
-      <p>This form is running Lume.js. Change a field and each person's share updates. The HTML and JavaScript tabs hold all of the code it runs.</p>
+      <p>This list is running Lume.js. Type in the box and the list, the count and the empty message follow. The JavaScript and HTML tabs hold all of the code it runs.</p>
     </div>
     <div class="demo">
       ${tabs({
@@ -80,8 +80,8 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
         label: 'Example source',
         className: 'demo-code',
         tabs: [
-          { name: 'html', label: 'HTML', content: raw(codeBlock(demo.markup.trim(), 'html')) },
           { name: 'js', label: 'JavaScript', content: raw(codeBlock(demo.script.trim(), 'js')) },
+          { name: 'html', label: 'HTML', content: raw(codeBlock(demo.markup.trim(), 'html')) },
         ],
       })}
       <div class="demo-live">
@@ -89,7 +89,7 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
         ${raw(demo.markup)}
       </div>
     </div>
-    <p class="demo-notes"><code>bindDom()</code> keeps the inputs and the store in step in both directions. <code>effect()</code> recalculates <code>share</code> when a value it read changes. <code>show</code> is an optional handler from <code>lume-js/handlers</code>.</p>
+    <p class="demo-notes"><code>bindDom()</code> ties the search box to <code>query</code> in both directions. <code>effect()</code> runs again when <code>query</code> changes. <code>repeat()</code> renders <code>shown</code> from the <code>&lt;template&gt;</code> and reuses each row by its key. <code>show</code> is an optional handler from <code>lume-js/handlers</code>.</p>
   </section>
 
   <section class="home-section" aria-labelledby="features-heading">
