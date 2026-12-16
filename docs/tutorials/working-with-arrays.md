@@ -1,178 +1,115 @@
-# Working with Arrays in Lume.js
+# Working with arrays
 
-If you are coming from Vue 2 or older frameworks, you might be used to modifying arrays directly:
-```javascript
-// ❌ THIS WILL NOT WORK IN LUME
-store.items.push(newItem);
+A store notices when one of its keys is assigned. It doesn't notice changes made inside an array that a key holds. So to update a list, build a new array and assign it:
+
+```js
+store.items.push(item);               // the page doesn't update
+store.items = [...store.items, item]; // it does
 ```
 
-In Lume.js, **you must update arrays immutably**. This guide explains why and how.
+This page explains why, and shows the usual operations written this way.
 
-## The Golden Rule
+## Why
 
-> **Always create a new array when you want to trigger an update.**
+`state()` wraps the object you give it in a `Proxy`. Writing `store.items = ...` goes through the proxy, which compares the new value with the old one using `Object.is` and, if they differ, tells subscribers, bindings and effects.
 
-```javascript
-// ✅ CORRECT
-store.items = [...store.items, newItem];
+The array itself isn't wrapped. `store.items.push(item)` reads `store.items` through the proxy, then changes the array directly, so the proxy sees a read and no write. Assigning the same array afterwards doesn't help either, because `Object.is(array, array)` is `true`:
+
+```js
+store.items.push(item);
+store.items = store.items; // same array, no change seen
 ```
 
-## Why?
+Lume doesn't track changes inside arrays on purpose: it keeps the core small, and an assignment is an explicit, visible signal that something changed. See [Reactivity](../guides/reactivity.md) for how tracking works.
 
-Lume.js uses **Reference Equality** (`===`) to detect changes.
+## Common operations
 
-1.  **Performance**: Checking `oldArray === newArray` is instant. Checking every item inside an array is slow.
-2.  **Predictability**: You explicitly tell Lume "I have changed this data" by assigning a new value.
-3.  **Simplicity**: Lume doesn't need to monkey-patch `Array.prototype.push` or wrap arrays in heavy Proxies.
+### Adding
 
-## Common Patterns
+```js
+store.items = [...store.items, item];   // at the end
+store.items = [item, ...store.items];   // at the start
 
-Here is a cheat sheet for common array operations.
-
-### Adding Items
-
-**Don't use:** `push()`, `unshift()`
-
-**Use:** Spread syntax `[...]`
-
-```javascript
-// Add to end (push)
-store.items = [...store.items, newItem];
-
-// Add to start (unshift)
-store.items = [newItem, ...store.items];
+// at a position
+store.items = [...store.items.slice(0, i), item, ...store.items.slice(i)];
 ```
 
-### Removing Items
+### Removing
 
-**Don't use:** `splice()`, `pop()`, `shift()`
-
-**Use:** `filter()`
-
-```javascript
-// Remove by ID
-store.items = store.items.filter(item => item.id !== targetId);
-
-// Remove by Index
-store.items = store.items.filter((_, index) => index !== targetIndex);
-
-// Remove last item
-store.items = store.items.slice(0, -1);
+```js
+store.items = store.items.filter(it => it.id !== id); // by id
+store.items = store.items.filter((_, index) => index !== i); // by position
+store.items = store.items.slice(0, -1); // the last one
+store.items = []; // all
 ```
 
-### Updating Items
+### Changing one item
 
-**Don't use:** `store.items[i] = newValue`
+Replace the item with a new object, and keep the others as they are:
 
-**Use:** `map()`
-
-```javascript
-// Update item with specific ID
-store.items = store.items.map(item => 
-  item.id === targetId 
-    ? { ...item, status: 'done' } // Create new object for the updated item
-    : item                        // Keep other items as-is
-);
+```js
+store.items = store.items.map(it => (it.id === id ? { ...it, done: true } : it));
 ```
 
-### Sorting and Reordering
+### Sorting and reversing
 
-**Don't use:** `sort()`, `reverse()` (these mutate in place!)
+`sort()` and `reverse()` change the array they're called on, so copy it first:
 
-**Use:** Copy then sort
-
-```javascript
-// Sort by name
+```js
 store.items = [...store.items].sort((a, b) => a.name.localeCompare(b.name));
-
-// Reverse
 store.items = [...store.items].reverse();
 ```
 
-## Integration with `repeat`
+## Arrays and repeat()
 
-When using the `repeat` addon, immutable updates are essential. `repeat` compares the new array to the old one to decide what DOM elements to add, remove, or update.
+[`repeat()`](../api/addons/repeat.md) subscribes to the key, so it redraws when a new array is assigned. It then decides row by row what to do, by key: rows for new keys are created, rows for missing keys are removed, and a row is updated only if its item is a different object from last time, or has moved.
 
-```javascript
-// Pattern 1: Simple (render only)
-repeat(list, store, 'items', {
-  key: item => item.id,
-  render: (item, el) => {
-    el.textContent = item.name;  // Called on every update
-  }
+That's why changing one item means creating a new object for it. If you change the object in place, the new array still holds the same object at the same position, and `repeat()` skips that row:
+
+```js
+// The row for item 1 isn't updated: same object, same position
+store.items = store.items.map(it => {
+  if (it.id === 1) it.done = true;
+  return it;
 });
 
-// Pattern 2: Clean separation (recommended)
-repeat(list, store, 'items', {
-  key: item => item.id,
-  create: (item, el) => { /* DOM structure once */ },
-  update: (item, el) => { /* Data binding on updates */ }
-});
+// It is: a new object
+store.items = store.items.map(it => (it.id === 1 ? { ...it, done: true } : it));
 ```
 
-If you mutate the array in place (`push`), `repeat` won't know anything happened because the array reference hasn't changed.
+Items you don't change keep their object, so their rows are left alone. Only the changed row's `update` runs.
 
-## Common Mistakes
+## Arrays in bindings and effects
 
-### Mistake 1: Mutating inside `map`
-```javascript
-// ❌ WRONG: Mutating the object inside map
-store.items = store.items.map(item => {
-  if (item.id === 1) {
-    item.done = true; // Mutates existing object!
-    return item;
-  }
-  return item;
-});
+The same rule holds everywhere:
 
-// ✅ CORRECT: Return a new object
-store.items = store.items.map(item => {
-  if (item.id === 1) {
-    return { ...item, done: true }; // New object
-  }
-  return item;
-});
-```
+- An effect or `computed()` that reads `store.items` runs again when `items` is assigned, not when the array is changed in place.
+- `data-bind="items.0.name"` works only when the items are stores (`state()` objects); with plain objects the last key isn't reactive, and `bindDom()` logs a warning and binds nothing. Use `repeat()` for lists of plain objects.
+- `watch(store, 'items', ...)` and `persist()` only see assignments.
 
-### Mistake 2: Using `sort()` directly
-```javascript
-// ❌ WRONG: sort() mutates in place
-store.items.sort(); // Returns the SAME array, no update triggered
+## Writing changes the mutating way
 
-// ✅ CORRECT: Copy then sort
-store.items = [...store.items].sort(); // New array
-```
+If you prefer to write `push()` and `x.done = true`, a library such as [Immer](https://immerjs.github.io/immer/) can turn that into new arrays and objects for you:
 
-## Summary
-
-- **Read** arrays however you want.
-- **Write** arrays by creating new ones.
-- Use `map`, `filter`, and `[...spread]` instead of `push`, `splice`, and loops.
-
-## Using Helper Libraries (e.g., Immer)
-
-If you prefer writing mutable-style code, you can use libraries like [Immer](https://immerjs.github.io/immer/).
-
-Immer takes your current state, lets you "mutate" a draft, and then produces a **new immutable state**. This works perfectly with Lume because Lume sees the new reference and triggers the update.
-
-```javascript
+```js
 import { produce } from 'immer';
 
-// ✅ WORKS: Immer returns a new array reference
 store.items = produce(store.items, draft => {
-  draft.push(newItem);
+  draft.push(item);
   draft[0].done = true;
 });
 ```
 
-Any library that follows the **Immutable Update Pattern** (Redux toolkit, etc.) is compatible with Lume.js.
+`produce` returns a new array, with new objects for the items you changed and the old objects for the rest, which is what the store and `repeat()` need.
 
----
+## Summary
 
-> **Deep Dive:** Why does Lume require immutable updates? Read the [Design Decision](../design/design-decisions.md#why-no-loop-rendering-in-core-v-for-x-for).
+- Read arrays however you like.
+- To change one, assign a new array to the key.
+- To change an item, replace it with a new object.
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Build Tic-Tac-Toe](build-tic-tac-toe.md)** | **Next: [Migrating from 1.x](../guides/migration.md) →**
+**← Previous: [Build tic-tac-toe](build-tic-tac-toe.md)** | **Next: [Upgrading from 1.x](../guides/migration.md) →**
 <!-- /lume:nav -->

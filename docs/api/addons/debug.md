@@ -1,130 +1,102 @@
-# createDebugPlugin(options)
+# createDebugPlugin() and debug
 
-`createDebugPlugin` logs every read, write, and notification on a store to the console. Use it during development to see exactly which state changes triggered which updates — and which keys are being read more than you expect.
+A [plugin](withPlugins.md) that logs a store's reads, writes, subscriptions and change notifications to the console, and counts them.
 
-## Import
-
-```javascript
-import { state } from 'lume-js';
+```js
 import { withPlugins, createDebugPlugin, debug } from 'lume-js/addons';
 ```
 
-## createDebugPlugin(options)
+## createDebugPlugin()
 
-Creates a debug plugin object. Wrap it with `withPlugins()` to apply it to a store.
-
-### Signature
-
-```typescript
-function createDebugPlugin(options?: DebugPluginOptions): Plugin;
-
-interface DebugPluginOptions {
-  label?: string;       // Label for log messages (default: 'store')
-  logGet?: boolean;     // Log property reads (default: false)
-  logSet?: boolean;     // Log property writes (default: true)
-  logNotify?: boolean;  // Log subscriber notifications (default: true)
-  trace?: boolean;      // Show stack trace for SET operations (default: false)
-}
+```ts
+function createDebugPlugin(options?: {
+  label?: string;      // name shown in the log, default 'store'
+  logGet?: boolean;    // log reads, default false
+  logSet?: boolean;    // log writes, default true
+  logNotify?: boolean; // log change notifications, default true
+  trace?: boolean;     // print a stack trace with each logged write, default false
+}): Plugin
 ```
 
-### Example
-
-```javascript
+```js
 import { state } from 'lume-js';
 import { withPlugins, createDebugPlugin } from 'lume-js/addons';
 
 const store = withPlugins(state({ count: 0 }), [
-  createDebugPlugin({ 
-    label: 'counter',
-    logGet: true,
-    logSet: true,
-    logNotify: true,
-    trace: true  // Show stack traces for debugging
-  })
+  createDebugPlugin({ label: 'counter' }),
 ]);
 
 store.count++;
-// Console: [counter] SET count: 0 → 1
-// Console: [counter] Stack trace for count (if trace: true)
 ```
 
-### Dynamic Options
+The console shows:
 
-Options can use getters for runtime toggling:
+```
+[counter] initialized
+[counter] SET count: 0 → 1
+[counter] NOTIFY count = 1
+```
 
-```javascript
-const config = { logGet: false };
+A `SUBSCRIBE` line is also logged each time something subscribes to a key through the wrapper, such as `bindDom()`. Values are shown as JSON, cut to 100 characters. Keys starting with `$` are not logged.
+
+The options are read each time something is logged, so an options object with getters can switch logging on and off while the page runs:
+
+```js
+const settings = { reads: false };
 
 const store = withPlugins(state({ count: 0 }), [
-  createDebugPlugin({ 
-    label: 'myStore',
-    get logGet() { return config.logGet; }
-  })
+  createDebugPlugin({
+    label: 'counter',
+    get logGet() { return settings.reads; },
+  }),
 ]);
 
-// Toggle at runtime
-config.logGet = true;  // Now GET operations will log
+settings.reads = true; // reads are logged from now on
 ```
 
-## debug (Global Controls)
+Leave the plugin out of production builds; `onGet` runs on every read of the store.
 
-`debug` is a global object that controls all active debug plugins at once. Use it to toggle logging, filter by key name, or inspect operation counts without touching each store individually.
+## debug
 
-### Methods
+`debug` controls every debug plugin on the page at once.
 
-| Method | Description |
-|--------|-------------|
-| `debug.enable()` | Enable debug logging globally |
-| `debug.disable()` | Disable debug logging globally |
-| `debug.isEnabled()` | Check if logging is enabled |
-| `debug.filter(pattern)` | Filter by key (string, RegExp, or null) |
-| `debug.getFilter()` | Get current filter pattern |
-| `debug.stats()` | Get statistics data (silent) |
-| `debug.logStats()` | Log statistics to console with table |
-| `debug.resetStats()` | Clear all statistics |
+| Method | What it does |
+|--------|--------------|
+| `debug.enable()` | Turns logging on. It's on to start with. |
+| `debug.disable()` | Turns logging off. Counting carries on. |
+| `debug.isEnabled()` | Returns whether logging is on. |
+| `debug.filter(pattern)` | Logs only keys that contain a string or match a `RegExp`. `null` removes the filter. |
+| `debug.getFilter()` | Returns the current filter. |
+| `debug.stats()` | Returns the counts without logging them. |
+| `debug.logStats()` | Prints the counts as a table for each store, and returns them. |
+| `debug.resetStats()` | Clears the counts. |
 
-### Example
-
-```javascript
-import { debug } from 'lume-js/addons';
-
-debug.enable();           // Turn on logging
-debug.filter('count');    // Only log keys containing 'count'
-debug.filter(/^user/);    // Only log keys starting with 'user'
-debug.filter(null);       // Clear filter
-
-const stats = debug.stats();  // Get stats data (silent)
-debug.logStats();             // Log stats to console with formatting
-debug.resetStats();           // Clear stats
+```js
+debug.filter('user');   // only keys containing "user"
+debug.filter(/^cart/);  // only keys starting with "cart"
+debug.filter(null);     // everything again
 ```
 
-## Statistics
+## Counts
 
-The debug addon tracks operation counts for each store:
+Reads, writes and notifications are counted for each label and key, whether or not they are logged. A write is counted (and logged) even when it assigns the value the key already has. Subscriptions aren't counted.
 
-```javascript
-const stats = debug.stats();
+```js
+debug.stats();
 // {
 //   counter: {
 //     gets: { count: 5 },
 //     sets: { count: 3 },
 //     notifies: { count: 3 }
-//   },
-//   user: {
-//     gets: { name: 2, age: 1 },
-//     sets: { name: 1 },
-//     notifies: { name: 1 }
 //   }
 // }
 ```
 
-## Console Output
+Counts are grouped by `label`, so two stores with the same label share one set of counts.
 
-Debug logs use colored output:
-- **GET** (green): Property reads
-- **SET** (orange): Property writes  
-- **NOTIFY** (pink): Subscriber notifications
-- **SUBSCRIBE** (purple): New subscriptions
+## See also
+
+- [withPlugins()](withPlugins.md)
 
 ---
 

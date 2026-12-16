@@ -1,62 +1,39 @@
 # className
 
-Replaces an element's full class string with a store value.
-
-## Attribute
-
-`data-classname="key"`
-
-## Import
+Sets an element's whole `class` attribute from a value.
 
 ```js
 import { className } from 'lume-js/handlers';
 ```
 
-## Usage
+Attribute: `data-classname="path"`. Sets `el.className = value || ''`.
 
 ```js
 import { state, bindDom } from 'lume-js';
 import { className } from 'lume-js/handlers';
 
-const store = state({ cardStyle: 'card card--featured' });
+const store = state({ cardClass: 'card card-featured' });
 
 bindDom(document.body, store, { handlers: [className] });
 ```
 
 ```html
-<div data-classname="cardStyle">Featured</div>
+<div data-classname="cardClass">Featured</div>
 ```
 
-When `store.cardStyle` changes, `el.className` is replaced with the new value. If the value is falsy (`null`, `undefined`, `false`, `''`), the class string is set to `''`.
+A falsy value removes every class. Each update replaces the whole class list, including classes written in the HTML or added by other code, so keep all of an element's classes in the value.
 
-## Behavior
+## className or classToggle
 
-| Value | Effect |
-|-------|--------|
-| `'card card--featured'` | `el.className = 'card card--featured'` |
-| `''` / falsy | `el.className = ''` (all classes removed) |
-
-`className` replaces the entire class string on every update. Any classes added outside reactive state will be lost.
-
-## Compared to `classToggle`
-
-| | `className` | `classToggle` |
-|--|-------------|---------------|
-| Controls | Full class string | Individual CSS classes |
-| Use when | Class string comes from state | Toggling one class on/off |
-| Static classes safe | ❌ (overwritten) | ✅ (other classes preserved) |
-
-Use `className` when the entire class string is computed. Use `classToggle` to flip individual classes based on boolean state while preserving others.
+[`classToggle`](classToggle.md) adds and removes single classes and leaves the others alone. Use it to switch a class on and off; use `className` when the whole list comes from state.
 
 ## See also
 
 - [classToggle](classToggle.md)
-- [show](show.md)
 - [Handlers guide](../../guides/handlers.md)
-- [bindDom()](../core/bindDom.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [show](show.md)** | **Next: [boolAttr](boolAttr.md) →**
+**← Previous: [show](show.md)** | **Next: [boolAttr()](boolAttr.md) →**
 <!-- /lume:nav -->

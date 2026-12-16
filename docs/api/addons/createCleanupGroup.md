@@ -1,8 +1,6 @@
 # createCleanupGroup()
 
-Creates a cleanup group that collects multiple cleanup/unsubscribe functions and disposes them all at once.
-
-## Signature
+Collects cleanup functions so you can run them all with one call.
 
 ```ts
 function createCleanupGroup(): {
@@ -11,62 +9,50 @@ function createCleanupGroup(): {
 }
 ```
 
-Imported from `lume-js/addons`.
+```js
+import { createCleanupGroup } from 'lume-js/addons';
+```
 
 ## Returns
 
-An object with:
-- `add(fn)` — Registers a cleanup function. Non-functions are silently ignored.
-- `dispose()` — Calls all registered cleanup functions in reverse order, then clears the group.
+An object with two methods:
 
-## Description
+- `add(fn)`: keeps `fn` for later. Anything that isn't a function is ignored, so you can pass the result of a call that may return nothing.
+- `dispose()`: runs the functions in reverse order of adding, then empties the group. If one throws, the error is ignored and the rest still run. The group can be used again afterwards.
 
-`createCleanupGroup` solves the problem of tracking many cleanup functions across a component or view lifecycle. Each Lume primitive returns an unsubscribe/cleanup function — `bindDom`, `effect`, `watch`, `computed`, `store.$subscribe`. Instead of keeping references to each individually, add them to a group and call `dispose()` once.
+## Example
+
+`bindDom()`, `effect()`, `watch()`, `persist()`, `repeat()`, `$subscribe` and `computed().subscribe` each return a function that undoes them. A group keeps them in one place:
 
 ```js
 import { state, bindDom, effect } from 'lume-js';
 import { createCleanupGroup, watch } from 'lume-js/addons';
 
-const store = state({ name: 'World', count: 0 });
-const group = createCleanupGroup();
-
-group.add(bindDom(document.body, store));
-group.add(effect(() => { store.doubled = store.count * 2; }));
-group.add(watch(store, 'count', val => localStorage.setItem('count', val)));
-
-// Later — dispose everything at once
-group.dispose();
-```
-
-## Component teardown
-
-The most common use case is tearing down all reactivity when a view or component is removed:
-
-```js
-function mountUserCard(container, store) {
+function mountCounter(root) {
+  const store = state({ count: 0 });
   const group = createCleanupGroup();
 
-  group.add(bindDom(container, store));
-  group.add(store.$subscribe('profile', render));
+  group.add(bindDom(root, store));
+  group.add(effect(() => { document.title = `Count: ${store.count}`; }));
+  group.add(watch(store, 'count', count => console.log('count is', count)));
 
-  return () => group.dispose(); // return teardown function
+  return () => group.dispose();
 }
 
-const teardown = mountUserCard(el, store);
-// When the component unmounts:
-teardown();
+const unmount = mountCounter(document.querySelector('#counter'));
+// later
+unmount();
 ```
 
-## Error handling
+`computed()` returns an object rather than a function, so add its `dispose` method: `group.add(() => total.dispose())`.
 
-Errors thrown by individual cleanup functions are caught and swallowed so that one broken cleanup does not prevent the others from running.
+Because errors are ignored, a cleanup that fails does so silently. If you need to know, catch and log inside the function you add.
 
 ## See also
 
+- [Cleanup](../../guides/cleanup-and-dispose.md)
 - [effect()](../core/effect.md)
-- [watch()](watch.md)
 - [bindDom()](../core/bindDom.md)
-- [Cleanup & Disposal guide](../../guides/cleanup-and-dispose.md)
 
 ---
 

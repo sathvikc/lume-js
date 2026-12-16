@@ -1,408 +1,362 @@
-# Tutorial: Tic-Tac-Toe
+# Build tic-tac-toe
 
-Build a complete Tic-Tac-Toe game with move history and time travel — entirely in a single HTML file, with no build step. This tutorial is a good introduction to `computed` values and keeping state as an immutable history.
+In this tutorial you'll build a game of tic-tac-toe with a list of past moves you can jump back to. It's one HTML file with no build step.
 
-**What you will learn:**
-- Creating reactive state
-- Rendering lists
-- Handling clicks
-- Computed values
-- Implementing "Undo" (Time Travel)
+The game keeps every board position in a history array and works out everything else from it: the board on screen, whose turn it is, the winner and the list of moves. You'll use:
 
-## Step 1: The Setup
+- `state()` for the history,
+- `effect()` to work out the rest,
+- `bindDom()` for the status line,
+- `repeat()` with a `<template>` for the board and the move list.
 
-Create an `index.html` file. We'll put everything in here.
+## 1. The page
+
+Create `index.html`:
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Lume Tic-Tac-Toe</title>
+  <meta charset="utf-8">
+  <title>Tic-tac-toe</title>
   <style>
-    /* Basic CSS to make it look decent */
-    body { font-family: sans-serif; margin: 20px; }
-    .board-row { display: flex; }
-    .square { 
-      width: 60px; height: 60px; 
-      background: #fff; border: 1px solid #999;
-      font-size: 24px; font-weight: bold;
-      margin: -1px -1px 0 0; padding: 0;
-      cursor: pointer;
-    }
-    .square:focus { background: #ddd; }
-    .game { display: flex; gap: 20px; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .game { display: flex; gap: 2rem; align-items: flex-start; }
+    .board { display: grid; grid-template-columns: repeat(3, 4rem); }
+    .square { height: 4rem; font-size: 2rem; font-weight: bold; border: 1px solid #999; background: #fff; }
+    .square.win { background: #ffe58a; }
+    .moves .current button { font-weight: bold; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
+        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
+      }
+    }
+  </script>
 </head>
 <body>
-  <div id="root"></div>
+  <div class="game" id="game">
+    <div>
+      <p data-bind="status"></p>
+      <div class="board" id="board">
+        <template>
+          <button class="square" data-bind="mark"></button>
+        </template>
+      </div>
+    </div>
+    <ol class="moves" id="moves">
+      <template>
+        <li><button data-bind="label"></button></li>
+      </template>
+    </ol>
+  </div>
 
   <script type="module">
-    import { state, effect } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
-    import { computed } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/addons.min.mjs';
+    import { state, bindDom, effect } from 'lume-js';
+    import { repeat } from 'lume-js/addons';
 
-    const root = document.getElementById('root');
-
-    // We will write our code here...
+    // The code from the next steps goes here.
   </script>
 </body>
 </html>
 ```
 
-## Step 2: Define the State
+The `<template>` elements hold the markup for one square and one move. `repeat()` will copy them once for each item. Serve the file from a local web server (for example `npx serve`); browsers don't run module scripts from `file://`.
 
-We need a place to store the game state. For a simple board, we need an array of 9 squares.
+## 2. Finding a winner
 
-```javascript
-// 1. Create the state
-const store = state({
-  squares: Array(9).fill(null), // [null, null, null, ...]
-  xIsNext: true                 // 'X' starts first
-});
-```
+This part is plain JavaScript. It returns the three winning squares, or `null`:
 
-## Step 3: Render the Board
+```js
+const LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+  [0, 4, 8], [2, 4, 6],            // diagonals
+];
 
-Now let's display the board. We'll use `effect()` to render the HTML whenever the state changes.
-
-```javascript
-// 2. Render the board
-effect(() => {
-  const status = `Next player: ${store.xIsNext ? 'X' : 'O'}`;
-
-  root.innerHTML = `
-    <div class="status">${status}</div>
-    <div class="board">
-      ${[0, 1, 2].map(row => `
-        <div class="board-row">
-          ${[0, 1, 2].map(col => {
-            const i = row * 3 + col;
-            return `<button class="square" data-index="${i}">${store.squares[i] || ''}</button>`;
-          }).join('')}
-        </div>
-      `).join('')}
-    </div>
-  `;
-});
-```
-
-Open `index.html` in your browser. You should see the empty grid.
-
-## Step 4: Handle Clicks
-
-We need to update the state when a user clicks a square. We'll use **Event Delegation** (attaching one listener to the root) for better performance.
-
-```javascript
-// 3. Handle clicks
-root.addEventListener('click', (e) => {
-  // Only care if a .square was clicked
-  if (!e.target.matches('.square')) return;
-  
-  const i = parseInt(e.target.dataset.index);
-  
-  // If square is already filled, ignore
-  if (store.squares[i]) return;
-
-  // IMPORTANT: Create a COPY of the array (Immutability)
-  const nextSquares = [...store.squares];
-  
-  // Update the copy
-  nextSquares[i] = store.xIsNext ? 'X' : 'O';
-  
-  // Save back to state
-  store.squares = nextSquares;
-  store.xIsNext = !store.xIsNext;
-});
-```
-
-Try clicking the squares now. They should fill with X and O!
-
-## Step 5: Determine a Winner
-
-We need a helper function to check for a winner.
-
-```javascript
-function calculateWinner(squares) {
-  const lines = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
-    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Cols
-    [0, 4, 8], [2, 4, 6]             // Diagonals
-  ];
-  for (let line of lines) {
+function winningLine(squares) {
+  for (const line of LINES) {
     const [a, b, c] = line;
     if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-      return squares[a];
+      return line;
     }
   }
   return null;
 }
 ```
 
-Now, let's use `computed()` to automatically track the winner.
+## 3. The state
 
-```javascript
-// 4. Computed values
-const winner = computed(() => calculateWinner(store.squares));
+The game itself needs only two values: every board so far, and which one is on screen.
 
-// Update our effect to show the winner
-effect(() => {
-  let statusText;
-  if (winner.value) {
-    statusText = `Winner: ${winner.value}`;
-  } else {
-    statusText = `Next player: ${store.xIsNext ? 'X' : 'O'}`;
-  }
-
-  // ... rest of render code ...
-});
-```
-
-And update the click handler to stop the game if someone won:
-
-```javascript
-root.addEventListener('click', (e) => {
-  // ...
-  // Check if winner exists
-  if (store.squares[i] || winner.value) return;
-  // ...
-});
-```
-
-## Step 6: Adding Time Travel (History)
-
-To support "Undo", we need to store the entire history of the game, not just the current squares.
-
-Let's change our state structure:
-
-```javascript
+```js
 const store = state({
-  history: [
-    { squares: Array(9).fill(null) }
-  ],
-  stepNumber: 0,
-  xIsNext: true
+  history: [Array(9).fill(null)], // one array of 9 squares per move
+  step: 0,                         // the board on screen
+
+  // Worked out from the two above in step 4
+  status: '',
+  cells: [],
+  moves: [],
+  over: false,
 });
 ```
 
-## Step 7: Updating Computed Values
+The other keys are there for the page to show. Keeping them in the store means `bindDom()` and `repeat()` can read them like any other key.
 
-Now that the board state lives inside `history`, we derive the current squares from the active step number:
+## 4. Working out the rest
 
-```javascript
-const currentSquares = computed(() => store.history[store.stepNumber].squares);
-const winner = computed(() => calculateWinner(currentSquares.value));
-```
+An effect fills in the display keys from `history` and `step`. It reads both, so it runs again whenever either changes:
 
-## Step 8: Updating the Click Handler for History
-
-When clicking, we now add to history instead of just replacing `squares`.
-
-```javascript
-root.addEventListener('click', (e) => {
-  if (!e.target.matches('.square')) return;
-  const i = parseInt(e.target.dataset.index);
-
-  // If we went back in time, discard "future" history
-  const history = store.history.slice(0, store.stepNumber + 1);
-  const current = history[history.length - 1];
-  const squares = current.squares;
-
-  if (calculateWinner(squares) || squares[i]) return;
-
-  const nextSquares = [...squares];
-  nextSquares[i] = store.xIsNext ? 'X' : 'O';
-
-  store.history = [...history, { squares: nextSquares }];
-  store.stepNumber = history.length;
-  store.xIsNext = !store.xIsNext;
-});
-```
-
-## Step 9: Rendering the History List
-
-Finally, let's render the list of past moves.
-
-```javascript
-// Jump to any past move
-window.jumpTo = (step) => {
-  store.stepNumber = step;
-  store.xIsNext = (step % 2) === 0;
-};
-
+```js
 effect(() => {
-  const squares = currentSquares.value;
+  const squares = store.history[store.step];
+  const line = winningLine(squares);
+  const player = store.step % 2 === 0 ? 'X' : 'O';
+  const over = line !== null || squares.every(Boolean);
 
-  // Build the history button list
-  const moves = store.history.map((step, move) => {
-    const desc = move ? `Go to move #${move}` : 'Go to game start';
-    const isCurrent = move === store.stepNumber;
-    return `
-      <li>
-        <button onclick="jumpTo(${move})" style="${isCurrent ? 'font-weight: bold' : ''}">
-          ${desc}
-        </button>
-      </li>
-    `;
-  }).join('');
+  store.over = over;
 
-  // Render board + history together
-  root.innerHTML = `
-    <div class="game">
-      <div class="game-board">
-        <div class="status">${winner.value ? 'Winner: ' + winner.value : 'Next player: ' + (store.xIsNext ? 'X' : 'O')}</div>
-        <div class="board">
-          ${[0, 1, 2].map(row => `
-            <div class="board-row">
-              ${[0, 1, 2].map(col => {
-                const i = row * 3 + col;
-                return \`<button class="square" data-index="\${i}">\${squares[i] || ''}</button>\`;
-              }).join('')}
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="game-info">
-        <ol>${moves}</ol>
-      </div>
-    </div>
-  `;
+  if (line) store.status = `Winner: ${squares[line[0]]}`;
+  else if (over) store.status = 'Draw';
+  else store.status = `Next player: ${player}`;
+
+  store.cells = squares.map((mark, index) => ({
+    index,
+    mark: mark || '',
+    win: line !== null && line.includes(index),
+  }));
+
+  store.moves = store.history.map((board, step) => ({
+    step,
+    label: step === 0 ? 'Go to game start' : `Go to move ${step}`,
+    current: step === store.step,
+  }));
 });
 ```
 
-## Final Code
+The effect writes keys it doesn't read, which is fine. It uses the local `over` rather than reading `store.over` back; reading a key it just wrote would make the effect depend on it and run a second time.
+
+## 5. Showing it
+
+Bind the status line, then render the board and the moves:
+
+```js
+bindDom(document.querySelector('#game'), store);
+
+repeat('#board', store, 'cells', {
+  key: cell => cell.index,
+  template: true,
+
+  create(cell, el) {
+    el.addEventListener('click', () => play(cell.index));
+  },
+
+  update(cell, el) {
+    el.classList.toggle('win', cell.win);
+    el.disabled = store.over || cell.mark !== '';
+    el.setAttribute('aria-label', `Square ${cell.index + 1}${cell.mark ? `, ${cell.mark}` : ''}`);
+  },
+});
+
+repeat('#moves', store, 'moves', {
+  key: move => move.step,
+  template: true,
+
+  create(move, el) {
+    el.querySelector('button').addEventListener('click', () => {
+      store.step = move.step;
+    });
+  },
+
+  update(move, el) {
+    el.classList.toggle('current', move.current);
+  },
+});
+```
+
+`template: true` tells `repeat()` to use the `<template>` inside the container. For each item it copies the template and fills each `data-bind` from the item, so the square shows `cell.mark` and the move button shows `move.label`. `update` adds what the template can't express: classes, `disabled` and a label for screen readers.
+
+The listeners in `create` only use `cell.index` and `move.step`, which are also the keys and so never change for a row.
+
+Call `bindDom()` before `repeat()`. `bindDom()` binds every `data-bind` it finds under its root when it runs; if the rows were already there, it would try to bind `mark` and `label` to the store.
+
+## 6. Playing a move
+
+A move adds a new board to the history. If you've jumped back, the moves after the one on screen are dropped first:
+
+```js
+function play(index) {
+  const squares = store.history[store.step];
+  if (store.over || squares[index]) return;
+
+  const next = [...squares];
+  next[index] = store.step % 2 === 0 ? 'X' : 'O';
+
+  store.history = [...store.history.slice(0, store.step + 1), next];
+  store.step += 1;
+}
+```
+
+Put `play` above the `repeat()` calls, or anywhere in the script; function declarations are available throughout.
+
+Both writes happen before the effect runs: a store collects the writes made in one go and runs effects once afterwards, so the effect never sees the new history with the old step.
+
+Open the page and play. Clicking a move in the list jumps back to it, and playing from there replaces the later moves.
+
+## The whole file
 
 <details>
-<summary>Click to see the full working code</summary>
+<summary>Show the finished code</summary>
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Lume Tic-Tac-Toe</title>
+  <meta charset="utf-8">
+  <title>Tic-tac-toe</title>
   <style>
-    body { font-family: sans-serif; margin: 20px; }
-    .game { display: flex; gap: 20px; }
-    .board-row { display: flex; }
-    .square { 
-      width: 60px; height: 60px; 
-      background: #fff; border: 1px solid #999;
-      font-size: 24px; font-weight: bold;
-      margin: -1px -1px 0 0; padding: 0;
-      cursor: pointer;
-    }
-    .square:focus { background: #ddd; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .game { display: flex; gap: 2rem; align-items: flex-start; }
+    .board { display: grid; grid-template-columns: repeat(3, 4rem); }
+    .square { height: 4rem; font-size: 2rem; font-weight: bold; border: 1px solid #999; background: #fff; }
+    .square.win { background: #ffe58a; }
+    .moves .current button { font-weight: bold; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
+        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
+      }
+    }
+  </script>
 </head>
 <body>
-  <div id="root"></div>
+  <div class="game" id="game">
+    <div>
+      <p data-bind="status"></p>
+      <div class="board" id="board">
+        <template>
+          <button class="square" data-bind="mark"></button>
+        </template>
+      </div>
+    </div>
+    <ol class="moves" id="moves">
+      <template>
+        <li><button data-bind="label"></button></li>
+      </template>
+    </ol>
+  </div>
 
   <script type="module">
-    import { state, effect } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
-    import { computed } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/addons.min.mjs';
+    import { state, bindDom, effect } from 'lume-js';
+    import { repeat } from 'lume-js/addons';
 
-    // --- Logic ---
-    function calculateWinner(squares) {
-      const lines = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],
-        [0, 4, 8], [2, 4, 6]
-      ];
-      for (let line of lines) {
+    const LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6],
+    ];
+
+    function winningLine(squares) {
+      for (const line of LINES) {
         const [a, b, c] = line;
         if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-          return squares[a];
+          return line;
         }
       }
       return null;
     }
 
-    // --- State ---
     const store = state({
-      history: [{ squares: Array(9).fill(null) }],
-      stepNumber: 0,
-      xIsNext: true
+      history: [Array(9).fill(null)],
+      step: 0,
+      status: '',
+      cells: [],
+      moves: [],
+      over: false,
     });
 
-    // --- Computed ---
-    const currentSquares = computed(() => store.history[store.stepNumber].squares);
-    const winner = computed(() => calculateWinner(currentSquares.value));
-    const status = computed(() => {
-      if (winner.value) return `Winner: ${winner.value}`;
-      return `Next player: ${store.xIsNext ? 'X' : 'O'}`;
-    });
-
-    // --- Actions ---
-    window.jumpTo = (step) => {
-      store.stepNumber = step;
-      store.xIsNext = (step % 2) === 0;
-    };
-
-    const root = document.getElementById('root');
-
-    root.addEventListener('click', (e) => {
-      if (!e.target.matches('.square')) return;
-      
-      const i = parseInt(e.target.dataset.index);
-      const history = store.history.slice(0, store.stepNumber + 1);
-      const current = history[history.length - 1];
-      const squares = current.squares;
-
-      if (calculateWinner(squares) || squares[i]) return;
-
-      const nextSquares = [...squares];
-      nextSquares[i] = store.xIsNext ? 'X' : 'O';
-
-      store.history = [...history, { squares: nextSquares }];
-      store.stepNumber = history.length;
-      store.xIsNext = !store.xIsNext;
-    });
-
-    // --- Render ---
     effect(() => {
-      const squares = currentSquares.value;
-      
-      const moves = store.history.map((step, move) => {
-        const desc = move ? `Go to move #${move}` : 'Go to game start';
-        const isCurrent = move === store.stepNumber;
-        return `
-          <li>
-            <button onclick="jumpTo(${move})" style="${isCurrent ? 'font-weight: bold' : ''}">
-              ${desc}
-            </button>
-          </li>
-        `;
-      }).join('');
+      const squares = store.history[store.step];
+      const line = winningLine(squares);
+      const player = store.step % 2 === 0 ? 'X' : 'O';
+      const over = line !== null || squares.every(Boolean);
 
-      root.innerHTML = `
-        <div class="game">
-          <div class="game-board">
-            <div class="status">${status.value}</div>
-            <div class="board">
-              ${[0, 1, 2].map(row => `
-                <div class="board-row">
-                  ${[0, 1, 2].map(col => {
-                    const i = row * 3 + col;
-                    return \`<button class="square" data-index="\${i}">\${squares[i] || ''}</button>\`;
-                  }).join('')}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          <div class="game-info">
-            <ol>\${moves}</ol>
-          </div>
-        </div>
-      `;
+      store.over = over;
+
+      if (line) store.status = `Winner: ${squares[line[0]]}`;
+      else if (over) store.status = 'Draw';
+      else store.status = `Next player: ${player}`;
+
+      store.cells = squares.map((mark, index) => ({
+        index,
+        mark: mark || '',
+        win: line !== null && line.includes(index),
+      }));
+
+      store.moves = store.history.map((board, step) => ({
+        step,
+        label: step === 0 ? 'Go to game start' : `Go to move ${step}`,
+        current: step === store.step,
+      }));
+    });
+
+    function play(index) {
+      const squares = store.history[store.step];
+      if (store.over || squares[index]) return;
+
+      const next = [...squares];
+      next[index] = store.step % 2 === 0 ? 'X' : 'O';
+
+      store.history = [...store.history.slice(0, store.step + 1), next];
+      store.step += 1;
+    }
+
+    bindDom(document.querySelector('#game'), store);
+
+    repeat('#board', store, 'cells', {
+      key: cell => cell.index,
+      template: true,
+      create(cell, el) {
+        el.addEventListener('click', () => play(cell.index));
+      },
+      update(cell, el) {
+        el.classList.toggle('win', cell.win);
+        el.disabled = store.over || cell.mark !== '';
+        el.setAttribute('aria-label', `Square ${cell.index + 1}${cell.mark ? `, ${cell.mark}` : ''}`);
+      },
+    });
+
+    repeat('#moves', store, 'moves', {
+      key: move => move.step,
+      template: true,
+      create(move, el) {
+        el.querySelector('button').addEventListener('click', () => {
+          store.step = move.step;
+        });
+      },
+      update(move, el) {
+        el.classList.toggle('current', move.current);
+      },
     });
   </script>
 </body>
 </html>
 ```
+
 </details>
+
+## Where to go next
+
+- [Lists](../guides/lists.md) covers `repeat()` in more depth.
+- [Handlers](../guides/handlers.md) shows how to bind classes and attributes from the HTML instead of in `update`.
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Build a Todo app](build-todo-app.md)** | **Next: [Working with Arrays](working-with-arrays.md) →**
+**← Previous: [Build a todo app](build-todo-app.md)** | **Next: [Working with arrays](working-with-arrays.md) →**
 <!-- /lume:nav -->

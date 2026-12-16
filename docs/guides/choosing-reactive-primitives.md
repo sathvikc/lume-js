@@ -1,28 +1,25 @@
-# Choosing the right reactive primitive
+# Choosing effect, computed or watch
 
-Lume has three reactive primitives: `effect()`, `computed()`, and `watch()`. They overlap in capability but each has a clear sweet spot. Use this page to pick the right one quickly.
+`effect()`, `computed()` and `watch()` all run code when state changes. They overlap, but each suits a different job.
 
-## Decision tree
+| You want to | Use |
+|-------------|-----|
+| Derive a store key that the page binds to | `effect()` |
+| React to several keys at once | `effect()` |
+| Hand a derived value to code outside the store | `computed()` |
+| Run a side effect when one key changes | `watch()` |
+| Compare the new value with the previous one | `watch()` |
+| Skip the first call | `watch(…, { immediate: false })` |
 
-```
-Do you need the result in the DOM via data-bind?
-  ├─ Yes, and it's derived from other state → effect() to write it back into the store
-  └─ No — it lives outside the store
-       ├─ Is it a derived read-only value (display, logging)? → computed()
-       └─ Is it a side effect for one specific key? → watch()
-```
+| | Where the result goes | What it tracks | Runs straight away |
+|-|----------------------|----------------|-------------------|
+| `effect(fn)` | Wherever `fn` writes it, often back into the store | Every store key read in `fn` | Yes |
+| `computed(fn)` | `.value`, and `.subscribe()` callbacks | Every store key read in `fn` | Yes, so `.value` is set at once |
+| `watch(store, key, fn)` | Wherever `fn` writes it | One key | Yes, unless `{ immediate: false }` |
 
-## Quick reference
+## effect(): derived keys and side effects
 
-| Primitive | Where result lives | Tracks | Fires immediately |
-|-----------|--------------------|--------|-------------------|
-| `effect(fn)` | Back into the store, or any side effect | Auto — all reads inside fn | Yes (on first call) |
-| `computed(fn)` | Outside the store (`.value`, `.subscribe`) | Auto — all reads inside fn | Yes (`.value` is available immediately) |
-| `watch(store, key, fn)` | Wherever you put it | Explicit — one key only | Yes (default), or skip with `{ immediate: false }` |
-
-## `effect()` — derived store state and side effects
-
-Use `effect()` when the result needs to live back in the store (so the DOM can bind to it via `data-bind`) or when you need a reactive side effect that reads multiple keys.
+Use `effect()` when the result should live in the store, so the page can bind to it, or when a side effect depends on several keys.
 
 ```js
 import { state, effect } from 'lume-js';
@@ -30,31 +27,28 @@ import { state, effect } from 'lume-js';
 const store = state({
   firstName: 'Ada',
   lastName: 'Lovelace',
-  fullName: '',        // will be derived
-  isLoading: false,
-  hasData: false,
-  hasError: false,
-  showWeather: false,  // derived from the three above
+  fullName: '',
+  loading: false,
+  error: false,
+  ready: false,
 });
 
-// Derive fullName from first + last and write it back into state
 effect(() => {
   store.fullName = `${store.firstName} ${store.lastName}`;
 });
 
-// Derive visibility flag — reads three keys, writes one
 effect(() => {
-  store.showWeather = store.hasData && !store.isLoading && !store.hasError;
+  store.ready = !store.loading && !store.error;
 });
 ```
 
-The HTML can then bind to `fullName` and `showWeather` via `data-bind` and `data-show` — no extra wiring needed.
+The page can then use `data-bind="fullName"` and `data-show="ready"` like any other key.
 
-**Avoid reading and writing the same key in one effect** — that causes an infinite loop.
+Don't write a key that the same effect reads, as in `store.count = store.count + 1`. Each write runs the effect again, and it stops only when Lume.js gives up after 100 passes and logs an error.
 
-## `computed()` — read-only derived values outside the store
+## computed(): a derived value outside the store
 
-Use `computed()` when you need a value derived from state but consumed *outside* the store — in templates rendered by another system, in logging, or in display logic that lives in JavaScript rather than the DOM.
+Use `computed()` when the derived value is used by JavaScript rather than bound in the page: another rendering library, a log, a canvas.
 
 ```js
 import { state } from 'lume-js';
@@ -63,31 +57,33 @@ import { computed } from 'lume-js/addons';
 const store = state({ price: 100, taxRate: 0.2 });
 
 const total = computed(() => store.price * (1 + store.taxRate));
+total.value; // 120
 
-console.log(total.value); // 120
-
-// Subscribe to changes
-total.subscribe(val => {
-  document.getElementById('total').textContent = `$${val.toFixed(2)}`;
+total.subscribe(value => {
+  chart.setTotal(value);
 });
 
-// Cleanup when done
-total.dispose();
+total.dispose(); // when you no longer need it
 ```
 
-**Anti-pattern**: using `computed().subscribe()` to write back into the store is the same as `effect()` but with extra steps.
+Two things to know:
+
+- `.value` updates in the same microtask as other subscribers, not at the moment of the write. Read straight after `store.price = 200`, it is still 120. After an `await`, or after a `batch()` that contains the write, it is 240.
+- `effect()` doesn't track `.value`. To react to a computed, use its `subscribe()`.
+
+If all you do with a computed is write its value back into the store, an effect does the same job more simply:
 
 ```js
-// ❌ Unnecessary — use effect() instead
-computed(() => store.a + store.b).subscribe(val => { store.sum = val; });
+// Roundabout
+computed(() => store.a + store.b).subscribe(sum => { store.sum = sum; });
 
-// ✅ Simpler
+// Simpler
 effect(() => { store.sum = store.a + store.b; });
 ```
 
-## `watch()` — react to a single key changing
+## watch(): one key
 
-Use `watch()` for side effects tied to exactly one property: persisting to localStorage, syncing external state, firing analytics events. Because it only watches one key there is no risk of accidentally subscribing to extra reads.
+Use `watch()` for a side effect tied to one key, such as saving it, sending it to analytics or syncing it to something outside the page. It can't pick up other keys by accident, because it doesn't track reads.
 
 ```js
 import { state } from 'lume-js';
@@ -95,55 +91,36 @@ import { watch } from 'lume-js/addons';
 
 const store = state({ theme: 'light', userId: null });
 
-// Persist theme to localStorage on every change
-watch(store, 'theme', (theme) => {
+watch(store, 'theme', theme => {
   localStorage.setItem('theme', theme);
 });
 
-// Identify user in analytics — only on future changes, not initial null
-watch(store, 'userId', (id) => {
+// Only later changes, not the starting null
+watch(store, 'userId', id => {
   if (id) analytics.identify(id);
 }, { immediate: false });
-
-// Stop watching
-const stop = watch(store, 'count', (val) => {
-  if (val >= 10) stop();
-});
 ```
 
-### `{ immediate: false }`
+`watch()` returns a function that stops it.
 
-By default `watch` fires immediately with the current value (same as `$subscribe`). Pass `{ immediate: false }` to skip the initial call and only react to future changes.
+By default the callback runs straight away with the current value, as `$subscribe` does. `{ immediate: false }` skips that first call.
 
-### Previous value
-
-The callback's second argument is the value this watcher last received, so transition logic needs no extra bookkeeping:
+The second argument, added after 2.4.0, is the value this watcher received last time, which helps with transitions:
 
 ```js
-watch(store, 'status', (status, prev) => {
-  if (prev === 'loading' && status === 'done') toast('Saved');
+watch(store, 'status', (status, previous) => {
+  if (previous === 'loading' && status === 'done') toast('Saved');
 });
 ```
 
-`prev` is `undefined` on the immediate call. With `{ immediate: false }`, the value at subscribe time becomes the baseline, so the first change reports it as `prev`. Writes are coalesced per flush, so `prev` is the last *delivered* value, not every intermediate assignment.
+`previous` is `undefined` on the first call. With `{ immediate: false }`, the value at the time you called `watch()` counts as the first previous value. Several writes in one tick reach the watcher as one change, so `previous` is the last value it was given, not every value in between.
 
-## `$subscribe` — low-level, when you need maximum control
+## $subscribe
 
-`store.$subscribe(key, fn)` is the primitive under `watch`. Prefer `watch` — it validates the store and will gain future options. Use `$subscribe` directly only when writing library code or a custom addon.
-
-## Summary
-
-| I want to… | Use |
-|------------|-----|
-| Derive a store value that drives the DOM | `effect()` |
-| Expose a derived value to external code | `computed()` |
-| Run a side effect when one key changes | `watch()` |
-| Skip the initial call | `watch(…, { immediate: false })` |
-| React to a transition (old → new) | `watch(store, key, (next, prev) => …)` |
-| React to multiple keys with auto-tracking | `effect()` |
+`store.$subscribe(key, fn)` is what `watch()` uses underneath. `watch()` also checks that it was given a store and supplies the previous value, so use it in application code and keep `$subscribe` for addons and library code.
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Universal core (Node, CLI, workers)](universal-core.md)** | **Next: [Handlers](handlers.md) →**
+**← Previous: [Using the core outside the browser](universal-core.md)** | **Next: [Handlers](handlers.md) →**
 <!-- /lume:nav -->

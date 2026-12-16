@@ -1,91 +1,61 @@
-# stringAttr
+# stringAttr()
 
-Sets an HTML attribute to a reactive store value. Whenever the value changes, `el.setAttribute(name, value)` is called automatically. Use this when you need to drive `href`, `src`, `alt`, or any other attribute from state.
+Makes a handler that sets an attribute to a value, such as `href`, `src`, `alt` or `aria-label`.
 
-## Attribute
-
-`data-{name}="key"` → sets `el.setAttribute(name, value)`
-
-## Import
+```ts
+function stringAttr(name: string): Handler
+```
 
 ```js
 import { stringAttr } from 'lume-js/handlers';
 ```
 
-## Usage
-
-`stringAttr` is a factory. Call it with the attribute name you want to drive, then pass the result to `bindDom`:
+Attribute: `data-<name>="path"`. Sets `el.setAttribute(name, String(value))`. `null` and `undefined` remove the attribute.
 
 ```js
 import { state, bindDom } from 'lume-js';
 import { stringAttr } from 'lume-js/handlers';
 
 const store = state({
-  profileUrl: '/user/ada',
-  avatarSrc: '/avatars/ada.png',
-  altText: 'Ada Lovelace'
+  profileUrl: '/users/ada',
+  avatar: '/avatars/ada.png',
+  avatarAlt: 'Ada Lovelace',
 });
 
 bindDom(document.body, store, {
-  handlers: [
-    stringAttr('href'),
-    stringAttr('src'),
-    stringAttr('alt')
-  ]
+  handlers: [stringAttr('href'), stringAttr('src'), stringAttr('alt')],
 });
 ```
 
 ```html
 <a data-href="profileUrl">Profile</a>
-<img data-src="avatarSrc" data-alt="altText">
+<img data-src="avatar" data-alt="avatarAlt">
 ```
-
-As `store.profileUrl` changes, `el.setAttribute('href', newValue)` is called automatically.
-
-## Null / undefined handling
-
-When the value is `null` or `undefined`, the attribute is **removed** (`el.removeAttribute(name)`):
 
 ```js
-store.profileUrl = null; // <a> loses its href attribute entirely
+store.profileUrl = null; // the link loses its href
 ```
 
-## URL safety
+## URL filtering
 
-For URL attributes (`href`, `src`, `action`, `srcset`, `poster`, `formaction`, and `data` for `<object data>`), a value whose scheme is `javascript:`, `vbscript:`, or `data:text/html` removes the attribute instead of setting it. The check normalizes the value the way the browser's URL parser does first, so `"\tjavascript:..."` and `" JaVaScRiPt:..."` are caught too, while a relative URL like `javascript-tutorial.html` is not blocked. Other attributes (`title`, `alt`, ...) are set as-is; they are never parsed as URLs or HTML.
+For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` in releases after 2.4.0), a value starting with `javascript:`, `vbscript:` or `data:text/html` removes the attribute instead of setting it. Before checking, it drops the spaces and control characters a browser ignores in a URL and ignores case, so `"\tjavascript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not. Other attributes are set as they are; they're never parsed as URLs or HTML. See [Security](../../guides/security.md#url-attributes-are-filtered).
 
 ```js
-store.profileUrl = 'javascript:alert(1)'; // <a> loses its href instead
+store.profileUrl = 'javascript:alert(1)'; // the link loses its href
 ```
 
-## Common use cases
+## stringAttr or data-bind
 
-```js
-bindDom(root, store, {
-  handlers: [
-    stringAttr('href'),    // <a data-href="url">
-    stringAttr('src'),     // <img data-src="src">, <script data-src="...">
-    stringAttr('alt'),     // <img data-alt="desc">
-    stringAttr('title'),   // tooltip text
-    stringAttr('type'),    // <button data-type="submit|button|reset">
-    stringAttr('target'),  // <a data-target="_blank">
-    stringAttr('value'),   // <option data-value="...">
-  ]
-});
-```
-
-## Compared to `data-bind`
-
-`data-bind` sets DOM **properties** (like `el.href`, `el.textContent`). `stringAttr` sets HTML **attributes** (like `el.setAttribute('href', ...)`). For most `href` and `src` use cases they behave the same, but attributes are sometimes needed for custom elements or ARIA.
+`data-bind` sets an element's text, or the value of a form control. It never sets attributes such as `href` or `src`; use `stringAttr()` for those.
 
 ## See also
 
+- [htmlAttrs()](htmlAttrs.md), which includes `stringAttr()` for many attributes
+- [ariaAttr](ariaAttr.md) for true/false ARIA states
 - [Handlers guide](../../guides/handlers.md)
-- [bindDom()](../core/bindDom.md)
-- [show](show.md), [classToggle](classToggle.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [classToggle](classToggle.md)** | **Next: [on](on.md) →**
+**← Previous: [classToggle()](classToggle.md)** | **Next: [on()](on.md) →**
 <!-- /lume:nav -->

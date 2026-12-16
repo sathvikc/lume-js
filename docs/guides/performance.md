@@ -1,99 +1,78 @@
 # Performance
 
-Lume's update model is O(subscribers) — only the effects that read a changed key re-run, nothing else. The patterns below keep that guarantee working well as your app grows.
+A write runs only the bindings, effects and subscribers that use the changed key; nothing else is checked or compared. There is no virtual DOM ([why](../design/design-decisions.md#why-no-virtual-dom)). These habits keep updates cheap as a page grows.
 
-> **→ Why no virtual DOM?** Direct DOM writes are faster for small-to-medium UIs and keep the library tiny — [see the design decision.](../design/design-decisions.md#why-no-virtual-dom)
+## Render lists with repeat()
 
-## Use `repeat` for lists
-
-`innerHTML` rebuilds the entire list on every change — event listeners, focus state, and scroll position are all destroyed. `repeat` keys elements by ID and only touches what changed.
+Rebuilding a list with `innerHTML` replaces every element on every change, which also throws away listeners, focus and scroll position. `repeat()` keeps an element per key and only changes the rows that changed:
 
 ```js
 import { repeat } from 'lume-js/addons';
 
-// Keyed DOM reuse — only changed rows re-render
-repeat(listEl, store, 'todos', {
+// Keeps unchanged rows
+repeat(list, store, 'todos', {
   key: todo => todo.id,
-  render: (todo, el) => { el.textContent = todo.text; }
+  template: true,
 });
 
-// Destroys and recreates every node on every update
+// Replaces every row on every change (and is unsafe with user text)
 effect(() => {
-  listEl.innerHTML = store.todos.map(t => `<li>${t.text}</li>`).join('');
+  list.innerHTML = store.todos.map(t => `<li>${t.text}</li>`).join('');
 });
 ```
 
-## Use `computed` for expensive derivations
+## Derive expensive values once
 
-`computed` caches its result and only re-evaluates when its dependencies change. If multiple effects read the same derived value, the underlying function runs once, not once per effect.
+If several parts of the page need the same derived value, work it out once and store it, instead of repeating the work in each effect:
 
 ```js
-import { computed } from 'lume-js/addons';
-
-// Filters once, caches until todos changes
-const remaining = computed(() => store.todos.filter(t => !t.done).length);
-
-// Re-filters inside every effect that reads it
 effect(() => {
-  const count = store.todos.filter(t => !t.done).length;
-  badge.textContent = count;
+  store.remaining = store.todos.filter(t => !t.done).length;
+});
+
+// Elsewhere: data-bind="remaining", or read store.remaining in other effects
+```
+
+A [`computed()`](../api/addons/computed.md) also caches its result, but effects don't track its `.value`, so share it through `subscribe()` or write it into a store as above.
+
+## Batch related writes
+
+An effect that reads two stores runs once for each store written in the same tick. When you update several stores together, wrap the writes in [`batch()`](../api/core/batch.md) so that each effect runs once:
+
+```js
+batch(() => {
+  cart.items = items;
+  user.points = points;
 });
 ```
 
-## Keep state flat
+Several writes to one store in a tick already cause a single update.
 
-Lume does **not** auto-proxy nested objects — only top-level keys on a `state()` proxy trigger subscribers. Deep nesting means you must wrap each nested object in its own `state()` call for reactivity, which adds overhead and complexity.
+## Keep stores shallow
+
+Only a store's own keys notify. Nested data needs its own `state()` at each level that changes, which is more to set up and more to keep track of. For values that change often, flat keys are simpler:
 
 ```js
-// Flat — easy to subscribe precisely
 const store = state({
-  userId: 1,
   userName: 'Ada',
   userEmail: 'ada@example.com',
 });
-
-// Deep — fine for nested data, avoid for hot-path state
-const store = state({
-  user: { profile: { contact: { email: 'ada@example.com' } } }
-});
 ```
 
-## Scope `bindDom` narrowly
+## Bind the smallest root that works
 
-`bindDom` scans the subtree with `querySelectorAll`. Binding a small component root is faster than binding `document.body` for a large page.
+`bindDom()` finds its elements with one `querySelectorAll()` over the root. Binding a component's own element scans less of the page than binding `document.body`. Form controls under the root share one `input` listener, however many there are.
 
 ```js
-// Only scans the modal subtree
-bindDom(document.getElementById('modal'), store);
-
-// Scans the entire document
-bindDom(document.body, store);
+bindDom(document.querySelector('#checkout'), cart);
 ```
 
-## Event delegation is automatic
+## Clean up
 
-`bindDom` attaches a single `input` event listener at the root — not one per form control. One hundred inputs cost one listener. There is nothing to configure.
-
-```js
-// All 100 inputs share one listener — nothing extra to do
-bindDom(formRoot, store);
-```
-
-## Cleanup when done
-
-Every `effect` and `bindDom` call returns a dispose function. Call it when the component unmounts to prevent memory leaks.
-
-```js
-const stopEffect = effect(() => { /* … */ });
-const cleanupDom = bindDom(el, store);
-
-// When tearing down:
-stopEffect();
-cleanupDom();
-```
+`effect()`, `bindDom()`, `repeat()` and `$subscribe` each return a function that removes what they set up. Call it when that part of the page goes away, or subscriptions pile up. See [Cleanup](cleanup-and-dispose.md).
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Testing](testing.md)** | **Next: [Cleanup & Dispose](cleanup-and-dispose.md) →**
+**← Previous: [Testing](testing.md)** | **Next: [Cleanup](cleanup-and-dispose.md) →**
 <!-- /lume:nav -->

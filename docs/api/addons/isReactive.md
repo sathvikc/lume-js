@@ -1,22 +1,16 @@
-# isReactive(value)
+# isReactive()
 
-Returns `true` if the value is a Lume reactive proxy created by `state()`.
-
-> **Import path changed in v2.0.0:** `isReactive` moved from `lume-js` to `lume-js/addons`.
-
-## Signature
+Tells you whether a value is a store created by `state()`.
 
 ```ts
-function isReactive(value: any): boolean;
+function isReactive(value: unknown): value is ReactiveState<object>
 ```
 
-## Parameters
+```js
+import { isReactive } from 'lume-js/addons';
+```
 
-- `value` — The value to check.
-
-## Returns
-
-`true` if the value carries the Lume reactive brand (a registry symbol stamped by `state()`), or — as a compatibility fallback — has a `$subscribe` method. `false` otherwise.
+In 1.x, `isReactive` was exported from `lume-js`. Since 2.0 it's in `lume-js/addons`.
 
 ## Example
 
@@ -26,18 +20,31 @@ import { isReactive } from 'lume-js/addons';
 
 const store = state({ count: 0 });
 
-isReactive(store); // true
-isReactive({});    // false
+isReactive(store);  // true
+isReactive({});     // false
+isReactive(null);   // false
 ```
 
-This is useful when writing utilities or addons that need to accept either a raw object or an already-reactive store without double-wrapping it.
+Use it in helpers that accept either a plain object or a store:
 
-## Note
+```js
+function asStore(value) {
+  return isReactive(value) ? value : state(value);
+}
+```
 
-Detection checks the shared brand symbol first (`Symbol.for('lume.reactive')`, checked with the `in` operator so it never registers an effect dependency), then falls back to duck-typing (`typeof obj.$subscribe === 'function'`) for stores created by older lume-js versions. The brand is a type tag, not a security boundary — any code can stamp it.
+## How it decides
+
+It returns `true` for an object that has the `Symbol.for('lume.reactive')` key, which `state()` adds, or that has a `$subscribe` method, which covers stores made by older versions. The check uses `in`, so calling `isReactive()` inside an effect doesn't make the effect depend on anything.
+
+Because `state()` adds that key to the original object as well, `isReactive()` also returns `true` for the object you passed to `state()`, not only the store. And any object can add the key or a `$subscribe` method, so treat the result as a hint about type, not a security check.
+
+## See also
+
+- [state()](../core/state.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [withPlugins()](withPlugins.md)** | **Next: [Handlers API](../core/handlers.md) →**
+**← Previous: [withPlugins()](withPlugins.md)** | **Next: [Handler objects](../core/handlers.md) →**
 <!-- /lume:nav -->

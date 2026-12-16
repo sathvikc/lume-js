@@ -1,114 +1,80 @@
-# Lume.js Documentation
+# Lume.js documentation
 
-**Lume.js** is a lightweight reactive state library built on standard JavaScript and HTML. Drop it into any page via a CDN `<script>` tag and get reactive bindings in minutes — no build tool, no custom syntax, no framework required.
+Lume.js connects a JavaScript object to your HTML. You wrap an object with `state()`, mark elements with `data-*` attributes that name its keys, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and nothing needs compiling.
 
-> **Version:** <!-- lume:version -->2.5.0<!-- /lume:version --> · **Core:** <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped (universal) / <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB gzipped (+ DOM) · **Tests:** <!-- lume:tests -->506<!-- /lume:tests --> · **Dependencies:** 0
+> Version <!-- lume:version -->2.5.0<!-- /lume:version -->. The DOM-free core (`lume-js/state`) is <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped; with DOM binding (`lume-js`) it is <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB. <!-- lume:tests -->506<!-- /lume:tests --> tests, no runtime dependencies.
 
-## Why Lume.js?
+## When it fits
 
-| | Lume.js | Vue / React / Svelte |
-|--|---------|----------------------|
-| Build step | None required | Required |
-| Custom syntax | None — plain `data-*` attrs | Templates / JSX / `.svelte` |
-| Bundle size | <!-- lume:size-state -->1.49<!-- /lume:size-state -->–<!-- lume:size-index -->2.90<!-- /lume:size-index --> KB gzipped | 40 KB+ |
-| Learning curve | ~15 min | Days |
-| Virtual DOM | No — direct DOM | Yes |
+Lume.js suits pages that are mostly HTML and need some live state: a form that recalculates, a filterable list, a settings panel, a dashboard, a server-rendered page with a few interactive parts. It runs from a `<script type="module">` tag, so it also works where you can't add a build step.
 
-Lume is a good fit when you want reactive state without a full framework: dashboards, interactive documentation, progressive enhancement on server-rendered pages, and small single-page apps.
+It is a poor fit when you want components with their own templates, routing and a large ecosystem built in. Lume.js has none of those; it binds state to markup you already have.
 
-## Quick start
+## A first page
 
-### CDN — no install needed
-
-Paste this into an HTML file and open it in a browser. No npm, no bundler, no config.
+Save this as an HTML file and open it in a browser:
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <body>
-  <h1>Hello, <span data-bind="name"></span>!</h1>
+  <h1>Hello, <span data-bind="name"></span></h1>
   <input data-bind="name" placeholder="Your name">
 
   <script type="module">
     import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
 
-    const store = state({ name: 'World' });
+    const store = state({ name: 'Ada' });
     bindDom(document.body, store);
   </script>
 </body>
 </html>
 ```
 
-### npm
+Typing in the input changes `store.name`, and the heading follows. [Installation](guides/installation.md) covers npm, version pinning and import maps.
 
-```bash
-npm install lume-js
-```
+## Three functions
 
-```js
-import { state, bindDom, effect } from 'lume-js';
-import { watch, computed } from 'lume-js/addons';
-import { show, classToggle, stringAttr } from 'lume-js/handlers';
-```
+Most pages use three functions from `lume-js`.
 
-## The three ideas
-
-The entire library is built on three primitives. Once you understand them, you understand Lume.
-
-### 1. `state(obj)` — reactive store
+`state(object)` makes a plain object reactive. It returns a proxy over the same object, not a copy. Reading and writing its keys works as usual; writes notify whatever depends on the key.
 
 ```js
 const store = state({ count: 0 });
-
-store.count = 1;  // any subscribers are notified automatically
+store.count = 1;
 ```
 
-### 2. `bindDom(root, store)` — DOM bindings
-
-Scans for `data-*` attributes and wires them to the store. Form controls get two-way binding; everything else gets one-way (`textContent`).
+`bindDom(root, store)` finds elements under `root` that carry `data-bind` (and the other attributes covered in [Handlers](guides/handlers.md)) and keeps them in step with the store. On `input`, `textarea` and `select` the binding works both ways; on other elements it sets `textContent`.
 
 ```html
-<span data-bind="count"></span>       <!-- textContent = store.count -->
-<input data-bind="name">               <!-- value ⇄ store.name (two-way) -->
-<input type="checkbox" data-bind="on"> <!-- checked ⇄ boolean -->
-<select data-bind="theme">…</select>   <!-- value ⇄ store.theme -->
+<span data-bind="count"></span>
+<input data-bind="name">
+<input type="checkbox" data-bind="subscribed">
+<select data-bind="theme">…</select>
 ```
 
-### 3. `effect(fn)` — reactive side-effects
-
-Runs a function immediately and re-runs it whenever the store data it read changes. Dependencies are tracked automatically — no explicit list needed.
+`effect(fn)` runs `fn` now, records which store keys it read, and runs it again when any of them changes.
 
 ```js
 import { effect } from 'lume-js';
 
 effect(() => {
-  document.title = `${store.count} items`;  // re-runs when count changes
+  document.title = `${store.count} items`;
 });
 ```
 
-Need more control? `lume-js/addons` includes `watch` (subscribe to a single key) and `computed` (cached derived value):
+Optional extras live in two more entry points. `lume-js/addons` has `watch()` for one key, `computed()` for a cached derived value, `repeat()` for lists, `persist()` for localStorage, and a few more. `lume-js/handlers` adds attributes such as `data-show` and `data-class-*`.
 
-```js
-import { watch, computed } from 'lume-js/addons';
+## Entry points
 
-watch(store, 'theme', (theme) => {
-  localStorage.setItem('theme', theme);      // fires only when theme changes
-});
+| Import | Exports |
+|--------|---------|
+| `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
+| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code, so it also runs outside the browser, in Node or a worker for example. |
+| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
+| `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
-const total = computed(() => store.items.reduce((s, i) => s + i.price, 0));
-console.log(total.value);  // cached until items changes
-```
-
-## Package exports
-
-| Import | Contents |
-|--------|----------|
-| `lume-js` | `state`, `bindDom`, `effect`, `batch` |
-| `lume-js/state` | `state`, `batch`, `withReadObserver` — DOM-free universal kernel (<!-- lume:size-state -->1.49<!-- /lume:size-state --> KB) |
-| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `createCleanupGroup`, `hydrateState`, `defaultFocusPreservation`, `defaultScrollPreservation` |
-| `lume-js/handlers` | `show`, `boolAttr`, `ariaAttr`, `classToggle`, `stringAttr`, `on`, `formHandlers`, `a11yHandlers`, `htmlAttrs` |
-
-## Documentation
+## Contents
 
 <!-- lume:doc-index -->
 ### Getting started
@@ -118,65 +84,63 @@ console.log(total.value);  // cached until items changes
 
 ### Guides
 - [How reactivity works](guides/reactivity.md)
-- [Universal core (Node, CLI, workers)](guides/universal-core.md)
-- [Choosing reactive primitives](guides/choosing-reactive-primitives.md)
+- [Using the core outside the browser](guides/universal-core.md)
+- [Choosing effect, computed or watch](guides/choosing-reactive-primitives.md)
 - [Handlers](guides/handlers.md)
 - [Two-way binding](guides/two-way-binding.md)
-- [Lists & repeat](guides/lists.md)
-- [Security model](guides/security.md)
+- [Lists](guides/lists.md)
+- [Security](guides/security.md)
 - [Forms](guides/forms.md)
 - [Routing](guides/routing.md)
 - [Animations](guides/animations.md)
 - [Testing](guides/testing.md)
 - [Performance](guides/performance.md)
-- [Cleanup & Dispose](guides/cleanup-and-dispose.md)
-- [SSR & Hydration](guides/ssr-hydration.md)
+- [Cleanup](guides/cleanup-and-dispose.md)
+- [Server rendering and hydration](guides/ssr-hydration.md)
 
-### API — Core
+### Core API
 - [state()](api/core/state.md)
 - [bindDom()](api/core/bindDom.md)
 - [effect()](api/core/effect.md)
 - [batch()](api/core/batch.md)
 
-### API — Addons
+### Addons API
 - [watch()](api/addons/watch.md)
 - [computed()](api/addons/computed.md)
 - [repeat()](api/addons/repeat.md)
 - [persist()](api/addons/persist.md)
 - [createCleanupGroup()](api/addons/createCleanupGroup.md)
 - [hydrateState()](api/addons/hydrateState.md)
-- [createDebugPlugin() / debug](api/addons/debug.md)
+- [createDebugPlugin() and debug](api/addons/debug.md)
 - [withPlugins()](api/addons/withPlugins.md)
 - [isReactive()](api/addons/isReactive.md)
 
-### API — Handlers
-- [Handlers API](api/core/handlers.md)
+### Handlers API
+- [Handler objects](api/core/handlers.md)
 - [show](api/handlers/show.md)
 - [className](api/handlers/className.md)
-- [boolAttr](api/handlers/boolAttr.md)
-- [ariaAttr](api/handlers/ariaAttr.md)
-- [classToggle](api/handlers/classToggle.md)
-- [stringAttr](api/handlers/stringAttr.md)
-- [on](api/handlers/on.md)
-- [htmlAttrs](api/handlers/htmlAttrs.md)
+- [boolAttr()](api/handlers/boolAttr.md)
+- [ariaAttr()](api/handlers/ariaAttr.md)
+- [classToggle()](api/handlers/classToggle.md)
+- [stringAttr()](api/handlers/stringAttr.md)
+- [on()](api/handlers/on.md)
+- [htmlAttrs()](api/handlers/htmlAttrs.md)
 
 ### Tutorials
-- [Build a Todo app](tutorials/build-todo-app.md)
-- [Build Tic-Tac-Toe](tutorials/build-tic-tac-toe.md)
-- [Working with Arrays](tutorials/working-with-arrays.md)
+- [Build a todo app](tutorials/build-todo-app.md)
+- [Build tic-tac-toe](tutorials/build-tic-tac-toe.md)
+- [Working with arrays](tutorials/working-with-arrays.md)
 
 ### Design
 - [Design decisions](design/design-decisions.md)
 
 ### Reference
-- [Migrating from 1.x](guides/migration.md)
+- [Upgrading from 1.x](guides/migration.md)
 - [FAQ](guides/faq.md)
 <!-- /lume:doc-index -->
 - [Changelog](../CHANGELOG.md)
 
-### AI agents
-- [Agent guide](../AGENT_GUIDE.md) — rules, pitfalls, and patterns for coding agents using Lume
-- [llms.txt](../llms.txt) / [llms-full.txt](../llms-full.txt) — generated doc bundles (`npm run llms`)
+For coding agents: the [agent guide](../AGENT_GUIDE.md) lists the rules and mistakes to avoid, and [llms.txt](../llms.txt) and [llms-full.txt](../llms-full.txt) bundle these docs as plain text.
 
 ---
 

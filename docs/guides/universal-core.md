@@ -1,12 +1,12 @@
-# The Universal Core (`lume-js/state`)
+# Using the core outside the browser
 
-Lume's kernel — `state()`, `batch()`, `withReadObserver()` — has no DOM dependency at all. The `lume-js/state` entry ships exactly that kernel: **<!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped**, runs in Node, Deno, Bun, workers, CLI tools, and browsers alike.
+`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
 
 ```js
 import { state, batch } from 'lume-js/state';
 ```
 
-If you're building for the browser and want DOM binding, use the full core instead — same `state`, plus `bindDom` and `effect`:
+In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
 <!-- lume:comment-size-index -->
@@ -14,34 +14,19 @@ import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
 <!-- /lume:comment-size-index -->
 ```
 
-Both entries share one implementation — `lume-js/state` is not a fork, it's a smaller slice of the same modules.
+Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. The `*.min.mjs` files each carry their own copy of the core, so don't mix two of them: see [Installation](installation.md).
 
-## A complete Node example
+## A Node example
 
-Save as `watcher.mjs` and run with `node watcher.mjs` — no DOM, no build:
+Save this as `build-status.mjs` and run `node build-status.mjs`:
 
 ```js
 import { state, batch } from 'lume-js/state';
 
-// Reactive state on the server: a build pipeline's status
-const build = state({
-  step: 'idle',
-  filesDone: 0,
-  filesTotal: 0,
-  errors: 0,
-});
+const build = state({ step: 'idle', filesDone: 0, filesTotal: 0 });
 
-// Subscriptions work exactly as in the browser
-build.$subscribe('step', step => {
-  console.log(`→ ${step}`);
-});
+build.$subscribe('step', step => console.log(`step: ${step}`));
 
-const progress = () =>
-  build.filesTotal > 0
-    ? `${build.filesDone}/${build.filesTotal}`
-    : 'n/a';
-
-// Simulate a pipeline
 build.step = 'compiling';
 batch(() => {
   build.filesTotal = 120;
@@ -49,89 +34,101 @@ batch(() => {
 });
 
 for (let i = 1; i <= 120; i++) {
-  build.filesDone = i;   // microtask-batched: no log spam, final value wins
+  build.filesDone = i; // no subscriber logs each one; the last value wins
 }
 build.step = 'done';
 
 queueMicrotask(() => {
-  console.log(`finished: ${progress()}, errors: ${build.errors}`);
+  console.log(`finished ${build.filesDone}/${build.filesTotal}`);
 });
 ```
 
-## Why `batch()` shines outside the browser
+It prints:
 
-In the browser, microtask batching usually does the right thing on its own. In **tests and server code**, you often want the flush to have happened *on the next line* — that's exactly what `batch()` guarantees:
+```
+step: idle
+step: compiling
+step: done
+finished 120/120
+```
+
+`$subscribe` calls its function straight away with the current value, which is where `idle` comes from. `compiling` is printed by the end of `batch()`, which flushes every change to the store made so far, not only the ones inside the batch.
+
+## Batch in tests and server code
+
+Without `batch()`, subscribers run in a microtask, so a test has to `await` before checking. Inside `batch()`, they have run by the time the next line starts:
 
 ```js
 import { state, batch } from 'lume-js/state';
 import assert from 'node:assert';
 
 const order = state({ items: 0, total: 0 });
-const audit = [];
-order.$subscribe('total', t => audit.push(t));
+const seen = [];
+order.$subscribe('total', total => seen.push(total));
 
 batch(() => {
   order.items = 3;
   order.total = 42;
 });
 
-// No `await Promise.resolve()` dance — the flush already ran:
-assert.deepStrictEqual(audit, [0, 42]);
+assert.deepStrictEqual(seen, [0, 42]); // no await needed
 ```
 
-## What's *not* in the kernel
+## What isn't in `lume-js/state`
 
-| Not included | Why | Where it lives |
-|--------------|-----|----------------|
-| `bindDom` | DOM-only by definition | `lume-js` |
-| `effect` | auto-tracking is a UI-leaning pattern; in server code, explicit `$subscribe` is usually clearer | `lume-js` |
-| addons (`computed`, `watch`, `persist`, …) | optional patterns | `lume-js/addons` |
+| Missing | Where it is |
+|---------|-------------|
+| `bindDom()` | `lume-js` |
+| `effect()` | `lume-js` |
+| `computed()`, `watch()`, `persist()` and the other addons | `lume-js/addons` |
 
-Note that `watch()` and `computed()` from `lume-js/addons` are themselves DOM-free and work fine in Node — they're just not part of the <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB kernel. (`computed` pulls in `effect` internally.)
+`effect()`, `watch()` and `computed()` don't need a DOM either, so you can use them in Node by importing from `lume-js` and `lume-js/addons`. They are left out of `lume-js/state` to keep it small. On a server, `$subscribe` or `watch()` is often clearer than an effect anyway.
 
-## Building reactive primitives on the kernel
+## Building your own primitive
 
-`withReadObserver(onRead, fn)` is the seam `effect()` itself is built on — it reports every store read during `fn`'s synchronous execution. If you're building your own primitive (a memo, a logger, a dependency visualizer), you get the same machinery the library uses:
+`effect()` is built on `withReadObserver(onRead, fn)`, which calls `onRead(store, key)` for every store read while `fn` runs, and returns what `fn` returns. You can use it the same way:
 
 ```js
 import { state, withReadObserver } from 'lume-js/state';
 
 const store = state({ a: 1, b: 2 });
 
-const deps = [];
+const keys = [];
 const sum = withReadObserver(
-  (proxy, key) => deps.push(key),
+  (store, key) => keys.push(key),
   () => store.a + store.b
 );
 
-console.log(sum, deps);   // 3, ['a', 'b']
+console.log(sum, keys); // 3 [ 'a', 'b' ]
 ```
 
-## CDN usage (no npm, no build)
+Only reads made during the synchronous run of `fn` are reported.
+
+## From a CDN
 
 ```html
 <script type="module">
-  import { state, batch } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/state.min.mjs';
+  import { state, batch } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/state.min.mjs';
 </script>
 ```
 
-## Size accounting
+## Sizes
 
-| Entry | Gzipped | CI budget |
-|-------|---------|-----------|
-| `lume-js/state` (`dist/state.min.mjs`) | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| Entry | Gzipped | Limit checked in CI |
+|-------|---------|---------------------|
+| `lume-js/state` (`dist/state.min.mjs`) | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
+| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 
-Both numbers are enforced by `scripts/check-size.js` on every CI run — they can't silently drift.
+`scripts/check-size.js` fails the build when an entry goes over its limit.
 
 ## See also
 
-- [state()](../api/core/state.md) · [batch()](../api/core/batch.md)
-- [SSR & Hydration](ssr-hydration.md) — server-rendered HTML with reactive hydration
-- Design rationale: [Why a `lume-js/state` entry](../design/design-decisions.md#why-a-lume-jsstate-entry-instead-of-demoting-binddomeffect-v23)
+- [state()](../api/core/state.md) and [batch()](../api/core/batch.md)
+- [Server rendering and hydration](ssr-hydration.md)
+- [Why there is a `lume-js/state` entry](../design/design-decisions.md#why-a-lume-jsstate-entry-instead-of-demoting-binddomeffect-v23)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [How reactivity works](reactivity.md)** | **Next: [Choosing reactive primitives](choosing-reactive-primitives.md) →**
+**← Previous: [How reactivity works](reactivity.md)** | **Next: [Choosing effect, computed or watch](choosing-reactive-primitives.md) →**
 <!-- /lume:nav -->

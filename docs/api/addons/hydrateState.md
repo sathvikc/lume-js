@@ -1,81 +1,87 @@
 # hydrateState()
 
-Reads initial state from a `<script type="application/json">` element embedded in server-rendered HTML.
-
-## Signature
+Reads a page's initial state from JSON that the server put in the HTML.
 
 ```ts
-function hydrateState(selector?: string): object
+function hydrateState(
+  selector?: string,
+  validate?: (data: unknown) => boolean
+): object
 ```
 
-Imported from `lume-js/addons`.
+```js
+import { hydrateState } from 'lume-js/addons';
+```
 
 ## Parameters
 
-- `selector` — CSS selector for the script element. Defaults to `'#__LUME_DATA__'`.
+- `selector`: a CSS selector for the element that holds the JSON. Default `'#__LUME_DATA__'`.
+- `validate`: optional. Receives the parsed data; return `false` to reject it.
 
 ## Returns
 
-The parsed JSON object from the selected element, or an empty object `{}` if the element is not found or the JSON is invalid.
+The parsed JSON, or `{}` when:
 
-## Description
+- `document` doesn't exist (Node, workers) or nothing matches the selector,
+- the element isn't a `<script type="application/json">`,
+- the JSON doesn't parse,
+- `validate` returns `false`.
 
-`hydrateState` enables SSR hydration: the server embeds the page's initial data as JSON in the HTML, and the client reads it to initialize reactive state without a separate API request.
+The element check means that another element with the same `id`, for example one added by user content, isn't read as data. `querySelector()` returns the first match, though, so if such an element comes before your script, `hydrateState()` returns `{}`. Put the data script before any user content.
 
-**Server (any language/framework):**
+## Example
+
+The server writes the data into the page:
+
 ```html
 <script id="__LUME_DATA__" type="application/json">
   {"title": "Welcome", "user": "Ada", "count": 42}
 </script>
 ```
 
-**Client:**
+The page's script starts from it:
+
 ```js
 import { state, bindDom } from 'lume-js';
 import { hydrateState } from 'lume-js/addons';
 
-const store = state(hydrateState());
+const store = state({
+  title: '',
+  user: null,
+  count: 0,
+  ...hydrateState(),
+});
+
 bindDom(document.body, store);
 ```
 
-The store is initialized with `{ title: 'Welcome', user: 'Ada', count: 42 }` immediately — no async, no flash of empty content.
+Spreading the result over defaults keeps every key in the store even if the data is missing, since `hydrateState()` returns `{}` rather than throwing.
 
-## Custom selector
+`hydrateState()` returns whatever JSON the element holds, including an array or a number. `state()` only takes plain objects, so check the shape with `validate` if the data could be anything else:
 
-Use a different selector when embedding multiple data blocks on one page:
-
-```html
-<script id="sidebar-data" type="application/json">{"open": false}</script>
-<script id="cart-data"    type="application/json">{"items": [], "total": 0}</script>
+```js
+const data = hydrateState('#__LUME_DATA__', d =>
+  d !== null && typeof d === 'object' && !Array.isArray(d)
+);
 ```
+
+Use different selectors for more than one block on a page:
 
 ```js
 const sidebar = state(hydrateState('#sidebar-data'));
-const cart    = state(hydrateState('#cart-data'));
+const cart = state(hydrateState('#cart-data'));
 ```
 
-## Safe fallback
-
-`hydrateState` always returns an object. If the selector matches nothing, or the JSON is malformed, you get `{}` — which merges cleanly with default state:
-
-```js
-const store = state({
-  count: 0,          // default
-  ...hydrateState(), // server overrides
-});
-```
-
-## Non-browser environments
-
-When `document` is not defined (Node.js, Workers), `hydrateState` returns `{}` safely.
+On the server, escape `<` in the JSON (as `\u003c`) so that a value containing `</script>` can't end the element early. Most server JSON helpers for HTML have an option for this.
 
 ## See also
 
+- [Server rendering and hydration](../../guides/ssr-hydration.md)
+- [persist()](persist.md)
 - [state()](../core/state.md)
-- [createCleanupGroup()](createCleanupGroup.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [createCleanupGroup()](createCleanupGroup.md)** | **Next: [createDebugPlugin() / debug](debug.md) →**
+**← Previous: [createCleanupGroup()](createCleanupGroup.md)** | **Next: [createDebugPlugin() and debug](debug.md) →**
 <!-- /lume:nav -->

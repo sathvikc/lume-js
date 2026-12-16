@@ -1,138 +1,68 @@
-# Handlers API
+# Handler objects
 
-`bindDom()` accepts a `handlers` option — plain objects that teach it how to interpret additional `data-*` attributes. This page documents that extension contract. For the ready-to-use handlers themselves (`show`, `boolAttr`, `ariaAttr`, `classToggle`, `stringAttr`, `on`, `htmlAttrs`, presets), see the [API — Handlers](../handlers/show.md) reference pages.
+`bindDom()` takes a `handlers` option: objects that tell it what to do with more `data-*` attributes. This page describes those objects. The handlers that ship with Lume.js are on the following pages, starting with [show](../handlers/show.md), and the [Handlers guide](../../guides/handlers.md) shows them in use.
 
-## Table of Contents
-
-- [Quick Start](#quick-start)
-- [Handler Contract](#handler-contract)
-- [Handler Override](#handler-override)
-- [Custom Handlers](#custom-handlers)
-- [Usage Patterns](#usage-patterns)
-
-## Quick Start
-
-```javascript
-import { state, bindDom } from 'lume-js';
-import { show, classToggle, stringAttr } from 'lume-js/handlers';
-
-const store = state({ isVisible: true, isActive: false, url: '/profile' });
-
-bindDom(document.body, store, {
-  handlers: [show, classToggle('active'), stringAttr('href')]
-});
-```
-
-```html
-<span data-show="isVisible">Visible when truthy</span>
-<div data-class-active="isActive">Toggles CSS class</div>
-<a data-href="url">Profile</a>
-```
-
-## Handler Contract
-
-A handler is any object with two properties:
-
-```typescript
+```ts
 interface Handler {
-  readonly attr: string;                        // e.g., 'data-show', 'data-class-active'
-  apply(el: HTMLElement, val: any): void;       // Called with the reactive value
+  readonly attr: string;                   // e.g. 'data-tooltip'
+  apply(el: HTMLElement, value: any): void;
 }
 ```
 
-- `attr` — The `data-*` attribute name that triggers this handler.
-- `apply` — Called immediately with the current value, then again whenever the state changes.
+- `attr`: the full attribute name, `data-` included.
+- `apply`: called with the element and the value at the path the attribute names, once when binding and again after each change.
 
-Handlers passed to `bindDom(root, store, { handlers: [...] })` can also be **arrays** of handler objects — `bindDom` auto-flattens one level, which is how factory functions like `classToggle(...names)` return multiple handlers from a single call.
-
-## Handler Override
-
-User-supplied handlers override built-in handlers with the same `attr`. This lets you customize default behavior:
-
-```javascript
-// Override data-hidden to use display:none instead of the hidden property
-const customHidden = {
-  attr: 'data-hidden',
-  apply(el, val) {
-    el.style.display = val ? 'none' : '';
-  }
-};
-
-bindDom(root, store, { handlers: [customHidden] });
-```
-
-Built-in handlers that can be overridden: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded`, `data-aria-hidden`.
-
-## Custom Handlers
-
-Any plain object matching `{ attr, apply }` works as a handler — no registration system, no framework API:
-
-```javascript
-// Tooltip handler
+```js
 const tooltip = {
   attr: 'data-tooltip',
-  apply(el, val) { el.title = val ?? ''; }
+  apply(el, value) { el.title = value ?? ''; },
 };
 
-// Background color handler
-const bgColor = {
-  attr: 'data-bg',
-  apply(el, val) { el.style.backgroundColor = val ?? ''; }
-};
-
-bindDom(root, store, { handlers: [tooltip, bgColor] });
+bindDom(root, store, { handlers: [tooltip] });
 ```
 
 ```html
 <span data-tooltip="helpText">Hover me</span>
-<div data-bg="themeColor">Styled</div>
 ```
 
-## Usage Patterns
+There is no registration step. Any object of this shape works.
 
-### Minimal (built-ins only)
+## Lists of handlers
 
-```javascript
-// No handlers import needed — defaults are always active
-bindDom(document.body, store);
+`handlers` can contain arrays of handlers as well as handlers; `bindDom()` flattens them one level. That is how `classToggle('a', 'b')`, `on('click', 'keydown')`, `htmlAttrs()`, `formHandlers` and `a11yHandlers` can go straight in:
+
+```js
+import { show, classToggle, formHandlers } from 'lume-js/handlers';
+
+bindDom(root, store, { handlers: [show, classToggle('active', 'error'), formHandlers] });
 ```
 
-### Cherry-pick what you need
+Different `bindDom()` calls can use different handlers.
 
-```javascript
-import { show, classToggle } from 'lume-js/handlers';
-bindDom(root, store, { handlers: [show, classToggle('active')] });
+## Replacing a built-in attribute
+
+When two handlers have the same `attr`, the one passed last is used, and a handler you pass replaces a built-in one. The built-in attributes are `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`.
+
+```js
+// data-hidden with display: none instead of the hidden property
+const hiddenByStyle = {
+  attr: 'data-hidden',
+  apply(el, value) { el.style.display = value ? 'none' : ''; },
+};
+
+bindDom(root, store, { handlers: [hiddenByStyle] });
 ```
 
-### Everything at once
+## Rules for handlers
 
-```javascript
-import { htmlAttrs } from 'lume-js/handlers';
-
-bindDom(root, store, { handlers: [htmlAttrs()] });
-```
-
-See [htmlAttrs](../handlers/htmlAttrs.md) for what's included, and when to prefer cherry-picking instead.
-
-### Multiple `bindDom` calls with different handlers
-
-```javascript
-// Form section needs form handlers
-bindDom(document.getElementById('form'), formStore, {
-  handlers: formHandlers
-});
-
-// Nav section needs different handlers
-bindDom(document.getElementById('nav'), navStore, {
-  handlers: [show, classToggle('active')]
-});
-```
+- Set text with `textContent`, never `innerHTML`, so store values can't become markup.
+- `apply` may run many times; make it set the state of the element rather than add to it.
+- Handlers have no cleanup step. If yours adds a listener, remove the previous one on the next call, as [`on()`](../handlers/on.md) does.
 
 ## See also
 
-- [Ready-to-use handlers](../handlers/show.md) — `show`, `className`, `boolAttr`, `ariaAttr`, `classToggle`, `stringAttr`, `on`, `htmlAttrs`
-- [Handlers guide](../../guides/handlers.md)
 - [bindDom()](bindDom.md)
+- [Handlers guide](../../guides/handlers.md)
 
 ---
 

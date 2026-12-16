@@ -1,28 +1,28 @@
-# batch(fn)
+# batch()
 
-Groups multiple state writes and flushes them together, synchronously, when the outermost `batch()` returns.
-
-## Signature
+Runs a function that writes state, then applies all of its writes at once, before `batch()` returns.
 
 ```ts
 function batch<T>(fn: () => T): T
 ```
 
-Imported from `lume-js`.
+Exported by `lume-js` and `lume-js/state`.
 
 ## Parameters
 
-- `fn` — A **synchronous** function performing state writes. Its return value is passed through.
+`fn`: a synchronous function that writes to one or more stores.
 
 ## Returns
 
-The return value of `fn`.
+Whatever `fn` returns.
 
-## Why batch?
+## Why
 
-Lume batches writes per store via microtasks. That is usually what you want — but it is *per store*. An effect that reads three stores runs three times when all three change:
+Each store applies its writes in its own microtask. An effect that reads three stores therefore runs three times when all three are written in the same tick:
 
 ```js
+import { state, effect, batch } from 'lume-js';
+
 const a = state({ value: 1 });
 const b = state({ value: 2 });
 const c = state({ value: 3 });
@@ -34,58 +34,54 @@ effect(() => {
 a.value = 10;
 b.value = 20;
 c.value = 30;
-// → render() runs 3 times (once per store's flush)
+// render() runs three more times, once per store
 ```
 
-Wrap the writes in `batch()` and the effect runs exactly once, synchronously, seeing all final values:
+With `batch()`, it runs once, with all three new values, and it has already run when `batch()` returns:
 
 ```js
-import { state, effect, batch } from 'lume-js';
-
 batch(() => {
   a.value = 10;
   b.value = 20;
   c.value = 30;
 });
-// → render() ran ONCE, seeing 60 — and it already ran (no await needed)
+// render() has run once, with 60
 ```
 
-## Guarantees
+## What it guarantees
 
-| Behavior | Detail |
-|----------|--------|
-| Coalescing | Subscribers see only the **final** value of each key written in the batch |
-| Cross-store dedupe | An effect depending on N mutated stores runs **once**, not N times |
-| Synchronous flush | Everything has flushed by the time `batch()` returns |
-| Nesting | Inner `batch()` calls are absorbed; one flush at the outermost end |
-| Errors | If `fn` throws, writes made before the throw still flush, then the error propagates |
-| Cascades | Writes made *by* subscribers/effects during the flush join the same batch (capped at 100 waves, then a console error) |
+- Subscribers get the last value of each key written in the batch, once.
+- An auto-tracked effect that depends on several of the written stores runs once.
+- Subscribers and auto-tracked effects have run when `batch()` returns, so no `await` is needed afterwards.
+- Effects with an explicit dependency list (`effect(fn, deps)`) are the exception: they still run in a microtask after `batch()` returns.
+- A `batch()` inside another one does nothing extra; the outermost one applies everything.
+- If `fn` throws, the writes it made before throwing are still applied, then the error is thrown on.
+- Writes that subscribers and effects make while the batch is being applied are applied in the same call, in further rounds. After 100 rounds it stops and logs an error.
+- A store written in the batch also applies any of its changes that were already waiting for their microtask.
 
-## Order of operations
+In each round, every store written in that round runs its `$beforeFlush` hooks and calls its subscribers, in the order the stores were first written. Then each effect queued by any of them runs once.
 
-When the outermost `batch()` ends, for each wave: every mutated store runs its `$beforeFlush` hooks and notifies its subscribers (in the order stores were first written), then the union of queued effects runs once each. Writes made during the wave start the next wave.
+## Async functions
 
-## Async functions are not batched
-
-`fn` must be synchronous. Writes after an `await` happen after `batch()` already flushed and fall back to normal per-store microtask batching. Passing an async function logs a console warning:
+Only writes made before the first `await` are batched. Later writes happen after `batch()` has returned and are applied in the usual microtask. Passing an async function logs a warning:
 
 ```js
 batch(async () => {
-  store.a = 1;            // batched
+  store.a = 1;          // batched
   await fetch('/save');
-  store.b = 2;            // NOT batched — normal microtask flush
+  store.b = 2;          // not batched
 });
 ```
 
-## When not to use it
+## When you don't need it
 
-Single-store updates are already batched by the microtask scheduler — `batch()` adds nothing there. Reach for it when one user action mutates **multiple stores** and you want derived effects to run once, or when you need the DOM updated synchronously before the next line of code.
+Several writes to one store in the same tick already cause a single update. Use `batch()` when one action writes several stores that some effect reads together, or when you need the page or a test to see the result on the next line.
 
 ## See also
 
-- [state()](state.md) — per-store microtask batching
-- [effect()](effect.md) — reactive effects
-- [Performance guide](../../guides/performance.md)
+- [state()](state.md)
+- [effect()](effect.md)
+- [Using the core outside the browser](../../guides/universal-core.md#batch-in-tests-and-server-code)
 
 ---
 
