@@ -3,14 +3,18 @@
  */
 
 import { html, raw } from '../lib/html.js';
-import { sidebar, tableOfContents, pager, versionBanner, REPO } from './components.js';
+import { sidebar, tableOfContents, pager, versionBanner, tabs, REPO } from './components.js';
 import { codeBlock } from '../lib/markdown.js';
 
-export function docsPage({ article, headings, nav, page, pageUrl, version, latest, latestUrl, versionOptions, prev, next, sourceLink, base }) {
+export function docsPage({ article, headings, nav, page, pageUrl, version, latest, latestUrl, prev, next, sourceLink }) {
+  const toc = tableOfContents(headings);
   return html`
 <div class="docs">
-  <button type="button" class="nav-toggle" aria-controls="docs-sidebar" aria-expanded="false" data-aria-expanded="navOpen" data-onclick="toggleNav">Contents</button>
-  ${sidebar({ sections: nav.sections, currentFile: page.file, pageUrl, versionOptions, base })}
+  <div class="docs-bar">
+    <button type="button" class="nav-toggle" aria-controls="docs-sidebar" aria-expanded="false" data-aria-expanded="navOpen" data-onclick="toggleNav">Contents</button>
+    ${toc ? html`<button type="button" class="toc-toggle" aria-controls="docs-toc" aria-expanded="false" data-aria-expanded="tocOpen" data-onclick="toggleToc">On this page</button>` : ''}
+  </div>
+  ${sidebar({ sections: nav.sections, currentFile: page.file, pageUrl })}
   <main id="main" class="docs-main">
     ${versionBanner({ version, latest, latestUrl })}
     <p class="breadcrumb">${page.section}</p>
@@ -20,60 +24,88 @@ export function docsPage({ article, headings, nav, page, pageUrl, version, lates
     <p class="source-link"><a href="${sourceLink.href}">${sourceLink.label}</a></p>
     ${pager({ prev, next })}
   </main>
-  ${tableOfContents(headings)}
+  ${toc}
 </div>`;
 }
 
 /**
  * Home page. The demo markup and script are read from site/client/demo/ and
- * shown verbatim next to the running result, so the code on the page is the
+ * shown verbatim beside the running result, so the code on the page is the
  * code that runs.
  */
-export function homePage({ base, latest, metrics, demo, gettingStarted }) {
+export function homePage({ latest, metrics, demo, primary, secondary }) {
+  const sizes = metrics.sizes;
   const sizeRows = [
-    ['lume-js/state', 'state(), batch(). No DOM code, so it also runs outside the browser, in Node for example.', metrics.sizes.state],
-    ['lume-js', 'Everything in lume-js/state, plus bindDom() and effect().', metrics.sizes.index],
-    ['lume-js/handlers', 'Extra data-* attributes: show, classToggle, stringAttr, boolAttr, ariaAttr, className, on, htmlAttrs.', metrics.sizes.handlers],
-    ['lume-js/addons', 'computed, watch, repeat, persist, hydrateState, createCleanupGroup, withPlugins, createDebugPlugin, isReactive.', metrics.sizes.addons],
-    ['dist/lume.global.js', 'All of the above in one classic script that sets window.Lume.', metrics.sizes.global],
+    ['lume-js/state', 'state(), batch(). No DOM code, so it also runs outside the browser.', sizes.state],
+    ['lume-js', 'Everything in lume-js/state, plus bindDom() and effect().', sizes.index],
+    ['lume-js/handlers', 'Extra data-* attributes: show, classToggle, stringAttr, boolAttr, ariaAttr, className, on, htmlAttrs.', sizes.handlers],
+    ['lume-js/addons', 'computed, watch, repeat, persist, hydrateState, createCleanupGroup, withPlugins, createDebugPlugin, isReactive.', sizes.addons],
+    ['dist/lume.global.js', 'All of the above in one classic script that sets window.Lume.', sizes.global],
+  ];
+  const features = [
+    ['Plain HTML', html`Bindings are <code>data-*</code> attributes, so the page stays valid HTML that any server, CMS or template can produce.`],
+    ['No build step', html`Import it from a CDN as an ES module or load one classic script. Install it from npm when you use a bundler.`],
+    ['A small core', html`<code>lume-js/state</code> is ${sizes.state} KB gzipped. With DOM binding, <code>lume-js</code> is ${sizes.index} KB.`],
+    ['Runs outside the browser', html`<code>lume-js/state</code> has no DOM code, so the same store works in Node and in workers.`],
+    ['Extras when you need them', html`<code>computed</code>, <code>watch</code>, <code>repeat</code> and <code>persist</code> are in <code>lume-js/addons</code>. More attributes are in <code>lume-js/handlers</code>.`],
+    ['Text, not markup', html`<code>data-bind</code> writes values with <code>textContent</code>, so a string a user typed is shown as text, never parsed as HTML.`],
   ];
   const floor = metrics.browserFloor;
+  const cdn = `import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@${latest.version}/dist/index.min.mjs';`;
   return html`
 <main id="main" class="home">
-  <section class="intro">
-    <h1>Lume.js</h1>
-    <p class="lede">Lume.js keeps a JavaScript object and your HTML in sync. You point elements at the object's keys with <code>data-*</code> attributes; when a key changes, the elements that use it update. There is no template language and no compile step, and the HTML stays valid.</p>
-    <div class="install">
-      <div>
-        <h2 class="install-heading">Install from npm</h2>
-        ${raw(codeBlock('npm install lume-js', 'bash'))}
-      </div>
-      <div>
-        <h2 class="install-heading">Or load it from a CDN</h2>
-        ${raw(codeBlock(`import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@${latest.version}/dist/index.min.mjs';`, 'js'))}
-      </div>
-    </div>
-    <p class="intro-links"><a class="button" href="${gettingStarted.url}">${gettingStarted.title}</a> <a href="${base}docs/">Read the documentation</a></p>
+  <section class="hero">
+    <h1 class="hero-title">Reactive state for plain HTML</h1>
+    <p class="hero-lede">Lume.js keeps a JavaScript object and your HTML in sync. Point elements at the object's keys with <code>data-*</code> attributes, and when a key changes, the elements that use it update. No template language, no compile step.</p>
+    <p class="hero-actions"><a class="button" href="${primary.url}">${primary.title}</a><a class="button button-quiet" href="${secondary.url}">${secondary.title}</a></p>
+    ${tabs({
+      id: 'install',
+      label: 'How to install',
+      className: 'install',
+      tabs: [
+        { name: 'npm', label: 'npm', content: raw(codeBlock('npm install lume-js', 'bash')) },
+        { name: 'cdn', label: 'CDN', content: raw(codeBlock(cdn, 'js')) },
+      ],
+    })}
   </section>
 
-  <section class="demo" aria-labelledby="demo-heading">
-    <h2 id="demo-heading">A small example</h2>
-    <p>The form below is running Lume.js. Change a field and each person's share updates. The code next to it is the markup and script that run it.</p>
-    <div class="demo-grid">
+  <section class="home-section" aria-labelledby="demo-heading">
+    <div class="section-head">
+      <h2 id="demo-heading">A small example</h2>
+      <p>This form is running Lume.js. Change a field and each person's share updates. The HTML and JavaScript tabs hold all of the code it runs.</p>
+    </div>
+    <div class="demo">
+      ${tabs({
+        id: 'demo',
+        label: 'Example source',
+        className: 'demo-code',
+        tabs: [
+          { name: 'html', label: 'HTML', content: raw(codeBlock(demo.markup.trim(), 'html')) },
+          { name: 'js', label: 'JavaScript', content: raw(codeBlock(demo.script.trim(), 'js')) },
+        ],
+      })}
       <div class="demo-live">
+        <p class="demo-label">Result</p>
         ${raw(demo.markup)}
       </div>
-      <div class="demo-code">
-        ${raw(codeBlock(demo.markup.trim(), 'html'))}
-        ${raw(codeBlock(demo.script.trim(), 'js'))}
-      </div>
     </div>
-    <p class="demo-notes"><code>bindDom()</code> keeps the inputs and the store in step in both directions. <code>effect()</code> recalculates <code>share</code> whenever a value it read changes. <code>show</code> is an optional handler from <code>lume-js/handlers</code>.</p>
+    <p class="demo-notes"><code>bindDom()</code> keeps the inputs and the store in step in both directions. <code>effect()</code> recalculates <code>share</code> when a value it read changes. <code>show</code> is an optional handler from <code>lume-js/handlers</code>.</p>
   </section>
 
-  <section aria-labelledby="sizes-heading">
-    <h2 id="sizes-heading">Import only what you use</h2>
-    <p>Sizes are for Lume.js ${metrics.version}, minified and gzipped. Each figure is that file on its own, including the core it needs, so the figures don't add up: with a bundler the core is included once.</p>
+  <section class="home-section" aria-labelledby="features-heading">
+    <div class="section-head">
+      <h2 id="features-heading">What you get</h2>
+    </div>
+    <ul class="features">
+      ${features.map(([title, text]) => html`<li class="feature"><h3>${title}</h3><p>${text}</p></li>`)}
+    </ul>
+  </section>
+
+  <section class="home-section" aria-labelledby="sizes-heading">
+    <div class="section-head">
+      <h2 id="sizes-heading">Import only what you use</h2>
+      <p>Sizes are for Lume.js ${metrics.version}, minified and gzipped. Each figure is that file on its own, including the core it needs, so the figures don't add up: with a bundler the core is included once.</p>
+    </div>
     <div class="table-scroll">
       <table class="sizes">
         <thead><tr><th scope="col">Import</th><th scope="col">Contains</th><th scope="col" class="num">Size</th></tr></thead>
@@ -82,7 +114,7 @@ export function homePage({ base, latest, metrics, demo, gettingStarted }) {
         </tbody>
       </table>
     </div>
-    <p>No runtime dependencies. The code is written for Chrome ${floor.chrome}, Firefox ${floor.firefox}, Safari ${floor.safari} and Edge ${floor.edge}. Type declarations ship with the package.</p>
+    <p class="sizes-note">No runtime dependencies. The code is written for Chrome ${floor.chrome}, Firefox ${floor.firefox}, Safari ${floor.safari} and Edge ${floor.edge}. Type declarations ship with the package.</p>
   </section>
 </main>`;
 }

@@ -1,7 +1,9 @@
 import { state, bindDom, effect } from 'lume-js';
 import { show } from 'lume-js/handlers';
 
-const bill = state({ bill: 84, people: 3, tip: true, share: '', error: false });
+const bill = state({
+  bill: 84, people: 3, tip: true, share: '', error: false,
+});
 
 effect(() => {
   const total = bill.bill * (bill.tip ? 1.15 : 1);

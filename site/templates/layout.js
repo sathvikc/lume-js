@@ -48,6 +48,7 @@ export function importMap(base) {
  * @param {string|null} p.section - current header section
  * @param {string} p.searchIndex
  * @param {object} p.latest - latest version record
+ * @param {Array<{label: string, url: string, selected: boolean}>} p.versionOptions - for the header's version select
  * @param {object} p.buildInfo
  * @param {*} p.body - main content HTML
  * @param {string} [p.bodyClass]
@@ -79,7 +80,7 @@ ${(p.modules || []).map(src => html`<script type="module" src="${src}"></script>
 </head>
 <body class="${p.bodyClass || ''}">
 <a class="skip-link" href="#main">Skip to content</a>
-${siteHeader({ base: p.base, section: p.section, searchIndex: p.searchIndex })}
+${siteHeader({ base: p.base, section: p.section, searchIndex: p.searchIndex, versionOptions: p.versionOptions })}
 ${p.body}
 ${siteFooter({ base: p.base, latest: p.latest, buildInfo: p.buildInfo })}
 </body>

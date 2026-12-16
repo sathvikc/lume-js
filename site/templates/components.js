@@ -51,25 +51,30 @@ export function themeSelect() {
  * @param {string} p.base - site base path, ends with '/'
  * @param {'home'|'docs'|'examples'|'changelog'|null} p.section - current top-level section
  * @param {string} p.searchIndex - URL of the search index for this page's docs version
+ * @param {Array<{label: string, url: string, selected: boolean}>} p.versionOptions
  */
-export function siteHeader({ base, section, searchIndex }) {
+export function siteHeader({ base, section, searchIndex, versionOptions }) {
   const item = (key, href, label) => html`<li><a href="${href}"${section === key ? raw(' aria-current="page"') : ''}>${label}</a></li>`;
   return html`
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="wordmark" href="${base}">${MARK}<span>Lume.js</span></a>
-    <nav class="site-nav" aria-label="Site">
-      <ul>
-        ${item('docs', `${base}docs/`, 'Docs')}
-        ${item('examples', `${base}examples/`, 'Examples')}
-        ${item('changelog', `${base}changelog/`, 'Changelog')}
-        <li><a href="${REPO}">GitHub</a></li>
-      </ul>
-    </nav>
-    <div class="site-tools">
-      ${searchBox({ indexUrl: searchIndex })}
+    <div class="brand">
+      <a class="wordmark" href="${base}">${MARK}<span>Lume.js</span></a>
+      ${versionSelect({ options: versionOptions })}
+    </div>
+    <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false" data-aria-expanded="menuOpen" data-onclick="toggleMenu">Menu</button>
+    <div id="site-menu" class="site-menu" data-class-is-open="menuOpen">
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          ${item('docs', `${base}docs/`, 'Docs')}
+          ${item('examples', `${base}examples/`, 'Examples')}
+          ${item('changelog', `${base}changelog/`, 'Changelog')}
+          <li><a href="${REPO}">GitHub</a></li>
+        </ul>
+      </nav>
       ${themeSelect()}
     </div>
+    ${searchBox({ indexUrl: searchIndex })}
   </div>
 </header>`;
 }
@@ -92,25 +97,25 @@ export function siteFooter({ base, latest, buildInfo }) {
 }
 
 /**
- * Version switcher. Each option's value is this page's URL in that version
- * (or that version's first page when the page didn't exist yet), worked out
- * at build time, so the client only has to follow the chosen URL.
+ * Version switcher, in the header. Each option's value is this page's URL in
+ * that version (or that version's first page when the page didn't exist
+ * yet), worked out at build time, so the client only has to follow the
+ * chosen URL. Outside the docs each option leads to that version's docs.
  */
-export function versionSelect({ base, options }) {
+export function versionSelect({ options }) {
   return html`
-<div class="version-switch">
-  <label for="version-select">Version</label>
+<label class="version-switch">
+  <span class="visually-hidden">Documentation version</span>
   <select id="version-select" autocomplete="off" data-bind="versionUrl">
     ${options.map(o => html`<option value="${o.url}"${o.selected ? raw(' selected') : ''}>${o.label}</option>`)}
   </select>
-  <a class="version-all" href="${base}versions/">All versions</a>
-</div>`;
+</label>`;
 }
 
-export function sidebar({ sections, currentFile, pageUrl, versionOptions, base }) {
+export function sidebar({ sections, currentFile, pageUrl }) {
   return html`
 <nav id="docs-sidebar" class="sidebar" aria-label="Documentation" data-class-is-open="navOpen">
-  ${versionSelect({ base, options: versionOptions })}
+  <div class="drawer-head"><p class="drawer-title">Contents</p><button type="button" class="drawer-close" data-onclick="toggleNav">Close</button></div>
   ${sections.map(section => html`
   <p class="sidebar-heading">${section.title}</p>
   <ul class="sidebar-list">
@@ -122,8 +127,8 @@ export function sidebar({ sections, currentFile, pageUrl, versionOptions, base }
 export function tableOfContents(headings) {
   if (headings.length < 2) return '';
   return html`
-<aside class="toc" aria-labelledby="toc-heading">
-  <h2 id="toc-heading" class="toc-heading">On this page</h2>
+<aside id="docs-toc" class="toc" aria-labelledby="toc-heading" data-class-is-open="tocOpen">
+  <div class="drawer-head"><h2 id="toc-heading" class="toc-heading">On this page</h2><button type="button" class="drawer-close" data-onclick="toggleToc">Close</button></div>
   <ul class="toc-list">
     ${headings.map(h => html`<li class="toc-depth-${h.depth}"><a href="#${h.id}" data-toc-link="${h.id}">${h.text}</a></li>`)}
   </ul>
@@ -147,3 +152,23 @@ export function versionBanner({ version, latest, latestUrl }) {
   return html`<p class="version-banner" role="note">${message} <a href="${latestUrl}">See this page for ${latest.version}, the latest release</a>.</p>`;
 }
 
+
+/**
+ * Tabs. Without JavaScript every panel shows, one under the other, and the
+ * tab row is hidden; site/client/tabs.js binds each group to its own store.
+ *
+ * @param {object} p
+ * @param {string} p.id - unique prefix for element ids
+ * @param {string} p.label - accessible name of the tab list
+ * @param {Array<{name: string, label: string, content: *}>} p.tabs - first one is selected
+ * @param {string} [p.className]
+ */
+export function tabs({ id, label, tabs: items, className = '' }) {
+  return html`
+<div class="tabs ${className}" data-tabs>
+  <div class="tab-list" role="tablist" aria-label="${label}">
+    ${items.map((t, i) => html`<button type="button" role="tab" class="tab" id="${id}-tab-${t.name}" aria-controls="${id}-${t.name}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}" data-tab="${t.name}" data-aria-selected="${t.name}" data-tabindex="${t.name}Tabindex" data-onclick="pick" data-onkeydown="move">${t.label}</button>`)}
+  </div>
+  ${items.map((t, i) => html`<div class="tab-panel" role="tabpanel" id="${id}-${t.name}" aria-labelledby="${id}-tab-${t.name}" data-show="${t.name}"${i ? raw(' hidden') : ''}>${t.content}</div>`)}
+</div>`;
+}
