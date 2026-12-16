@@ -84,7 +84,7 @@ Items you don't change keep their object, so their rows are left alone. Only the
 The same rule holds everywhere:
 
 - An effect or `computed()` that reads `store.items` runs again when `items` is assigned, not when the array is changed in place.
-- `data-bind="items.0.name"` steps into the array, but it's updated when `items` is assigned.
+- `data-bind="items.0.name"` works only when the items are stores (`state()` objects); with plain objects the last key isn't reactive, and `bindDom()` logs a warning and binds nothing. Use `repeat()` for lists of plain objects.
 - `watch(store, 'items', ...)` and `persist()` only see assignments.
 
 ## Writing changes the mutating way

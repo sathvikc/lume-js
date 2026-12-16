@@ -1,6 +1,6 @@
 # repeat()
 
-Renders an array as a list of elements and keeps it in step with the array. Elements are matched to items by key, so adding, removing or reordering items only touches the elements involved.
+Renders an array as a list of elements and keeps it in step with the array. Elements are matched to items by key, so adding, removing or reordering items moves as few elements as possible.
 
 ```ts
 function repeat<T>(
@@ -171,15 +171,18 @@ The [design decisions](../../design/design-decisions.md#why-create--update-inste
 | Change | What happens |
 |--------|--------------|
 | A new key | A row is created and inserted |
-| A key is gone | Its row is removed; no other row moves |
-| Same keys in a new order | The fewest rows needed are moved; moved rows get `update` |
+| A key is gone | Its row is removed; the others stay in place |
+| Same keys in a new order | The fewest rows needed are moved |
 | Same key, new item object | That row gets `update` |
+| Same item, new position | That row gets `update` |
 
-To reorder, `repeat()` keeps in place the longest run of rows that are already in the right order and moves only the others, so swapping two far-apart rows moves two elements. Rows that don't move keep what's happening inside them: a playing `<video>`, an `<iframe>`, a running CSS transition.
+To reorder, `repeat()` keeps in place the longest run of rows that are already in the right order and moves only the others, so swapping two far-apart rows moves two elements. `update` runs for every row whose position in the array changed, moved in the page or not: removing the first item gives every later row a new index, so they all get `update`. Rows that don't move in the page keep what's happening inside them: a playing `<video>`, an `<iframe>`, a running CSS transition.
 
 If the key holds something other than an array, a warning is logged and the list is left as it is. If two items have the same key, a warning is logged and only the first is rendered. If `render`, `create` or `update` throws for a row, the error is logged and the other rows are still rendered.
 
 ## Selection
+
+> Added after 2.4.0. Earlier versions ignore `select`.
 
 `select` puts a class on the row whose key equals a store value, and moves it when the value changes:
 

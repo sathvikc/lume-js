@@ -13,7 +13,7 @@ import { show } from 'lume-js/handlers';
 const app = state({ route: 'home', isHome: true, isAbout: false });
 
 function readHash() {
-  app.route = location.hash.slice(1) || 'home';
+  app.route = location.hash.replace(/^#\/?/, '') || 'home'; // '#/about' → 'about'
 }
 
 window.addEventListener('hashchange', readHash);
@@ -28,27 +28,30 @@ bindDom(document.body, app, { handlers: [show] });
 ```
 
 ```html
-<nav><a href="#home">Home</a> <a href="#about">About</a></nav>
+<nav><a href="#/">Home</a> <a href="#/about">About</a></nav>
 <section data-show="isHome">…</section>
 <section data-show="isAbout">…</section>
 ```
 
 ## Paths with the History API
 
-For addresses without a `#`, catch clicks on your own links, call `history.pushState()`, and listen for `popstate` so the back button works:
+For addresses without a `#`, read the route from `location.pathname` instead, catch clicks on your own links, call `history.pushState()`, and listen for `popstate` so the back button works. The effect and the markup stay the same, with links such as `<a href="/about">`:
 
 ```js
+function readPath() {
+  app.route = location.pathname.slice(1) || 'home'; // '/about' → 'about'
+}
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="/"]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   history.pushState(null, '', link.href);
-  app.route = location.pathname;
+  readPath();
 });
 
-window.addEventListener('popstate', () => {
-  app.route = location.pathname;
-});
+window.addEventListener('popstate', readPath);
+readPath();
 ```
 
 The modifier-key check leaves Ctrl-click and Cmd-click opening a new tab, as users expect.

@@ -2,6 +2,7 @@
 
 Each guide covers one task. For the full description of a function, see the API reference.
 
+- [How reactivity works](reactivity.md): the proxy, what's tracked and when updates run.
 - [Choosing effect, computed or watch](choosing-reactive-primitives.md): which one to use for a derived value or a side effect.
 - [Handlers](handlers.md): attributes beyond `data-bind`, and how to write your own.
 - [Two-way binding](two-way-binding.md): what `data-bind` does on each kind of form control.

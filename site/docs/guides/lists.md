@@ -99,8 +99,9 @@ What `repeat()` does with a new array:
 |--------|------------------------------|
 | A new key | A new element is created and inserted |
 | A key is gone | Its element is removed (cleanup, then `remove`) |
-| Same keys, new order | The fewest elements needed are moved; moved items get `update` |
+| Same keys, new order | The fewest elements needed are moved |
 | Same key, new item object | That item gets `update` |
+| Same object, new position in the array | That item gets `update` (inserting or removing near the start shifts every later item) |
 | Same key, same object, same place | Nothing |
 
 ## Keys
@@ -122,6 +123,8 @@ store.selectedId = 2;
 ```
 
 See [Selection](../api/addons/repeat.md#selection) for keeping the selected key in another store.
+
+> Added after 2.4.0. Earlier versions ignore `select`.
 
 ## Filtered lists
 

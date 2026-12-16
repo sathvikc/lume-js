@@ -31,8 +31,10 @@ const stop = effect(() => {
 });
 // logs "Count: 0"
 
-store.count++;      // logs "Count: 1" in a microtask
+store.count++;      // logs "Count: 1" after the current code finishes
 store.name = 'Bob'; // nothing: name wasn't read
+await Promise.resolve();
+
 stop();
 store.count++;      // nothing: stopped
 ```
@@ -79,7 +81,9 @@ Writing a key that the same effect reads makes it run again. If the value keeps 
 
 ## Errors
 
-If `fn` throws on its first run, `effect()` logs the error and throws it. If it throws on a later run, the error is logged and the effect keeps its dependencies and runs again on the next change.
+If `fn` throws on its first run, `effect()` logs the error and throws it, so you get no stop function. The keys read before the throw stay subscribed, and the effect runs again when they change, with no way to stop it. Make sure the first run can't throw, or catch inside `fn`.
+
+If it throws on a later run, the error is logged and the effect keeps its dependencies and runs again on the next change.
 
 ## See also
 

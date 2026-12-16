@@ -1,6 +1,6 @@
 # Handlers
 
-`bindDom()` understands `data-bind` and six other attributes out of the box: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`. Everything else (showing an element, toggling a class, setting `href`, attaching an event listener) is done by a handler.
+`bindDom()` understands `data-bind` and six other attributes without any setup: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`. Everything else (showing an element, toggling a class, setting `href`, attaching an event listener) is done by a handler.
 
 A handler is a plain object with an attribute name and a function:
 
@@ -32,7 +32,7 @@ Import only the ones you use.
 | `boolAttr('readonly')` | `data-readonly` | Adds or removes a boolean attribute |
 | `ariaAttr('pressed')` | `data-aria-pressed` | Sets the ARIA attribute to `"true"` or `"false"` |
 | `on('click', …)` | `data-onclick` | Attaches the function stored at the key as an event listener |
-| `htmlAttrs()` | many | All of the above kinds for a long list of standard attributes |
+| `htmlAttrs()` | many | `show`, plus boolean, string and ARIA handlers for a long list of standard attributes (not `classToggle`, `className` or `on`) |
 | `formHandlers`, `a11yHandlers` | a few | Small ready-made arrays |
 
 ```js
@@ -58,7 +58,7 @@ For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster`, `fo
 
 ### boolAttr and the built-in attributes
 
-The built-in `data-hidden`, `data-disabled`, `data-checked` and `data-required` set the element property (`el.disabled = true`). `boolAttr()` adds or removes the attribute with `toggleAttribute()`, which works for any boolean attribute, including ones without a matching property such as `inert`.
+The built-in `data-hidden`, `data-disabled`, `data-checked` and `data-required` set the element property (`el.disabled = true`). `boolAttr()` adds or removes the attribute with `toggleAttribute()`, which works for any boolean attribute, including ones whose property has a different name, such as `readonly` (`readOnly`).
 
 ### on
 
@@ -74,6 +74,8 @@ const store = state({
 ### htmlAttrs
 
 `htmlAttrs()` returns one array with `show`, a boolean handler for attributes such as `readonly`, `open` and `inert`, a string handler for attributes such as `href`, `src`, `placeholder` and `title`, and ARIA handlers for both kinds. It suits prototypes and pages that use many different attributes. For a small bundle, import the handlers you need instead.
+
+Because it reads `data-id`, `data-name`, `data-type`, `data-title` and many more as state paths, it also binds those attributes when your page uses them for its own data, and it removes the real attribute when the value isn't a key in the store. See [htmlAttrs()](../api/handlers/htmlAttrs.md#attributes-your-page-already-uses).
 
 ```js
 import { htmlAttrs } from 'lume-js/handlers';

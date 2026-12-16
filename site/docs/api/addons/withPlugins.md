@@ -6,7 +6,7 @@ Wraps a store so that plugins can see and change its reads and writes. The core 
 function withPlugins<T extends object>(
   store: ReactiveState<T>,
   plugins: Plugin[]
-): ReactiveState<T>
+): ReactiveState<T> & { $dispose(): void }
 
 interface Plugin {
   name?: string;
@@ -59,7 +59,7 @@ All hooks are optional. When several plugins have the same hook, they run in the
 | `onNotify(key, value)` | When the store sends out changes, before its subscribers run, once for each key written through the wrapper | Ignored |
 | `onSubscribe(key)` | When `$subscribe` is called on the wrapper, including by `bindDom()` | Ignored |
 
-`onNotify` runs on the store's own schedule: after the current microtask, or at the end of a [`batch()`](../core/batch.md). It gets the last value written to the key, and only runs if that value is different from what the key held before the first write.
+`onNotify` runs on the store's own schedule: after the current microtask, or at the end of a [`batch()`](../core/batch.md). It gets the last value written to the key. It runs if any write in that update changed the value, even if a later write put the old value back.
 
 If a hook throws, the error is logged with the plugin's `name` and the next plugin runs. A failing `onGet` or `onSet` leaves the value unchanged.
 
@@ -137,6 +137,23 @@ const report = {
 ```
 
 To save state to `localStorage`, use [`persist()`](persist.md) rather than a plugin; it handles batching, errors and keys that shouldn't be saved.
+
+## TypeScript
+
+`lume-js/addons` exports the `Plugin` type shown above, and `TypedPlugin<T>`, which types each hook's `key` and values from your state:
+
+```ts
+import type { TypedPlugin } from 'lume-js/addons';
+
+type Form = { email: string; age: number };
+
+const trim: TypedPlugin<Form> = {
+  name: 'trim',
+  onSet(key, value) {
+    return typeof value === 'string' ? (value.trim() as typeof value) : value;
+  },
+};
+```
 
 ## See also
 

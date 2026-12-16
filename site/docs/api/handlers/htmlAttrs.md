@@ -44,6 +44,18 @@ bindDom(document.body, store, { handlers: htmlAttrs() });
 
 It doesn't include `classToggle()`, `className` or `on()`; add those yourself if you need them. The built-in `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden` keep working as well.
 
+## Attributes your page already uses
+
+With `htmlAttrs()`, every `data-*` name in the lists above is read as a state path. Pages often already use some of them for their own data, such as `data-id`, `data-name`, `data-type`, `data-target`, `data-title`, `data-role` or `data-for`. Those are bound too. When the value isn't a key in the store, the real attribute is removed without a warning:
+
+```html
+<!-- store has no key "42" -->
+<button id="save" data-id="42">Save</button>
+<!-- after bindDom(): <button data-id="42">Save</button>, the id is gone -->
+```
+
+If your markup uses any of these names for something else, import only the handlers you need instead.
+
 ## When to use it
 
 It suits prototypes and pages that use many different attributes. Each handler adds an attribute to the selector `bindDom()` runs, and the whole list is in your bundle, so for a small, fast page import only the handlers you use:

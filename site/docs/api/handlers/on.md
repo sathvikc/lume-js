@@ -44,7 +44,13 @@ bindDom(document.body, store, { handlers: [on('click', 'keydown')] });
 | `null` or `undefined` | The listener is removed |
 | Anything else | The listener is removed and a warning is logged |
 
-Paths work as with any binding: `data-onclick="actions.save"` uses `store.actions.save`.
+Paths work as with any binding, so the last key must be on a store: for `data-onclick="actions.save"`, `actions` has to be its own `state()`. If it's a plain object, a warning is logged and nothing is attached.
+
+```js
+const store = state({
+  actions: state({ save: () => saveForm() }),
+});
+```
 
 ## Security
 
@@ -52,7 +58,12 @@ An injected `data-on*` attribute can only point at a function that is already in
 
 ## Cleanup
 
-The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page; to detach them while the elements stay, set the keys to `null` before unbinding.
+The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set the keys to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask:
+
+```js
+batch(() => { store.save = null; });
+unbind();
+```
 
 ## See also
 

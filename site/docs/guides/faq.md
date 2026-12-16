@@ -118,7 +118,7 @@ bindDom(document.querySelector('#user'), user);
 bindDom(document.querySelector('#cart'), cart);
 ```
 
-To bind one region to a second store inside an area that's already bound, mark it with `data-bind-scope`. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
+To bind one region to a second store inside an area that's already bound, mark it with `data-bind-scope` (added after 2.4.0). See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
 ## How do I clean up when I remove part of the page?
 

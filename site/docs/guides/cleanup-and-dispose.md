@@ -43,7 +43,7 @@ group.add(effect(() => { /* … */ }));
 group.dispose();
 ```
 
-`add()` ignores anything that isn't a function, so `group.add(repeat(…))` is safe even when `repeat()` warns and returns early. `dispose()` runs the cleanups in reverse order, keeps going if one throws (without logging it), and leaves the group empty and ready to use again.
+`add()` ignores anything that isn't a function, so you can add the result of anything that might return nothing. `dispose()` runs the cleanups in reverse order, keeps going if one throws (without logging it), and leaves the group empty and ready to use again.
 
 ## Swapping views
 

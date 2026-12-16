@@ -105,7 +105,7 @@ watch(store, 'userId', id => {
 
 By default the callback runs straight away with the current value, as `$subscribe` does. `{ immediate: false }` skips that first call.
 
-The second argument is the value this watcher received last time, which helps with transitions:
+The second argument, added after 2.4.0, is the value this watcher received last time, which helps with transitions:
 
 ```js
 watch(store, 'status', (status, previous) => {
