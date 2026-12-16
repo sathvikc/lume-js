@@ -74,7 +74,7 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 
 - `main` is curated. Experiments live on branches; many die — that's the system working.
 - A change is **done** when: matrix artifacts complete → all five gates green → decision entry ratified (when required) → commit message tells the story.
-- Don't create PRs, push to other branches, or touch `gh-pages` unless asked.
+- Don't create PRs, push to other branches, or change the docs site in `site/` unless asked.
 
 ## Pull requests
 
