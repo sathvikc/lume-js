@@ -21,7 +21,7 @@ Lume.js doesn't render on the server. It works well with HTML that something els
 </script>
 ```
 
-The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
+The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, after 2.4.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
 
 ## Sending the starting state
 
@@ -43,7 +43,7 @@ Write the state into the page as JSON and read it back with `hydrateState()`:
 
 `hydrateState(selector = '#__LUME_DATA__', validate)` finds the element, parses it and returns the object. It returns `{}` when the element is missing, isn't a `<script type="application/json">`, holds invalid JSON, or fails your `validate(data)` check.
 
-When you write the JSON on the server, escape `<` as `<` so that a value containing `</script>` can't end the script element early. Most server JSON helpers for HTML do this.
+When you write the JSON on the server, escape `<` as `\u003c` so that a value containing `</script>` can't end the script element early. Most server JSON helpers for HTML do this.
 
 ## Without the addon
 

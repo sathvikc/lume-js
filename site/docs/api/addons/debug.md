@@ -79,7 +79,7 @@ debug.filter(null);     // everything again
 
 ## Counts
 
-Reads, writes and notifications are counted for each label and key, whether or not they are logged. Subscriptions aren't counted.
+Reads, writes and notifications are counted for each label and key, whether or not they are logged. A write is counted (and logged) even when it assigns the value the key already has. Subscriptions aren't counted.
 
 ```js
 debug.stats();

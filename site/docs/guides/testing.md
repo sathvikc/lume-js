@@ -39,7 +39,7 @@ test('updates the text', async () => {
 
 When an update sets off further updates (an effect that writes a key another effect reads), wait for a macrotask instead, with `await new Promise(resolve => setTimeout(resolve))`.
 
-Or skip the waiting: writes inside `batch()` have been applied by the time it returns.
+Or skip the waiting: subscribers, bindings and auto-tracked effects have run by the time `batch()` returns. Effects with an explicit dependency list still need the `await`.
 
 ```js
 import { batch } from 'lume-js';

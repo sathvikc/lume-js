@@ -27,7 +27,7 @@ The parsed JSON, or `{}` when:
 - the JSON doesn't parse,
 - `validate` returns `false`.
 
-The element check means that another element with the same `id`, for example one added by user content, isn't read.
+The element check means that another element with the same `id`, for example one added by user content, isn't read as data. `querySelector()` returns the first match, though, so if such an element comes before your script, `hydrateState()` returns `{}`. Put the data script before any user content.
 
 ## Example
 
@@ -72,7 +72,7 @@ const sidebar = state(hydrateState('#sidebar-data'));
 const cart = state(hydrateState('#cart-data'));
 ```
 
-On the server, escape `<` in the JSON (as `<`) so that a value containing `</script>` can't end the element early. The [server rendering guide](../../guides/ssr-hydration.md) shows how.
+On the server, escape `<` in the JSON (as `\u003c`) so that a value containing `</script>` can't end the element early. Most server JSON helpers for HTML have an option for this.
 
 ## See also
 

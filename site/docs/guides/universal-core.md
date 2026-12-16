@@ -14,7 +14,7 @@ import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
 <!-- /lume:comment-size-index -->
 ```
 
-Both entries are built from the same modules, so a store made with one works with the other.
+Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. The `*.min.mjs` files each carry their own copy of the core, so don't mix two of them: see [Installation](installation.md).
 
 ## A Node example
 

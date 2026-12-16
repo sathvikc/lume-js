@@ -16,7 +16,7 @@ import { computed } from 'lume-js/addons';
 
 ## Parameters
 
-`fn`: a synchronous function that reads stores and returns a value. It should have no side effects. If it writes a key it reads, it runs again like any effect: a write that settles (clamping a number, say) costs one extra run, and one that never settles is stopped after 100 passes with a logged error.
+`fn`: a synchronous function that reads stores and returns a value. It should have no side effects. If it writes a key it reads, it runs again like any effect: a write that settles (clamping a number, say) costs one extra run, and one that never settles is stopped after 100 passes with a logged error. (In 2.4.0 and earlier, a computed whose dependency was rewritten during the same update could keep a stale value; that was fixed after 2.4.0.)
 
 ## Returns
 

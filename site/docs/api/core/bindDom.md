@@ -21,7 +21,7 @@ Exported by `lume-js`.
 
 ## Returns
 
-A function that removes every subscription and listener this call added. It doesn't change the elements or the store. If the page was still loading and binding hasn't happened yet, it cancels it.
+A function that removes the store subscriptions and the `input` listener this call added. It doesn't change the elements or the store. Event listeners that the [`on()`](../handlers/on.md) handler attached stay on their elements. If the page was still loading and binding hasn't happened yet, it cancels it.
 
 ## Attributes
 
@@ -69,6 +69,8 @@ store.user = state({ name: 'Ada', email: 'ada@example.com' });
 <input data-bind="user.email">
 ```
 
+> Added after 2.4.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs: replacing `store.user` later isn't noticed, and a path that starts at `null` never binds.
+
 - The binding follows the path, not the objects that were there when it was made. Assigning a new store to `store.user`, after `null` or in place of another, moves the binding to it, and typing then writes to the new one.
 - While a step of the path is `null` or `undefined`, the element shows nothing and waits, without a warning. That's the usual state of data that's still loading.
 - A plain object or array along the path is stepped through once and not watched, so `list.0.name` works over an array of stores and `config.user.name` works through a plain `config`. Replacing such a plain step isn't noticed; replacing the reactive key above it is.
@@ -95,6 +97,8 @@ bindDom(document.querySelector('#search'), searchStore);
 - The marked element's own attributes still belong to the outer store, so here `pageStore.searchOff` hides the search box.
 - It works in either order and at any depth, and the outer root's `input` listener doesn't write into the inner store.
 - Without it, both calls bind the `<input>`, and typing writes `query` into both stores.
+
+> Added after 2.4.0. In 2.4.0 and earlier the attribute does nothing, so the region is bound by both calls.
 
 ## Examples
 

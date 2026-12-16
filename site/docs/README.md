@@ -37,7 +37,7 @@ Typing in the input changes `store.name`, and the heading follows. [Installation
 
 Most pages use three functions from `lume-js`.
 
-`state(object)` returns a reactive copy of a plain object. Reading and writing its keys works as usual; writes notify whatever depends on the key.
+`state(object)` makes a plain object reactive. It returns a proxy over the same object, not a copy. Reading and writing its keys works as usual; writes notify whatever depends on the key.
 
 ```js
 const store = state({ count: 0 });

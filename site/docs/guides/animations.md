@@ -41,11 +41,14 @@ import { watch } from 'lume-js/addons';
 
 const box = document.querySelector('.box');
 
-watch(app, 'x', (x, previous = 0) => {
+let from = app.x;
+
+watch(app, 'x', x => {
   box.animate(
-    [{ transform: `translateX(${previous}px)` }, { transform: `translateX(${x}px)` }],
+    [{ transform: `translateX(${from}px)` }, { transform: `translateX(${x}px)` }],
     { duration: 300, easing: 'ease-out', fill: 'forwards' },
   );
+  from = x;
 });
 ```
 

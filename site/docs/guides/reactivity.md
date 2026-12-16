@@ -83,7 +83,7 @@ The reasons are in [why nested state must be explicitly wrapped](../design/desig
 
 - `Map` and `Set`: `state(new Map())` doesn't throw, but calling `.get()` or `.set()` on the result does, because the methods run against the proxy instead of the real map. Use plain objects and arrays.
 - Class instances with private fields: a method that reads `this.#field` throws when called through the proxy. Classes without private fields work, and writes made by their methods notify as usual.
-- Functions stored in a store are returned as they are. They aren't wrapped or tracked.
+- Functions stored in a store are returned as they are, not wrapped. Reading the key is tracked like any other read, so assigning a new function updates whatever used it (the `on()` handler relies on this).
 
 ## A mistake to avoid
 

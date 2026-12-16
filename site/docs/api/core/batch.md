@@ -51,8 +51,9 @@ batch(() => {
 ## What it guarantees
 
 - Subscribers get the last value of each key written in the batch, once.
-- An effect that depends on several of the written stores runs once.
-- Everything has been applied when `batch()` returns, so no `await` is needed afterwards.
+- An auto-tracked effect that depends on several of the written stores runs once.
+- Subscribers and auto-tracked effects have run when `batch()` returns, so no `await` is needed afterwards.
+- Effects with an explicit dependency list (`effect(fn, deps)`) are the exception: they still run in a microtask after `batch()` returns.
 - A `batch()` inside another one does nothing extra; the outermost one applies everything.
 - If `fn` throws, the writes it made before throwing are still applied, then the error is thrown on.
 - Writes that subscribers and effects make while the batch is being applied are applied in the same call, in further rounds. After 100 rounds it stops and logs an error.
