@@ -1,17 +1,14 @@
-import { state, bindDom } from 'lume-js';
-import { computed } from 'lume-js/addons';
-import { on } from 'lume-js/handlers';
+import { state, bindDom, effect } from 'lume-js';
 
-const store = state({
-  name: 'World',
-  count: 0,
-  inc: () => store.count++,
-  dec: () => store.count--,
+const store = state({ name: 'World', count: 0, parity: 'even' });
+
+effect(() => {
+  store.parity = store.count % 2 === 0 ? 'even' : 'odd';
 });
 
-const parity = computed(() => store.count % 2 === 0 ? 'even' : 'odd');
-parity.subscribe(value => { store.parity = value; });
+const inc = document.querySelector('#inc');
+const dec = document.querySelector('#dec');
+inc.addEventListener('click', () => store.count++);
+dec.addEventListener('click', () => store.count--);
 
-bindDom(document.querySelector('.hello'), store, {
-  handlers: [on('click')],
-});
+bindDom(document.querySelector('.hello'), store);
