@@ -266,8 +266,8 @@ for (const version of versions) {
 
 // Home page. The demo's markup and script are shown exactly as they run.
 const demo = {
-  markup: fs.readFileSync(path.join(SITE_DIR, 'client/demo/bill-splitter.html'), 'utf8'),
-  script: fs.readFileSync(path.join(SITE_DIR, 'client/demo/bill-splitter.js'), 'utf8'),
+  markup: fs.readFileSync(path.join(SITE_DIR, 'client/demo/team-filter.html'), 'utf8'),
+  script: fs.readFileSync(path.join(SITE_DIR, 'client/demo/team-filter.js'), 'utf8'),
 };
 // The home page's two buttons: the quick start and the first tutorial, or the
 // docs' first pages when the latest release has neither.
@@ -283,7 +283,7 @@ page('index.html', {
   description: 'Lume.js binds a JavaScript object to HTML through data-* attributes. No template language, no build step.',
   section: 'home',
   body: homePage({ latest, metrics, demo, primary, secondary }),
-  modules: [`${BASE}assets/client/tabs.js`, `${BASE}assets/client/demo/bill-splitter.js`, `${BASE}assets/client/legacy-links.js`],
+  modules: [`${BASE}assets/client/tabs.js`, `${BASE}assets/client/demo/team-filter.js`, `${BASE}assets/client/legacy-links.js`],
   bodyClass: 'home-page',
 });
 
