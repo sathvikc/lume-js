@@ -79,6 +79,7 @@ npm run docs:sync
 This rebuilds `dist/`, regenerates `docs/metrics.json` (version, gzipped sizes, test count), rewrites every `<!-- lume:* -->` marker region (README badges, hero line, entry table, `docs/README.md`'s version line, browser tables, nav footers, …), and regenerates `llms.txt` / `llms-full.txt`.
 
 - [ ] `npm run docs:sync` run after the version bump (step 2) and CHANGELOG entry (step 3)
+- [ ] Every "after X.Y.Z" note in the docs reworded to name this release, such as "Added in 2.5.0". `docs:sync` and `docs:check` fail until they are.
 - [ ] `git diff` reviewed — only expected files changed (marker regions, `docs/metrics.json`, `llms.txt`, `llms-full.txt`)
 
 > The docs **site** (`site/build.js`) reads the version and sizes on its home page from the latest release tag's `docs/metrics.json`, and builds the version picker from the release tags. Nothing in `site/` needs editing for a release; don't hardcode a version or size there.

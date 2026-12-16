@@ -176,7 +176,7 @@ Lume.js complexity ≈ Vanilla JS complexity
 
 ## Architecture Vision
 
-### Current State (v2.3)
+### Current State (2.x)
 
 ```
 Kernel (lume-js/state): state, batch, withReadObserver — DOM-free
@@ -669,10 +669,10 @@ addon → external npm packages (unless peer dep)
 
 ### Current Versions
 
-- **v2.3.1** — Latest stable on npm (`latest` tag): the v2.3.0 feature wave (universal `lume-js/state` entry, `batch()`, `persist()`, `on()` handler, template-mode `repeat()`) plus the post-release audit fixes
-- **v1.x** — Legacy; see the [migration guide](../guides/migration.md)
+- **v<!-- lume:version -->2.5.0<!-- /lume:version -->**: the latest release on npm (`latest` tag). The [changelog](../../CHANGELOG.md) lists what each release added.
+- **v1.x**: legacy; see the [migration guide](../guides/migration.md)
 
-> Note: the npm `next` (2.0.0-alpha.2) and `beta` (2.0.0-beta.1) dist-tags are stale leftovers from the v2 pre-release cycle and should be removed or re-pointed.
+> Note (checked 2026-12-16): the npm `next` (2.0.0-alpha.2) and `beta` (2.0.0-beta.1) dist-tags are stale leftovers from the v2 pre-release cycle and should be removed or re-pointed.
 
 ---
 
@@ -701,6 +701,9 @@ addon → external npm packages (unless peer dep)
 ## Notes & Ideas Log
 
 *Add dated notes below as ideas evolve.*
+
+### 2026-12-16
+- Docs review: "Current Versions" now takes the version from `docs/metrics.json`, so it follows each release. The npm `next` and `beta` dist-tags still point at 2.0.0 pre-releases.
 
 ### 2026-07-08
 - v2.3.0 released to npm (the accumulated wave shipped). Post-release audit refreshed the stale "Current State"/"Current Versions" sections above to v2.3 reality (plugins live in `withPlugins`, kernel entry exists).

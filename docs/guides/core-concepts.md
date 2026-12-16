@@ -58,7 +58,7 @@ Only reads made while `fn` is running are tracked. A read inside a `setTimeout` 
 
 `lume-js/addons` has two more ways to react to changes.
 
-`watch(store, key, fn)` calls `fn` with the new value of one key, and, since 2.5.0, the previous one:
+`watch(store, key, fn)` calls `fn` with the new value of one key and, since 2.5.0, the previous one:
 
 ```js
 import { watch } from 'lume-js/addons';
@@ -77,7 +77,7 @@ const remaining = computed(() => store.todos.filter(t => !t.done).length);
 remaining.value; // read it with .value
 ```
 
-A computed updates in the same microtask as other subscribers, so right after a write its `.value` still holds the old result. `effect()` doesn't track `.value` either; use `remaining.subscribe(fn)` to react to it. [Choosing reactive primitives](choosing-reactive-primitives.md) compares the three.
+A computed updates in the same microtask as other subscribers, so right after a write its `.value` still holds the old result. `effect()` doesn't track `.value` either; use `remaining.subscribe(fn)` to react to it. [Choosing effect, computed or watch](choosing-reactive-primitives.md) compares the three.
 
 ## How it fits together
 

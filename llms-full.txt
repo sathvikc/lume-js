@@ -30,7 +30,7 @@ FILE: AGENT_GUIDE.md
 Instructions for AI coding agents (and fast-moving humans) **using Lume.js in an application**. Read this before writing any Lume code. For developing Lume.js itself, see `AGENTS.md` instead.
 
 - Machine-readable doc bundle: `llms.txt` (index) and `llms-full.txt` (this guide + every guide, tutorial, and API page in one file) ship with the npm package and live at the repo root.
-- Full human docs: <https://github.com/sathvikc/lume-js/tree/main/docs>
+- Full human docs: <https://sathvikc.github.io/lume-js/> (the same pages are in `docs/` on GitHub)
 
 ## Mental model (30 seconds)
 
@@ -472,7 +472,7 @@ The package is marked side-effect free, so a bundler drops whatever you don't im
 | Import | Exports |
 |--------|---------|
 | `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Universal core](universal-core.md). |
+| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Using the core outside the browser](universal-core.md). |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
@@ -554,6 +554,34 @@ Put the script in a `<script type="module">` tag (with the CDN URL from [Install
 
 Updates are applied in a microtask after you write, so several writes in a row turn into one update. [How reactivity works](reactivity.md) explains the timing.
 
+## The whole file
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<body>
+  <div id="app">
+    <h1>Hello, <span data-bind="name"></span></h1>
+    <input data-bind="name">
+    <p>You clicked <span data-bind="count"></span> times.</p>
+    <button type="button" id="add">Click</button>
+  </div>
+
+  <script type="module">
+    import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+
+    const store = state({ name: 'Ada', count: 0 });
+
+    bindDom(document.getElementById('app'), store);
+
+    document.getElementById('add').addEventListener('click', () => {
+      store.count++;
+    });
+  </script>
+</body>
+</html>
+```
+
 ## Where to go next
 
 - [Core concepts](core-concepts.md): state, bindings and effects in more detail.
@@ -629,7 +657,7 @@ Only reads made while `fn` is running are tracked. A read inside a `setTimeout` 
 
 `lume-js/addons` has two more ways to react to changes.
 
-`watch(store, key, fn)` calls `fn` with the new value of one key, and, since 2.5.0, the previous one:
+`watch(store, key, fn)` calls `fn` with the new value of one key and, since 2.5.0, the previous one:
 
 ```js
 import { watch } from 'lume-js/addons';
@@ -648,7 +676,7 @@ const remaining = computed(() => store.todos.filter(t => !t.done).length);
 remaining.value; // read it with .value
 ```
 
-A computed updates in the same microtask as other subscribers, so right after a write its `.value` still holds the old result. `effect()` doesn't track `.value` either; use `remaining.subscribe(fn)` to react to it. [Choosing reactive primitives](choosing-reactive-primitives.md) compares the three.
+A computed updates in the same microtask as other subscribers, so right after a write its `.value` still holds the old result. `effect()` doesn't track `.value` either; use `remaining.subscribe(fn)` to react to it. [Choosing effect, computed or watch](choosing-reactive-primitives.md) compares the three.
 
 ## How it fits together
 
@@ -1120,7 +1148,7 @@ bindDom(root, store, {
 
 ### stringAttr and URLs
 
-For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster`, `formaction` and `data`), `stringAttr()` refuses `javascript:`, `vbscript:` and `data:text/html` values and removes the attribute instead. Use `stringAttr('aria-label')` and the like for ARIA attributes that take text; `ariaAttr()` is for the true/false ones.
+For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` since 2.5.0), `stringAttr()` refuses `javascript:`, `vbscript:` and `data:text/html` values and removes the attribute instead. Use `stringAttr('aria-label')` and the like for ARIA attributes that take text; `ariaAttr()` is for the true/false ones.
 
 ### boolAttr and the built-in attributes
 

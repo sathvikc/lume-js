@@ -77,7 +77,7 @@ The package is marked side-effect free, so a bundler drops whatever you don't im
 | Import | Exports |
 |--------|---------|
 | `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Universal core](universal-core.md). |
+| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Using the core outside the browser](universal-core.md). |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 

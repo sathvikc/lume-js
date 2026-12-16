@@ -3,7 +3,7 @@
 Instructions for AI coding agents (and fast-moving humans) **using Lume.js in an application**. Read this before writing any Lume code. For developing Lume.js itself, see `AGENTS.md` instead.
 
 - Machine-readable doc bundle: `llms.txt` (index) and `llms-full.txt` (this guide + every guide, tutorial, and API page in one file) ship with the npm package and live at the repo root.
-- Full human docs: <https://github.com/sathvikc/lume-js/tree/main/docs>
+- Full human docs: <https://sathvikc.github.io/lume-js/> (the same pages are in `docs/` on GitHub)
 
 ## Mental model (30 seconds)
 
