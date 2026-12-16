@@ -72,7 +72,7 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
   <section class="home-section" aria-labelledby="demo-heading">
     <div class="section-head">
       <h2 id="demo-heading">A small example</h2>
-      <p>This list is running Lume.js. Type in the box and the list, the count and the empty message follow. The JavaScript and HTML tabs hold all of the code it runs.</p>
+      <p>This example is running Lume.js. Type a name or press the buttons and the page follows. The JavaScript and HTML tabs hold all of the code it runs.</p>
     </div>
     <div class="demo">
       ${tabs({
@@ -89,7 +89,7 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
         ${raw(demo.markup)}
       </div>
     </div>
-    <p class="demo-notes"><code>bindDom()</code> ties the search box to <code>query</code> in both directions. <code>effect()</code> runs again when <code>query</code> changes. <code>repeat()</code> renders <code>shown</code> from the <code>&lt;template&gt;</code> and reuses each row by its key. <code>show</code> is an optional handler from <code>lume-js/handlers</code>.</p>
+    <p class="demo-notes"><code>bindDom()</code> ties the input to <code>name</code> in both directions. <code>data-onclick</code> calls a function kept in the store; <code>on()</code> is an optional handler from <code>lume-js/handlers</code>. <code>computed()</code> works out even or odd whenever <code>count</code> changes, and <code>subscribe()</code> writes it to <code>parity</code> for the page.</p>
   </section>
 
   <section class="home-section" aria-labelledby="features-heading">
