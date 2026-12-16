@@ -77,6 +77,17 @@ export function stripNavFooter(source) {
 }
 
 /**
+ * Drop the <!-- lume:key --> comments scripts/sync-docs.js uses to keep
+ * facts current. GitHub hides them, except inside code blocks; the site
+ * hides them everywhere and keeps the value between them.
+ */
+export function stripMarkers(source) {
+  return source
+    .replace(/^[ \t]*<!--\s*\/?lume:[\w-]+\s*-->[ \t]*\n/gm, '')
+    .replace(/<!--\s*\/?lume:[\w-]+\s*-->/g, '');
+}
+
+/**
  * Render one Markdown document.
  *
  * @param {string} source - Markdown text
@@ -120,6 +131,6 @@ export function renderMarkdown(source, { resolveLink = href => href } = {}) {
   };
 
   const md = new Marked({ gfm: true, renderer });
-  const htmlOut = md.parse(stripNavFooter(source));
+  const htmlOut = md.parse(stripMarkers(stripNavFooter(source)));
   return { html: htmlOut, title, headings };
 }
