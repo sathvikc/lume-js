@@ -33,7 +33,7 @@ export function docsPage({ article, headings, nav, page, pageUrl, version, lates
  * shown verbatim beside the running result, so the code on the page is the
  * code that runs.
  */
-export function homePage({ latest, metrics, demo, primary, secondary }) {
+export function homePage({ latest, metrics, demo, nodeDemo, outsideGuide, primary, secondary }) {
   const sizes = metrics.sizes;
   const sizeRows = [
     ['lume-js/state', 'state(), batch(). No DOM code, so it also runs outside the browser.', sizes.state],
@@ -90,6 +90,24 @@ export function homePage({ latest, metrics, demo, primary, secondary }) {
       </div>
     </div>
     <p class="demo-notes"><code>bindDom()</code> ties the input to <code>name</code> in both directions. <code>data-onclick</code> calls a function kept in the store; <code>on()</code> is an optional handler from <code>lume-js/handlers</code>. <code>computed()</code> works out even or odd whenever <code>count</code> changes, and <code>subscribe()</code> writes it to <code>parity</code> for the page.</p>
+  </section>
+
+  <section class="home-section" aria-labelledby="node-heading">
+    <div class="section-head">
+      <h2 id="node-heading">Beyond the browser</h2>
+      <p>The state and effects don't need a page. The same code runs in Node, so a script or a command-line tool can keep its progress in a store and react when it changes.</p>
+    </div>
+    <div class="node-demo">
+      ${raw(codeBlock(nodeDemo.trim(), 'js'))}
+      <div class="node-output">
+        <p class="demo-label">Output</p>
+        <pre><samp>Copied 0 of 3 files
+Copied 1 of 3 files
+Copied 2 of 3 files
+Copied 3 of 3 files</samp></pre>
+      </div>
+    </div>
+    ${outsideGuide ? html`<p class="demo-notes">For the store alone, import <code>lume-js/state</code>: it has no DOM code. <a href="${outsideGuide}">Using the core outside the browser</a> covers Node, workers and command-line tools.</p>` : ''}
   </section>
 
   <section class="home-section" aria-labelledby="features-heading">

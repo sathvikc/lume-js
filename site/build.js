@@ -269,6 +269,8 @@ const demo = {
   markup: fs.readFileSync(path.join(SITE_DIR, 'client/demo/hello-counter.html'), 'utf8'),
   script: fs.readFileSync(path.join(SITE_DIR, 'client/demo/hello-counter.js'), 'utf8'),
 };
+// The Node example is shown, not run on the page.
+const nodeDemo = fs.readFileSync(path.join(SITE_DIR, 'snippets/node-progress.js'), 'utf8');
 // The home page's two buttons: the quick start and the first tutorial, or the
 // docs' first pages when the latest release has neither.
 const firstPage = (files, fallback) => {
@@ -278,11 +280,13 @@ const firstPage = (files, fallback) => {
 };
 const primary = { ...firstPage(['docs/guides/quick-start.md'], latest.nav.pages[1]), title: 'Get started' };
 const secondary = firstPage(['docs/tutorials/build-todo-app.md'], latest.nav.pages[0]);
+const outsideGuide = latest.byFile.has('docs/guides/universal-core.md')
+  ? pageUrl(latest, 'docs/guides/universal-core.md') : null;
 page('index.html', {
   title: 'Lume.js: reactive state for plain HTML',
   description: 'Lume.js binds a JavaScript object to HTML through data-* attributes. No template language, no build step.',
   section: 'home',
-  body: homePage({ latest, metrics, demo, primary, secondary }),
+  body: homePage({ latest, metrics, demo, nodeDemo, outsideGuide, primary, secondary }),
   modules: [`${BASE}assets/client/tabs.js`, `${BASE}assets/client/demo/hello-counter.js`, `${BASE}assets/client/legacy-links.js`],
   bodyClass: 'home-page',
 });
