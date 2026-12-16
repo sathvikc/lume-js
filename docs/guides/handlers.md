@@ -54,7 +54,7 @@ bindDom(root, store, {
 
 ### stringAttr and URLs
 
-For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster`, `formaction` and `data`), `stringAttr()` refuses `javascript:`, `vbscript:` and `data:text/html` values and removes the attribute instead. Use `stringAttr('aria-label')` and the like for ARIA attributes that take text; `ariaAttr()` is for the true/false ones.
+For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` since 2.5.0), `stringAttr()` refuses `javascript:`, `vbscript:` and `data:text/html` values and removes the attribute instead. Use `stringAttr('aria-label')` and the like for ARIA attributes that take text; `ariaAttr()` is for the true/false ones.
 
 ### boolAttr and the built-in attributes
 
