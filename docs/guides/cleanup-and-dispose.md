@@ -1,37 +1,36 @@
-# Cleanup & Dispose Patterns
+# Cleanup
 
-Every Lume API that creates subscriptions or listeners returns a cleanup function. This guide shows how to manage them efficiently, especially when swapping views or tearing down components.
+Everything in Lume.js that subscribes to a store or adds a listener gives you a way to undo it. Call it when that part of the page is removed or replaced; otherwise the subscriptions stay, along with everything they reference.
 
-## What Returns a Cleanup?
+| Call | Undo with | What it removes |
+|------|-----------|-----------------|
+| `bindDom(root, store)` | the returned function | Every binding under `root` and its `input` listener |
+| `effect(fn)` | the returned function | The effect's subscriptions; it won't run again |
+| `store.$subscribe(key, fn)` | the returned function | That subscription |
+| `watch(store, key, fn)` | the returned function | That subscription |
+| `repeat(…)` | the returned function | Its subscription, its rows and their cleanups |
+| `persist(store, key)` | the returned function | Its subscriptions (stored data is kept) |
+| `computed(fn)` | `.dispose()` | Its internal effect |
 
-| API | Returns | What it cleans up |
-|-----|---------|-----------------|
-| `bindDom(root, store)` | `() => void` | All subscriptions + event delegation listener |
-| `effect(fn)` | `() => void` | All tracked subscriptions |
-| `store.$subscribe(key, fn)` | `() => void` | That single subscription |
-| `repeat(...)` | `() => void` | DOM elements + subscriptions |
-| `computed(...).dispose()` | — | Internal effect + subscriptions |
+## An array
 
-## The Array Pattern (Zero Overhead)
-
-For simple cases, a plain array is enough:
+For a handful of cleanups, an array is enough:
 
 ```js
 const cleanups = [];
 
 cleanups.push(bindDom(root, store));
-cleanups.push(effect(() => { ... }));
-cleanups.push(store.$subscribe('key', fn));
+cleanups.push(effect(() => { /* … */ }));
+cleanups.push(store.$subscribe('count', render));
 
-// Dispose everything
 while (cleanups.length) cleanups.pop()();
 ```
 
-**Why this works:** `pop()` removes items in reverse order, so nested teardown happens safely. Zero library code, idiomatic JavaScript.
+`pop()` undoes them in the reverse order to how they were set up.
 
-## The CleanupGroup Addon
+## createCleanupGroup()
 
-For apps with many teardown points, `createCleanupGroup()` provides a `.dispose()` method:
+`createCleanupGroup()` from `lume-js/addons` does the same with a name:
 
 ```js
 import { createCleanupGroup } from 'lume-js/addons';
@@ -39,58 +38,29 @@ import { createCleanupGroup } from 'lume-js/addons';
 const group = createCleanupGroup();
 
 group.add(bindDom(root, store));
-group.add(effect(() => { ... }));
-group.add(store.$subscribe('key', fn));
+group.add(effect(() => { /* … */ }));
 
-// Later — one call disposes everything
 group.dispose();
 ```
 
-**Features:**
-- Ignores non-function values passed to `add()`
-- Safe to call `dispose()` multiple times
-- One failing cleanup doesn't block the rest
-- Can be reused after `dispose()`
+`add()` ignores anything that isn't a function, so you can add the result of anything that might return nothing. `dispose()` runs the cleanups in reverse order, keeps going if one throws (without logging it), and leaves the group empty and ready to use again.
 
-## Re-initialization (Page / Route Swaps)
+## Swapping views
 
-`bindDom` supports re-init naturally. Clean up the old binding, then bind to new DOM:
+To replace one view with another, undo the old bindings before binding the new markup:
 
 ```js
-let cleanup = bindDom(document.getElementById('app'), store);
+let view = createCleanupGroup();
 
-function swapPage(newRoot, newStore) {
-  cleanup();           // remove old subscriptions
-  cleanup = bindDom(newRoot, newStore);
+function show(root, store) {
+  view.dispose();
+  view.add(bindDom(root, store));
+  view.add(effect(() => { document.title = store.title; }));
 }
 ```
-
-With a cleanup group:
-
-```js
-let group = createCleanupGroup();
-group.add(bindDom(root, store));
-group.add(effect(() => { ... }));
-
-function swapPage(newRoot, newStore) {
-  group.dispose();
-  group = createCleanupGroup();
-  group.add(bindDom(newRoot, newStore));
-  group.add(effect(() => { ... }));
-}
-```
-
-## When to Use What
-
-| Situation | Recommendation |
-|-----------|----------------|
-| Single `bindDom` call | Just use the returned cleanup directly |
-| A few effects + subscriptions | Array pattern is fine |
-| Complex page with many teardowns | `createCleanupGroup` for ergonomics |
-| Route / page swaps | Group + re-create pattern |
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Performance](performance.md)** | **Next: [SSR & Hydration](ssr-hydration.md) →**
+**← Previous: [Performance](performance.md)** | **Next: [Server rendering and hydration](ssr-hydration.md) →**
 <!-- /lume:nav -->

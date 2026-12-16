@@ -1,111 +1,87 @@
-# watch(store, key, fn, options?)
+# watch()
 
-Subscribes to a single store key. More explicit than `effect` — no auto-tracking, and the callback receives the new value and the previous one directly.
-
-## Signature
+Calls a function when one key of a store changes, with the new and the previous value.
 
 ```ts
 function watch(
-  store: object,
+  store: ReactiveState<any>,
   key: string,
-  fn: (newValue: any, previousValue: any) => void,
+  fn: (value: any, previous: any) => void,
   options?: { immediate?: boolean }
 ): () => void
 ```
 
-Imported from `lume-js/addons`.
+```js
+import { watch } from 'lume-js/addons';
+```
 
 ## Parameters
 
-- `store` — A reactive store created by `state()`.
-- `key` — The property name to watch.
-- `fn` — Called with `(newValue, previousValue)` on every change. `previousValue` is the value this watcher last received: `undefined` on the immediate call, and the subscribe-time value on the first change when `immediate` is `false`. Writes are coalesced per flush (and per `batch()`), so it is the last *delivered* value, not every intermediate assignment.
-- `options.immediate` — Whether to call `fn` immediately with the current value (default: `true`).
+- `store`: a store made with `state()`. Throws for anything else.
+- `key`: the key to watch.
+- `fn`: called as `fn(value, previous)`.
+- `options.immediate`: call `fn` straight away with the current value. Default `true`.
+
+`previous` is the value this watcher received last time. It's `undefined` on the immediate call. With `immediate: false`, the value at the time you called `watch()` is the first `previous`. Several writes in one update, or in one `batch()`, reach the watcher as one change, so `previous` is the last value it was given, not every value in between. Writes that end where they started (`a = 3; a = 2` while `a` is 2) still call `fn`, with `value === previous`.
+
+> Added after 2.4.0. In 2.4.0 and earlier, `fn` gets only the new value.
 
 ## Returns
 
-An unsubscribe function. Call it to stop watching.
+A function that stops watching.
 
 ## Examples
-
-### Basic
 
 ```js
 import { state } from 'lume-js';
 import { watch } from 'lume-js/addons';
 
-const store = state({ theme: 'light', count: 0 });
+const store = state({ theme: 'light', status: 'idle', count: 0 });
 
-watch(store, 'theme', (newTheme) => {
-  document.documentElement.dataset.theme = newTheme;
+watch(store, 'theme', theme => {
+  document.documentElement.dataset.theme = theme;
 });
-// Called immediately with 'light', then again on every change
+// runs now with 'light', then on each change
 
-store.theme = 'dark'; // callback fires with 'dark'
+watch(store, 'status', (status, previous) => {
+  if (previous === 'loading' && status === 'error') showRetry();
+});
+
+watch(store, 'count', count => {
+  sendAnalytics('count_changed', count);
+}, { immediate: false }); // only later changes
 ```
 
-### One-time watcher
+Stopping from inside the callback:
 
 ```js
-const stop = watch(store, 'count', (val) => {
-  if (val >= 10) {
-    console.log('Reached 10!');
-    stop(); // unsubscribe after the condition is met
+const stop = watch(store, 'count', count => {
+  if (count >= 10) {
+    celebrate();
+    stop();
   }
-});
-```
-
-### Transitions with the previous value
-
-```js
-watch(store, 'status', (status, prev) => {
-  if (prev === 'loading' && status === 'error') showRetry();
-});
-```
-
-`watch` fires only when the key itself is assigned. If the key holds a nested `state()` object, editing a field inside it (`store.user.name = 'B'`) does not fire a watcher on `'user'`; replacing it (`store.user = state({...})`) does, with the old object as `prev`.
-
-### Side effects (localStorage, analytics)
-
-`watch` is the right tool for side effects that should react to exactly one key. Unlike auto-tracking `effect`, there is no risk of accidentally subscribing to extra keys.
-
-```js
-watch(store, 'theme', (theme) => {
-  localStorage.setItem('theme', theme);
-});
-
-watch(store, 'userId', (id) => {
-  analytics.identify(id);
-});
-```
-
-### Skip the initial call with `{ immediate: false }`
-
-By default `watch` fires immediately so you get the current value on subscribe. Pass `{ immediate: false }` to only react to future changes.
-
-```js
-// fires immediately with current value, then on every change
-watch(store, 'count', (val) => console.log('count:', val));
-
-// only fires on future changes — initial value is NOT logged
-watch(store, 'count', (val) => {
-  sendAnalytics('count_changed', val);
 }, { immediate: false });
 ```
 
-## Compared to `effect`
+With the default `immediate: true`, the first call happens before `watch()` returns, when `stop` isn't assigned yet. Use `immediate: false`, as here, if the callback may stop itself on that first call.
+
+## Nested stores
+
+`watch()` reacts to assignments to the key itself. If `store.user` holds another store, `store.user.name = 'Grace'` doesn't call a watcher on `'user'`; `store.user = state({ … })` does, with the old store as `previous`. Watch `store.user` and its keys separately if you need both.
+
+## watch or effect
 
 | | `effect(fn)` | `watch(store, key, fn)` |
-|--|--------------|------------------------|
-| Dependency tracking | Auto — all reads inside fn | Explicit — one key only |
-| Callback args | none | `(newValue, previousValue)` |
-| Runs immediately | Yes (on first call) | Yes (always, on subscribe) |
-| Best for | UI bindings, rendering | Side effects, persistence |
+|-|--------------|-------------------------|
+| Runs when | Any key it read changes | This key changes |
+| Arguments | None | New and previous value |
+| First run | Always, straight away | Straight away unless `immediate: false` |
+| Good for | Derived keys, effects that read several keys | Saving, analytics, transitions |
 
 ## See also
 
-- [effect()](../core/effect.md)
-- [computed()](computed.md)
+- [effect()](../core/effect.md) and [computed()](computed.md)
+- [Choosing effect, computed or watch](../../guides/choosing-reactive-primitives.md)
 
 ---
 

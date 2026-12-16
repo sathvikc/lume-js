@@ -1,75 +1,45 @@
-# classToggle
+# classToggle()
 
-Adds or removes a CSS class on an element based on a store value. When the value is truthy, the class is added. When falsy, it's removed. The visual behavior stays entirely in your CSS.
+Makes handlers that add or remove CSS classes.
 
-## Attribute
-
-`data-class-{name}="key"`
-
-## Import
+```ts
+function classToggle(...names: string[]): Handler[]
+```
 
 ```js
 import { classToggle } from 'lume-js/handlers';
 ```
 
-## Usage
+Attribute: `data-class-<name>="path"`. A truthy value adds the class `<name>`, a falsy one removes it (`el.classList.toggle(name, Boolean(value))`). Other classes on the element are left alone.
 
-`classToggle` is a factory. Call it with the class name you want to control, then pass the result to `bindDom`:
+Pass every class you need in one call. It returns an array, which `bindDom()` flattens:
 
 ```js
 import { state, bindDom } from 'lume-js';
 import { classToggle } from 'lume-js/handlers';
 
-const store = state({ active: false, hasError: false, isSelected: false });
+const store = state({ active: false, invalid: false, menuOpen: false });
 
 bindDom(document.body, store, {
-  handlers: [
-    classToggle('active'),
-    classToggle('error'),
-    classToggle('selected')
-  ]
+  handlers: [classToggle('active', 'error', 'is-open')],
 });
 ```
 
 ```html
-<li data-class-active="active">Menu item</li>
-<input data-class-error="hasError" data-bind="email">
-<div data-class-selected="isSelected">Card</div>
+<li data-class-active="active">Inbox</li>
+<input data-bind="email" data-class-error="invalid">
+<nav data-class-is-open="menuOpen">…</nav>
 ```
 
-When `store.active` is truthy, the `active` class is added. When falsy, it's removed.
+The class name is whatever follows `data-class-`, so `data-class-is-open` toggles `is-open`.
 
-## Multiple classes at once
+## Showing and hiding with CSS
 
-Pass multiple class names to one call:
-
-```js
-bindDom(root, store, {
-  handlers: [classToggle('loading', 'disabled')]
-});
-```
-
-This registers two handlers: `data-class-loading` and `data-class-disabled`.
-
-## Class naming
-
-The handler strips `data-class-` from the attribute name to get the CSS class. The attribute `data-class-is-open` toggles the class `is-open`:
-
-```html
-<div data-class-is-open="menuOpen">Menu</div>
-```
-
-```js
-bindDom(root, store, { handlers: [classToggle('is-open')] });
-```
-
-## Compared to `data-hidden` / `data-show`
-
-`classToggle` is more flexible — you define the visual behavior entirely in CSS. Use it when the show/hide logic is better expressed as a class:
+Where `data-show` and `data-hidden` can only switch an element on and off, a class lets CSS decide how, transitions included:
 
 ```css
 .sidebar { width: 0; overflow: hidden; transition: width 0.2s; }
-.sidebar.open { width: 260px; }
+.sidebar.open { width: 16rem; }
 ```
 
 ```html
@@ -78,12 +48,12 @@ bindDom(root, store, { handlers: [classToggle('is-open')] });
 
 ## See also
 
+- [className](className.md), to set the whole class list
 - [show](show.md)
 - [Handlers guide](../../guides/handlers.md)
-- [bindDom()](../core/bindDom.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [ariaAttr](ariaAttr.md)** | **Next: [stringAttr](stringAttr.md) →**
+**← Previous: [ariaAttr()](ariaAttr.md)** | **Next: [stringAttr()](stringAttr.md) →**
 <!-- /lume:nav -->

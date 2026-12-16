@@ -1,29 +1,18 @@
 # Guides
 
-Welcome to the Lume.js Guides. Here you'll find in-depth information on how to handle common web development tasks using Lume.js.
+Each guide covers one task. For the full description of a function, see the API reference.
 
-## Available Guides
-
-### [Choosing reactive primitives](choosing-reactive-primitives.md)
-When to use `effect()`, `computed()`, or `watch()`. Includes a decision tree and quick-reference table.
-
-### [Animations](animations.md)
-Learn how to add smooth transitions and animations to your Lume.js applications using standard CSS and the `watch()` addon.
-
-### [Cleanup & Dispose](cleanup-and-dispose.md)
-Patterns for managing subscriptions, effects, and event listeners. Use plain arrays or the `createCleanupGroup` addon for organized teardown.
-
-### [Forms](forms.md)
-Master form handling, two-way binding with inputs, validation, and form submission.
-
-### [Performance](performance.md)
-Tips and best practices for keeping your Lume.js applications fast and efficient, including batching updates and optimizing list rendering.
-
-### [Routing](routing.md)
-Implement client-side routing (SPA) without external libraries. Learn how to handle hash changes and update views dynamically.
-
-### [SSR & Hydration](ssr-hydration.md)
-Render static HTML on the server and bind Lume to it on the client. Progressive enhancement with zero framework overhead.
-
-### [Testing](testing.md)
-Strategies for testing your Lume.js logic and components using tools like Vitest.
+- [How reactivity works](reactivity.md): the proxy, what's tracked and when updates run.
+- [Choosing effect, computed or watch](choosing-reactive-primitives.md): which one to use for a derived value or a side effect.
+- [Handlers](handlers.md): attributes beyond `data-bind`, and how to write your own.
+- [Two-way binding](two-way-binding.md): what `data-bind` does on each kind of form control.
+- [Lists](lists.md): rendering arrays with `repeat()`.
+- [Forms](forms.md): fields, validation and submitting.
+- [Routing](routing.md): hash routes and the History API, without a router.
+- [Animations](animations.md): CSS transitions and the Web Animations API.
+- [Testing](testing.md): waiting for updates in tests.
+- [Performance](performance.md): keeping updates small.
+- [Cleanup](cleanup-and-dispose.md): undoing bindings and effects.
+- [Server rendering and hydration](ssr-hydration.md): binding HTML that the server rendered.
+- [Security](security.md): what bindings can and can't do with untrusted markup.
+- [Using the core outside the browser](universal-core.md): `lume-js/state` in Node, workers and command-line tools.

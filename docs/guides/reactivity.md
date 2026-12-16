@@ -1,123 +1,119 @@
 # How reactivity works
 
-Lume's reactivity is a thin layer over JavaScript's built-in `Proxy`. This page explains exactly what happens on a read, a write, and inside an effect. You don't need to know this to use Lume, but understanding it helps when debugging unexpected behavior.
+This page describes what happens on a read, on a write and inside an effect. You don't need it to use Lume.js, but it helps when an update doesn't happen the way you expected.
 
-## The Proxy
+## The proxy
 
-`state(obj)` returns `new Proxy(obj, handlers)`. The handlers intercept two traps:
-
-> **→ Why only objects?** `state()` only accepts plain objects, never primitives — [see the design decision.](../design/design-decisions.md#why-only-objects-in-state-not-primitives)
+`state(obj)` returns a `Proxy` around `obj` with two traps. In outline:
 
 ```js
-// Simplified pseudocode of what state() does
+// Simplified: the real code is in src/core/state.js
 function state(target) {
   return new Proxy(target, {
     get(obj, key) {
-      track(obj, key);           // register current effect
-      return obj[key];           // return raw value (no auto-nested proxy)
+      notifyReadObservers(proxy, key); // how effect() learns what you read
+      return obj[key];                 // the raw value, never a new proxy
     },
     set(obj, key, value) {
-      const prev = obj[key];
-      if (Object.is(prev, value)) return true;  // no-op on identity
+      if (Object.is(obj[key], value)) return true; // same value: nothing to do
       obj[key] = value;
-      scheduleFlush(obj, key, value);  // notify via queueMicrotask
+      scheduleFlush(key);              // notify in a microtask
       return true;
-    }
+    },
   });
 }
 ```
 
+`state()` takes objects only, not primitives, arrays or frozen objects. The [design decisions](../design/design-decisions.md#why-only-objects-in-state-not-primitives) explain why.
+
 ## Tracking
 
-When an effect starts running, Lume sets a module-scoped context variable to point at that effect. On every property read, the proxy checks for an active context and registers the effect as a subscriber for that key.
+`effect(fn)` runs `fn` with a read observer switched on. Every store key read during that call is reported to the effect, which subscribes to it:
 
 ```js
 effect(() => {
-  //        │
-  //        ├─ current effect context set
-  //        │
-  console.log(store.a + store.b);
-  //                ▲          ▲
-  //                │          └─ track: register effect as listener for 'b'
-  //                └─ track: register effect as listener for 'a'
-  //
-  //  current effect context cleared
+  console.log(store.a + store.b); // subscribes to a and b
 });
 ```
 
-After the function finishes, the context is cleared. Writing to a store key inside an effect does not register a new subscription — only reads do.
+When `fn` returns, the observer is switched off. Writes inside an effect don't subscribe to anything; only reads do. Each time the effect runs again it reads afresh, so a key it stops reading (for example, in the branch of an `if` that is no longer taken) is unsubscribed.
 
-## Triggering
+## Updates
 
-On write, Lume queues the notification with `queueMicrotask`. On the next microtask, it calls every subscriber registered for that key. DOM updates therefore happen after the current synchronous JavaScript task finishes.
+A write doesn't notify anyone straight away. The store records which keys changed and schedules one flush with `queueMicrotask`. When the flush runs, after the current synchronous code has finished, every subscriber of a changed key is called once, with the latest value.
 
-> **→ Why microtasks?** Batching writes lets multiple property changes collapse into one DOM update — [see the design decision.](../design/design-decisions.md#why-microtask-batching-instead-of-synchronous-updates)
+So three writes in a row cause one update:
+
+```js
+store.a = 1;
+store.a = 2;
+store.a = 3; // subscribers of a see 3, once
+```
+
+Each store flushes on its own. An effect that reads two stores, both written in the same tick, runs once for each store. Wrap the writes in [`batch()`](../api/core/batch.md) to run it once. See the design decisions on [microtask batching](../design/design-decisions.md#why-microtask-batching-instead-of-synchronous-updates) and [per-state batching](../design/design-decisions.md#why-per-state-batching-instead-of-global-scheduler).
+
+A store that nothing subscribes to skips all of this: the write only stores the value.
 
 ## Nested objects
 
-Nested objects are **not** automatically reactive. The `get` trap returns `target[key]` directly without wrapping it in a new proxy. To make a nested object reactive, wrap it in its own `state()` call:
+The `get` trap returns `obj[key]` as it is. A plain object under a key is not reactive, so writes inside it notify nobody:
 
 ```js
-// ❌ NOT reactive — nested write will NOT notify
 const bad = state({ user: { name: 'Ada' } });
-bad.user.name = 'Z'; // silent: no notification
+bad.user.name = 'Grace'; // no notification
 
-// ✅ Reactive — user is its own proxy
 const good = state({ user: state({ name: 'Ada' }) });
-good.user.name = 'Z'; // notifies subscribers of 'name'
+good.user.name = 'Grace'; // notifies subscribers of name
 ```
 
-A binding such as `data-bind="user.name"` watches every link of its path, so it also follows replacement: `good.user = state({ name: 'Sam' })`, or assigning `user` after it started as `null`, moves the binding to the new object.
+A binding such as `data-bind="user.name"` subscribes to every step of its path. Replacing `user` with another store, or assigning it later when it started as `null`, moves the binding to the new object.
 
-Arrays stored on the store are reactive at the top level — replacing the array key triggers subscribers. Mutations *inside* the array (such as `push`) do **not** trigger, because the proxy only watches the key on the parent object, not the contents of the value:
+Arrays work the same way. Assigning a new array to the key notifies; changing the array in place doesn't, because the key still holds the same array:
 
 ```js
 const store = state({ todos: [] });
 
-// ✅ Reactive — replaces the top-level key
-store.todos = [...store.todos, { text: 'buy milk' }];
-
-// ❌ NOT reactive — mutates the raw array directly
-store.todos.push({ text: 'buy milk' }); // subscribers NOT notified
+store.todos = [...store.todos, { text: 'Buy milk' }]; // notifies
+store.todos.push({ text: 'Buy milk' });                // doesn't notify
 ```
 
-> **→ Why no auto-nested reactivity?** Explicit wrapping keeps performance predictable and ownership clear — [see the design decision.](../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped)
+The reasons are in [why nested state must be explicitly wrapped](../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped).
 
-## What is not reactive
+## What doesn't work
 
-- **`Map` and `Set`** — not supported. Use plain arrays instead of `Set`, and plain objects instead of `Map`.
-- **Class instances** with private fields — the Proxy wraps the instance, but internal `this` references may read the private backing store directly and bypass the proxy.
-- **Functions stored on the store** — methods stay plain and are not proxied.
+- `Map` and `Set`: `state(new Map())` doesn't throw, but calling `.get()` or `.set()` on the result does, because the methods run against the proxy instead of the real map. Use plain objects and arrays.
+- Class instances with private fields: a method that reads `this.#field` throws when called through the proxy. Classes without private fields work, and writes made by their methods notify as usual.
+- Functions stored in a store are returned as they are, not wrapped. Reading the key is tracked like any other read, so assigning a new function updates whatever used it (the `on()` handler relies on this).
 
-## Anti-patterns
+## A mistake to avoid
 
-### `$subscribe` inside an auto-tracking effect
-Calling `store.$subscribe(key, fn)` inside an `effect()` that already auto-tracks that same key will cause the logic to execute twice: once for the auto-tracking re-run and once for the manual subscription.
+Don't call `$subscribe` inside an effect. The effect subscribes every time it runs, so each run adds another subscriber, and the code runs once for the effect and again for each of them:
 
 ```js
-// ❌ ANTI-PATTERN — double notification
+// Don't
 effect(() => {
-  void store.count; // auto-tracks
-  store.$subscribe('count', () => { ... }); // also tracks
+  store.$subscribe('count', render);
 });
 ```
 
-Instead, use `watch` for single-key reactions or let the `effect` handle all tracking automatically.
+Use either `effect()` or `$subscribe` (or `watch()`) for a given key, not both.
 
 ## Cleanup
 
-Both `effect` and `bindDom` return a dispose function. Call it when the associated component or UI section is removed from the page to prevent memory leaks.
+`effect()` and `bindDom()` each return a function that undoes them. Call it when the part of the page they serve is removed:
 
 ```js
 const stop = effect(() => { /* … */ });
-stop();     // unsubscribes and stops re-running
+stop(); // unsubscribes; the effect won't run again
 
-const cleanup = bindDom(root, store);
-cleanup(); // removes ALL bindings inside root
+const unbind = bindDom(root, store);
+unbind(); // removes every binding under root
 ```
+
+See [Cleanup](cleanup-and-dispose.md).
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Core concepts](core-concepts.md)** | **Next: [Universal core (Node, CLI, workers)](universal-core.md) →**
+**← Previous: [Core concepts](core-concepts.md)** | **Next: [Using the core outside the browser](universal-core.md) →**
 <!-- /lume:nav -->

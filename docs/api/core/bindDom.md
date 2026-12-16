@@ -1,72 +1,67 @@
-# bindDom(root, store, options?)
+# bindDom()
 
-Scans a DOM subtree for `data-*` attributes and wires them reactively to a store.
-
-## Signature
+Connects the `data-*` attributes under an element to a store.
 
 ```ts
 function bindDom(
   root: HTMLElement,
-  store: object,
-  options?: {
-    immediate?: boolean;
-    handlers?: Handler[];
-  }
+  store: ReactiveState<any>,
+  options?: { immediate?: boolean; handlers?: Handler[] }
 ): () => void
 ```
 
+Exported by `lume-js`.
+
 ## Parameters
 
-- `root` — The root element to scan. All descendants are included.
-- `store` — A reactive store created by `state()`.
-- `options.immediate` — If `true`, binds immediately instead of waiting for `DOMContentLoaded`. Default: `false` — [see why.](../../design/design-decisions.md#why-auto-ready-binddom-by-default)
-- `options.handlers` — Additional handler objects. See [Handlers](../../guides/handlers.md).
+- `root`: the element to bind. Its descendants are bound; the root element's own attributes are not. Throws if it isn't an `HTMLElement`.
+- `store`: a store made with `state()`.
+- `options.handlers`: extra handlers, for attributes beyond the built-in ones. Arrays inside the list are flattened one level, so `classToggle('a', 'b')` and `htmlAttrs()` can go straight in. See [Handlers](../../guides/handlers.md).
+- `options.immediate`: when the page is still loading, `bindDom()` waits for `DOMContentLoaded` before it looks for elements, unless this is `true`. Once the page has loaded it binds straight away either way. Default `false` ([why](../../design/design-decisions.md#why-auto-ready-binddom-by-default)).
 
 ## Returns
 
-A cleanup function. Call it to remove all bindings and event listeners created by this call.
+A function that removes the store subscriptions and the `input` listener this call added. It doesn't change the elements or the store. Event listeners that the [`on()`](../handlers/on.md) handler attached stay on their elements. If the page was still loading and binding hasn't happened yet, it cancels it.
 
-## Built-in bindings
+## Attributes
 
-### `data-bind` — two-way for forms, one-way for everything else
+### data-bind
 
-> **→ Why one attribute?** [Why `data-bind` only, not `data-model` or `data-text`](../../design/design-decisions.md#why-data-bind-only-not-data-model-or-data-text)
+Sets the element from a store value. On form controls it also writes typed values back ([why one attribute](../../design/design-decisions.md#why-data-bind-only-not-data-model-or-data-text)).
 
-| Element | Property | Event |
-|---------|----------|-------|
-| `<input type="text">` and friends | `value` | `input` |
-| `<input type="checkbox">` | `checked` | `input` |
-| `<input type="radio">` | `checked` (by value) | `input` |
-| `<input type="number">` | `valueAsNumber` | `input` |
-| `<input type="range">` | `valueAsNumber` | `input` |
-| `<input type="date">` | `value` | `input` |
-| `<textarea>` | `value` | `input` |
-| `<select>` | `value` | `input` |
-| Anything else | `textContent` | — (one-way) |
+| Element | Shows the value in | Writes back on `input` |
+|---------|--------------------|------------------------|
+| `<input>` with a text-like type | `value` | `value` |
+| `<input type="number">`, `<input type="range">` | `value` | `valueAsNumber` |
+| `<input type="checkbox">` | `checked` | `checked` |
+| `<input type="radio">` | `checked`, when its `value` equals the store value | `value` |
+| `<textarea>`, `<select>` | `value` | `value` |
+| Anything else | `textContent` | nothing |
 
-### Boolean attributes
+`null` and `undefined` show as empty. All form controls under `root` share one `input` listener on `root`. The [two-way binding guide](../../guides/two-way-binding.md) has examples.
 
-| Attribute | Effect |
-|-----------|--------|
-| `data-hidden="key"` | `el.hidden = Boolean(val)` |
-| `data-disabled="key"` | `el.disabled = Boolean(val)` |
-| `data-checked="key"` | `el.checked = Boolean(val)` |
-| `data-required="key"` | `el.required = Boolean(val)` |
+### Built-in attributes
 
-### ARIA attributes
+| Attribute | Sets |
+|-----------|------|
+| `data-hidden` | `el.hidden` |
+| `data-disabled` | `el.disabled` |
+| `data-checked` | `el.checked` |
+| `data-required` | `el.required` |
+| `data-aria-expanded` | `aria-expanded` to `"true"` or `"false"` |
+| `data-aria-hidden` | `aria-hidden` to `"true"` or `"false"` |
 
-| Attribute | Effect |
-|-----------|--------|
-| `data-aria-expanded="key"` | `el.setAttribute('aria-expanded', 'true'/'false')` |
-| `data-aria-hidden="key"` | `el.setAttribute('aria-hidden', 'true'/'false')` |
+The four boolean ones convert the value with `Boolean()`. A handler you pass with the same attribute name replaces the built-in one.
 
-### Nested paths
+## Paths
 
-Every binding attribute accepts a dotted path to nested state. Each object along the path must be its own `state()`:
+Every binding attribute takes a key or a dotted path:
 
 ```js
 const store = state({ user: null });
 bindDom(root, store);
+
+store.user = state({ name: 'Ada', email: 'ada@example.com' });
 ```
 
 ```html
@@ -74,41 +69,43 @@ bindDom(root, store);
 <input data-bind="user.email">
 ```
 
-- The binding follows the path, not the object that was there at bind time. Assigning `store.user = state({...})` (after `null`, or replacing a previous user) re-links the binding to the new object; the old object no longer drives the element, and typing writes to the new one.
-- A `null`/`undefined` intermediate renders as empty (like a missing value) and waits quietly; this is the normal shape of data that is still loading.
-- Plain objects and arrays along the path are stepped through once, without being watched, so `list.0.name` works with an array of `state()` objects and `cfg.user.name` works through a plain `cfg`. Replacing a plain step in place is not seen; replacing the reactive key above it is.
-- The last key must sit on a `state()` object. A key that does not exist, a primitive in the middle of the path, or a last key on a plain object logs a `[Lume.js]` warning.
+> Added after 2.4.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs: replacing `store.user` later isn't noticed, and a path that starts at `null` never binds.
 
-### Nested roots: `data-bind-scope`
+- The binding follows the path, not the objects that were there when it was made. Assigning a new store to `store.user`, after `null` or in place of another, moves the binding to it, and typing then writes to the new one.
+- While a step of the path is `null` or `undefined`, the element shows nothing and waits, without a warning. That's the usual state of data that's still loading.
+- A plain object or array along the path is stepped through once and not watched, so `list.0.name` works over an array of stores and `config.user.name` works through a plain `config`. Replacing such a plain step isn't noticed; replacing the reactive key above it is.
+- The last key has to be on a store. A key that doesn't exist, a primitive in the middle of the path, or a last key on a plain object logs a `[Lume.js]` warning.
 
-`bindDom(root)` binds every matching element under `root`, including elements inside a region you bind separately to another store. Mark that region with `data-bind-scope` and outer `bindDom()` calls skip everything inside it:
+## Nested roots: data-bind-scope
+
+`bindDom()` binds every matching element under its root, including ones inside a region you bind to a different store. Mark that region with `data-bind-scope` and every `bindDom()` whose root is outside it will skip what's inside:
 
 ```html
 <div id="page">
   <h1 data-bind="title"></h1>
   <div id="search" data-bind-scope data-hidden="searchOff">
-    <input data-bind="query">  <!-- belongs to the search store only -->
+    <input data-bind="query">  <!-- bound to searchStore only -->
   </div>
 </div>
 ```
 
 ```js
-bindDom(document.getElementById('page'), pageStore);
-bindDom(document.getElementById('search'), searchStore);
+bindDom(document.querySelector('#page'), pageStore);
+bindDom(document.querySelector('#search'), searchStore);
 ```
 
-- The boundary covers the element's **descendants**. Its own attributes (`data-hidden="searchOff"` above) still bind to the outer store, so the page can show or hide the widget.
-- It works in either call order, at any nesting depth, and keeps the outer root's delegated `input` listener from writing into the inner store.
-- Without it, both roots bind the inner elements: typing into the `<input>` writes `query` into **both** stores.
+- The marked element's own attributes still belong to the outer store, so here `pageStore.searchOff` hides the search box.
+- It works in either order and at any depth, and the outer root's `input` listener doesn't write into the inner store.
+- Without it, both calls bind the `<input>`, and typing writes `query` into both stores.
+
+> Added after 2.4.0. In 2.4.0 and earlier the attribute does nothing, so the region is bound by both calls.
 
 ## Examples
-
-### Basic
 
 ```html
 <div id="app">
   <h1 data-bind="title"></h1>
-  <input data-bind="title" placeholder="Title">
+  <input data-bind="title">
   <button data-disabled="saving">Save</button>
 </div>
 ```
@@ -117,19 +114,16 @@ bindDom(document.getElementById('search'), searchStore);
 import { state, bindDom } from 'lume-js';
 
 const store = state({ title: 'Hello', saving: false });
-const cleanup = bindDom(document.getElementById('app'), store);
+const unbind = bindDom(document.querySelector('#app'), store);
 ```
 
-### With handlers
+With handlers:
 
 ```js
-import { state, bindDom } from 'lume-js';
 import { show, classToggle, stringAttr } from 'lume-js/handlers';
 
-const store = state({ visible: true, active: false, url: '/profile' });
-
-bindDom(document.body, store, {
-  handlers: [show, classToggle('active'), stringAttr('href')]
+bindDom(document.querySelector('#app'), store, {
+  handlers: [show, classToggle('active'), stringAttr('href')],
 });
 ```
 
@@ -139,49 +133,29 @@ bindDom(document.body, store, {
 <a data-href="url">Profile</a>
 ```
 
-### Cleanup
+## Elements added later
 
-`bindDom()` returns a cleanup function. You **must** call it before removing or rebinding the same DOM tree.
-
-```js
-const cleanup = bindDom(root, store);
-
-// Later — before re-binding or navigating away
-cleanup();
-```
-
-**What cleanup removes:**
-- Per-element reactive subscriptions (all handlers, `data-bind`)
-- The global `input` event delegation listener on the root element
-
-**What cleanup does NOT remove:**
-- The DOM elements themselves
-- Any state values or stores
-
-**Memory safety:**
-- Handler subscriptions are held in closures within the cleanup array. Calling `cleanup()` releases them.
-- If you discard the cleanup function without calling it, subscriptions remain active until the root element is garbage-collected.
-- Re-binding the same root without cleaning up first creates duplicate listeners — always call `cleanup()` before re-binding.
+Elements are found once, when `bindDom()` runs. Elements added to the page afterwards aren't bound. Use [`repeat()`](../addons/repeat.md) for lists, or undo and repeat the binding after replacing a section:
 
 ```js
-// SPA route change — bind new page content
-const cleanup = bindDom(document.getElementById('app'), store);
+let unbind = bindDom(app, store);
 
-// On route change:
-cleanup();
-// ... swap DOM ...
-cleanup = bindDom(document.getElementById('app'), store);
+function replaceContent(html) {
+  unbind();
+  app.innerHTML = html; // markup you wrote, not user data
+  unbind = bindDom(app, store);
+}
 ```
 
-## Performance notes
+Binding the same root twice without undoing the first binding binds every element twice.
 
-- Uses a single event listener at `root` (event delegation) for all form inputs — 100 inputs cost 1 listener.
-- Runs a single `querySelectorAll` combining all handler attribute selectors.
+## Cleanup
+
+Subscriptions are held by the store, not by the elements. Removing elements from the page doesn't remove their subscriptions: as long as the store is in use, the removed elements stay in memory and keep being updated. Call the returned function when you remove a bound section.
 
 ## See also
 
-- [Handlers guide](../../guides/handlers.md) — writing custom handlers
-- [Two-way binding guide](../../guides/two-way-binding.md) — full form control reference
+- [Handlers](../../guides/handlers.md) and [Two-way binding](../../guides/two-way-binding.md)
 - [show](../handlers/show.md), [classToggle](../handlers/classToggle.md), [stringAttr](../handlers/stringAttr.md)
 
 ---

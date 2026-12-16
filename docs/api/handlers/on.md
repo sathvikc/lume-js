@@ -1,20 +1,20 @@
-# on(...types)
+# on()
 
-Creates handlers for declarative event wiring: `data-on{type}="key"` attaches the function stored at that state key as a DOM event listener.
-
-## Signature
+Makes handlers that attach event listeners taken from the store.
 
 ```ts
 function on(...types: string[]): Handler[]
 ```
 
-Imported from `lume-js/handlers`. Returns an array — pass it directly to `handlers` (bindDom flattens one level).
+```js
+import { on } from 'lume-js/handlers';
+```
 
-## Example
+Attribute: `data-on<type>="path"`, for example `data-onclick="save"`. The value at the path must be a function; it is added with `addEventListener(type, fn)` and gets the event as usual. `on()` returns an array, which `bindDom()` flattens.
 
 ```html
-<input type="text" data-bind="newTitle" data-onkeydown="maybeSubmit">
-<button data-onclick="addTodo">Add</button>
+<input data-bind="title" data-onkeydown="submitOnEnter">
+<button data-onclick="add">Add</button>
 ```
 
 ```js
@@ -22,49 +22,56 @@ import { state, bindDom } from 'lume-js';
 import { on } from 'lume-js/handlers';
 
 const store = state({
-  newTitle: '',
+  title: '',
   todos: [],
-  addTodo() {
-    if (!store.newTitle.trim()) return;
-    store.todos = [...store.todos, { id: Date.now(), title: store.newTitle }];
-    store.newTitle = '';
+  add() {
+    if (!store.title.trim()) return;
+    store.todos = [...store.todos, { id: Date.now(), title: store.title }];
+    store.title = '';
   },
-  maybeSubmit(e) {
-    if (e.key === 'Enter') store.addTodo();
+  submitOnEnter(event) {
+    if (event.key === 'Enter') store.add();
   },
 });
 
 bindDom(document.body, store, { handlers: [on('click', 'keydown')] });
 ```
 
-The behavior now lives in state and the wiring lives in HTML — no `getElementById` + `addEventListener` boilerplate, and the markup documents itself.
+| The key holds | Result |
+|---------------|--------|
+| A function | It's attached as the listener |
+| A different function, later | The old listener is removed and the new one attached |
+| `null` or `undefined` | The listener is removed |
+| Anything else | The listener is removed and a warning is logged |
 
-## Behavior
+Paths work as with any binding, so the last key must be on a store: for `data-onclick="actions.save"`, `actions` has to be its own `state()`. If it's a plain object, a warning is logged and nothing is attached.
 
-| Situation | Result |
-|-----------|--------|
-| Key holds a function | attached via `addEventListener(type, fn)`; receives the native event |
-| Key assigned a *new* function | old listener removed, new one attached (no stacking) |
-| Key assigned `null`/`undefined` | listener detached |
-| Key assigned a truthy non-function | listener detached + console warning |
-
-Nested paths work like any binding: `data-onclick="actions.save"` resolves `store.actions.save` (the nested object must be its own `state()` for reactive re-wiring, as usual).
+```js
+const store = state({
+  actions: state({ save: () => saveForm() }),
+});
+```
 
 ## Security
 
-Same trust model as `data-bind`: an injected `data-on*` attribute can only reference **functions that already exist in reachable state** — there is no expression language and no `eval`. Sanitize untrusted HTML before calling `bindDom`, as always.
+An injected `data-on*` attribute can only point at a function that is already in the store. There's no expression language and nothing is evaluated. See [Security](../../guides/security.md).
 
 ## Cleanup
 
-`bindDom`'s cleanup function stops future re-wiring but does not detach listeners already attached to elements still in the DOM. Discarding the bound subtree (normal SPA teardown) drops them with the elements.
+The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set the keys to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask:
+
+```js
+batch(() => { store.save = null; });
+unbind();
+```
 
 ## See also
 
-- [Handlers API](../core/handlers.md)
+- [Handler objects](../core/handlers.md)
 - [bindDom()](../core/bindDom.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [stringAttr](stringAttr.md)** | **Next: [htmlAttrs](htmlAttrs.md) →**
+**← Previous: [stringAttr()](stringAttr.md)** | **Next: [htmlAttrs()](htmlAttrs.md) →**
 <!-- /lume:nav -->

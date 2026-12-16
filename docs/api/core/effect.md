@@ -1,33 +1,25 @@
-# effect(fn)
+# effect()
 
-Runs a function immediately and re-runs it whenever any store key it reads changes.
-
-## Signature
+Runs a function straight away, and again whenever the store keys it uses change.
 
 ```ts
-function effect(
-  fn: () => void,
-  deps?: Array<[store: object, ...keys: string[]]>
-): () => void
+function effect(fn: () => void, deps?: Array<[store, ...keys: string[]]>): () => void
 ```
 
-Imported from `lume-js`.
+Exported by `lume-js`.
 
 ## Parameters
 
-- `fn` — The function to run reactively. Must be synchronous. Return value is ignored.
+- `fn`: the function to run. It should be synchronous; its return value is ignored.
+- `deps` (optional): a list of `[store, key, key, …]` entries. When given, the effect runs again when those keys change and doesn't track what `fn` reads.
 
 ## Returns
 
-A dispose function. Call it to stop the effect and free its subscriptions.
+A function that stops the effect and removes its subscriptions.
 
-## How it works
+## Tracking reads
 
-`effect` sets a global tracking context, runs `fn`, then clears it. Every store `get` that fires during the run registers the current effect as a subscriber for that key. On any subsequent write to a tracked key, the effect is queued in a microtask and re-runs. Subscriptions persist across runs: a re-run that reads the same keys makes no subscribe or unsubscribe calls at all (each dependency is just stamped with the run's generation), and dependencies the run stopped reading are swept afterwards — so stale dependencies are still dropped automatically, without rebuilding the stable ones.
-
-You can also pass an explicit `deps` array of `[store, ...keys]` tuples to skip auto-tracking and subscribe to specific keys only. Explicit-deps notifications are coalesced: however many tracked keys (or stores) change in the same tick, the effect re-runs exactly once, on the next microtask.
-
-> **→ Why support explicit deps?** [See the design decision.](../../design/design-decisions.md#why-support-explicit-dependencies-in-effect)
+Without `deps`, every store key that `fn` reads while it runs becomes a dependency:
 
 ```js
 import { state, effect } from 'lume-js';
@@ -35,64 +27,69 @@ import { state, effect } from 'lume-js';
 const store = state({ count: 0, name: 'Ada' });
 
 const stop = effect(() => {
-  console.log(`Count: ${store.count}`);
-  // store.name is NOT read, so it is NOT a dependency
+  console.log(`Count: ${store.count}`); // reads count, not name
 });
+// logs "Count: 0"
 
-store.count++;    // logs "Count: 1"
-store.name = 'Z'; // nothing — name is not tracked
-stop();           // effect stops
-store.count++;    // nothing — disposed
+store.count++;      // logs "Count: 1" after the current code finishes
+store.name = 'Bob'; // nothing: name wasn't read
+await Promise.resolve();
+
+stop();
+store.count++;      // nothing: stopped
 ```
 
-## Conditional dependencies
-
-Dependencies are determined by which keys are **actually read** in a given run. If a read is behind a condition, the subscription only exists while that branch is active.
+Dependencies are worked out on every run, so a read inside an `if` only counts while that branch runs:
 
 ```js
-const store = state({ show: true, value: 42 });
-
 effect(() => {
-  if (store.show) {
-    console.log(store.value); // only subscribed when show is true
+  if (store.showTotal) {
+    console.log(store.total); // a dependency only while showTotal is true
   }
 });
 ```
 
-## Avoiding infinite loops
+When a run reads the same keys as the run before, nothing is unsubscribed or resubscribed. Keys it stopped reading are dropped after the run. A run that reads nothing at all, or throws, keeps the previous dependencies, so the effect doesn't go dead.
 
-Writing to a store key inside an effect that reads the same key causes an infinite loop. If you need to derive a value, use [`computed`](../addons/computed.md) instead. Reading one key and writing a different key is fine:
+Reads made after an `await`, in a timer or in a callback that runs later aren't tracked, because they happen after `fn` has returned. Neither is `computed().value`; use `.subscribe()` for that.
+
+Each run is queued in the update of the store that changed. If two stores the effect reads are both written in the same tick, it runs once for each. Write them inside [`batch()`](batch.md) to make it run once.
+
+## Explicit dependencies
+
+Pass `deps` when the keys that should trigger the effect aren't the ones it reads, for example when it logs everything but should only run when one key changes:
 
 ```js
-// Reads store.a, writes store.b — no loop
 effect(() => {
-  store.b = store.a * 2;
-});
+  analytics.track('cart', { items: cart.items, user: user.id });
+}, [[cart, 'items']]); // runs when cart.items changes, not when user changes
+```
 
-// Reads and writes store.count — infinite loop
+With `deps`, the effect runs once straight away, then at most once per microtask however many of the listed keys, in however many stores, change in the same tick. The [design decisions](../../design/design-decisions.md#why-support-explicit-dependencies-in-effect) explain when this is useful.
+
+## Writing state in an effect
+
+Writing a key that the effect doesn't read is fine, and is how you derive one key from others:
+
+```js
 effect(() => {
-  store.count = store.count + 1;
+  store.double = store.count * 2;
 });
 ```
 
-## Cleanup
+Writing a key that the same effect reads makes it run again. If the value keeps changing, as in `store.count = store.count + 1`, it runs until the store gives up after 100 passes and logs an error.
 
-The dispose function returned by `effect()` tears down all subscriptions. Call it to stop the effect:
+## Errors
 
-```js
-const stop = effect(() => {
-  document.title = `Count: ${store.count}`;
-});
+If `fn` throws on its first run, `effect()` logs the error and throws it, so you get no stop function. The keys read before the throw stay subscribed, and the effect runs again when they change, with no way to stop it. Make sure the first run can't throw, or catch inside `fn`.
 
-// Later:
-stop(); // unsubscribes and stops re-running
-```
+If it throws on a later run, the error is logged and the effect keeps its dependencies and runs again on the next change.
 
 ## See also
 
-- [watch()](../addons/watch.md) — explicit single-key subscription (no auto-tracking)
-- [computed()](../addons/computed.md) — cached derived value
-- [How reactivity works](../../guides/reactivity.md)
+- [watch()](../addons/watch.md) for one key, with the previous value
+- [computed()](../addons/computed.md) for a derived value outside the store
+- [Choosing effect, computed or watch](../../guides/choosing-reactive-primitives.md)
 
 ---
 

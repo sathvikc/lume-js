@@ -1,18 +1,12 @@
 # show
 
-Hides or shows an element based on a store value. When the value is truthy, the element is visible. When falsy, it gets `hidden = true`. This is the inverse of the built-in `data-hidden` attribute.
-
-## Attribute
-
-`data-show="key"`
-
-## Import
+Shows an element when a value is truthy and hides it otherwise. It's the opposite of the built-in `data-hidden`.
 
 ```js
 import { show } from 'lume-js/handlers';
 ```
 
-## Usage
+Attribute: `data-show="path"`. Sets `el.hidden = !value`.
 
 ```js
 import { state, bindDom } from 'lume-js';
@@ -25,44 +19,29 @@ bindDom(document.body, store, { handlers: [show] });
 
 ```html
 <nav data-show="loggedIn">
-  <a href="/dashboard">Dashboard</a>
   <a href="/settings">Settings</a>
 </nav>
-
-<div class="spinner" data-show="loading">Loading…</div>
+<p data-show="loading">Loading…</p>
 ```
 
-When `store.loggedIn` is `false`, the nav gets `hidden` set to `true`. When it becomes truthy, `hidden` is set to `false` and the element is shown.
-
-## Behavior
-
-| Value | Effect |
+| Value | Result |
 |-------|--------|
-| Truthy | `el.hidden = false` (element shown) |
-| Falsy (`false`, `null`, `0`, `''`) | `el.hidden = true` (element hidden) |
+| Truthy | `hidden` removed, element shown |
+| Falsy (`false`, `null`, `undefined`, `0`, `''`) | `hidden` set, element hidden |
 
-This uses the native `hidden` attribute mechanism, not inline `style.display`.
+It uses the `hidden` attribute, not inline styles, so a CSS rule that sets `display` on the element overrides it. Add `[hidden] { display: none !important; }` to your stylesheet if that happens.
 
-## Compared to `data-hidden`
+## show or data-hidden
 
-`bindDom` has a built-in `data-hidden` attribute that sets `el.hidden = Boolean(val)`. The difference:
-
-| | `data-show` | `data-hidden` |
-|--|-------------|---------------|
-| Value meaning | truthy = visible | truthy = hidden |
-| Mechanism | `hidden` attribute | `hidden` attribute |
-| Import required | Yes | No |
-
-Use `data-show` when the condition is already in "visible" form (`isLoggedIn`, `hasResults`). Use `data-hidden` when it's in "hidden" form (`isLoading`, `isEmpty`).
+Both set `hidden`; they read the value the opposite way round. Use `data-show` when the key says when to show (`loggedIn`, `hasResults`) and `data-hidden`, which needs no import, when it says when to hide (`loading`, `empty`).
 
 ## See also
 
-- [classToggle](classToggle.md)
+- [classToggle](classToggle.md), to show and hide with your own CSS
 - [Handlers guide](../../guides/handlers.md)
-- [bindDom()](../core/bindDom.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Handlers API](../core/handlers.md)** | **Next: [className](className.md) →**
+**← Previous: [Handler objects](../core/handlers.md)** | **Next: [className](className.md) →**
 <!-- /lume:nav -->

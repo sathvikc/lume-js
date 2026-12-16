@@ -1,486 +1,167 @@
-# withPlugins API
+# withPlugins()
 
-> **Version:** 2.0.0+ **Status:** Stable
+Wraps a store so that plugins can see and change its reads and writes. The core `state()` has no plugin support; this addon adds it from the outside.
 
-The plugin system lets you extend Lume state with custom behaviors — logging, validation, persistence, transformation, and more. Plugins intercept state operations through a small set of hooks.
+```ts
+function withPlugins<T extends object>(
+  store: ReactiveState<T>,
+  plugins: Plugin[]
+): ReactiveState<T> & { $dispose(): void }
 
-Plugins are applied via `withPlugins()`, an addon wrapper. The core `state()` function has no plugin support — this keeps the core minimal and fast.
+interface Plugin {
+  name?: string;
+  onInit?(): void;
+  onGet?(key: string, value: unknown): unknown;
+  onSet?(key: string, newValue: unknown, oldValue: unknown): unknown;
+  onNotify?(key: string, value: unknown): void;
+  onSubscribe?(key: string): void;
+}
+```
 
-## Table of Contents
+```js
+import { withPlugins } from 'lume-js/addons';
+```
 
-- [Quick Start](#quick-start)
-- [Plugin Interface](#plugin-interface)
-- [Hook Execution Order](#hook-execution-order)
-- [Chain Pattern](#chain-pattern)
-- [Best Practices](#best-practices)
-- [Common Patterns](#common-patterns)
-- [Performance](#performance)
+## Returns
 
-## Quick Start
+A new proxy around `store`. Use it in place of the store: reads, writes and `$subscribe` calls made through it go through the plugins. Reads and writes made on the original store don't. With an empty `plugins` array, `store` itself is returned.
 
-```javascript
+The wrapper also has a `$dispose()` method, which stops `onNotify` from being called.
+
+## Example
+
+```js
 import { state } from 'lume-js';
 import { withPlugins } from 'lume-js/addons';
 
-const debugPlugin = {
-  name: 'debug',
-  onGet: (key, value) => {
-    console.log(`GET ${key}:`, value);
+const trim = {
+  name: 'trim',
+  onSet(key, value) {
+    return typeof value === 'string' ? value.trim() : value;
+  },
+};
+
+const store = withPlugins(state({ name: '' }), [trim]);
+
+store.name = '  Ada  ';
+store.name; // 'Ada'
+```
+
+## Hooks
+
+All hooks are optional. When several plugins have the same hook, they run in the order of the array, and each `onGet` or `onSet` gets the value returned by the one before it.
+
+| Hook | Runs | Return value |
+|------|------|--------------|
+| `onInit()` | Once, when `withPlugins()` is called | Ignored |
+| `onGet(key, value)` | On every read through the wrapper, except `$` keys | Replaces the value read, unless `undefined` |
+| `onSet(key, newValue, oldValue)` | On every write through the wrapper | Replaces the value written, unless `undefined` |
+| `onNotify(key, value)` | When the store sends out changes, before its subscribers run, once for each key written through the wrapper | Ignored |
+| `onSubscribe(key)` | When `$subscribe` is called on the wrapper, including by `bindDom()` | Ignored |
+
+`onNotify` runs on the store's own schedule: after the current microtask, or at the end of a [`batch()`](../core/batch.md). It gets the last value written to the key. It runs if any write in that update changed the value, even if a later write put the old value back.
+
+If a hook throws, the error is logged with the plugin's `name` and the next plugin runs. A failing `onGet` or `onSet` leaves the value unchanged.
+
+After `onInit`, each plugin object is frozen with `Object.freeze()`. Keep anything a plugin needs to change, such as a history list, in a variable outside the object.
+
+## Things to know
+
+**`undefined` means "no change".** A hook can't turn a value into `undefined`. This also matters when rejecting a write: returning `oldValue` keeps the old value, except when the old value is `undefined` (for example, a key the store doesn't have yet), in which case the new value is written anyway.
+
+```js
+const noNegativeAge = {
+  onSet(key, value, oldValue) {
+    if (key === 'age' && value < 0) return oldValue; // works while age has a value
     return value;
   },
-  onSet: (key, newValue, oldValue) => {
-    console.log(`SET ${key}:`, oldValue, '→', newValue);
-    return newValue;
-  }
-};
-
-const store = withPlugins(state({ count: 0 }), [debugPlugin]);
-```
-
-## Plugin Interface
-
-A plugin is a plain object with a `name` property and optional hook functions:
-
-```typescript
-interface Plugin {
-  name: string;                                                    // Required: unique identifier
-  onInit?: () => void;                                             // Called when state is created
-  onGet?: (key: string, value: any) => any;                       // Intercept reads
-  onSet?: (key: string, newValue: any, oldValue: any) => any;     // Intercept writes
-  onSubscribe?: (key: string) => void;                             // Called when a subscriber is added
-  onNotify?: (key: string, value: any) => void;                   // Before subscribers are notified
-}
-```
-
-> **Plugin objects are frozen after registration.** Once `withPlugins()` returns, `Object.freeze()` has been applied to each plugin — hooks cannot be swapped afterwards, and writes to plugin properties fail silently. Mutable plugin state (a history stack, a cache) must live in a closure variable next to the plugin, not on the plugin object itself. `onInit` runs before the freeze, so one-time setup on the object is still possible there.
-
-### Hook: `onInit()`
-
-Called synchronously when the state object is created.
-
-**Use cases:** initialize plugin state, set up external connections, register global handlers.
-
-```javascript
-const plugin = {
-  name: 'logger',
-  onInit: () => {
-    console.log('State initialized at', new Date());
-  }
 };
 ```
 
-### Hook: `onGet(key, value)`
+**`onGet` doesn't reach the page.** `bindDom()` and `$subscribe` callbacks get values from the store, not through `onGet`, so a value changed in `onGet` shows in your code and in effects, but the page shows the stored value. To change what the page shows, change the value in `onSet`.
 
-Called when a property is accessed, before the value is returned.
+```js
+const upper = withPlugins(state({ name: 'ada' }), [
+  { onGet: (key, value) => (key === 'name' ? value.toUpperCase() : value) },
+]);
 
-**Parameters:**
-- `key` — Property key being accessed.
-- `value` — Current value (possibly transformed by earlier plugins in the chain).
+upper.name;                   // 'ADA'
+// <span data-bind="name"> shows 'ada'
+```
 
-**Returns:** Transformed value, or the original `value` to pass it through unchanged.
+**`onGet` runs on every read.** Effects, `computed()` and your own code read often, so keep `onGet` cheap and free of side effects. Put side effects in `onNotify`.
 
-**Use cases:** transform values on read, log access, implement computed properties, lazy loading.
+## Examples of plugins
 
-```javascript
-const transformPlugin = {
-  name: 'transform',
-  onGet: (key, value) => {
-    if (key === 'name' && typeof value === 'string') {
-      return value.toUpperCase();
-    }
+Clean up input before it's stored:
+
+```js
+const normalize = {
+  name: 'normalize',
+  onSet(key, value) {
+    if (key === 'email' && typeof value === 'string') return value.trim().toLowerCase();
+    if (key === 'phone' && typeof value === 'string') return value.replace(/\D/g, '');
     return value;
-  }
+  },
 };
 ```
 
-### Hook: `onSet(key, newValue, oldValue)`
+Keep an undo list:
 
-Called when a property is updated, before subscribers are notified.
+```js
+const history = [];
 
-**Parameters:**
-- `key` — Property key being updated.
-- `newValue` — New value (possibly transformed by earlier plugins).
-- `oldValue` — Previous value.
-
-**Returns:** The value to store. Return `oldValue` to reject the change.
-
-**Use cases:** validate input, transform values on write, prevent updates, track history.
-
-```javascript
-const validationPlugin = {
-  name: 'validation',
-  onSet: (key, newValue, oldValue) => {
-    if (key === 'age' && (newValue < 0 || newValue > 150)) {
-      console.warn('Invalid age, keeping old value');
-      return oldValue; // Reject change
-    }
-    return newValue; // Accept change
-  }
-};
-```
-
-### Hook: `onSubscribe(key)`
-
-Called when a new subscriber is added to a property.
-
-**Parameters:**
-- `key` — Property key being subscribed to.
-
-**Use cases:** track active subscriptions, lazy load data, initialize watchers.
-
-```javascript
-const trackPlugin = {
-  name: 'tracker',
-  onSubscribe: (key) => {
-    console.log(`New subscriber for "${key}"`);
-  }
-};
-```
-
-### Hook: `onNotify(key, value)`
-
-Called during microtask flush, before subscribers are notified. This is the right place for side effects.
-
-**Parameters:**
-- `key` — Property key that changed.
-- `value` — New value being notified.
-
-**Use cases:** log notifications, sync with external systems, trigger side effects.
-
-```javascript
-const syncPlugin = {
-  name: 'sync',
-  onNotify: (key, value) => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }
-};
-```
-
-## Hook Execution Order
-
-### Property access (get)
-
-```
-1. Property accessed: store.count
-2. onGet hooks run (all plugins, in registration order)
-3. Transformed value returned to caller
-```
-
-### Property update (set)
-
-```
-1. Property set: store.count = 5
-2. onSet hooks run (all plugins, in registration order)
-3. Final value stored
-4. Change queued for microtask
---- microtask boundary ---
-5. onNotify hooks run (all plugins, in registration order)
-6. Subscribers notified
-7. Effects re-run
-```
-
-### Diagram
-
-```
-store.count = 5
-    ↓
-  onSet (plugin1)
-    ↓
-  onSet (plugin2)
-    ↓
-  value stored
-    ↓
-  microtask scheduled
-    ↓
-  --- wait for microtask ---
-    ↓
-  onNotify (plugin1)
-    ↓
-  onNotify (plugin2)
-    ↓
-  subscribers called
-    ↓
-  effects run
-```
-
-## Chain Pattern
-
-When multiple plugins are registered, each plugin receives the output of the previous one.
-
-### Get chain
-
-```javascript
-const plugin1 = {
-  name: 'double',
-  onGet: (key, value) => typeof value === 'number' ? value * 2 : value
-};
-
-const plugin2 = {
-  name: 'add10',
-  onGet: (key, value) => typeof value === 'number' ? value + 10 : value
-};
-
-const store = withPlugins(state({ count: 5 }), [plugin1, plugin2]);
-
-console.log(store.count); // (5 * 2) + 10 = 20
-```
-
-### Set chain
-
-```javascript
-const plugin1 = {
-  name: 'clamp',
-  onSet: (key, value) => {
-    if (key === 'age') return Math.max(0, Math.min(150, value));
-    return value;
-  }
-};
-
-const plugin2 = {
-  name: 'round',
-  onSet: (key, value) => {
-    if (key === 'age') return Math.round(value);
-    return value;
-  }
-};
-
-const store = withPlugins(state({ age: 0 }), [plugin1, plugin2]);
-
-store.age = 175.7;
-console.log(store.age); // Math.round(Math.min(150, 175.7)) = 150
-```
-
-## Best Practices
-
-### Keep plugins focused
-
-Each plugin should do one thing well.
-
-```javascript
-// Good: Single responsibility
-const validationPlugin = { name: 'validation', onSet: validateData };
-const loggingPlugin    = { name: 'logging',    onGet: logAccess };
-
-// Avoid: Mixed responsibilities in one plugin
-const godPlugin = {
-  name: 'everything',
-  onGet: (key, value) => { /* validate + log + transform + … */ }
-};
-```
-
-### Return early for non-applicable keys
-
-```javascript
-const ageValidator = {
-  name: 'age-validator',
-  onSet: (key, newValue, oldValue) => {
-    if (key !== 'age') return newValue;
-    if (newValue < 0 || newValue > 150) return oldValue;
-    return newValue;
-  }
-};
-```
-
-### Handle errors gracefully
-
-Lume catches errors in plugin hooks and logs them, but your plugin should handle expected errors:
-
-```javascript
-const safePlugin = {
-  name: 'safe',
-  onGet: (key, value) => {
-    try {
-      return JSON.parse(value);
-    } catch (e) {
-      console.warn(`Failed to parse ${key}:`, e);
-      return value;
-    }
-  }
-};
-```
-
-### Keep `onGet` pure
-
-`onGet` runs on every property read. Side effects here (fetch calls, writes to other keys) will fire far more often than you expect. Use `onNotify` for side effects instead.
-
-```javascript
-// Good: pure transformation
-const plugin = {
-  name: 'format',
-  onGet: (key, value) => typeof value === 'string' ? value.toUpperCase() : value
-};
-
-// Avoid: side effects in onGet
-const plugin = {
-  name: 'bad',
-  onGet: (key, value) => {
-    fetch('/api/log', { method: 'POST', body: key }); // fires on every read!
-    return value;
-  }
-};
-```
-
-### Use `onNotify` for side effects
-
-```javascript
-const persistPlugin = {
-  name: 'persist',
-  onNotify: (key, value) => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }
-};
-```
-
-## Common Patterns
-
-### Validation
-
-```javascript
-const validationPlugin = {
-  name: 'validation',
-  onSet: (key, newValue, oldValue) => {
-    const rules = {
-      email: (v) => typeof v === 'string' && v.includes('@'),
-      age:   (v) => typeof v === 'number' && v >= 0 && v <= 150
-    };
-
-    if (rules[key] && !rules[key](newValue)) {
-      console.error(`Validation failed for ${key}`);
-      return oldValue;
-    }
-
-    return newValue;
-  }
-};
-```
-
-### History / Undo-Redo
-
-```javascript
-// Plugin objects are frozen after registration, so mutable plugin state
-// lives in a closure variable — not on the plugin object.
-const historyStack = [];
-
-const historyPlugin = {
+const recordHistory = {
   name: 'history',
-  onSet: (key, newValue, oldValue) => {
-    historyStack.push({ key, value: oldValue });
-    return newValue;
-  }
+  onSet(key, value, oldValue) {
+    history.push({ key, value: oldValue });
+    return value;
+  },
 };
 
 function undo(store) {
-  if (historyStack.length > 0) {
-    const { key, value } = historyStack.pop();
-    store[key] = value;
-  }
+  const last = history.pop();
+  if (last) store[last.key] = last.value; // this write is recorded too
 }
 ```
 
-### Persistence
+Send changes somewhere else:
 
-```javascript
-const persistPlugin = {
-  name: 'persist',
-
-  onInit: () => {
-    persistPlugin.loaded = true;
+```js
+const report = {
+  name: 'report',
+  onNotify(key, value) {
+    navigator.sendBeacon('/state-log', JSON.stringify({ key, value }));
   },
+};
+```
 
-  onGet: (key, value) => {
-    if (persistPlugin.loaded && value === undefined) {
-      const stored = localStorage.getItem(key);
-      return stored ? JSON.parse(stored) : value;
-    }
-    return value;
+To save state to `localStorage`, use [`persist()`](persist.md) rather than a plugin; it handles batching, errors and keys that shouldn't be saved.
+
+## TypeScript
+
+`lume-js/addons` exports the `Plugin` type shown above, and `TypedPlugin<T>`, which types each hook's `key` and values from your state:
+
+```ts
+import type { TypedPlugin } from 'lume-js/addons';
+
+type Form = { email: string; age: number };
+
+const trim: TypedPlugin<Form> = {
+  name: 'trim',
+  onSet(key, value) {
+    return typeof value === 'string' ? (value.trim() as typeof value) : value;
   },
-
-  onNotify: (key, value) => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }
 };
-```
-
-### Transform / Normalize
-
-```javascript
-const normalizePlugin = {
-  name: 'normalize',
-  onSet: (key, newValue) => {
-    if (key === 'email' && typeof newValue === 'string') {
-      return newValue.toLowerCase().trim();
-    }
-    if (key === 'phone' && typeof newValue === 'string') {
-      return newValue.replace(/\D/g, ''); // digits only
-    }
-    return newValue;
-  }
-};
-```
-
-## Performance
-
-Plugin hooks add minimal overhead — typically 10–30% per operation depending on complexity. Each hook call is synchronous, and multiple plugins execute sequentially.
-
-**Tips:**
-- Filter early: return immediately for non-applicable keys.
-- Keep hook logic lightweight.
-- Cache computed results when needed.
-- For typical apps, 1–3 plugins is plenty.
-
-Typical overhead on a modern system (M1 Mac):
-
-| Operation | No Plugins | 1 Plugin | 3 Plugins | 10 Plugins |
-|-----------|------------|----------|-----------|------------|
-| Get | 0.001 ms | 0.002 ms | 0.004 ms | 0.010 ms |
-| Set | 0.002 ms | 0.003 ms | 0.006 ms | 0.015 ms |
-
-For the vast majority of applications, plugin overhead is negligible.
-
-## Error Handling
-
-Plugin errors are caught and logged but do not crash the application:
-
-```javascript
-const buggyPlugin = {
-  name: 'buggy',
-  onGet: (key, value) => {
-    throw new Error('Oops!');
-  }
-};
-
-const store = withPlugins(state({ count: 0 }), [buggyPlugin]);
-
-store.count; // Logs error, returns original value
-// Console: [Lume.js] Plugin "buggy" error in onGet: Error: Oops!
-```
-
-## TypeScript Support
-
-Full TypeScript definitions are provided:
-
-```typescript
-import { state } from 'lume-js';
-import { withPlugins, Plugin } from 'lume-js/addons';
-
-const myPlugin: Plugin = {
-  name: 'example',
-  onGet: (key: string, value: unknown): unknown => {
-    return value;
-  }
-};
-
-const store = withPlugins(state({ count: 0 }), [myPlugin]);
 ```
 
 ## See also
 
-- [Design Decisions](../../design/design-decisions.md) — Why plugins work this way
-- [State API](../core/state.md) — Core state documentation
-- [addons/debug](./debug.md) — Built-in debug plugin using withPlugins
+- [createDebugPlugin() and debug](debug.md), a plugin that logs a store's activity
+- [state()](../core/state.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [createDebugPlugin() / debug](debug.md)** | **Next: [isReactive()](isReactive.md) →**
+**← Previous: [createDebugPlugin() and debug](debug.md)** | **Next: [isReactive()](isReactive.md) →**
 <!-- /lume:nav -->

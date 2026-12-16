@@ -1,57 +1,50 @@
 # Core concepts
 
-Lume has three building blocks. Learn them once and you understand the whole library.
+Lume.js has three parts: stores hold data, bindings connect stores to the DOM, and effects run code when data changes.
 
-## 1. State
+## Stores
 
-A **store** holds your app's data. Create one by passing a plain object to `state()`:
+A store is a plain object passed through `state()`:
 
 ```js
 import { state } from 'lume-js';
 
-const store = state({ count: 0, name: 'World' });
+const store = state({ count: 0, name: 'Ada' });
+
+store.count;      // read
+store.count = 5;  // write: everything that uses count is notified
 ```
 
-Read and write it exactly like a normal JavaScript object:
-
-```js
-store.count;       // read
-store.count = 5;   // write — Lume notifies everything watching this key
-```
-
-Lume only watches **top-level keys** of the store. If you need a nested object to be reactive too, wrap it in its own `state()` call:
+A store tracks its own keys only. An object stored under a key is not reactive unless it is a store too, so wrap nested objects yourself:
 
 ```js
 const store = state({
-  user: state({ name: 'Ada' })
+  user: state({ name: 'Ada' }),
 });
 
-store.user.name = 'Grace'; // works — user is its own reactive store
+store.user.name = 'Grace'; // notifies: user is a store of its own
 ```
 
-> **→ Why not auto-proxy nested objects?** Explicit wrapping keeps performance predictable and ownership clear — [see the design decision.](../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped)
+The same goes for arrays: changing an array in place (`push`, `splice`, `items[0] = x`) doesn't notify, because the key still holds the same array. Assign a new array instead: `store.items = [...store.items, item]`. [Working with arrays](../tutorials/working-with-arrays.md) has the common cases. The reasons for explicit wrapping are in the [design decisions](../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped).
 
-## 2. Bindings
+## Bindings
 
-`bindDom()` connects your store to the DOM. It scans for `data-*` attributes and keeps them live — when the store changes, the page updates automatically.
-
-The built-in `data-bind` attribute is **two-way** on form controls and **one-way** (text content) on everything else:
+`bindDom(root, store)` connects a store to the elements under `root`. `data-bind` names a key, or a dotted path through nested stores:
 
 ```html
-<span data-bind="count"></span>              <!-- displays store.count -->
-<input data-bind="name">                     <!-- reads and writes store.name -->
-<input type="checkbox" data-bind="agreed">   <!-- reads and writes store.agreed -->
+<span data-bind="count"></span>             <!-- text: store.count -->
+<input data-bind="name">                    <!-- value, both ways -->
+<input type="checkbox" data-bind="agreed">  <!-- checked, both ways -->
+<span data-bind="user.name"></span>         <!-- path through a nested store -->
 ```
 
-Several stores can drive one page: bind each region to its own store, and mark nested regions with `data-bind-scope` so an outer `bindDom()` leaves them alone. See [Nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
+Other attributes come from handlers. Six are built in: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`. `lume-js/handlers` has more (`data-show`, `data-class-*`, `data-href` and others), and a handler of your own is a small object with an attribute name and a function. See [Handlers](handlers.md).
 
-For visibility, classes, attributes, and more, use **handlers** — or write your own. A handler is just a plain object with `attr` and `apply`. See [Handlers](handlers.md).
+`bindDom()` reads the page once, when you call it. Elements added later aren't bound; for lists that change, use [`repeat()`](../api/addons/repeat.md). To give part of the page its own store, mark that element with `data-bind-scope` (added after 2.4.0), and an outer `bindDom()` will skip it. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
-> **→ Why one `data-bind` attribute?** [Why `data-bind` only, not `data-model` or `data-text`](../design/design-decisions.md#why-data-bind-only-not-data-model-or-data-text)
+## Effects
 
-## 3. Effects
-
-An **effect** runs a function immediately and re-runs it whenever the store data it read changes. You never list dependencies — Lume tracks them automatically.
+`effect(fn)` runs `fn` straight away and notes every store key it reads. When one of those keys changes, `fn` runs again.
 
 ```js
 import { effect } from 'lume-js';
@@ -59,49 +52,48 @@ import { effect } from 'lume-js';
 effect(() => {
   document.title = `${store.count} unread`;
 });
-// Runs once now, then again every time store.count changes.
 ```
 
-The `lume-js/addons` package adds two more options when you need more control:
+Only reads made while `fn` is running are tracked. A read inside a `setTimeout` or after an `await` isn't.
 
-**`watch(store, key, fn)`** — subscribe to a single key explicitly:
+`lume-js/addons` has two more ways to react to changes.
+
+`watch(store, key, fn)` calls `fn` with the new value of one key, and, since after 2.4.0, the previous one:
 
 ```js
 import { watch } from 'lume-js/addons';
 
-watch(store, 'theme', (theme) => {
+watch(store, 'theme', theme => {
   document.documentElement.dataset.theme = theme;
 });
 ```
 
-**`computed(fn)`** — a cached value that updates when its dependencies change:
+`computed(fn)` keeps a derived value and recalculates it when the keys it read change:
 
 ```js
 import { computed } from 'lume-js/addons';
 
-const remaining = computed(() =>
-  store.todos.filter(t => !t.done).length
-);
-
-remaining.value; // always current, only recalculates when needed
+const remaining = computed(() => store.todos.filter(t => !t.done).length);
+remaining.value; // read it with .value
 ```
+
+A computed updates in the same microtask as other subscribers, so right after a write its `.value` still holds the old result. `effect()` doesn't track `.value` either; use `remaining.subscribe(fn)` to react to it. [Choosing reactive primitives](choosing-reactive-primitives.md) compares the three.
 
 ## How it fits together
 
-Your store sits in the middle. Bindings and effects subscribe to it. When you change a store key, every subscriber for that key updates — and nothing else.
-
 ```
-           you write store.count = 5
-                      │
-          ┌───────────┴───────────┐
-          │                       │
-    DOM bindings             effect(fn)
-   (spans, inputs…)         (re-runs fn)
+        store.count = 5
+              │
+     (next microtask)
+              │
+     ┌────────┴────────┐
+     │                 │
+ bindings          effects, watch,
+ (text, inputs,    computed
+  attributes)
 ```
 
-No virtual DOM, no component tree, no build step required.
-
-> **→ Why no virtual DOM?** Direct DOM writes are faster for small-to-medium UIs and keep the library tiny — [see the design decision.](../design/design-decisions.md#why-no-virtual-dom)
+A write records the change and schedules one update for that store. When it runs, every binding and effect that uses the changed key is updated, and nothing else is touched. There is no virtual DOM: bindings write to the elements directly.
 
 ---
 

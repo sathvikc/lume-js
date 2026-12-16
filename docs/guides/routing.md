@@ -1,59 +1,62 @@
 # Routing
 
-Lume does not include a router, and it does not need to. Routing is just state — store the current route in a `state()` object and react to it with `effect()`. Two patterns cover most use cases.
+Lume.js has no router. The current route is one more value in a store, and the page reacts to it like any other value.
 
-## Hash-based routing
+## Hash routes
 
-The simplest approach uses the URL hash (`#`). No server configuration required.
+Hash routes (`#/about`) need no server setup:
 
-```javascript
-const store = state({
-  route: 'home'
-});
+```js
+import { state, bindDom, effect } from 'lume-js';
+import { show } from 'lume-js/handlers';
 
-function handleHash() {
-  const hash = window.location.hash.replace('#', '') || 'home';
-  store.route = hash;
+const app = state({ route: 'home', isHome: true, isAbout: false });
+
+function readHash() {
+  app.route = location.hash.replace(/^#\/?/, '') || 'home'; // '#/about' → 'about'
 }
 
-window.addEventListener('hashchange', handleHash);
-handleHash(); // sync with the URL on first load
-```
+window.addEventListener('hashchange', readHash);
+readHash();
 
-Then use `effect()` to show or hide content based on the current route:
-
-```javascript
 effect(() => {
-  document.getElementById('home-page').style.display =
-    store.route === 'home' ? 'block' : 'none';
-
-  document.getElementById('about-page').style.display =
-    store.route === 'about' ? 'block' : 'none';
+  app.isHome = app.route === 'home';
+  app.isAbout = app.route === 'about';
 });
+
+bindDom(document.body, app, { handlers: [show] });
 ```
 
-Navigating to `#about` sets `store.route = 'about'` and the effect re-runs automatically.
-
-## History API (clean URLs)
-
-For URLs without a `#`, use the History API. You need to intercept link clicks to prevent a full page reload, and handle the browser back button via `popstate`.
-
-```javascript
-document.addEventListener('click', (e) => {
-  if (e.target.matches('a')) {
-    e.preventDefault();
-    const href = e.target.getAttribute('href');
-    history.pushState(null, '', href);
-    store.route = href;
-  }
-});
-
-window.addEventListener('popstate', () => {
-  store.route = window.location.pathname;
-});
+```html
+<nav><a href="#/">Home</a> <a href="#/about">About</a></nav>
+<section data-show="isHome">…</section>
+<section data-show="isAbout">…</section>
 ```
 
-Your server must return the same HTML file for all routes so that a direct visit or page refresh still works. This is a standard requirement for any single-page app using the History API.
+## Paths with the History API
+
+For addresses without a `#`, read the route from `location.pathname` instead, catch clicks on your own links, call `history.pushState()`, and listen for `popstate` so the back button works. The effect and the markup stay the same, with links such as `<a href="/about">`:
+
+```js
+function readPath() {
+  app.route = location.pathname.slice(1) || 'home'; // '/about' → 'about'
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="/"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  history.pushState(null, '', link.href);
+  readPath();
+});
+
+window.addEventListener('popstate', readPath);
+readPath();
+```
+
+The modifier-key check leaves Ctrl-click and Cmd-click opening a new tab, as users expect.
+
+The server has to answer every route with the same HTML file, so that reloading `/about` or opening it directly still works.
 
 ---
 

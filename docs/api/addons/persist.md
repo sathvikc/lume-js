@@ -1,8 +1,6 @@
-# persist(store, storageKey, options?)
+# persist()
 
-Keeps selected store keys in sync with `localStorage` (or any Storage-like object): hydrates them when called, then saves automatically on change.
-
-## Signature
+Saves some of a store's keys to `localStorage`, or another storage object, and restores them when the page loads again.
 
 ```ts
 function persist(
@@ -15,18 +13,20 @@ function persist(
 ): () => void
 ```
 
-Imported from `lume-js/addons`.
+```js
+import { persist } from 'lume-js/addons';
+```
 
 ## Parameters
 
-- `store` — A reactive store created with `state()`.
-- `storageKey` — The storage entry name to read/write (one JSON blob per `persist()` call).
-- `options.keys` — Which keys to persist. Default: all own non-`$` keys of the store at call time.
-- `options.storage` — `localStorage` (default), `sessionStorage`, or any object with `getItem`/`setItem`.
+- `store`: a store created with `state()`.
+- `storageKey`: the name of the storage entry. Each `persist()` call writes its keys into one JSON value under this name. Throws if it's empty or not a string.
+- `options.keys`: the keys to save. By default, every key of the store that doesn't start with `$`, as the store is when `persist()` is called. An empty array saves nothing.
+- `options.storage`: where to save. Defaults to `localStorage`; `sessionStorage` or any object with `getItem` and `setItem` works too.
 
 ## Returns
 
-A dispose function. Call it to stop watching and saving.
+A function that stops saving.
 
 ## Example
 
@@ -37,57 +37,37 @@ import { persist } from 'lume-js/addons';
 const store = state({
   todos: [],
   filter: 'all',
-  draft: '',          // transient — excluded below
+  draft: '', // not saved
 });
 
-// Hydrates todos/filter from storage, then saves them on every change
-const stop = persist(store, 'todo-app', { keys: ['todos', 'filter'] });
+persist(store, 'todo-app', { keys: ['todos', 'filter'] });
 
 bindDom(document.body, store);
 ```
 
-That replaces the usual hand-rolled pair of `JSON.parse(localStorage.getItem(...))` at startup and `localStorage.setItem(...)` sprinkled through every mutation site.
+When `persist()` runs, it reads `todo-app` from storage and assigns the saved `todos` and `filter` to the store. From then on, whenever either key changes, it writes both back.
 
-## Behavior
+## Details
 
-| Concern | Behavior |
-|---------|----------|
-| Hydration | Stored values are assigned **through the proxy**, so subscribers and DOM bindings see them like any other write |
-| Unknown keys in storage | Ignored — only watched keys are ever assigned (stale storage can't inject state) |
-| Save timing | Coalesced to **one** storage write per microtask, no matter how many keys changed |
-| Unchanged data | Skipped — if the serialized snapshot equals what storage already holds, no write happens |
-| Corrupted JSON | Console warning, starts fresh |
-| Unserializable state (circular refs, etc.) | Console warning, save skipped |
-| Quota exceeded / write failure | Console warning, app keeps running |
-| No storage (SSR, locked-down browsers) | Console warning, persistence disabled, returned dispose is a safe no-op |
-| `keys: []` | Respected — persists and hydrates nothing (only an *absent* option falls back to all keys) |
-| Same `storageKey` managed twice | Console warning on the second `persist()` — instances would overwrite each other's data |
-
-## Per-tab persistence
+- **Restoring.** Saved values are assigned through the store, so bindings and subscribers see them like any other write. Only the keys in `keys` are assigned; anything else in the saved value is ignored.
+- **When it saves.** Changes within one microtask are written once. Nothing is written if the JSON is the same as what was last saved.
+- **What counts as a change.** `persist()` subscribes to each key, so it saves when a key is assigned. Changing an array or object in place (`store.todos.push(...)`) isn't seen until the key is assigned again.
+- **What can be saved.** Values go through `JSON.stringify`, so functions, `Map`, `Set` and `undefined` are lost, and `Date` comes back as a string.
+- **Errors.** Unreadable saved data, values that can't be turned into JSON (circular references) and failed writes (storage full) each log a warning; the app keeps running.
+- **No storage.** Where `localStorage` isn't available, such as on a server, `persist()` logs a warning and returns a function that does nothing.
+- **One entry, one call.** Two live `persist()` calls on the same `storageKey` would overwrite each other, so the second logs a warning. Give each store its own name:
 
 ```js
-persist(store, 'wizard-progress', { storage: sessionStorage });
+persist(settings, 'app:settings');
+persist(cart, 'app:cart', { keys: ['items'] });
 ```
 
-## Multiple stores
-
-Each call owns one storage entry — give each store its own key (a second `persist()` on an already-managed key logs a warning, since the instances would overwrite each other):
-
-```js
-persist(settingsStore, 'app:settings');
-persist(cartStore, 'app:cart', { keys: ['items'] });
-```
-
-## What it doesn't do
-
-- **No cross-tab sync** — it doesn't listen to the `storage` event. (Candidate for a future option.)
-- **No serialization of functions/Symbols** — values pass through `JSON.stringify`; keep persisted keys to plain data.
-- **No versioning/migrations** — pair it with [`hydrateState`](hydrateState.md)-style validation if your schema evolves: read, validate, then `persist()`.
+`persist()` doesn't follow changes made in other tabs (it doesn't listen for the `storage` event) and doesn't migrate saved data when your state's shape changes. If the shape changes, read and check the old value yourself before calling `persist()`, or use a new `storageKey`.
 
 ## See also
 
-- [hydrateState()](hydrateState.md) — initial state from server-rendered JSON
-- [watch()](watch.md) — the manual building block this replaces
+- [hydrateState()](hydrateState.md), for initial state from the server
+- [watch()](watch.md)
 
 ---
 

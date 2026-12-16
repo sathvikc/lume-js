@@ -1,59 +1,61 @@
 # Quick start
 
-Five minutes from nothing to a working reactive app. Every line is explained.
+This page builds a small page with a name field and a click counter, one step at a time.
 
-## Step 1 — Plain HTML
+## 1. Write the HTML
 
-Write HTML the way you always would. No custom elements, no special syntax. The only Lume-specific thing is the `data-bind` attribute — and it's a standard `data-*` attribute, so validators won't complain.
+Mark each element that shows or edits a value with `data-bind` and the name of a key. It is an ordinary `data-*` attribute, so the HTML stays valid.
 
 ```html
 <div id="app">
-  <h1>Hello, <span data-bind="name"></span>!</h1>
+  <h1>Hello, <span data-bind="name"></span></h1>
   <input data-bind="name">
-  <p>You've clicked <span data-bind="count"></span> times.</p>
-  <button onclick="store.count++">Click</button>
+  <p>You clicked <span data-bind="count"></span> times.</p>
+  <button type="button" id="add">Click</button>
 </div>
 ```
 
-## Step 2 — Create a store
+## 2. Create a store
 
 ```js
 import { state } from 'lume-js';
-const store = state({ name: 'World', count: 0 });
+
+const store = state({ name: 'Ada', count: 0 });
 ```
 
-`state()` returns a **reactive proxy**. Reading a property inside an effect subscribes to it; writing a property notifies subscribers. To make a nested object reactive, wrap it in its own `state()` call.
+`state()` returns a proxy of the object. You read and write it like the object itself; the difference is that writes notify anything that depends on the key.
 
-## Step 3 — Bind to the DOM
+## 3. Bind it to the page
 
 ```js
 import { bindDom } from 'lume-js';
+
 bindDom(document.getElementById('app'), store);
 ```
 
-`bindDom()` walks the root element, finds every `data-bind`, and wires it up. On form controls (`<input>`, `<textarea>`, `<select>`, checkboxes, radios) the binding is two-way — user input updates the store, and store changes update the element. On everything else it sets `textContent`.
+`bindDom()` looks for `data-bind` under the element you pass and connects each one to its key. Inputs, textareas and selects are bound both ways: typing updates the store, and writing the store updates the field. Other elements get the value as their text.
 
-## Step 4 — Expose the store (optional)
-
-The `onclick="store.count++"` in Step 1 needs `store` to be accessible inline. Put it on `window` to make that work:
+## 4. Change state from an event
 
 ```js
-window.store = store;
+document.getElementById('add').addEventListener('click', () => {
+  store.count++;
+});
 ```
 
-Prefer to keep things tidy? Use `addEventListener` and keep the store in a closure. Either approach works fine.
+There is no special event syntax. Write to the store from any ordinary listener and the page follows. (If you prefer declaring listeners in HTML, the [`on` handler](../api/handlers/on.md) does that with `data-onclick`.)
 
-## Step 5 — Open it in a browser
+## 5. Open it
 
-No build step needed. Open the HTML file directly. Type in the input — the heading updates live. Click the button — the counter increments. That's the complete reactive loop.
+Put the script in a `<script type="module">` tag (with the CDN URL from [Installation](installation.md), or through your bundler) and open the page. Typing in the field changes the heading; clicking the button counts up.
 
-> **This is all you need for most apps.** Lists, conditionals, classes, styles, and custom attributes are opt-in additions on top of this base.
+Updates are applied in a microtask after you write, so several writes in a row turn into one update. [How reactivity works](reactivity.md) explains the timing.
 
-## What's next
+## Where to go next
 
-- [Core concepts](core-concepts.md) — the three primitives (state, bindings, effects).
-- [How reactivity works](reactivity.md) — under the hood.
-- [Build a Todo app](../tutorials/build-todo-app.md) — applies everything so far to a real app.
+- [Core concepts](core-concepts.md): state, bindings and effects in more detail.
+- [Handlers](handlers.md): showing and hiding elements, toggling classes, setting attributes.
+- [Build a todo app](../tutorials/build-todo-app.md): a complete small app.
 
 ---
 

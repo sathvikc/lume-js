@@ -1,47 +1,58 @@
 # Animations
 
-Lume pairs well with CSS transitions and animation libraries like [GSAP](https://greensock.com/gsap/). Because state changes are plain property writes and effects are plain functions, there is nothing special to learn — hook in wherever you would normally trigger an animation.
+State changes are ordinary property writes, so you start an animation the same way you would without Lume.js: toggle a class, or call an animation library from an effect or watcher.
 
-## CSS Transitions
+## CSS transitions
 
-The lightest approach: toggle a class in an `effect` and let CSS do the rest.
+Toggle a class and let CSS animate it. `classToggle()` from `lume-js/handlers` does this without any code of your own:
 
-```javascript
-const store = state({ isOpen: false });
+```html
+<nav id="menu" data-class-open="menuOpen">…</nav>
+```
 
-effect(() => {
-  document.getElementById('menu').classList.toggle('open', store.isOpen);
-});
+```js
+import { classToggle } from 'lume-js/handlers';
+
+bindDom(document.body, app, { handlers: [classToggle('open')] });
 ```
 
 ```css
 #menu {
-  transition: transform 0.3s;
   transform: translateX(-100%);
+  transition: transform 0.3s;
 }
 #menu.open {
-  transform: translateX(0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu { transition: none; }
 }
 ```
 
-Set `store.isOpen = true` and the menu slides in. No extra API to learn.
+Set `app.menuOpen = true` and the menu slides in.
 
-## GSAP
+## Animation libraries
 
-Use `effect()` or `watch()` to trigger GSAP animations when state changes. `watch` is the cleaner choice when you need to react to a single key:
+Call the library from `watch()` when one key drives the animation. Here with the Web Animations API, built into browsers:
 
-```javascript
-import gsap from 'gsap';
+```js
 import { watch } from 'lume-js/addons';
 
-const store = state({ x: 0 });
+const box = document.querySelector('.box');
 
-watch(store, 'x', (newX) => {
-  gsap.to('.box', { x: newX, duration: 0.5 });
+let from = app.x;
+
+watch(app, 'x', x => {
+  box.animate(
+    [{ transform: `translateX(${from}px)` }, { transform: `translateX(${x}px)` }],
+    { duration: 300, easing: 'ease-out', fill: 'forwards' },
+  );
+  from = x;
 });
 ```
 
-Any other GSAP method (`gsap.from`, `gsap.timeline`, etc.) works the same way — just call it inside the callback.
+Libraries such as GSAP work the same way: call them inside the callback.
 
 ---
 

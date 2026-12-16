@@ -1,42 +1,35 @@
-# SSR & Hydration
+# Server rendering and hydration
 
-Lume has no compiler, no virtual DOM, and no server-side rendering framework. But it **is** hydration-friendly: you can render static HTML on the server and bind Lume to it on the client.
+Lume.js doesn't render on the server. It works well with HTML that something else rendered, though: send the finished page from your server, then call `bindDom()` on it in the browser.
 
-## How It Works
+## Binding server HTML
 
-`bindDom()` calls `$subscribe()` immediately with the current value. If the server-rendered text already matches the store, there is no visible flash.
-
-The converse also holds: a binding whose value is `undefined` replaces the server-rendered text with an empty string at bind time. That includes a nested path under a `null` parent, so `<span data-bind="user.name">Loading…</span>` with `user: null` renders empty until `store.user` is assigned. To keep a placeholder visible, put it in the store (`state({ user: state({ name: 'Loading…' }) })`) or show it with a separate element bound to a loading flag.
+`bindDom()` sets every bound element from the store as soon as it binds. If the store holds the same values the server rendered, nothing visibly changes.
 
 ```html
-<!-- Server renders static HTML with data-* attributes -->
 <div id="app">
-  <h1 data-bind="title">Welcome to My App</h1>
-  <span data-bind="count">0</span>
-  <button data-disabled="isLoading">Submit</button>
+  <h1 data-bind="title">Welcome</h1>
+  <span data-bind="count">42</span>
+  <button data-disabled="loading">Submit</button>
 </div>
 
 <script type="module">
   import { state, bindDom } from 'lume-js';
 
-  const store = state({
-    title: 'Welcome to My App',
-    count: 0,
-    isLoading: false
-  });
-
-  bindDom(document.getElementById('app'), store);
-  <!-- Elements already have correct content — no flash -->
+  const store = state({ title: 'Welcome', count: 42, loading: false });
+  bindDom(document.querySelector('#app'), store);
 </script>
 ```
 
-## Passing Initial State from Server
+The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, after 2.4.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
 
-Embed the server state as JSON in the HTML:
+## Sending the starting state
+
+Write the state into the page as JSON and read it back with `hydrateState()`:
 
 ```html
 <script id="__LUME_DATA__" type="application/json">
-  {"title": "Welcome", "count": 42}
+  {"title": "Welcome", "count": 42, "loading": false}
 </script>
 
 <script type="module">
@@ -44,36 +37,27 @@ Embed the server state as JSON in the HTML:
   import { hydrateState } from 'lume-js/addons';
 
   const store = state(hydrateState());
-  bindDom(document.getElementById('app'), store);
+  bindDom(document.querySelector('#app'), store);
 </script>
 ```
 
-`hydrateState(selector)` reads a `<script type="application/json">` element, parses it, and returns the object. It falls back to `{}` if the element is missing or contains invalid JSON.
+`hydrateState(selector = '#__LUME_DATA__', validate)` finds the element, parses it and returns the object. It returns `{}` when the element is missing, isn't a `<script type="application/json">`, holds invalid JSON, or fails your `validate(data)` check.
 
-You can also do it manually without the addon:
+When you write the JSON on the server, escape `<` as `\u003c` so that a value containing `</script>` can't end the script element early. Most server JSON helpers for HTML do this.
+
+## Without the addon
 
 ```js
-const raw = document.getElementById('__LUME_DATA__')?.textContent;
-const initial = raw ? JSON.parse(raw) : {};
-const store = state(initial);
+const json = document.querySelector('#__LUME_DATA__')?.textContent;
+const store = state(json ? JSON.parse(json) : {});
 ```
 
-## What Lume Does NOT Do
+## What you get
 
-- No server-side JavaScript execution — that's your framework's job (Express, Django, etc.)
-- No virtual DOM diffing or hydration mismatch detection
-- No hydration reconciliation — if the server HTML differs from the store, the store wins
-
-## Progressive Enhancement
-
-Because content is in the HTML from the start, the page is readable before JavaScript loads. If JS fails entirely, the static content is still there.
-
-## SEO
-
-Crawlers see the server-rendered HTML. No special rendering mode needed.
+The page is readable before any JavaScript runs, and stays readable if it fails. Search engines see the server's HTML. Lume.js does no mismatch detection or reconciliation between the server HTML and the store.
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Cleanup & Dispose](cleanup-and-dispose.md)** | **Next: [state()](../api/core/state.md) →**
+**← Previous: [Cleanup](cleanup-and-dispose.md)** | **Next: [state()](../api/core/state.md) →**
 <!-- /lume:nav -->

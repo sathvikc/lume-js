@@ -1,347 +1,370 @@
-# Tutorial: Build a Todo App
+# Build a todo app
 
-Build a fully functional todo app — add, toggle, delete, filter, and persist — using nothing but a single HTML file and a CDN import. No build step required.
+In this tutorial you'll build a todo list in one HTML file: add items, tick them off, delete them, filter them and keep them after a reload. There's no build step; the library comes from a CDN.
 
-**What you will learn:**
-- Handling form inputs
-- Rendering lists with `repeat` (for performance)
-- Filtering data with `computed`
-- Persisting data to `localStorage`
+You'll use:
 
-## Step 1: The Setup
+- `state()` and `bindDom()` for the input and the counter,
+- `repeat()` for the list,
+- `computed()` for the filter,
+- `persist()` to save to `localStorage`.
 
-Create an `index.html` file.
+## 1. The page
+
+Create `index.html`:
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Lume Todo</title>
+  <meta charset="utf-8">
+  <title>Todos</title>
   <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 2rem auto; }
-    .todo-list { list-style: none; padding: 0; }
-    .todo-item { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #eee; }
-    .done { text-decoration: line-through; color: #888; }
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: 0.5rem; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid #ddd; }
+    li .text { flex: 1; }
+    li.done .text { text-decoration: line-through; color: #777; }
+    [aria-pressed="true"] { font-weight: bold; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
+        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
+      }
+    }
+  </script>
 </head>
 <body>
-  <h1>Todo App</h1>
-  
-  <!-- Input Form -->
-  <form id="todo-form">
-    <input id="new-todo" placeholder="What needs to be done?" autocomplete="off">
+  <h1>Todos</h1>
+
+  <form id="new-todo">
+    <input data-bind="draft" placeholder="What needs doing?" autocomplete="off">
     <button>Add</button>
   </form>
 
-  <!-- List Container -->
-  <ul id="todo-list" class="todo-list"></ul>
+  <ul id="todo-list"></ul>
+
+  <p><span data-bind="remaining"></span> left</p>
 
   <script type="module">
-    import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
-    import { repeat, computed } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/addons.min.mjs';
+    import { state, bindDom, effect } from 'lume-js';
+    import { repeat, computed, persist } from 'lume-js/addons';
 
-    // Code goes here...
+    // The code from the next steps goes here.
   </script>
 </body>
 </html>
 ```
 
-## Step 2: Define the State
+The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. It points at the unminified `.mjs` files because those share one copy of the core. Don't mix the `*.min.mjs` files here: each one has its own copy, and `computed()` from one won't notice changes to a store made by the other. The [installation guide](../guides/installation.md) explains the options.
 
-We need a list of todos. Each todo will be an object with an `id`, `text`, and `done` status.
+Open the file through a local web server (for example `npx serve`), not as a `file://` URL. Browsers don't run module scripts from `file://`.
 
-```javascript
+## 2. The state
+
+Everything the page shows comes from one store. Put this in the script:
+
+```js
 const store = state({
   todos: [
-    { id: 1, text: 'Learn Lume.js', done: false },
-    { id: 2, text: 'Build something cool', done: false }
-  ]
+    { id: 1, text: 'Read the docs', done: true },
+    { id: 2, text: 'Build something', done: false },
+  ],
+  draft: '',
+  remaining: 0,
 });
+
+bindDom(document.body, store);
 ```
 
-## Step 3: Render the List
+`bindDom()` connects the elements with `data-bind` to the store. The input and `store.draft` now follow each other: typing changes `draft`, and setting `draft` changes the input.
 
-We *could* use `innerHTML` like in the Tic-Tac-Toe tutorial. But for lists that change often, Lume provides a helper called `repeat`. It's much faster because it reuses DOM elements.
+## 3. The list
 
-```javascript
-const listContainer = document.getElementById('todo-list');
+`repeat()` turns the `todos` array into `<li>` elements and updates them when the array changes:
 
-repeat(listContainer, store, 'todos', {
-  // 1. Unique Key (Critical for performance!)
+```js
+repeat('#todo-list', store, 'todos', {
   key: todo => todo.id,
+  element: 'li',
 
-  // 2. Create Function (DOM structure - called once per element)
-  create: (todo, el) => {
-    el.className = 'todo-item';
+  create(todo, el) {
     el.innerHTML = `
       <input type="checkbox" class="toggle">
       <span class="text"></span>
-      <button class="delete">×</button>
+      <button class="delete" aria-label="Delete">×</button>
     `;
   },
 
-  // 3. Update Function (Data binding - called on every update)
-  update: (todo, el) => {
-    const checkbox = el.querySelector('.toggle');
-    const span = el.querySelector('.text');
-    
-    checkbox.checked = todo.done;
-    span.textContent = todo.text;
-    span.classList.toggle('done', todo.done);
-  }
+  update(todo, el) {
+    el.classList.toggle('done', todo.done);
+    el.querySelector('.toggle').checked = todo.done;
+    el.querySelector('.text').textContent = todo.text;
+  },
 });
 ```
 
-Open `index.html`. You should see the two initial todos.
+`key` tells `repeat()` which element belongs to which todo, so it can keep elements when the array changes. `create` runs once for each new row and builds its markup. `update` puts the todo's data in the row; it runs when the row is created and whenever its todo changes. The markup in `create` is fixed, and the todo's text goes in with `textContent`, so text a user types can't add HTML to the page.
 
-## Step 4: Adding Todos
+Reload the page. You should see the two todos, the first one crossed out.
 
-Let's handle the form submission.
+## 4. Adding todos
 
-```javascript
-const form = document.getElementById('todo-form');
-const input = document.getElementById('new-todo');
+When the form is sent, add a todo built from `draft`, then clear it:
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault(); // Prevent page reload
-  
-  const text = input.value.trim();
+```js
+document.querySelector('#new-todo').addEventListener('submit', event => {
+  event.preventDefault();
+  const text = store.draft.trim();
   if (!text) return;
 
-  // Create new todo object
-  const newTodo = {
-    id: Date.now(), // Simple ID generator
-    text: text,
-    done: false
-  };
-
-  // IMPORTANT: Immutable Update!
-  // We create a NEW array with the new item at the end.
-  store.todos = [...store.todos, newTodo];
-
-  // Clear input
-  input.value = '';
+  store.todos = [...store.todos, { id: Date.now(), text, done: false }];
+  store.draft = '';
 });
 ```
 
-Try adding a few items. They should appear instantly!
+Notice that the code builds a new array instead of calling `store.todos.push()`. A store notices when one of its keys is assigned, not when an array inside it is changed. Assigning a new array is what tells `repeat()` to update. The [arrays tutorial](working-with-arrays.md) covers this in detail.
 
-## Step 5: Toggling and Deleting
+Clearing `store.draft` also clears the input, because of the binding from step 2.
 
-Event listeners belong in `create` — it runs once per DOM element, so you won't accidentally attach duplicate listeners on every update.
+## 5. Ticking and deleting
 
-Replace your `create` function with this complete version:
+Each row's checkbox and button need a listener. Add them in `create`, so each row gets them once. Replace `create` with:
 
-```javascript
-create: (todo, el) => {
-  el.className = 'todo-item';
+```js
+create(todo, el) {
   el.innerHTML = `
     <input type="checkbox" class="toggle">
     <span class="text"></span>
-    <button class="delete">×</button>
+    <button class="delete" aria-label="Delete">×</button>
   `;
 
+  const id = todo.id;
+
   el.querySelector('.toggle').addEventListener('change', () => {
-    store.todos = store.todos.map(t =>
-      t.id === todo.id ? { ...t, done: !t.done } : t
-    );
+    store.todos = store.todos.map(t => (t.id === id ? { ...t, done: !t.done } : t));
   });
 
   el.querySelector('.delete').addEventListener('click', () => {
-    store.todos = store.todos.filter(t => t.id !== todo.id);
+    store.todos = store.todos.filter(t => t.id !== id);
   });
-}
+},
 ```
 
-Notice the pattern: `create` sets up structure and listeners, `update` (from the previous step) handles data. They don't overlap.
+The listeners keep only the todo's `id`. That matters: when you tick a todo, `map()` replaces it with a new object, and `update` gets that new object, but `create` doesn't run again. A listener that read `todo.done` would keep seeing the old value. Looking the todo up by `id` when the event fires always uses the current one.
 
-## Step 6: Computed Filtering
+## 6. The counter
 
-Let's add a feature to show only "Active" or "Completed" items.
+The page shows how many todos aren't done. `remaining` is in the store and bound with `data-bind`, so an effect only has to keep it up to date:
 
-First, add a `filter` key to the store. Update your `state()` call to include it:
-
-```javascript
-const store = state({
-  todos: [
-    { id: 1, text: 'Learn Lume.js', done: false },
-    { id: 2, text: 'Build something cool', done: false }
-  ],
-  filter: 'all' // 'all', 'active', 'completed'
+```js
+effect(() => {
+  store.remaining = store.todos.filter(t => !t.done).length;
 });
 ```
 
-Then, create a `computed` value for the visible todos:
+The effect reads `store.todos`, so it runs again whenever `todos` is assigned.
 
-```javascript
-const visibleTodos = computed(() => {
-  if (store.filter === 'active') {
-    return store.todos.filter(t => !t.done);
-  }
-  if (store.filter === 'completed') {
-    return store.todos.filter(t => t.done);
-  }
+## 7. Filtering
+
+Add three buttons under the list:
+
+```html
+<div id="filters">
+  <button data-filter="all">All</button>
+  <button data-filter="active">Active</button>
+  <button data-filter="done">Done</button>
+</div>
+```
+
+Add `filter: 'all'` to the store, then make a computed value for the todos to show:
+
+```js
+const visible = computed(() => {
+  if (store.filter === 'active') return store.todos.filter(t => !t.done);
+  if (store.filter === 'done') return store.todos.filter(t => t.done);
   return store.todos;
 });
 ```
 
-Finally, update `repeat` to read from `visibleTodos` instead of `store` directly. Computed objects work as stores — just use `'value'` as the key:
+`computed()` runs the function, remembers which keys it read (`filter` and `todos`), and runs it again when one of them changes.
 
-```javascript
-repeat(listContainer, visibleTodos, 'value', {
-  key: todo => todo.id,
-  create: (todo, el) => { /* same as before */ },
-  update: (todo, el) => { /* same as before */ }
+Give `repeat()` the computed value in place of the store. A computed value keeps its result under `value`, so that's the key:
+
+```js
+repeat('#todo-list', visible, 'value', {
+  // key, element, create and update as before
 });
 ```
 
-And add some buttons to change the filter:
+Then make the buttons set the filter, and mark the current one:
 
-```html
-<div>
-  <button onclick="setFilter('all')">All</button>
-  <button onclick="setFilter('active')">Active</button>
-  <button onclick="setFilter('completed')">Completed</button>
-</div>
+```js
+const buttons = document.querySelectorAll('#filters button');
 
-<script>
-  // ...
-  window.setFilter = (f) => store.filter = f;
-</script>
-```
-
-## Step 7: LocalStorage Persistence
-
-We want our todos to survive a page refresh. We can use `effect()` to automatically save whenever `store.todos` changes.
-
-```javascript
-// 1. Load initial state
-const saved = localStorage.getItem('lume-todos');
-const initialTodos = saved ? JSON.parse(saved) : [];
-
-const store = state({
-  todos: initialTodos,
-  filter: 'all'
+document.querySelector('#filters').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) store.filter = button.dataset.filter;
 });
 
-// 2. Auto-save
 effect(() => {
-  localStorage.setItem('lume-todos', JSON.stringify(store.todos));
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === store.filter));
+  }
 });
 ```
 
-Now refresh the page. Your todos are still there!
+`aria-pressed` tells screen readers which button is on, and the CSS from step 1 makes it bold.
 
-## Final Code
+## 8. Saving
+
+Last, keep the todos after a reload. `persist()` loads saved keys from `localStorage` when it's called and saves them when they change:
+
+```js
+persist(store, 'lume-todos', { keys: ['todos'] });
+```
+
+Call it right after creating the store. Only `todos` is saved; the draft, the counter and the filter start fresh each time. Add a todo, reload, and it's still there.
+
+## The whole file
 
 <details>
-<summary>Click to see the full working code</summary>
+<summary>Show the finished code</summary>
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Lume Todo</title>
+  <meta charset="utf-8">
+  <title>Todos</title>
   <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 2rem auto; }
-    .todo-list { list-style: none; padding: 0; }
-    .todo-item { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #eee; }
-    .done { text-decoration: line-through; color: #888; }
-    .filters { margin-top: 1rem; }
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: 0.5rem; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid #ddd; }
+    li .text { flex: 1; }
+    li.done .text { text-decoration: line-through; color: #777; }
+    [aria-pressed="true"] { font-weight: bold; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
+        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
+      }
+    }
+  </script>
 </head>
 <body>
-  <h1>Todo App</h1>
-  
-  <form id="todo-form">
-    <input id="new-todo" placeholder="What needs to be done?" autocomplete="off">
+  <h1>Todos</h1>
+
+  <form id="new-todo">
+    <input data-bind="draft" placeholder="What needs doing?" autocomplete="off">
     <button>Add</button>
   </form>
 
-  <ul id="todo-list" class="todo-list"></ul>
+  <ul id="todo-list"></ul>
 
-  <div class="filters">
-    <button onclick="setFilter('all')">All</button>
-    <button onclick="setFilter('active')">Active</button>
-    <button onclick="setFilter('completed')">Completed</button>
+  <p><span data-bind="remaining"></span> left</p>
+
+  <div id="filters">
+    <button data-filter="all">All</button>
+    <button data-filter="active">Active</button>
+    <button data-filter="done">Done</button>
   </div>
 
   <script type="module">
-    import { state, effect } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
-    import { repeat, computed } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/addons.min.mjs';
+    import { state, bindDom, effect } from 'lume-js';
+    import { repeat, computed, persist } from 'lume-js/addons';
 
-    // --- State ---
-    const saved = localStorage.getItem('lume-todos');
     const store = state({
-      todos: saved ? JSON.parse(saved) : [],
-      filter: 'all'
+      todos: [],
+      draft: '',
+      remaining: 0,
+      filter: 'all',
     });
 
-    // --- Persistence ---
+    persist(store, 'lume-todos', { keys: ['todos'] });
+    bindDom(document.body, store);
+
+    // Adding
+    document.querySelector('#new-todo').addEventListener('submit', event => {
+      event.preventDefault();
+      const text = store.draft.trim();
+      if (!text) return;
+      store.todos = [...store.todos, { id: Date.now(), text, done: false }];
+      store.draft = '';
+    });
+
+    // Counter
     effect(() => {
-      localStorage.setItem('lume-todos', JSON.stringify(store.todos));
+      store.remaining = store.todos.filter(t => !t.done).length;
     });
 
-    // --- Computed ---
-    const visibleTodos = computed(() => {
+    // Filter
+    const visible = computed(() => {
       if (store.filter === 'active') return store.todos.filter(t => !t.done);
-      if (store.filter === 'completed') return store.todos.filter(t => t.done);
+      if (store.filter === 'done') return store.todos.filter(t => t.done);
       return store.todos;
     });
 
-    // --- Actions ---
-    window.setFilter = (f) => store.filter = f;
+    const buttons = document.querySelectorAll('#filters button');
 
-    const form = document.getElementById('todo-form');
-    const input = document.getElementById('new-todo');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      store.todos = [...store.todos, { id: Date.now(), text, done: false }];
-      input.value = '';
+    document.querySelector('#filters').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button) store.filter = button.dataset.filter;
     });
 
-    // --- Render ---
-    const listContainer = document.getElementById('todo-list');
+    effect(() => {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === store.filter));
+      }
+    });
 
-    repeat(listContainer, visibleTodos, 'value', {
+    // List
+    repeat('#todo-list', visible, 'value', {
       key: todo => todo.id,
-      create: (todo, el) => {
-        el.className = 'todo-item';
+      element: 'li',
+
+      create(todo, el) {
         el.innerHTML = `
           <input type="checkbox" class="toggle">
           <span class="text"></span>
-          <button class="delete">×</button>
+          <button class="delete" aria-label="Delete">×</button>
         `;
-        
-        // Bind Events (once)
+
+        const id = todo.id;
+
         el.querySelector('.toggle').addEventListener('change', () => {
-          store.todos = store.todos.map(t => t.id === todo.id ? { ...t, done: !t.done } : t);
+          store.todos = store.todos.map(t => (t.id === id ? { ...t, done: !t.done } : t));
         });
-        
+
         el.querySelector('.delete').addEventListener('click', () => {
-          store.todos = store.todos.filter(t => t.id !== todo.id);
+          store.todos = store.todos.filter(t => t.id !== id);
         });
       },
-      update: (todo, el) => {
+
+      update(todo, el) {
+        el.classList.toggle('done', todo.done);
         el.querySelector('.toggle').checked = todo.done;
         el.querySelector('.text').textContent = todo.text;
-        el.querySelector('.text').classList.toggle('done', todo.done);
-      }
+      },
     });
   </script>
 </body>
 </html>
 ```
+
 </details>
+
+## Where to go next
+
+- [Lists](../guides/lists.md) shows a shorter way to write rows, with a `<template>` in the page.
+- [Build tic-tac-toe](build-tic-tac-toe.md) uses `bindDom()` handlers for classes and attributes.
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [htmlAttrs](../api/handlers/htmlAttrs.md)** | **Next: [Build Tic-Tac-Toe](build-tic-tac-toe.md) →**
+**← Previous: [htmlAttrs()](../api/handlers/htmlAttrs.md)** | **Next: [Build tic-tac-toe](build-tic-tac-toe.md) →**
 <!-- /lume:nav -->

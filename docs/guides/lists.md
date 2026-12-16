@@ -1,8 +1,21 @@
-# Lists & repeat
+# Lists
 
-The `repeat` addon renders a reactive array into the DOM. Rather than rebuilding the list on every change, it keys each element by a stable ID and only touches what actually changed. This keeps long lists fast and preserves focus and input state across updates.
+`bindDom()` binds the elements that exist when you call it, so a list that grows and shrinks needs [`repeat()`](../api/addons/repeat.md) from `lume-js/addons`. It renders one element per array item, matches items to elements by a key you supply, and on each change adds, removes, moves or updates only the elements that need it. Elements that stay keep their focus, text selection and input state.
 
-## Basic usage
+## With a template
+
+The simplest way is a `<template>` inside the list. Its `data-bind` paths are read from each item instead of the store:
+
+```html
+<ul id="todos">
+  <template>
+    <li>
+      <span data-bind="text"></span>
+      (<span data-bind="owner.name"></span>)
+    </li>
+  </template>
+</ul>
+```
 
 ```js
 import { state } from 'lume-js';
@@ -10,81 +23,130 @@ import { repeat } from 'lume-js/addons';
 
 const store = state({
   todos: [
-    { id: 1, text: 'Buy milk', done: false },
-    { id: 2, text: 'Walk dog', done: true  },
-  ]
+    { id: 1, text: 'Buy milk', owner: { name: 'Ada' } },
+    { id: 2, text: 'Walk the dog', owner: { name: 'Grace' } },
+  ],
 });
 
-repeat(document.getElementById('todo-list'), store, 'todos', {
-  key: (todo) => todo.id,
-  element: 'li',
-  render: (todo, el) => {
-    el.textContent = todo.text;           // mutate el directly
-    el.classList.toggle('done', todo.done);
-  }
+repeat('#todos', store, 'todos', {
+  key: todo => todo.id,
+  template: true, // use the <template> inside the container
 });
 ```
 
-The `render` function receives `(item, el, index)` and should mutate `el` directly. It is called once when the element is first created, and again whenever that item's data changes.
+Two special paths are available inside a template: `$item` is the item itself (handy for an array of strings) and `$index` is its position. The template must have exactly one root element. `template` can also be a CSS selector or a `<template>` element kept elsewhere in the page.
 
-## Options
+Template bindings set text and form values only. For classes, attributes or event listeners, add an `update` function, described below; it runs after the template bindings.
 
-| Option | Required | Notes |
-|--------|----------|-------|
-| `key` | ✅ | `(item) => string | number` — returns a stable unique ID per item. Use a database ID, never array index. |
-| `render` | One of | `(item, el, index) => void` — simple pattern, mutates `el` for new and updated items. |
-| `create` | One of | `(item, el, index) => void` — called once when an element is created. Set DOM structure and event listeners here. |
-| `update` | One of | `(item, el, index, { isFirstRender }) => void` — called on every data change. Bind data here. |
-| `element` | — | Tag name or factory for the wrapper element. Default: `'div'`. |
-| `select` | — | `{ key, className?, store? }` — marks the row whose key equals `store[key]`; a selection change costs two class writes, however long the list. See [Selection](../api/addons/repeat.md#selection). |
+## With code
 
-Use `render` alone for simple, read-only lists. Use `create` + `update` for lists that have interactive elements (buttons, checkboxes) — `create` runs once per DOM element so you only attach listeners once, and `update` runs on every data change to keep the display in sync.
+Without a template, `repeat()` creates an element for each item (a `<div>` unless you set `element`) and you fill it in. Two styles are available.
 
-A listener added in `create` sees the row's **first** item, not later replacements for the same key. In `create`, read only the key and look the current item up from the store when the event fires (`store.todos.find(t => t.id === todo.id)`), or set the handler in `update`. See [the pitfall](../api/addons/repeat.md#pattern-2--create--update-recommended).
-
-## Updating the list
-
-`repeat` subscribes to the array key on the store. To trigger a re-render, **replace the array** with a new reference — in-place mutations like `push` or `splice` are invisible to Lume because the array reference does not change:
-
-> **→ Why immutable updates?** Reference-equality checks are instant and require no Array monkey-patching — [see the design decision.](../design/design-decisions.md#why-no-loop-rendering-in-core-v-for-x-for)
+`render(item, el, index)` runs for every item on every change. It suits short, display-only lists:
 
 ```js
-// ❌ Mutations — NOT reactive, repeat() will not re-render
-store.todos.push(newTodo);
-store.todos.splice(0, 1);
-
-// ✅ Immutable replacement — triggers repeat() to re-render
-store.todos = [...store.todos, newTodo];           // append
-store.todos = store.todos.filter(t => t.id !== id); // remove
-store.todos = store.todos.map(t =>                  // update item
-  t.id === id ? { ...t, done: true } : t
-);
+repeat('#todos', store, 'todos', {
+  key: todo => todo.id,
+  element: 'li',
+  render(todo, el) {
+    el.textContent = todo.text;
+    el.classList.toggle('done', todo.done);
+  },
+});
 ```
 
-When the new array is set, `repeat` diffs by key and performs minimal DOM operations:
+`create` and `update` split the work. `create(item, el, index)` runs once per new element, so it's the place to build structure and add listeners. `update(item, el, index, { isFirstRender })` runs when the item object or its position has changed, and is skipped otherwise:
 
-| Change | DOM effect |
-|----------|-----------|
-| New key added | New element appended/inserted |
-| Key removed | Element removed |
-| Same keys, reordered | Existing nodes moved, `update` fires (index changed) |
-| Same key, item ref changed | `update` callback fires for that row |
+```js
+repeat('#todos', store, 'todos', {
+  key: todo => todo.id,
+  element: 'li',
+  create(todo, el) {
+    el.innerHTML = '<input type="checkbox"> <span></span>'; // fixed markup, no data
+    el.querySelector('input').addEventListener('change', () => toggle(todo.id));
+  },
+  update(todo, el) {
+    el.querySelector('input').checked = todo.done;
+    el.querySelector('span').textContent = todo.text;
+  },
+});
+```
 
-## Caveats
+A listener added in `create` keeps the item it was created with, even after that item is replaced by a new object with the same key. Use the key, as above, and look the current item up in the store when the event fires.
 
-- **Keys must be unique.** Duplicate keys log a warning and cause two items to share one DOM element, which produces incorrect rendering.
-- **Each rendered item must have exactly one root element.** Wrap multi-element fragments in a `<li>` or `<div>`.
+`create` may return a cleanup function, which runs when the element is removed. A `remove(item, el)` option runs after it.
 
-> **See it running →** [Todo app tutorial](../tutorials/build-todo-app.md) and [Tic-Tac-Toe tutorial](../tutorials/build-tic-tac-toe.md) both use `repeat`.
+## Changing the list
+
+`repeat()` subscribes to the array key, so assign a new array. Changing the array in place doesn't notify anything:
+
+```js
+// These don't update the page
+store.todos.push(todo);
+store.todos.splice(0, 1);
+
+// These do
+store.todos = [...store.todos, todo];                                         // add
+store.todos = store.todos.filter(t => t.id !== id);                           // remove
+store.todos = store.todos.map(t => (t.id === id ? { ...t, done: true } : t)); // change one
+```
+
+The same rule applies to the items: replace an item with a new object to have its row updated. [Working with arrays](../tutorials/working-with-arrays.md) covers sorting, moving and other cases.
+
+What `repeat()` does with a new array:
+
+| Change | What happens to the elements |
+|--------|------------------------------|
+| A new key | A new element is created and inserted |
+| A key is gone | Its element is removed (cleanup, then `remove`) |
+| Same keys, new order | The fewest elements needed are moved |
+| Same key, new item object | That item gets `update` |
+| Same object, new position in the array | That item gets `update` (inserting or removing near the start shifts every later item) |
+| Same key, same object, same place | Nothing |
+
+## Keys
+
+The key must be unique and stable for an item: an ID from your data, not the array index. If two items have the same key, `repeat()` logs a warning and renders only the first.
+
+## Selection
+
+To highlight one row, such as the selected item in a list, pass `select`. `repeat()` puts a class (`selected` by default) on the row whose key equals a store value, and changing the selection touches two rows however long the list is:
+
+```js
+repeat('#todos', store, 'todos', {
+  key: todo => todo.id,
+  template: true,
+  select: { key: 'selectedId', className: 'is-selected' },
+});
+
+store.selectedId = 2;
+```
+
+See [Selection](../api/addons/repeat.md#selection) for keeping the selected key in another store.
+
+> Added after 2.4.0. Earlier versions ignore `select`.
+
+## Filtered lists
+
+`repeat()` also accepts a [`computed()`](../api/addons/computed.md) in place of a store. Use `'value'` as the key, and `select.store` if you need selection:
+
+```js
+const open = computed(() => store.todos.filter(t => !t.done));
+repeat('#open', open, 'value', { key: t => t.id, template: true });
+```
+
+## Stopping
+
+`repeat()` returns a function that unsubscribes, runs every row's cleanup and empties the list (keeping the `<template>`).
 
 ## See also
 
-- [repeat() API reference](../api/addons/repeat.md) — full signature, create+update pattern, array operations table
-- [computed()](../api/addons/computed.md) — pass a computed as the store to filter a list reactively
-- [Performance](performance.md) — why `repeat` beats `innerHTML` for dynamic lists
+- [repeat() reference](../api/addons/repeat.md)
+- The [todo app](../tutorials/build-todo-app.md) and [tic-tac-toe](../tutorials/build-tic-tac-toe.md) tutorials both use `repeat()`
+- [Performance](performance.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Two-way binding](two-way-binding.md)** | **Next: [Security model](security.md) →**
+**← Previous: [Two-way binding](two-way-binding.md)** | **Next: [Security](security.md) →**
 <!-- /lume:nav -->

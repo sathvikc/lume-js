@@ -1,135 +1,141 @@
-# FAQ
+# Questions
 
-## Is Lume.js production-ready?
+## Is it ready for production?
 
-Yes. Lume 2.x is stable — the current release on npm is v<!-- lume:version -->2.5.0<!-- /lume:version --> (`npm install lume-js`), backed by <!-- lume:tests -->506<!-- /lume:tests --> tests at 100% coverage and CI-enforced size budgets. The core API (`state`, `bindDom`, `effect`, `batch`) and all addons (`watch`, `computed`, `repeat`, `persist`, `withPlugins`, …) are stable. The 1.x series is legacy — see [Migrating from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is <!-- lume:version -->2.5.0<!-- /lume:version -->, tested by <!-- lume:tests -->506<!-- /lume:tests --> tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
-## Does Lume work without a build step?
+## Can I use it without a build step?
 
-Yes — that's one of its main advantages. Import from a CDN and write plain JavaScript:
+Yes. Import it from a CDN in a module script:
 
 ```html
 <script type="module">
-  import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs';
+  import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
 </script>
 ```
 
-No bundler, no npm, no config.
+If you also use `lume-js/addons` or `lume-js/handlers` from a CDN, read [Using more than one entry point](installation.md#using-more-than-one-entry-point) first.
 
-## Does Lume support TypeScript?
+## Does it have types?
 
-Yes. Types are included in the package. No `@types/` install needed.
+Yes. Type declarations ship in the package; there is nothing extra to install.
 
-## Can I use Lume with an existing server-rendered page?
+## Can I add it to a page rendered on the server?
 
-Yes — that's a primary use case. Attach `bindDom` to any element on the page and the rest of the page is untouched:
+Yes, that's what it's built for. Bind one part of the page and leave the rest alone:
 
 ```js
-const store = state({ open: false });
-bindDom(document.getElementById('nav'), store);
+const nav = state({ open: false });
+bindDom(document.querySelector('#nav'), nav);
 ```
 
-## How does Lume compare to Alpine.js?
+See [Server rendering and hydration](ssr-hydration.md).
 
-Both work inline with server-rendered HTML. Lume uses standard `data-*` attributes; Alpine uses `x-*` directives with a custom expression syntax. Lume is smaller (<!-- lume:size-index -->2.90<!-- /lume:size-index --> KB vs ~15 KB gzipped — <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB for the DOM-free kernel) and has no custom expression evaluator — logic lives in plain JS, not attribute strings.
+## How is it different from Alpine.js?
 
-## How does Lume compare to Vue 3's reactivity?
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB gzipped with DOM binding, <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB without.
 
-Lume's core reactivity (`state`, `effect`, `watch`, `computed`) is conceptually similar to Vue's `reactive`/`watchEffect`/`watch`/`computed`. The main difference is that Lume has no component model or template compiler — it binds directly to the DOM via `data-*` attributes.
+## How is it different from Vue's reactivity?
 
-## Can I use `Map` or `Set` in state?
+`state`, `effect`, `watch` and `computed` work much like Vue's `reactive`, `watchEffect`, `watch` and `computed`. Lume.js has no components and no template compiler, and nested objects aren't made reactive for you.
 
-No. The Proxy only intercepts plain object and array operations. Use plain arrays instead of `Set`, and objects with string keys instead of `Map`.
+## Can I keep a Map or Set in a store?
+
+Not as a store: `state(new Map())` doesn't throw, but its methods do. As a value under a key, a `Map` or `Set` is stored, but changing it in place notifies nobody, the same as with arrays. Plain arrays and objects are easier: replace them to notify.
 
 ```js
-// Not reactive
-const store = state({ tags: new Set(['js', 'css']) });
-
-// Use an array
 const store = state({ tags: ['js', 'css'] });
+store.tags = [...store.tags, 'html'];
 ```
 
-## Why does my effect run more than I expect?
+## Why does my effect run more often than I expect?
 
-Effects re-run for every key they read. If you read `store.a` and `store.b` inside one effect, it re-runs when either changes. Use `watch(store, 'key', fn)` when you need to react to exactly one key, or use `computed` to derive a single value that the effect reads.
+An effect runs again when any key it read changes. If it reads `store.a` and `store.b`, it runs for both. To react to one key only, use `watch(store, 'a', fn)`, or give the effect an explicit list of keys: `effect(fn, [[store, 'a']])`.
 
-## How do I do conditional rendering?
+An effect that reads two stores also runs once for each store written in the same tick. Wrap those writes in `batch()` to make it run once.
 
-The simplest way is `data-show` or `data-hidden`. Note that `data-show` requires opting in to the `show` handler — it is not built into `bindDom` by default:
+## How do I show and hide parts of the page?
+
+Use `data-hidden`, which is built in, or `data-show` from the `show` handler:
 
 ```js
 import { state, bindDom } from 'lume-js';
 import { show } from 'lume-js/handlers';
 
-const store = state({ isLoggedIn: false });
+const store = state({ loggedIn: false });
 bindDom(document.body, store, { handlers: [show] });
 ```
 
 ```html
-<div data-show="isLoggedIn">Welcome back!</div>
-<div data-hidden="isLoggedIn">Please log in.</div>
+<div data-show="loggedIn">Welcome back.</div>
+<div data-hidden="loggedIn">Please log in.</div>
 ```
 
-For replacing entire sections, assign `innerHTML` inside an `effect` — but only with markup you wrote yourself, never with user-supplied data (Lume's own bindings use `textContent` exactly to avoid HTML injection):
+To swap whole sections of markup you wrote yourself, set `innerHTML` in an effect. Never do that with data from users; Lume.js bindings use `textContent` to avoid exactly that.
 
 ```js
 effect(() => {
-  outlet.innerHTML = store.page === 'home' ? homeHTML : aboutHTML;
+  outlet.innerHTML = store.page === 'home' ? homeMarkup : aboutMarkup;
 });
 ```
 
-## Does Lume support async effects?
+## Can an effect be async?
 
-`effect` itself is synchronous — it runs its function immediately and tracks dependencies. For async work, trigger it from a `watch` callback:
+`effect()` tracks only the reads made before its function returns, so reads after an `await` aren't tracked. Start async work from `watch()` instead:
 
 ```js
-watch(store, 'userId', async (id) => {
-  const user = await fetch(`/api/users/${id}`).then(r => r.json());
+watch(store, 'userId', async id => {
+  const response = await fetch(`/api/users/${id}`);
+  const user = await response.json();
   store.userName = user.name;
 });
 ```
 
-## How do I share state between multiple `bindDom` calls?
+If requests can overlap, check that `store.userId` still equals `id` before writing the result.
 
-Pass the same store object to each call:
+## Can several parts of the page share a store?
+
+Yes. Pass the same store to each `bindDom()`:
 
 ```js
 const store = state({ count: 0, theme: 'light' });
 
-bindDom(document.getElementById('header'), store);
-bindDom(document.getElementById('main'), store);
-bindDom(document.getElementById('footer'), store);
+bindDom(document.querySelector('header'), store);
+bindDom(document.querySelector('main'), store);
 ```
 
-All three subtrees share the same reactive store. A write in one subtree updates all of them.
+A write updates every part that uses the key.
 
-## Can I have multiple independent stores?
+## Can I have several stores?
 
-Yes — create as many `state()` objects as you need:
+Yes, as many as you like:
 
 ```js
-const userStore = state({ name: 'Ada', role: 'admin' });
-const cartStore = state({ items: [], total: 0 });
+const user = state({ name: 'Ada', role: 'admin' });
+const cart = state({ items: [], total: 0 });
 
-bindDom(document.getElementById('user-panel'), userStore);
-bindDom(document.getElementById('cart'), cartStore);
+bindDom(document.querySelector('#user'), user);
+bindDom(document.querySelector('#cart'), cart);
 ```
 
-## How do I clean up when removing a component?
+To bind one region to a second store inside an area that's already bound, mark it with `data-bind-scope` (added after 2.4.0). See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
-Call the cleanup function returned by `bindDom` and dispose any effects:
+## How do I clean up when I remove part of the page?
+
+Call the functions that `bindDom()` and `effect()` returned:
 
 ```js
-const cleanup = bindDom(el, store);
-const stopEffect = effect(() => { /* … */ });
+const unbind = bindDom(panel, store);
+const stop = effect(() => { /* … */ });
 
-// When tearing down:
-cleanup();
-stopEffect();
+unbind();
+stop();
 ```
+
+See [Cleanup](cleanup-and-dispose.md).
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Migrating from 1.x](migration.md)**
+**← Previous: [Upgrading from 1.x](migration.md)**
 <!-- /lume:nav -->

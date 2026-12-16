@@ -1,75 +1,80 @@
-# state(initialValue)
+# state()
 
-Creates a reactive proxy of a plain object.
-
-## Signature
+Makes a reactive store from a plain object.
 
 ```ts
-function state<T extends object>(initialValue: T): ReactiveState<T>
+function state<T extends object>(initial: T): ReactiveState<T>
 ```
+
+Exported by `lume-js` and `lume-js/state`.
 
 ## Parameters
 
-- `initialValue` — A plain object. Must not be a primitive, class instance, `Map`, or `Set`.
+`initial`: a plain object. `state()` throws if it gets a primitive, `null`, an array, or a frozen or sealed object.
 
 ## Returns
 
-A `Proxy` of `initialValue` with identical shape. Reads inside an `effect` are tracked; writes notify subscribers.
+A `Proxy` with the same keys as `initial`. Reads inside an `effect()` are tracked, and writes notify subscribers. The store also has two methods:
 
-## Description
-
-`state()` wraps the object in a `Proxy` that intercepts `get` and `set`. The `get` trap returns `target[key]` directly — it does **not** auto-wrap nested objects in a new proxy. Writes are batched via `queueMicrotask` and flush on the next microtask.
+- `$subscribe(key, fn)` calls `fn` straight away with the current value of `key`, then again after each change. It returns a function that unsubscribes.
+- `$beforeFlush(fn)` calls `fn` at the start of every update of this store, before any subscriber. Registering the same function twice has no effect. It returns a function that removes it. Addons such as `withPlugins()` use it.
 
 ```js
 import { state } from 'lume-js';
 
 const store = state({ count: 0 });
 
-store.count;     // read — tracked inside an effect
-store.count = 5; // write — notification queued via microtask
+store.count;      // read
+store.count = 5;  // write: subscribers are told in a microtask
+
+const stop = store.$subscribe('count', count => {
+  console.log(count); // 5 now, then each new value
+});
+stop();
 ```
 
-Writes to a store that nothing observes take a fast path: with no subscribers on any key and no `$beforeFlush` hooks registered, a write stores the value and stops — no notification is queued and no flush is scheduled. This makes `state()` cheap enough for high-churn data layers that are read back by polling (e.g. a render loop sweeping `store.value` each frame) instead of subscriptions. Nothing is missed: a later `$subscribe` still receives the current value immediately, and effects subscribe before they can depend on a key.
+## Behaviour
 
-## Nested reactivity
+- A write that doesn't change the value (compared with `Object.is`) does nothing.
+- Subscribers run in a microtask after the write, once per key with the latest value, however many times the key was written. [`batch()`](batch.md) applies writes straight away instead.
+- A store with no subscribers and no `$beforeFlush` hooks skips all of that: a write only stores the value. That makes stores cheap for data that is read back by polling, such as in an animation loop. A later `$subscribe` still gets the current value.
+- Keys starting with `$` are not tracked.
+- Writes to `__proto__`, `constructor` and `prototype` are ignored, with a warning in the console.
+- At most 1000 subscribers per key. Past that, `$subscribe` logs an error and returns a function that does nothing.
+- If updates keep causing more updates (for example an effect that writes a key it reads), the store stops after 100 passes and logs an error.
 
-Nested objects are **not** automatically reactive. The `get` trap returns the raw value — it does not wrap sub-objects in a proxy. To make a nested object reactive, wrap it in its own `state()` call:
+`state()` changes the object you pass it: `$subscribe`, `$beforeFlush` and a hidden marker are added to it, and the store reads and writes its keys. Writing to the original object directly changes the value without notifying anyone, so use the store.
+
+## Nested objects
+
+Only a store's own keys are reactive. An object stored under a key is returned as it is, so changes inside it notify nobody unless it is a store too:
 
 ```js
-// NOT reactive — nested write is silent
-const store = state({
-  settings: { theme: 'dark', lang: 'en' }
-});
-store.settings.theme = 'light'; // subscribers NOT notified
+const settings = state({ theme: 'dark' });
+const store = state({ settings });
 
-// Reactive — settings is its own proxy
-const store = state({
-  settings: state({ theme: 'dark', lang: 'en' })
-});
-store.settings.theme = 'light'; // notifies subscribers of 'theme'
+store.settings.theme = 'light'; // notifies, because settings is a store
 ```
 
-> **→ Why not auto-proxy nested objects?** Explicit wrapping keeps performance predictable and ownership clear — [see the design decision.](../../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped)
+An array under a key notifies when you assign a new array, not when you change it with `push()` or `splice()`. See [why nested state is wrapped explicitly](../../design/design-decisions.md#why-nested-state-must-be-explicitly-wrapped).
 
-## What's not reactive
-
-| Type | Supported | Notes |
-|------|-----------|-------|
-| Plain objects (top-level keys) | Yes | Fully reactive |
-| Nested plain objects | Partial | Must be wrapped in `state()` for reactivity |
-| Arrays | Partial | Replacing the array key triggers; `push`/`splice` do not |
-| `Map` / `Set` | No | Use plain objects / arrays instead |
-| Class instances | Partial | Proxy wraps them, but private fields bypass reactivity |
-| Functions | No | Not proxied — store methods stay plain |
+| Value | Works |
+|-------|-------|
+| Plain object | Yes |
+| Object under a key | Only if it is a store too |
+| Array under a key | When the array is replaced |
+| `Map`, `Set` as the store | No: their methods throw through the proxy |
+| Class instance as the store | Yes, unless its methods use private (`#`) fields |
+| Function under a key | Stored and returned as it is |
 
 ## See also
 
-- [How reactivity works](../../guides/reactivity.md) — detailed explanation of the proxy internals
-- [effect()](effect.md) — auto-tracked side-effects
-- [watch()](../addons/watch.md) — explicit single-key watcher
+- [How reactivity works](../../guides/reactivity.md)
+- [effect()](effect.md) and [watch()](../addons/watch.md)
+- [isReactive()](../addons/isReactive.md)
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [SSR & Hydration](../../guides/ssr-hydration.md)** | **Next: [bindDom()](bindDom.md) →**
+**← Previous: [Server rendering and hydration](../../guides/ssr-hydration.md)** | **Next: [bindDom()](bindDom.md) →**
 <!-- /lume:nav -->

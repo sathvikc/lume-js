@@ -1,31 +1,29 @@
 # Testing
 
-Lume uses standard JavaScript objects and the standard DOM, so testing requires no special setup. Unit tests run without a DOM, and DOM tests work with any environment that provides one (Vitest ships with jsdom).
+Stores are plain objects and bindings use the real DOM, so tests need no special setup. Logic can be tested in Node; DOM tests need an environment with a DOM, such as jsdom, which Vitest can provide.
 
-## Unit testing state
+## State
 
-State logic is plain JavaScript — test it directly without touching the DOM.
-
-```javascript
-import { state } from 'lume-js';
+```js
+import { state } from 'lume-js/state';
 import { test, expect } from 'vitest';
 
-test('increment count', () => {
+test('counts up', () => {
   const store = state({ count: 0 });
   store.count++;
   expect(store.count).toBe(1);
 });
 ```
 
-## Testing DOM updates
+## Updates
 
-Lume batches DOM updates via `queueMicrotask`, so after writing to the store you need to yield to the microtask queue before asserting. A zero-millisecond `setTimeout` is the simplest way to do this.
+Subscribers, effects and bindings run in a microtask after a write, so wait for it before you check the result:
 
-```javascript
+```js
 import { state, bindDom } from 'lume-js';
 import { test, expect } from 'vitest';
 
-test('updates DOM', async () => {
+test('updates the text', async () => {
   document.body.innerHTML = '<span data-bind="text"></span>';
   const store = state({ text: 'Hello' });
   bindDom(document.body, store);
@@ -33,12 +31,21 @@ test('updates DOM', async () => {
   expect(document.querySelector('span').textContent).toBe('Hello');
 
   store.text = 'World';
-
-  // Wait for the microtask flush
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await Promise.resolve();
 
   expect(document.querySelector('span').textContent).toBe('World');
 });
+```
+
+When an update sets off further updates (an effect that writes a key another effect reads), wait for a macrotask instead, with `await new Promise(resolve => setTimeout(resolve))`.
+
+Or skip the waiting: subscribers, bindings and auto-tracked effects have run by the time `batch()` returns. Effects with an explicit dependency list still need the `await`.
+
+```js
+import { batch } from 'lume-js';
+
+batch(() => { store.text = 'World'; });
+expect(document.querySelector('span').textContent).toBe('World');
 ```
 
 ---

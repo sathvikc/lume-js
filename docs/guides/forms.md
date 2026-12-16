@@ -1,104 +1,103 @@
 # Forms
 
-Lume handles form state through the same `data-bind` attribute used everywhere else. There is no special form API — bindings are two-way on form controls by default.
+Forms use the same `data-bind` attribute as everything else; on form controls it works both ways. There is no separate form API.
 
-## Basic inputs
-
-Add `data-bind` to any form control and `bindDom` wires it up automatically.
+## Fields
 
 ```html
-<input data-bind="name">
-<textarea data-bind="bio"></textarea>
-<select data-bind="role">
-  <option value="user">User</option>
-  <option value="admin">Admin</option>
-</select>
+<form id="signup">
+  <input data-bind="name">
+  <input type="email" data-bind="email">
+  <select data-bind="role">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select>
+  <label><input type="checkbox" data-bind="terms"> I accept the terms</label>
+  <p data-bind="error"></p>
+  <button data-disabled="sending">Sign up</button>
+</form>
 ```
 
 ```js
-const store = state({
+import { state, bindDom } from 'lume-js';
+
+const form = state({
   name: '',
-  bio: '',
-  role: 'user'
+  email: '',
+  role: 'user',
+  terms: false,
+  error: '',
+  sending: false,
 });
 
-bindDom(document.body, store);
+bindDom(document.querySelector('#signup'), form);
 ```
 
-## Checkboxes and radios
-
-Checkboxes bind to a boolean. Radio groups bind to a string value — whichever radio's `value` attribute matches the store value gets checked.
-
-```html
-<!-- Single checkbox — store.acceptedTerms === true | false -->
-<input type="checkbox" data-bind="acceptedTerms">
-
-<!-- Radio group — store.theme === 'light' | 'dark' -->
-<input type="radio" name="theme" value="light" data-bind="theme">
-<input type="radio" name="theme" value="dark" data-bind="theme">
-```
-
-## Known Limitations
-
-### `select multiple`
-The `data-bind` attribute does not currently support `<select multiple>`. Multi-select requires an array-based state model, while `data-bind` is designed for scalar values. If you need multi-select, manage the state manually using `addEventListener` and `watch`.
+[Two-way binding](two-way-binding.md) lists what each kind of control reads and writes, including radio buttons and number fields.
 
 ## Validation
 
-Use `watch` to run validation logic whenever a specific field changes. Write the result back to an error key in the store.
+Use `watch()` to check a field when it changes and write the message to another key. `{ immediate: false }` keeps an empty form from showing an error before anyone has typed:
 
 ```js
 import { watch } from 'lume-js/addons';
 
-const store = state({
-  email: '',
-  error: ''
-});
-
-watch(store, 'email', (email) => {
-  store.error = email.includes('@') ? '' : 'Invalid email';
-});
+watch(form, 'email', email => {
+  form.error = email.includes('@') ? '' : 'Enter an email address.';
+}, { immediate: false });
 ```
 
-```html
-<input data-bind="email" type="email">
-<span data-bind="error"></span>
-```
+To check several fields together, use an `effect()` that reads them all.
 
 ## Submitting
 
-Use a standard `submit` event. The store already holds the current values — read them directly.
+Listen for `submit` as usual. The store already holds the current values:
 
 ```js
-document.querySelector('form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  console.log('Submitting:', store.name, store.email);
+document.querySelector('#signup').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!form.terms) {
+    form.error = 'Please accept the terms.';
+    return;
+  }
+  form.sending = true;
+  try {
+    await fetch('/signup', {
+      method: 'POST',
+      body: JSON.stringify({ name: form.name, email: form.email, role: form.role }),
+    });
+  } finally {
+    form.sending = false;
+  }
 });
 ```
 
-## Reactive form attributes
+## Disabled, read-only and required
 
-The built-in `data-hidden` and `data-disabled` attributes let you control form state reactively without extra imports:
-
-```html
-<button data-disabled="isSubmitting">Submit</button>
-<div data-hidden="isSubmitting">Form content</div>
-```
-
-For `readonly` and other form attributes not covered by the built-ins, import `formHandlers`:
+`data-disabled` and `data-required` are built in. For `readonly`, add `formHandlers` (or `boolAttr('readonly')`) from `lume-js/handlers`:
 
 ```js
 import { formHandlers } from 'lume-js/handlers';
 
-bindDom(root, store, { handlers: formHandlers });
+bindDom(root, form, { handlers: formHandlers });
 ```
 
 ```html
-<input data-bind="name" data-readonly="isLocked">
+<input data-bind="name" data-readonly="locked">
+```
+
+## Multiple selects
+
+`data-bind` doesn't support `<select multiple>`, because it binds one value and a multiple select has several. Read `selectedOptions` in a `change` listener and write an array to the store yourself:
+
+```js
+select.addEventListener('change', () => {
+  form.tags = [...select.selectedOptions].map(option => option.value);
+});
 ```
 
 ---
 
 <!-- lume:nav -->
-**← Previous: [Security model](security.md)** | **Next: [Routing](routing.md) →**
+**← Previous: [Security](security.md)** | **Next: [Routing](routing.md) →**
 <!-- /lume:nav -->
