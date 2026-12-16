@@ -1,0 +1,97 @@
+{
+  "sections": [
+    {
+      "title": "Start here",
+      "docIndex": false,
+      "entries": [
+        {"path": "AGENT_GUIDE.md", "title": "Agent guide", "description": "Rules and patterns for coding agents"},
+        {"path": "README.md", "title": "Introduction", "description": "What Lume.js is, installation and a first example"}
+      ]
+    },
+    {
+      "title": "Getting started",
+      "entries": [
+        {"path": "docs/guides/installation.md", "title": "Installation", "description": "npm, CDN and import maps"},
+        {"path": "docs/guides/quick-start.md", "title": "Quick start", "description": "A first page, step by step"},
+        {"path": "docs/guides/core-concepts.md", "title": "Core concepts", "description": "Stores, bindings and effects"}
+      ]
+    },
+    {
+      "title": "Guides",
+      "entries": [
+        {"path": "docs/guides/reactivity.md", "title": "How reactivity works", "description": "The proxy, read tracking and when updates run"},
+        {"path": "docs/guides/universal-core.md", "title": "Using the core outside the browser", "description": "lume-js/state in Node, Deno, Bun and workers"},
+        {"path": "docs/guides/choosing-reactive-primitives.md", "title": "Choosing effect, computed or watch", "description": "Which one to use for derived values and side effects"},
+        {"path": "docs/guides/handlers.md", "title": "Handlers", "description": "Binding attributes, classes and events with data-* attributes"},
+        {"path": "docs/guides/two-way-binding.md", "title": "Two-way binding", "description": "Inputs, checkboxes, radios and selects"},
+        {"path": "docs/guides/lists.md", "title": "Lists", "description": "Rendering arrays with repeat()"},
+        {"path": "docs/guides/security.md", "title": "Security", "description": "What Lume protects against and what it leaves to you"},
+        {"path": "docs/guides/forms.md", "title": "Forms", "description": "Fields, validation and submitting"},
+        {"path": "docs/guides/routing.md", "title": "Routing", "description": "Hash routes and the History API"},
+        {"path": "docs/guides/animations.md", "title": "Animations", "description": "Transitions and the Web Animations API"},
+        {"path": "docs/guides/testing.md", "title": "Testing", "description": "Testing stores and bindings"},
+        {"path": "docs/guides/performance.md", "title": "Performance", "description": "Batching, effects and large lists"},
+        {"path": "docs/guides/cleanup-and-dispose.md", "title": "Cleanup", "description": "Stopping bindings, effects and subscriptions"},
+        {"path": "docs/guides/ssr-hydration.md", "title": "Server rendering and hydration", "description": "Starting from server-rendered HTML and data"}
+      ]
+    },
+    {
+      "title": "Core API",
+      "entries": [
+        {"path": "docs/api/core/state.md", "title": "state()", "description": "Create a store"},
+        {"path": "docs/api/core/bindDom.md", "title": "bindDom()", "description": "Connect a store to the page"},
+        {"path": "docs/api/core/effect.md", "title": "effect()", "description": "Run code when the keys it reads change"},
+        {"path": "docs/api/core/batch.md", "title": "batch()", "description": "Apply several writes as one update"}
+      ]
+    },
+    {
+      "title": "Addons API",
+      "entries": [
+        {"path": "docs/api/addons/watch.md", "title": "watch()", "description": "Run a callback when one key changes"},
+        {"path": "docs/api/addons/computed.md", "title": "computed()", "description": "A value worked out from stores"},
+        {"path": "docs/api/addons/repeat.md", "title": "repeat()", "description": "Render an array as a keyed list"},
+        {"path": "docs/api/addons/persist.md", "title": "persist()", "description": "Save keys to localStorage"},
+        {"path": "docs/api/addons/createCleanupGroup.md", "title": "createCleanupGroup()", "description": "Run many cleanup functions at once"},
+        {"path": "docs/api/addons/hydrateState.md", "title": "hydrateState()", "description": "Read initial state from the page"},
+        {"path": "docs/api/addons/debug.md", "title": "createDebugPlugin() and debug", "description": "Log a store's reads and writes"},
+        {"path": "docs/api/addons/withPlugins.md", "title": "withPlugins()", "description": "Intercept a store's reads and writes"},
+        {"path": "docs/api/addons/isReactive.md", "title": "isReactive()", "description": "Check whether a value is a store"}
+      ]
+    },
+    {
+      "title": "Handlers API",
+      "entries": [
+        {"path": "docs/api/core/handlers.md", "title": "Handler objects", "description": "How handlers work, and writing your own"},
+        {"path": "docs/api/handlers/show.md", "title": "show", "description": "Show or hide an element"},
+        {"path": "docs/api/handlers/className.md", "title": "className", "description": "Set the class attribute"},
+        {"path": "docs/api/handlers/boolAttr.md", "title": "boolAttr()", "description": "Add or remove a boolean attribute"},
+        {"path": "docs/api/handlers/ariaAttr.md", "title": "ariaAttr()", "description": "Set an ARIA attribute to true or false"},
+        {"path": "docs/api/handlers/classToggle.md", "title": "classToggle()", "description": "Add or remove one class"},
+        {"path": "docs/api/handlers/stringAttr.md", "title": "stringAttr()", "description": "Set an attribute's text"},
+        {"path": "docs/api/handlers/on.md", "title": "on()", "description": "Attach event listeners from the store"},
+        {"path": "docs/api/handlers/htmlAttrs.md", "title": "htmlAttrs()", "description": "A set of handlers for common attributes"}
+      ]
+    },
+    {
+      "title": "Tutorials",
+      "entries": [
+        {"path": "docs/tutorials/build-todo-app.md", "title": "Build a todo app", "description": "Lists, filtering and saving"},
+        {"path": "docs/tutorials/build-tic-tac-toe.md", "title": "Build tic-tac-toe", "description": "A game with a move history"},
+        {"path": "docs/tutorials/working-with-arrays.md", "title": "Working with arrays", "description": "Changing arrays so the page updates"}
+      ]
+    },
+    {
+      "title": "Design",
+      "entries": [
+        {"path": "docs/design/design-decisions.md", "title": "Design decisions", "description": "Why the library works the way it does"}
+      ]
+    },
+    {
+      "title": "Reference",
+      "entries": [
+        {"path": "docs/guides/migration.md", "title": "Upgrading from 1.x", "description": "Changes between 1.x and 2.x"},
+        {"path": "docs/guides/faq.md", "title": "FAQ", "description": "Common questions"}
+      ]
+    }
+  ]
+}
