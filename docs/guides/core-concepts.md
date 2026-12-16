@@ -40,7 +40,7 @@ The same goes for arrays: changing an array in place (`push`, `splice`, `items[0
 
 Other attributes come from handlers. Six are built in: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`. `lume-js/handlers` has more (`data-show`, `data-class-*`, `data-href` and others), and a handler of your own is a small object with an attribute name and a function. See [Handlers](handlers.md).
 
-`bindDom()` reads the page once, when you call it. Elements added later aren't bound; for lists that change, use [`repeat()`](../api/addons/repeat.md). To give part of the page its own store, mark that element with `data-bind-scope` (added after 2.4.0), and an outer `bindDom()` will skip it. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
+`bindDom()` reads the page once, when you call it. Elements added later aren't bound; for lists that change, use [`repeat()`](../api/addons/repeat.md). To give part of the page its own store, mark that element with `data-bind-scope` (added in 2.5.0), and an outer `bindDom()` will skip it. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
 ## Effects
 
@@ -58,7 +58,7 @@ Only reads made while `fn` is running are tracked. A read inside a `setTimeout` 
 
 `lume-js/addons` has two more ways to react to changes.
 
-`watch(store, key, fn)` calls `fn` with the new value of one key, and, since after 2.4.0, the previous one:
+`watch(store, key, fn)` calls `fn` with the new value of one key, and, since 2.5.0, the previous one:
 
 ```js
 import { watch } from 'lume-js/addons';

@@ -61,7 +61,7 @@ async function readSizes() {
   const budgets = {};
   for (const [file, key] of ORDER) {
     if (resultByFile[file]) sizes[key] = kb(resultByFile[file].gzipped);
-    if (key !== 'global' && BUDGETS[file] != null) budgets[key] = kb(BUDGETS[file]);
+    if (BUDGETS[file] != null) budgets[key] = kb(BUDGETS[file]);
   }
   return { sizes, budgets };
 }

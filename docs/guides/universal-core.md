@@ -8,11 +8,11 @@ import { state, batch } from 'lume-js/state';
 
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
-```js
 <!-- lume:comment-size-index -->
+```js
 import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
-<!-- /lume:comment-size-index -->
 ```
+<!-- /lume:comment-size-index -->
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. The `*.min.mjs` files each carry their own copy of the core, so don't mix two of them: see [Installation](installation.md).
 

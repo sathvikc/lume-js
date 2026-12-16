@@ -21,7 +21,7 @@ Lume.js doesn't render on the server. It works well with HTML that something els
 </script>
 ```
 
-The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, after 2.4.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
+The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, since 2.5.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
 
 ## Sending the starting state
 

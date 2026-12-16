@@ -272,7 +272,7 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-506%20passing-brightgreen.svg" alt="506 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-510%20passing-brightgreen.svg" alt="510 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.49KB-blue.svg" alt="universal core 1.49KB"></a>
     &nbsp;
@@ -412,8 +412,7 @@ Import it in a module script:
 A URL without a version gets the latest release. For anything you ship, pin the exact version so a new release can't change your page:
 
 ```js
-import { state, bindDom } from
-'https://cdn.jsdelivr.net/npm/lume-js@2.5.0/dist/index.min.mjs'
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.5.0/dist/index.min.mjs';
 ```
 
 jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x releases without crossing into 3.0. The examples below use that form; swap in an exact version when you ship.
@@ -612,7 +611,7 @@ The same goes for arrays: changing an array in place (`push`, `splice`, `items[0
 
 Other attributes come from handlers. Six are built in: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`. `lume-js/handlers` has more (`data-show`, `data-class-*`, `data-href` and others), and a handler of your own is a small object with an attribute name and a function. See [Handlers](handlers.md).
 
-`bindDom()` reads the page once, when you call it. Elements added later aren't bound; for lists that change, use [`repeat()`](../api/addons/repeat.md). To give part of the page its own store, mark that element with `data-bind-scope` (added after 2.4.0), and an outer `bindDom()` will skip it. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
+`bindDom()` reads the page once, when you call it. Elements added later aren't bound; for lists that change, use [`repeat()`](../api/addons/repeat.md). To give part of the page its own store, mark that element with `data-bind-scope` (added in 2.5.0), and an outer `bindDom()` will skip it. See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
 ## Effects
 
@@ -630,7 +629,7 @@ Only reads made while `fn` is running are tracked. A read inside a `setTimeout` 
 
 `lume-js/addons` has two more ways to react to changes.
 
-`watch(store, key, fn)` calls `fn` with the new value of one key, and, since after 2.4.0, the previous one:
+`watch(store, key, fn)` calls `fn` with the new value of one key, and, since 2.5.0, the previous one:
 
 ```js
 import { watch } from 'lume-js/addons';
@@ -1042,7 +1041,7 @@ watch(store, 'userId', id => {
 
 By default the callback runs straight away with the current value, as `$subscribe` does. `{ immediate: false }` skips that first call.
 
-The second argument, added after 2.4.0, is the value this watcher received last time, which helps with transitions:
+The second argument, added in 2.5.0, is the value this watcher received last time, which helps with transitions:
 
 ```js
 watch(store, 'status', (status, previous) => {
@@ -1274,7 +1273,7 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 `<input data-bind="user.email">` writes to whichever store `store.user` holds at the moment you type. Replace `store.user` with another store and both the displayed value and later writes move to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
 
-> Added after 2.4.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
+> Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
 ## One-way text
 
@@ -1422,7 +1421,7 @@ store.selectedId = 2;
 
 See [Selection](../api/addons/repeat.md#selection) for keeping the selected key in another store.
 
-> Added after 2.4.0. Earlier versions ignore `select`.
+> Added in 2.5.0. Earlier versions ignore `select`.
 
 ## Filtered lists
 
@@ -1466,7 +1465,7 @@ That matters when markup comes from somewhere you don't fully control, such as a
 - a `data-bind` on an injected form control can write a string, number or boolean to such a key;
 - `data-onclick` (from the optional `on()` handler) can attach a function that is already in the store as a listener. It can't create one.
 
-So treat the HTML you pass to `bindDom()` as trusted, or keep sensitive values and functions out of the store that untrusted markup is bound to. `data-bind-scope` (added after 2.4.0) lets you give an embedded region its own, smaller store.
+So treat the HTML you pass to `bindDom()` as trusted, or keep sensitive values and functions out of the store that untrusted markup is bound to. `data-bind-scope` (added in 2.5.0) lets you give an embedded region its own, smaller store.
 
 ## Text is set as text
 
@@ -1485,7 +1484,7 @@ el.querySelector('span').textContent = item.text;
 
 ## URL attributes are filtered
 
-`stringAttr()`, including the string handlers in `htmlAttrs()`, removes the attribute instead of setting it when a URL attribute (`href`, `src`, `action`, `srcset`, `poster`, `formaction`, and after 2.4.0 also `data`) would get a `javascript:`, `vbscript:` or `data:text/html` value. It first strips the characters a browser ignores when it parses a URL, so `"\tjava\nscript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not.
+`stringAttr()`, including the string handlers in `htmlAttrs()`, removes the attribute instead of setting it when a URL attribute (`href`, `src`, `action`, `srcset`, `poster`, `formaction`, and since 2.5.0 also `data`) would get a `javascript:`, `vbscript:` or `data:text/html` value. It first strips the characters a browser ignores when it parses a URL, so `"\tjava\nscript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not.
 
 Other `data:` URLs, including images and `data:image/svg+xml`, are allowed. Browsers load them in a separate origin, cut off from your page, so treat a user-supplied `data:` URL in `<object data>` like any other untrusted embed rather than relying on this filter.
 
@@ -1996,7 +1995,7 @@ Lume.js doesn't render on the server. It works well with HTML that something els
 </script>
 ```
 
-The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, after 2.4.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
+The store wins. If it holds something else, the server's text is replaced, and an `undefined` value (including, since 2.5.0, a path under a `null` object, such as `user.name` while `user` is `null`) empties the element. To keep "Loading…" text, put it in the store, or show it with a separate element bound to a loading flag.
 
 ## Sending the starting state
 
@@ -2195,7 +2194,7 @@ store.user = state({ name: 'Ada', email: 'ada@example.com' });
 <input data-bind="user.email">
 ```
 
-> Added after 2.4.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs: replacing `store.user` later isn't noticed, and a path that starts at `null` never binds.
+> Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs: replacing `store.user` later isn't noticed, and a path that starts at `null` never binds.
 
 - The binding follows the path, not the objects that were there when it was made. Assigning a new store to `store.user`, after `null` or in place of another, moves the binding to it, and typing then writes to the new one.
 - While a step of the path is `null` or `undefined`, the element shows nothing and waits, without a warning. That's the usual state of data that's still loading.
@@ -2224,7 +2223,7 @@ bindDom(document.querySelector('#search'), searchStore);
 - It works in either order and at any depth, and the outer root's `input` listener doesn't write into the inner store.
 - Without it, both calls bind the `<input>`, and typing writes `query` into both stores.
 
-> Added after 2.4.0. In 2.4.0 and earlier the attribute does nothing, so the region is bound by both calls.
+> Added in 2.5.0. In 2.4.0 and earlier the attribute does nothing, so the region is bound by both calls.
 
 ## Examples
 
@@ -2515,7 +2514,7 @@ import { watch } from 'lume-js/addons';
 
 `previous` is the value this watcher received last time. It's `undefined` on the immediate call. With `immediate: false`, the value at the time you called `watch()` is the first `previous`. Several writes in one update, or in one `batch()`, reach the watcher as one change, so `previous` is the last value it was given, not every value in between. Writes that end where they started (`a = 3; a = 2` while `a` is 2) still call `fn`, with `value === previous`.
 
-> Added after 2.4.0. In 2.4.0 and earlier, `fn` gets only the new value.
+> Added in 2.5.0. In 2.4.0 and earlier, `fn` gets only the new value.
 
 ## Returns
 
@@ -2601,7 +2600,7 @@ import { computed } from 'lume-js/addons';
 
 ## Parameters
 
-`fn`: a synchronous function that reads stores and returns a value. It should have no side effects. If it writes a key it reads, it runs again like any effect: a write that settles (clamping a number, say) costs one extra run, and one that never settles is stopped after 100 passes with a logged error. (In 2.4.0 and earlier, a computed whose dependency was rewritten during the same update could keep a stale value; that was fixed after 2.4.0.)
+`fn`: a synchronous function that reads stores and returns a value. It should have no side effects. If it writes a key it reads, it runs again like any effect: a write that settles (clamping a number, say) costs one extra run, and one that never settles is stopped after 100 passes with a logged error. (In 2.4.0 and earlier, a computed whose dependency was rewritten during the same update could keep a stale value; that was fixed in 2.5.0.)
 
 ## Returns
 
@@ -2863,7 +2862,7 @@ If the key holds something other than an array, a warning is logged and the list
 
 ## Selection
 
-> Added after 2.4.0. Earlier versions ignore `select`.
+> Added in 2.5.0. Earlier versions ignore `select`.
 
 `select` puts a class on the row whose key equals a store value, and moves it when the value changes:
 
@@ -3858,7 +3857,7 @@ store.profileUrl = null; // the link loses its href
 
 ## URL filtering
 
-For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` in releases after 2.4.0), a value starting with `javascript:`, `vbscript:` or `data:text/html` removes the attribute instead of setting it. Before checking, it drops the spaces and control characters a browser ignores in a URL and ignores case, so `"\tjavascript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not. Other attributes are set as they are; they're never parsed as URLs or HTML. See [Security](../../guides/security.md#url-attributes-are-filtered).
+For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` since 2.5.0), a value starting with `javascript:`, `vbscript:` or `data:text/html` removes the attribute instead of setting it. Before checking, it drops the spaces and control characters a browser ignores in a URL and ignores case, so `"\tjavascript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not. Other attributes are set as they are; they're never parsed as URLs or HTML. See [Security](../../guides/security.md#url-attributes-are-filtered).
 
 ```js
 store.profileUrl = 'javascript:alert(1)'; // the link loses its href
@@ -6046,7 +6045,7 @@ npm install lume-js@2
 - **Attributes `bindDom()` now reads.** 1.x only looked at `data-bind`. 2.x also binds `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden` as store paths. If your markup uses any of these for something else, rename them or the store will drive them.
 - **Blocked keys.** Writes to `__proto__`, `constructor` and `prototype` are ignored with a warning.
 - **Subscriber limit.** A key takes at most 1,000 subscribers; past that, `$subscribe` logs an error and does nothing.
-- **`watch()` callbacks** get a second argument, the previous value, in releases after 2.4.0. A callback that is a function with an optional second parameter of its own, such as `watch(store, 'n', format)` where `format(value, options)`, will receive the previous value there.
+- **`watch()` callbacks** get a second argument, the previous value, since 2.5.0. A callback that is a function with an optional second parameter of its own, such as `watch(store, 'n', format)` where `format(value, options)`, will receive the previous value there.
 
 The [changelog](../../CHANGELOG.md) lists every release.
 
@@ -6057,7 +6056,7 @@ Core:
 - `batch(fn)` applies several writes, across stores, in one update.
 - `effect(fn, deps)` takes an optional list of `[store, …keys]` to track instead of tracking reads.
 - `bindDom()` accepts handlers, and has six built-in attributes: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`.
-- After 2.4.0: `data-bind` paths follow a nested store when it's replaced, and `data-bind-scope` keeps an outer `bindDom()` out of a region.
+- 2.5: `data-bind` paths follow a nested store when it's replaced, and `data-bind-scope` keeps an outer `bindDom()` out of a region.
 - `lume-js/state` is a DOM-free entry point with only the core.
 - `withReadObserver()` lets you build your own tracking primitives.
 
@@ -6065,7 +6064,7 @@ Core:
 
 `lume-js/addons`:
 
-- `repeat()` gained `create`, `update` and `remove`, a `<template>` mode (2.3) and row selection (after 2.4.0).
+- `repeat()` gained `create`, `update` and `remove`, a `<template>` mode (2.3) and row selection (2.5).
 - `persist()` saves keys to `localStorage`.
 - `hydrateState()` reads starting state that a server wrote into the page.
 - `createCleanupGroup()` collects cleanup functions.
@@ -6088,7 +6087,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 506 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 510 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -6204,7 +6203,7 @@ bindDom(document.querySelector('#user'), user);
 bindDom(document.querySelector('#cart'), cart);
 ```
 
-To bind one region to a second store inside an area that's already bound, mark it with `data-bind-scope` (added after 2.4.0). See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
+To bind one region to a second store inside an area that's already bound, mark it with `data-bind-scope` (added in 2.5.0). See [nested roots](../api/core/bindDom.md#nested-roots-data-bind-scope).
 
 ## How do I clean up when I remove part of the page?
 

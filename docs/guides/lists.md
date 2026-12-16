@@ -124,7 +124,7 @@ store.selectedId = 2;
 
 See [Selection](../api/addons/repeat.md#selection) for keeping the selected key in another store.
 
-> Added after 2.4.0. Earlier versions ignore `select`.
+> Added in 2.5.0. Earlier versions ignore `select`.
 
 ## Filtered lists
 

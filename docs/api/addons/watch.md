@@ -24,7 +24,7 @@ import { watch } from 'lume-js/addons';
 
 `previous` is the value this watcher received last time. It's `undefined` on the immediate call. With `immediate: false`, the value at the time you called `watch()` is the first `previous`. Several writes in one update, or in one `batch()`, reach the watcher as one change, so `previous` is the last value it was given, not every value in between. Writes that end where they started (`a = 3; a = 2` while `a` is 2) still call `fn`, with `value === previous`.
 
-> Added after 2.4.0. In 2.4.0 and earlier, `fn` gets only the new value.
+> Added in 2.5.0. In 2.4.0 and earlier, `fn` gets only the new value.
 
 ## Returns
 

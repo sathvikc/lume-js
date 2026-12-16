@@ -85,4 +85,4 @@ npm run bench         # core micro-benchmarks
 - `dist/`, `coverage/` and `site/dist/` (generated). The site's design and client code in `site/` only on request; the markdown in `docs/` is what it renders.
 - Package version — never bump unless explicitly asked.
 - `docs/design/design-decisions.md` history — amend with dated blocks, never rewrite.
-- Size budgets in `scripts/check-size.js` — if you're raising a budget, you're probably designing the change wrong; the kernel budget (≤ 1.75 KB) is guarded jealously.
+- Size budgets in `scripts/check-size.js` — if you're raising a budget, you're probably designing the change wrong; the kernel budget (≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB) is guarded jealously.

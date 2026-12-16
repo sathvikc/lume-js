@@ -25,7 +25,7 @@ beforeEach(() => {
       version: '9.9.9',
       tests: 42,
       sizes: { state: '1.00', index: '2.00', handlers: '1.00', addons: '4.00', global: '7.00' },
-      budgets: { state: '1.75', index: '3.00', handlers: '2.00', addons: '6.00' },
+      budgets: { state: '1.75', index: '3.00', handlers: '2.00', addons: '6.00', global: '8.00' },
       browserFloor: { chrome: '80+', firefox: '74+', safari: '13.1+', edge: '80+' },
     }, null, 2)
   );
@@ -42,7 +42,7 @@ beforeEach(() => {
     'version is <!-- lume:version -->9.9.9<!-- /lume:version -->\n'
   );
   // MANAGED_FILES always includes these regardless of manifest contents.
-  for (const file of ['README.md', 'AGENT_GUIDE.md', 'AGENTS.md', 'CLAUDE.md', 'docs/README.md', 'docs/ARCHITECTURE.md', 'docs/design/VISION.md']) {
+  for (const file of ['README.md', 'AGENT_GUIDE.md', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', '.github/pull_request_template.md', '.github/RELEASE_TEMPLATE.md', 'docs/README.md', 'docs/ARCHITECTURE.md', 'docs/design/VISION.md']) {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
     fs.writeFileSync(path.join(dir, file), 'no markers here\n');
   }

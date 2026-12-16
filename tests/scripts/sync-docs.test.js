@@ -8,7 +8,7 @@ const METRICS = {
   version: '2.3.1',
   tests: 439,
   sizes: { state: '1.46', index: '2.66', handlers: '1.23', addons: '4.68', global: '7.44' },
-  budgets: { state: '1.75', index: '3.00', handlers: '2.00', addons: '6.00' },
+  budgets: { state: '1.75', index: '3.00', handlers: '2.00', addons: '6.00', global: '8.00' },
   browserFloor: { chrome: '80+', firefox: '74+', safari: '13.1+', edge: '80+' },
 };
 
@@ -78,6 +78,7 @@ describe('createEngine — inline value markers', () => {
     expect(engine.VALUES['lume:tests']).toBe('439');
     expect(engine.VALUES['lume:size-state']).toBe('1.46');
     expect(engine.VALUES['lume:budget-index']).toBe('3.00');
+    expect(engine.VALUES['lume:budget-global']).toBe('8.00');
     expect(engine.VALUES['lume:browser-safari']).toBe('13.1+');
   });
 });
@@ -101,6 +102,46 @@ describe('createEngine — whole-line markers', () => {
     expect(updated).toContain('alt="v2.3.1"');
     expect(updated.startsWith('before\n<!-- lume:badge-version -->')).toBe(true);
     expect(updated.endsWith('<!-- /lume:badge-version -->\nafter')).toBe(true);
+  });
+
+  it('writes a code example with its fence, so the markers stay outside the code block', () => {
+    const io = fakeIo({
+      'docs/guides/a.md': 'Pin it:\n\n<!-- lume:pin-url --><!-- /lume:pin-url -->\n\nDone.',
+      'docs/guides/b.md': 'content',
+      'docs/api/c.md': 'content',
+    });
+    const engine = createEngine(METRICS, THREE_PAGE_MANIFEST, { root: ROOT, ...io });
+    const { updated } = engine.syncFile('docs/guides/a.md');
+    expect(updated).toContain(
+      "<!-- lume:pin-url -->\n```js\nimport { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.3.1/dist/index.min.mjs';\n```\n<!-- /lume:pin-url -->"
+    );
+    expect(engine.resolveValue('lume:comment-size-index')).toContain("from 'lume-js';   // 2.66 KB\n```");
+    expect(engine.resolveValue('lume:comment-size-state')).toContain('1.46 KB kernel\n```');
+  });
+});
+
+describe('createEngine — notes about unreleased changes', () => {
+  const io = () => fakeIo({
+    'docs/guides/a.md': '> Added after 2.3.1. Earlier versions ignore it.',
+    'docs/guides/b.md': 'Since after 2.3.0, and AFTER 2.2.0 too.',
+    'docs/api/c.md': 'In 2.3.0 and earlier it did nothing.',
+  });
+
+  it('accepts notes that name the current version', () => {
+    const engine = createEngine(METRICS, THREE_PAGE_MANIFEST, { root: ROOT, ...io() });
+    expect(() => engine.syncFile('docs/guides/a.md')).not.toThrow();
+  });
+
+  it('accepts version mentions that are not "after" notes', () => {
+    const engine = createEngine(METRICS, THREE_PAGE_MANIFEST, { root: ROOT, ...io() });
+    expect(() => engine.syncFile('docs/api/c.md')).not.toThrow();
+  });
+
+  it('fails once the version has moved past the one a note names', () => {
+    const engine = createEngine(METRICS, THREE_PAGE_MANIFEST, { root: ROOT, ...io() });
+    expect(() => engine.syncFile('docs/guides/b.md')).toThrow(
+      'docs/guides/b.md says "after 2.3.0, 2.2.0", but the version is now 2.3.1. Reword those notes to name the release that shipped the change, such as "Added in 2.3.1".'
+    );
   });
 });
 

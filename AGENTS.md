@@ -54,15 +54,15 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 
 | dist entry | Budget (gz) | Note |
 |---|---|---|
-| `state.min.mjs` | ≤ 1.75 KB | universal kernel — guard this jealously |
-| `index.min.mjs` | ≤ 3 KB | full core |
-| `handlers.min.mjs` | ≤ 2 KB | |
-| `addons.min.mjs` | ≤ 6 KB | |
-| `lume.global.js` | ≤ 8 KB | IIFE all-in-one |
+| `state.min.mjs` | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB | universal kernel — guard this jealously |
+| `index.min.mjs` | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB | full core |
+| `handlers.min.mjs` | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB | |
+| `addons.min.mjs` | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB | |
+| `lume.global.js` | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB | IIFE all-in-one |
 
 - 100% coverage is enforced — write the tests *with* the feature, not after. `/* v8 ignore */` is allowed only for genuinely unreachable guards, with a justification in the comment (see existing uses in `effect.js`).
 - If a complexity gate fails, **extract a module** (see `core/batch.js`'s extraction history) rather than suppressing the rule.
-- If an entry's size changes by ≥ 0.05 KB, update the README badges and any size claims in docs (`README.md` header, `docs/guides/universal-core.md`, comparison tables).
+- Never type a version, size, budget or test count into a managed file. Put it inside a `<!-- lume:… -->` marker and run `npm run docs:sync`, which fills every marker from `docs/metrics.json`; `npm run docs:check` (part of `validate`) fails when one is stale. The budgets themselves live in `scripts/check-size.js`.
 
 ## Commits
 

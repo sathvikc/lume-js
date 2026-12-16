@@ -63,7 +63,7 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 `<input data-bind="user.email">` writes to whichever store `store.user` holds at the moment you type. Replace `store.user` with another store and both the displayed value and later writes move to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
 
-> Added after 2.4.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
+> Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
 ## One-way text
 

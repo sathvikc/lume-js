@@ -38,7 +38,7 @@ store.profileUrl = null; // the link loses its href
 
 ## URL filtering
 
-For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` in releases after 2.4.0), a value starting with `javascript:`, `vbscript:` or `data:text/html` removes the attribute instead of setting it. Before checking, it drops the spaces and control characters a browser ignores in a URL and ignores case, so `"\tjavascript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not. Other attributes are set as they are; they're never parsed as URLs or HTML. See [Security](../../guides/security.md#url-attributes-are-filtered).
+For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and `formaction`, plus `data` since 2.5.0), a value starting with `javascript:`, `vbscript:` or `data:text/html` removes the attribute instead of setting it. Before checking, it drops the spaces and control characters a browser ignores in a URL and ignores case, so `"\tjavascript:…"` and `" JaVaScRiPt:…"` are caught, while a relative URL such as `javascript-tutorial.html` is not. Other attributes are set as they are; they're never parsed as URLs or HTML. See [Security](../../guides/security.md#url-attributes-are-filtered).
 
 ```js
 store.profileUrl = 'javascript:alert(1)'; // the link loses its href
