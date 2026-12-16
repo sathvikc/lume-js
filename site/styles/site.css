@@ -589,24 +589,61 @@ html:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--rule); }
 .node-output { display: flex; flex-direction: column; justify-content: center; padding: var(--space-5); }
 .node-output pre { margin: 0; font-size: var(--text-sm); line-height: 1.6; white-space: pre-wrap; }
 
-.hello h3 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
-.hello input { width: 100%; padding: 0.45rem 0.65rem; font-size: var(--text-base); }
-.counter { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
-.counter button {
-  width: 2.5rem;
-  height: 2.5rem;
+.demo .demo-live { background: var(--bg-sunken); }
+.demo-live .demo-label { text-align: center; }
+.hello {
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.hello h3 { margin: 0 0 var(--space-4); font-size: var(--text-2xl); line-height: 1.2; overflow-wrap: anywhere; }
+.hello h3 span { color: var(--accent); }
+.hello input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
   font: inherit;
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
+  text-align: center;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
+  border-radius: 8px;
+}
+.hello input:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; }
+.counter { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+.counter button {
+  width: 2.75rem;
+  height: 2.75rem;
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--text);
+  background: var(--bg-sunken);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
   cursor: pointer;
 }
-.counter button:hover { background: var(--bg-sunken); }
-.counter span { min-width: 2ch; text-align: center; font-size: var(--text-lg); font-weight: 650; font-variant-numeric: tabular-nums; }
-.hello p { margin: var(--space-3) 0 0; color: var(--text-muted); }
-.hello p span { color: var(--text); font-weight: 650; }
+.counter button:hover { border-color: var(--accent); color: var(--accent); }
+.counter button:active { transform: scale(0.96); }
+.counter > span { min-width: 3ch; font-size: var(--text-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hello p { margin: var(--space-4) 0 0; color: var(--text-muted); font-size: var(--text-sm); }
+.hello p span {
+  display: inline-block;
+  min-width: 3.5rem;
+  margin-left: var(--space-1);
+  padding: 0.1rem 0.6rem;
+  color: var(--accent);
+  font-weight: 650;
+  background: var(--bg-sunken);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
 
 .features {
   list-style: none;

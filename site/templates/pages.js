@@ -89,7 +89,7 @@ export function homePage({ latest, metrics, demo, nodeDemo, outsideGuide, primar
         ${raw(demo.markup)}
       </div>
     </div>
-    <p class="demo-notes"><code>bindDom()</code> ties the input to <code>name</code> in both directions. <code>data-onclick</code> calls a function kept in the store; <code>on()</code> is an optional handler from <code>lume-js/handlers</code>. <code>computed()</code> works out even or odd whenever <code>count</code> changes, and <code>subscribe()</code> writes it to <code>parity</code> for the page.</p>
+    <p class="demo-notes">Everything here comes from <code>lume-js</code> itself. <code>bindDom()</code> ties the input to <code>name</code> in both directions and fills each <code>data-bind</code>. <code>effect()</code> runs again whenever <code>count</code> changes. The buttons use plain <code>addEventListener</code>; if you prefer attributes, the optional <code>lume-js/handlers</code> adds <code>data-onclick</code>.</p>
   </section>
 
   <section class="home-section" aria-labelledby="node-heading">
