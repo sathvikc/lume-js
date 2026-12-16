@@ -154,7 +154,7 @@ function linkResolver(version, fromFile) {
 
 // ── Page writer ────────────────────────────────────────────────────────────
 
-function page(rel, { title, description, section, version = latest, body, modules, noindex, bodyClass }) {
+function page(rel, { title, description, section, version = latest, versionOptions = docsRootOptions(), body, modules, noindex, bodyClass }) {
   const pathUnderBase = rel.replace(/index\.html$/, '');
   write(rel, layout({
     base: BASE,
@@ -163,6 +163,7 @@ function page(rel, { title, description, section, version = latest, body, module
     path: pathUnderBase,
     section,
     searchIndex: `${BASE}${version.prefix}search.json`,
+    versionOptions,
     latest,
     buildInfo,
     body,
@@ -176,6 +177,17 @@ function versionLabel(v) {
   if (v.kind === 'next') return 'main (unreleased)';
   if (v.kind === 'latest') return `${v.version} (latest)`;
   return v.version;
+}
+
+// Short labels for the header's version select, where space is tight. The
+// banner on every page that isn't the latest release says what it is.
+function versionShortLabel(v) {
+  return v.kind === 'next' ? 'main' : `v${v.version}`;
+}
+
+// Outside the docs, each version leads to that version's first page.
+function docsRootOptions() {
+  return versions.map(v => ({ label: versionShortLabel(v), url: `${BASE}${v.prefix}`, selected: v === latest }));
 }
 
 // ── Build ──────────────────────────────────────────────────────────────────
@@ -207,7 +219,7 @@ for (const version of versions) {
     const url = pageUrl(version, entry.file);
 
     const versionOptions = versions.map(v => ({
-      label: versionLabel(v),
+      label: versionShortLabel(v),
       url: v.byFile.has(entry.file) ? pageUrl(v, entry.file) : `${BASE}${v.prefix}`,
       selected: v === version,
     }));
@@ -223,6 +235,7 @@ for (const version of versions) {
       section: 'docs',
       version,
       noindex: version.kind !== 'latest',
+      versionOptions,
       body: docsPage({
         article,
         headings,
@@ -232,11 +245,9 @@ for (const version of versions) {
         version,
         latest,
         latestUrl,
-        versionOptions,
         prev: neighbour(pages[i - 1]),
         next: neighbour(pages[i + 1]),
         sourceLink,
-        base: BASE,
       }),
     });
 
@@ -258,19 +269,21 @@ const demo = {
   markup: fs.readFileSync(path.join(SITE_DIR, 'client/demo/bill-splitter.html'), 'utf8'),
   script: fs.readFileSync(path.join(SITE_DIR, 'client/demo/bill-splitter.js'), 'utf8'),
 };
-const firstGuide = latest.nav.pages[1];
+// The home page's two buttons: the quick start and the first tutorial, or the
+// docs' first pages when the latest release has neither.
+const firstPage = (files, fallback) => {
+  const file = files.find(f => latest.byFile.has(f));
+  const entry = file ? latest.byFile.get(file) : fallback;
+  return { url: pageUrl(latest, entry.file), title: entry.title };
+};
+const primary = { ...firstPage(['docs/guides/quick-start.md'], latest.nav.pages[1]), title: 'Get started' };
+const secondary = firstPage(['docs/tutorials/build-todo-app.md'], latest.nav.pages[0]);
 page('index.html', {
   title: 'Lume.js: reactive state for plain HTML',
   description: 'Lume.js binds a JavaScript object to HTML through data-* attributes. No template language, no build step.',
   section: 'home',
-  body: homePage({
-    base: BASE,
-    latest,
-    metrics,
-    demo,
-    gettingStarted: { url: pageUrl(latest, firstGuide.file), title: `Start with ${firstGuide.title.toLowerCase()}` },
-  }),
-  modules: [`${BASE}assets/client/demo/bill-splitter.js`, `${BASE}assets/client/legacy-links.js`],
+  body: homePage({ latest, metrics, demo, primary, secondary }),
+  modules: [`${BASE}assets/client/tabs.js`, `${BASE}assets/client/demo/bill-splitter.js`, `${BASE}assets/client/legacy-links.js`],
   bodyClass: 'home-page',
 });
 
