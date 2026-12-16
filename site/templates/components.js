@@ -100,7 +100,7 @@ export function versionSelect({ base, options }) {
   return html`
 <div class="version-switch">
   <label for="version-select">Version</label>
-  <select id="version-select" data-bind="versionUrl">
+  <select id="version-select" autocomplete="off" data-bind="versionUrl">
     ${options.map(o => html`<option value="${o.url}"${o.selected ? raw(' selected') : ''}>${o.label}</option>`)}
   </select>
   <a class="version-all" href="${base}versions/">All versions</a>
@@ -112,7 +112,7 @@ export function sidebar({ sections, currentFile, pageUrl, versionOptions, base }
 <nav id="docs-sidebar" class="sidebar" aria-label="Documentation" data-class-is-open="navOpen">
   ${versionSelect({ base, options: versionOptions })}
   ${sections.map(section => html`
-  <h2 class="sidebar-heading">${section.title}</h2>
+  <p class="sidebar-heading">${section.title}</p>
   <ul class="sidebar-list">
     ${section.entries.map(entry => html`<li><a href="${pageUrl(entry)}"${entry.file === currentFile ? raw(' aria-current="page"') : ''}>${entry.title}</a></li>`)}
   </ul>`)}

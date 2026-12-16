@@ -350,7 +350,7 @@ select, input[type="search"], input[type="number"] {
   font-weight: 400;
   opacity: 0;
 }
-:is(h2, h3, h4):hover > .heading-anchor { opacity: 1; }
+:is(h2, h3, h4):hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose .table-scroll, .prose .code-block { margin: 0 0 var(--space-4); }
 .prose li { margin-bottom: var(--space-1); }
@@ -515,7 +515,7 @@ th { font-weight: 650; border-bottom-color: var(--rule-strong); }
   .search-key { display: none; }
 
   .docs { display: block; padding: 0 var(--space-4); }
-  .nav-toggle {
+  .js .nav-toggle {
     display: block;
     margin-top: var(--space-4);
     font: inherit;
@@ -526,8 +526,10 @@ th { font-weight: 650; border-bottom-color: var(--rule-strong); }
     border-radius: var(--radius);
     padding: var(--space-2) var(--space-3);
   }
-  .sidebar { display: none; position: static; max-height: none; padding-top: var(--space-3); border-bottom: 1px solid var(--rule); }
-  .sidebar.is-open { display: block; }
+  .sidebar { position: static; max-height: none; padding-top: var(--space-3); border-bottom: 1px solid var(--rule); }
+  /* Without JavaScript the contents list stays open, since nothing could open it. */
+  .js .sidebar { display: none; }
+  .js .sidebar.is-open { display: block; }
   .docs-main { padding-top: var(--space-4); }
 
   .prose h1, .home h1, .page h1 { font-size: var(--text-2xl); }
