@@ -41,11 +41,17 @@ export function highlight(code, lang) {
   return language ? hljs.highlight(code, { language }).value : escape(code);
 }
 
+// The copy button shows an icon: two sheets while it waits, a tick once the
+// code is copied. The client sets data-state; CSS picks the icon.
+const COPY_ICONS = '<svg class="icon-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
+  '<rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3V2.5A1 1 0 0 0 9.5 1.5h-6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1H4"/></svg>' +
+  '<svg class="icon-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
 /** A code block with a copy button; the button is wired up by the client. */
 export function codeBlock(code, lang) {
   const language = LANGUAGE_ALIASES[(lang || '').toLowerCase()];
   return `<div class="code-block"><pre><code${language ? ` class="language-${language}"` : ''}>${highlight(code.replace(/\n$/, ''), lang)}</code></pre>` +
-    '<button type="button" class="copy-button">Copy</button></div>';
+    `<button type="button" class="copy-button" aria-label="Copy code">${COPY_ICONS}</button></div>`;
 }
 
 /** GitHub's heading-anchor algorithm, with -1, -2 suffixes for repeats. */
