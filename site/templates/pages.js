@@ -3,7 +3,7 @@
  */
 
 import { html, raw } from '../lib/html.js';
-import { sidebar, tableOfContents, pager, versionBanner, tabs, REPO } from './components.js';
+import { sidebar, tableOfContents, pager, versionBanner, tabs, releaseIndex, REPO } from './components.js';
 import { codeBlock } from '../lib/markdown.js';
 
 export function docsPage({ article, headings, nav, page, pageUrl, version, latest, latestUrl, prev, next, sourceLink }) {
@@ -150,11 +150,26 @@ export function examplesPage({ base, examples }) {
 </main>`;
 }
 
-export function changelogPage({ article }) {
+/**
+ * A changelog page: the index of every release on the left (a panel on
+ * phones, like the docs contents) and this page's releases beside it.
+ */
+export function changelogPage({ intro, title, groups, sections, prev, next, firstUrl }) {
   return html`
-<main id="main" class="page">
-  <article class="prose">${raw(article)}</article>
-</main>`;
+<div class="docs changelog">
+  <div class="docs-bar">
+    <button type="button" class="nav-toggle" aria-controls="docs-sidebar" aria-expanded="false" data-aria-expanded="navOpen" data-onclick="toggleNav">Releases</button>
+  </div>
+  ${releaseIndex({ groups })}
+  <main id="main" class="docs-main">
+    <article class="prose">
+      ${intro ? raw(intro) : html`<h1>${title}</h1>
+      <p>The 2.0 pre-releases, 1.x and 0.x. Releases from 2.0.0 on are in the <a href="${firstUrl}">changelog</a>.</p>`}
+      ${sections.map(section => raw(section))}
+    </article>
+    ${pager({ prev, next })}
+  </main>
+</div>`;
 }
 
 export function versionsPage({ versions, pageUrlFor }) {

@@ -362,7 +362,11 @@ select, input[type="search"], input[type="number"] {
   text-decoration: none;
 }
 .sidebar-list a:hover, .toc-list a:hover { color: var(--text); }
-.sidebar-list a[aria-current="page"], .toc-list a[aria-current="location"] {
+
+/* Changelog index: the version, with its release date after it. */
+.release-index .sidebar-list a { display: flex; justify-content: space-between; gap: var(--space-3); }
+.release-date { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sidebar-list a[aria-current="page"], .toc-list a[aria-current="location"], .release-index a[aria-current="location"] {
   color: var(--text);
   border-left-color: var(--accent);
 }

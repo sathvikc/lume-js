@@ -80,12 +80,12 @@ const footer = document.querySelector('.site-footer');
 let pageCleanups = [];
 
 // What belongs to one page: the docs layout's bindings and the heading
-// tracker of its "On this page" list.
+// tracker of its "On this page" list (or the changelog's release index).
 function startPage() {
   const docs = document.querySelector('.docs');
   pageCleanups = [
     docs ? bindDom(docs, site, { handlers }) : () => {},
-    trackHeadings(document.querySelector('.toc')),
+    trackHeadings(document.querySelector('.toc, .release-index')),
   ];
 }
 

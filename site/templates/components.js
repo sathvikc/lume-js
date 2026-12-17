@@ -130,6 +130,23 @@ export function sidebar({ sections, currentFile, pageUrl }) {
 </nav>`;
 }
 
+/**
+ * The changelog's index: every release, grouped, newest first. Each link goes
+ * to the release's heading on whichever changelog page holds it, and the
+ * release being read is marked as you scroll (client/toc.js).
+ */
+export function releaseIndex({ groups }) {
+  return html`
+<nav id="docs-sidebar" class="sidebar release-index" aria-label="Releases" data-class-is-open="navOpen">
+  <div class="drawer-head"><p class="drawer-title">Releases</p><button type="button" class="drawer-close" data-onclick="toggleNav">Close</button></div>
+  ${groups.map(group => html`
+  <p class="sidebar-heading">${group.title}</p>
+  <ul class="sidebar-list">
+    ${group.releases.map(r => html`<li><a href="${r.url}" data-toc-link="${r.id}"><span class="release-version">${r.version}</span>${r.date ? html` <span class="release-date">${r.date}</span>` : ''}</a></li>`)}
+  </ul>`)}
+</nav>`;
+}
+
 export function tableOfContents(headings) {
   if (headings.length < 2) return '';
   return html`
