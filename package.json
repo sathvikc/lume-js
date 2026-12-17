@@ -92,6 +92,7 @@
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@vitest/coverage-v8": "^2.1.4",
+    "esbuild": "^0.25.12",
     "eslint": "^10.3.0",
     "eslint-plugin-sonarjs": "^4.0.3",
     "highlight.js": "^11.11.1",
