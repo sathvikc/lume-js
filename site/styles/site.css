@@ -561,7 +561,10 @@ html:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--rule); }
 
 /* ── Home ───────────────────────────────────────────────────────────────── */
 
-.home { max-width: 64rem; padding: var(--space-8) var(--space-5) var(--space-7); }
+/* The home page is as wide as the header, so the example and the other
+   panels line up with the logo and the search box; the text above each
+   section keeps a narrower measure. */
+.home { max-width: var(--page); padding: var(--space-8) var(--space-5) var(--space-7); }
 
 .home :not(pre) > code {
   background: var(--bg-code);
