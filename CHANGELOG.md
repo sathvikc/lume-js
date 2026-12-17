@@ -4,7 +4,9 @@
 
 ### Documentation
 
-- **Docs site moves between pages without reloading:** links inside the site now fetch only the next page's HTML and swap it in place, with Back/Forward and scroll position kept; pages are fetched ahead when a link is hovered or focused, and the first visit preloads every script module at once instead of discovering them five levels deep. The home page is as wide as the header on desktop. The changelog has a release index (current release highlighted while you scroll) and is split in two: 2.x releases on `changelog/`, the 2.0 pre-releases and 1.x on `changelog/older/`.
+- **Docs site pages open without a full reload,** and Back, Forward and scroll position still work. ([#76](https://github.com/sathvikc/lume-js/pull/76))
+- **Changelog has a release index** and is split in two: 2.x releases on `changelog/`, older ones on `changelog/older/`. ([#76](https://github.com/sathvikc/lume-js/pull/76))
+- **Wider home page and icon copy buttons:** the home page matches the header width on desktop, and code blocks show their copy button on hover or keyboard focus. ([#76](https://github.com/sathvikc/lume-js/pull/76))
 
 ## [2.5.0] - 2026-12-17
 
