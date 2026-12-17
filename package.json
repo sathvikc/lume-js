@@ -47,7 +47,8 @@
     "llms:check": "node scripts/build-llms.js --check",
     "docs:metrics": "npm run build && node scripts/build-metrics.js",
     "docs:sync": "npm run docs:metrics && node scripts/sync-docs.js && node scripts/build-llms.js",
-    "docs:check": "npm run docs:metrics && node scripts/sync-docs.js --check && node scripts/build-llms.js --check",
+    "docs:check": "npm run docs:metrics && node scripts/sync-docs.js --check && node scripts/build-llms.js --check && node scripts/check-changelog.js",
+    "changelog:check": "node scripts/check-changelog.js",
     "validate": "npm run build && node scripts/check-size.js && node scripts/complexity.js && npm run lint && npm run typecheck && npm run coverage && npm run docs:check",
     "prepublishOnly": "npm run validate"
   },

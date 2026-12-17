@@ -64,6 +64,37 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 - If a complexity gate fails, **extract a module** (see `core/batch.js`'s extraction history) rather than suppressing the rule.
 - Never type a version, size, budget or test count into a managed file. Put it inside a `<!-- lume:… -->` marker and run `npm run docs:sync`, which fills every marker from `docs/metrics.json`; `npm run docs:check` (part of `validate`) fails when one is stale. The budgets themselves live in `scripts/check-size.js`.
 
+## Writing CHANGELOG entries
+
+A changelog reader is a user deciding whether to upgrade. Each entry tells them what changed, whether it affects them, and what to do. Everything else (how it works, how it was measured, how it was found) belongs in the PR, which the entry links to.
+
+1. **One line per entry, about 25 words:** a bold lead naming the change, one sentence on what it means for users, then the PR link (or the commit, when there was no PR). Hard limit 40 words, checked.
+2. **Behaviour changes get a `Migration:` line** as an indented sub-bullet saying exactly what to change in user code. Skip it when no user code needs to change. Breaking changes go under Changed or Removed, start their lead with `Breaking:`, and always have one.
+3. **One headline number at most,** like "about 10x faster writes". No methodology: no CPU throttle settings, frame gaps or before/after timings.
+4. **Sections, in this order:** Added, Changed, Deprecated, Removed, Fixed, Security, Documentation. Documentation is only for docs changes users will notice, like a new guide or an API page that was wrong. No Tests section (no test counts or test lists), and no Performance section (performance goes under Changed).
+5. **No internals and no provenance:** no data structures, algorithms or how a guard worked; no "found by review", "audit finding" or "pre-existing on main".
+
+Bad (2.5.0's `computed()` entry, 96 words):
+
+```markdown
+- **`computed()` no longer goes stale when another effect rewrites a dependency in the same flush:** with `computed(() => s.a * 2)` and a clamp effect (`if (s.a > 10) s.a = 10`), writing `s.a = 50` left the computed at 100 instead of 20 until an unrelated later change. The re-entry guard that caused it is gone, so a computed now behaves like `effect()` …
+```
+
+Good:
+
+```markdown
+### Fixed
+
+- **`computed()` no longer goes stale** when another effect rewrites one of its dependencies in the same tick. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
+
+### Changed
+
+- **`watch()` passes the previous value** as the callback's second argument. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
+  - Migration: if you pass a function that already takes an optional second parameter, wrap it: `watch(store, 'n', (v) => format(v))`.
+```
+
+`npm run changelog:check` (part of `docs:check` and `validate`) fails on any entry or `Migration:` line over 40 words in `[Unreleased]` or a release after 2.5.0. Releases up to 2.5.0 predate these rules and stay as written.
+
 ## Commits
 
 - Conventional commits: `fix(core):`, `feat(addons):`, `docs(design):`, `refactor(core):`, `chore:` …
@@ -89,7 +120,7 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 | `docs/api/**` | reference semantics | the API they describe changes |
 | `docs/guides/**` | how-to | workflows change |
 | `README.md` | the pitch + numbers | features, sizes, test counts change |
-| `CHANGELOG.md` | what changed, per release | every user-observable change (under `[Unreleased]`) |
+| `CHANGELOG.md` | what changed, per release | every user-observable change (under `[Unreleased]`), written to [the rules above](#writing-changelog-entries) |
 | `docs/changes/**` | per-branch review write-ups | proposal-branch commits |
 | `AGENT_GUIDE.md` | how *consumers'* agents use Lume (rules, pitfalls, patterns) | public API or best practices change |
 | `llms.txt` / `llms-full.txt` | generated agent doc bundle — **never hand-edit** | run `npm run llms` after touching README, `AGENT_GUIDE.md`, or `docs/**` (CI job `agent-docs` fails on drift) |
