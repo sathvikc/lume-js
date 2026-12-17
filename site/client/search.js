@@ -50,18 +50,23 @@ export function find(index, query) {
     .map((hit, i) => Object.assign(hit, { id: `search-result-${i}` }));
 }
 
-export function createSearch(site, input, list) {
+export function createSearch(site, input, list, navigate = url => location.assign(url)) {
   if (!input || !list) return;
 
   // The index lives in its own store so results recompute when it arrives.
   const data = state({ pages: [], items: [], activeIndex: 0 });
+  // Each docs version has its own index. Moving to another version's page
+  // changes data-search-index, and the next search loads that one.
+  let loadedUrl = null;
   let loading = null;
 
   function loadIndex() {
-    if (!loading) {
-      loading = fetch(input.dataset.searchIndex)
+    const url = input.dataset.searchIndex;
+    if (url !== loadedUrl) {
+      loadedUrl = url;
+      loading = fetch(url)
         .then(response => response.json())
-        .then(pages => { data.pages = pages; })
+        .then(pages => { if (loadedUrl === url) data.pages = pages; })
         .catch(() => { site.status = 'Search is unavailable right now.'; });
     }
     return loading;
@@ -129,7 +134,9 @@ export function createSearch(site, input, list) {
         const active = data.items.find(item => item.key === site.activeResult);
         if (active) {
           event.preventDefault();
-          location.assign(active.url);
+          site.query = '';
+          input.blur();
+          navigate(active.url);
         }
         break;
       }
