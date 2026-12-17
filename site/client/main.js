@@ -178,13 +178,18 @@ document.addEventListener('click', async event => {
   site.status = '';
   try {
     await navigator.clipboard.writeText(code.textContent);
-    button.textContent = 'Copied';
+    button.dataset.state = 'done';
+    button.setAttribute('aria-label', 'Copied');
     site.status = 'Code copied to the clipboard.';
   } catch {
-    button.textContent = 'Copy failed';
+    button.dataset.state = 'failed';
+    button.setAttribute('aria-label', 'Copy failed');
     site.status = 'Your browser blocked access to the clipboard.';
   }
-  setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+  setTimeout(() => {
+    delete button.dataset.state;
+    button.setAttribute('aria-label', 'Copy code');
+  }, 1500);
 });
 
 startPage();
