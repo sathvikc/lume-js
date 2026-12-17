@@ -18,6 +18,8 @@
 ### Documentation
 
 - **`repeat()` `create` stale-item pitfall:** a listener added in `create` sees the row's first item, not later replacements for the same key. The `repeat` API page, lists guide and agent guide now say so and show the safe pattern (look up the current item by key when the event fires).
+- **Documentation rewritten and checked against the code:** every guide, API page and tutorial, and the README, were rewritten in plain language and checked against `src/` and the tests. Corrections include: `computed()` values update a microtask after a write; `bindDom()` doesn't bind the root element; the 1.x migration guide no longer lists `watch`/`computed`/`effect` as new in 2.x; and the tutorials no longer mix `*.min.mjs` bundles, each of which carries its own copy of the core (use the `*.mjs` files with an import map when importing from more than one entry point).
+- **New docs site** at https://sathvikc.github.io/lume-js/: static pages built from `docs/`, with docs for every release in a version picker, search, and redirects from the old site's addresses.
 
 ### Fixed
 
@@ -29,7 +31,7 @@
 
 ### Tests
 
-- **506 tests passing** (from 475 in v2.4.0) | 31 new tests | 100% coverage maintained
+- **510 tests passing** (from 475 in v2.4.0) | 35 new tests | 100% coverage maintained
 - **Browser smoke tests in CI:** a Playwright suite runs the example pages in headless Chromium on every push: template rendering, two-way inputs, `repeat()` row moves and `select`, `stringAttr` scheme filtering, a persisted todo list across reload, and no console errors on any example page.
 
 ## [2.4.0] - 2026-07-20
