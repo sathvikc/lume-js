@@ -121,6 +121,7 @@ Documentation is as important as code.
 - If you add a feature, add a guide or API doc in `docs/`.
 - If you fix a bug, check if the docs need clarification.
 - Keep examples simple and copy-paste friendly.
+- Write `CHANGELOG.md` entries to the rules in [AGENTS.md](AGENTS.md#writing-changelog-entries): one line of about 25 words per entry, a `Migration:` line for behaviour changes, and the detail in the PR. `npm run changelog:check` enforces the length.
 - If your change touches a version number, bundle size, test count, browser floor, or the docs nav (`docs/manifest.json`), run `npm run docs:sync` and commit the result — it rewrites every `<!-- lume:* -->` marker region from `docs/metrics.json`/`docs/manifest.json` and regenerates the `llms.txt`/`llms-full.txt` bundles. `npm run docs:check` (part of `npm run validate`) fails the PR on drift.
 
 ### 3. Commit Messages

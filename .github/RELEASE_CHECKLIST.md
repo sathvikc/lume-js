@@ -38,33 +38,24 @@ npm version major   # 2.1.0 → 3.0.0
 
 ## 3. CHANGELOG.md
 
-- [ ] Add a new section at the top of `CHANGELOG.md`:
+- [ ] Rename `## [Unreleased]` to the new version and add an empty `## [Unreleased]` above it:
 
 ```markdown
+## [Unreleased]
+
 ## [X.Y.Z] - YYYY-MM-DD
 
 ### Added
-- ...
+- **Lead naming the change** what it means for users. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
 
-### Fixed
-- ...
-
-### Performance
-- ...
-
-### Breaking Changes
-- ...
-
-### Tests
-- X tests passing (from Y) | N new tests
-
-### Documentation
-- ...
+### Changed
+- **Breaking: lead** what changed. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
+  - Migration: exactly what to change in user code.
 ```
 
-Use `git log --oneline vPREV..HEAD` to enumerate commits since last release.
+Use only the sections that have entries, in this order: Added, Changed, Deprecated, Removed, Fixed, Security, Documentation. Write every entry to the rules in [AGENTS.md](../AGENTS.md#writing-changelog-entries); `npm run changelog:check` fails on any entry over 40 words.
 
-- [ ] Double-check the test count against `npm run test -- --run` output at the *end* of the branch, not whatever it was when you started writing the entry — it drifts if more commits land afterward.
+Use `git log --oneline vPREV..HEAD` to check that every user-observable commit has an entry.
 
 ---
 

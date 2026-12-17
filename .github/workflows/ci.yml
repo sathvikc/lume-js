@@ -237,10 +237,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check docs facts, manifest markers, and llms bundles are in sync
+      - name: Check docs facts, manifest markers, llms bundles, and CHANGELOG entry length
         run: |-
           npm run docs:check || {
-            echo "::error::Stale docs: run 'npm run docs:sync' and commit the result."
+            echo "::error::Stale docs or a long CHANGELOG entry: run 'npm run docs:sync' and commit the result, or shorten the CHANGELOG entries listed above."
             exit 1
           }
 
