@@ -25,6 +25,7 @@ import { renderMarkdown } from './lib/markdown.js';
 import { collectVersions } from './lib/versions.js';
 import { buildNav, fileOrder } from './lib/nav.js';
 import { moduleGraph } from './lib/modules.js';
+import { splitChangelog, CHANGELOG_GROUPS } from './lib/changelog.js';
 import { textOf } from './lib/html.js';
 import { layout, importMap } from './templates/layout.js';
 import { REPO } from './templates/components.js';
@@ -126,6 +127,10 @@ const pageUrl = (version, file) => {
 
 const exampleSlugs = new Set(EXAMPLES.map(e => e.slug));
 
+// Which changelog page holds each heading of CHANGELOG.md; filled in when the
+// changelog is built, before any docs page links to it.
+const changelogPageOf = new Map();
+
 // ── Link rewriting ─────────────────────────────────────────────────────────
 
 /**
@@ -143,7 +148,7 @@ function linkResolver(version, fromFile) {
 
     const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), target));
     if (version.byFile.has(resolved)) return pageUrl(version, resolved) + anchor;
-    if (resolved === 'CHANGELOG.md') return `${BASE}changelog/${anchor}`;
+    if (resolved === 'CHANGELOG.md') return `${BASE}${changelogPageOf.get(hash) || 'changelog/'}${anchor}`;
 
     const example = /^examples\/([^/]+)\/?$/.exec(resolved);
     if (example && exampleSlugs.has(example[1])) return `${BASE}examples/${example[1]}/`;
@@ -219,6 +224,44 @@ for (const file of ['llms.txt', 'llms-full.txt']) {
 
 const sitemap = [`${SITE_URL}`, `${SITE_URL}examples/`, `${SITE_URL}changelog/`, `${SITE_URL}versions/`];
 let docsPages = 0;
+
+// Changelog, from the working tree (it lists every release, newest first).
+// 2.x releases are on /changelog/, older ones on /changelog/older/, and both
+// pages have an index of every release.
+{
+  const rendered = renderMarkdown(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8'), {
+    resolveLink: linkResolver(worktree, 'CHANGELOG.md'),
+  });
+  const changelog = splitChangelog(rendered.html, rendered.headings);
+  for (const [id, rel] of changelog.pageOf) changelogPageOf.set(id, rel);
+  const groups = CHANGELOG_GROUPS.map(g => ({
+    ...g,
+    releases: changelog.releases.filter(r => r.group === g.key).map(r => ({ ...r, url: `${BASE}${r.page}#${r.id}` })),
+  })).filter(g => g.releases.length);
+  const pages = [...new Set(groups.map(g => g.page))];
+  pages.forEach((rel, i) => {
+    const onPage = groups.filter(g => g.page === rel);
+    const first = i === 0;
+    const neighbour = j => pages[j] && { url: `${BASE}${pages[j]}`, title: j === 0 ? 'Changelog' : 'Older releases' };
+    page(`${rel}index.html`, {
+      title: first ? 'Changelog · Lume.js' : 'Older releases · Changelog · Lume.js',
+      description: first
+        ? 'Every Lume.js release and what changed in it.'
+        : `What changed in each Lume.js release before 2.0.0: ${onPage.map(g => g.title).join(', ')}.`,
+      section: 'changelog',
+      body: changelogPage({
+        intro: first ? changelog.intro : null,
+        title: first ? null : 'Older releases',
+        groups,
+        sections: onPage.flatMap(g => g.releases.map(r => r.html)).concat(first ? changelog.other.map(o => o.html) : []),
+        prev: neighbour(i - 1),
+        next: neighbour(i + 1),
+        firstUrl: `${BASE}${pages[0]}`,
+      }),
+    });
+  });
+  sitemap.push(...pages.slice(1).map(rel => `${SITE_URL}${rel}`));
+}
 
 for (const version of versions) {
   const searchIndex = [];
@@ -303,19 +346,6 @@ page('index.html', {
   modules: [`${BASE}assets/client/tabs.js`, `${BASE}assets/client/demo/hello-counter.js`, `${BASE}assets/client/legacy-links.js`],
   bodyClass: 'home-page',
 });
-
-// Changelog, from the working tree (it lists every release, newest first).
-{
-  const changelog = renderMarkdown(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8'), {
-    resolveLink: linkResolver(worktree, 'CHANGELOG.md'),
-  });
-  page('changelog/index.html', {
-    title: 'Changelog · Lume.js',
-    description: 'Every Lume.js release and what changed in it.',
-    section: 'changelog',
-    body: changelogPage({ article: changelog.html }),
-  });
-}
 
 page('versions/index.html', {
   title: 'Documentation versions · Lume.js',
