@@ -272,7 +272,7 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-510%20passing-brightgreen.svg" alt="510 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-519%20passing-brightgreen.svg" alt="519 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.49KB-blue.svg" alt="universal core 1.49KB"></a>
     &nbsp;
@@ -6115,7 +6115,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 510 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 519 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 

@@ -53,6 +53,7 @@ export function importMap(base) {
  * @param {*} p.body - main content HTML
  * @param {string} [p.bodyClass]
  * @param {string[]} [p.modules] - extra page modules (URLs)
+ * @param {string[]} [p.preload] - every module the page's scripts load, preloaded together
  * @param {boolean} [p.noindex]
  */
 export function layout(p) {
@@ -74,6 +75,7 @@ ${p.noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="ca
 <link rel="stylesheet" href="${p.base}assets/site.css">
 <script>${raw(THEME_BOOT)}</script>
 <script type="importmap">${raw(importMap(p.base))}</script>
+${(p.preload || []).map(href => html`<link rel="modulepreload" href="${href}">`)}
 <script type="module" src="${p.base}assets/client/main.js"></script>
 ${(p.modules || []).map(src => html`<script type="module" src="${src}"></script>`)}
 <script>${raw(ANALYTICS)}</script>

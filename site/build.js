@@ -24,6 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { renderMarkdown } from './lib/markdown.js';
 import { collectVersions } from './lib/versions.js';
 import { buildNav, fileOrder } from './lib/nav.js';
+import { moduleGraph } from './lib/modules.js';
 import { textOf } from './lib/html.js';
 import { layout, importMap } from './templates/layout.js';
 import { REPO } from './templates/components.js';
@@ -154,6 +155,17 @@ function linkResolver(version, fromFile) {
 
 // ── Page writer ────────────────────────────────────────────────────────────
 
+// Each page preloads every module its scripts import (see lib/modules.js).
+const preloads = new Map();
+function preloadFor(modules = []) {
+  const key = modules.join(' ');
+  if (!preloads.has(key)) {
+    const imports = JSON.parse(importMap(BASE)).imports;
+    preloads.set(key, moduleGraph([`${BASE}assets/client/main.js`, ...modules], { base: BASE, outDir: OUT, imports }));
+  }
+  return preloads.get(key);
+}
+
 function page(rel, { title, description, section, version = latest, versionOptions = docsRootOptions(), body, modules, noindex, bodyClass }) {
   const pathUnderBase = rel.replace(/index\.html$/, '');
   write(rel, layout({
@@ -168,6 +180,7 @@ function page(rel, { title, description, section, version = latest, versionOptio
     buildInfo,
     body,
     modules,
+    preload: preloadFor(modules),
     noindex,
     bodyClass,
   }));

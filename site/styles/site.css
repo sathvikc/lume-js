@@ -163,6 +163,26 @@ img { max-width: 100%; height: auto; }
 /* While a full-screen panel is open the page behind it doesn't scroll. */
 .has-panel { overflow: hidden; }
 
+/* While the router (client/router.js) fetches the next page, a thin bar runs
+   along the top edge. It waits 150ms, so a page that arrives at once shows
+   no bar at all. */
+.is-loading body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  z-index: 20;
+  animation: loading-bar 2s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
+}
+@keyframes loading-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.9); }
+}
+
 .skip-link {
   position: absolute;
   left: var(--space-4);
