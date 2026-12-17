@@ -52,7 +52,7 @@
   --code-keyword: #8a3a12;
   --code-string: #2f6b2f;
   --code-number: #8b5a00;
-  --code-comment: #7a7468;
+  --code-comment: #6b655a;
   --code-title: #1f4f8a;
   --code-attr: #6b3f8a;
   --code-tag: #8a3a12;
@@ -78,7 +78,7 @@
     --code-keyword: #e7966b;
     --code-string: #a6c98a;
     --code-number: #e3be6e;
-    --code-comment: #8e887c;
+    --code-comment: #9d978b;
     --code-title: #8cb6e8;
     --code-attr: #c9a3e0;
     --code-tag: #e7966b;
@@ -104,7 +104,7 @@
   --code-keyword: #e7966b;
   --code-string: #a6c98a;
   --code-number: #e3be6e;
-  --code-comment: #8e887c;
+  --code-comment: #9d978b;
   --code-title: #8cb6e8;
   --code-attr: #c9a3e0;
   --code-tag: #e7966b;

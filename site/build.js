@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { transformSync } from 'esbuild';
 
 import { renderMarkdown } from './lib/markdown.js';
 import { collectVersions } from './lib/versions.js';
@@ -70,6 +71,22 @@ function copyDir(from, to, filter = () => true) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.copyFileSync(src, dest);
     }
+  }
+}
+
+/**
+ * Minifies the site's own stylesheets and scripts in place. Pages show the
+ * demo's source from site/client, so minifying the served copy changes only
+ * what the browser downloads.
+ */
+function minifyDir(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) { minifyDir(file); continue; }
+    const loader = { '.css': 'css', '.js': 'js' }[path.extname(file)];
+    if (!loader) continue;
+    const { code } = transformSync(fs.readFileSync(file, 'utf8'), { loader, minify: true, format: loader === 'js' ? 'esm' : undefined, legalComments: 'none' });
+    fs.writeFileSync(file, code);
   }
 }
 
@@ -217,6 +234,7 @@ fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(SITE_DIR, 'static'), OUT);
 copyDir(path.join(SITE_DIR, 'styles'), path.join(OUT, 'assets'));
 copyDir(path.join(SITE_DIR, 'client'), path.join(OUT, 'assets/client'));
+minifyDir(path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'dist'), path.join(OUT, 'vendor/lume-js'), src => /\.mjs(\.map)?$/.test(src) && !/\.min\.mjs/.test(src));
 for (const file of ['llms.txt', 'llms-full.txt']) {
   fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
