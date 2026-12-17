@@ -68,13 +68,13 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 
 A changelog reader is a user deciding whether to upgrade. Each entry tells them what changed, whether it affects them, and what to do. Everything else (how it works, how it was measured, how it was found) belongs in the PR, which the entry links to.
 
-1. **One line per entry, about 25 words:** a bold lead naming the change, one sentence on what it means for users, then the PR link (or the commit, when there was no PR). Hard limit 40 words, checked.
+1. **One line per entry, about 25 words:** a bold lead naming the change, one sentence on what it means for users, then the PR link (or the commit, when there was no PR). Hard limit 40 words, checked. Releases up to 1.0.0 predate pull requests and carry no links.
 2. **Behaviour changes get a `Migration:` line** as an indented sub-bullet saying exactly what to change in user code. Skip it when no user code needs to change. Breaking changes go under Changed or Removed, start their lead with `Breaking:`, and always have one.
 3. **One headline number at most,** like "about 10x faster writes". No methodology: no CPU throttle settings, frame gaps or before/after timings.
 4. **Sections, in this order:** Added, Changed, Deprecated, Removed, Fixed, Security, Documentation. Documentation is only for docs changes users will notice, like a new guide or an API page that was wrong. No Tests section (no test counts or test lists), and no Performance section (performance goes under Changed).
 5. **No internals and no provenance:** no data structures, algorithms or how a guard worked; no "found by review", "audit finding" or "pre-existing on main".
 
-Bad (2.5.0's `computed()` entry, 96 words):
+Bad (the `computed()` entry as 2.5.0 first shipped it, 96 words):
 
 ```markdown
 - **`computed()` no longer goes stale when another effect rewrites a dependency in the same flush:** with `computed(() => s.a * 2)` and a clamp effect (`if (s.a > 10) s.a = 10`), writing `s.a = 50` left the computed at 100 instead of 20 until an unrelated later change. The re-entry guard that caused it is gone, so a computed now behaves like `effect()` …
@@ -85,15 +85,15 @@ Good:
 ```markdown
 ### Fixed
 
-- **`computed()` no longer goes stale** when another effect rewrites one of its dependencies in the same tick. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
+- **`computed()` no longer goes stale** when another effect rewrites one of its dependencies in the same tick. ([#70](https://github.com/sathvikc/lume-js/pull/70))
 
 ### Changed
 
-- **`watch()` passes the previous value** as the callback's second argument. ([#NN](https://github.com/sathvikc/lume-js/pull/NN))
+- **`watch()` callbacks receive the previous value** as a second argument. ([#70](https://github.com/sathvikc/lume-js/pull/70))
   - Migration: if you pass a function that already takes an optional second parameter, wrap it: `watch(store, 'n', (v) => format(v))`.
 ```
 
-`npm run changelog:check` (part of `docs:check` and `validate`) fails on any entry or `Migration:` line over 40 words in `[Unreleased]` or a release after 2.5.0. Releases up to 2.5.0 predate these rules and stay as written.
+`npm run changelog:check` (part of `docs:check` and `validate`) fails on any entry or `Migration:` line over 40 words, in any release.
 
 ## Commits
 

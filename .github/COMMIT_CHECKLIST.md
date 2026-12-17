@@ -30,7 +30,7 @@ node scripts/complexity.js     # max CC ≤ 10, MI ≥ 50
 npm run lint                   # sonarjs/cognitive-complexity
 npm run typecheck              # tsc --noEmit
 npm run coverage               # vitest --coverage (100% required)
-npm run docs:check             # docs/metrics.json, marker regions, and llms bundles match the docs tree; CHANGELOG entries since 2.5.0 stay within 40 words
+npm run docs:check             # docs/metrics.json, marker regions, and llms bundles match the docs tree; CHANGELOG entries stay within 40 words
 ```
 
 Touched `README.md`, `AGENT_GUIDE.md`, `package.json` (version), `docs/manifest.json`, or anything under `docs/`? Run `npm run docs:sync` and commit the result — it regenerates `docs/metrics.json`, rewrites every `<!-- lume:* -->` marker region (facts, nav footers, the `docs/README.md` index), and regenerates `llms.txt` / `llms-full.txt`. The CI `agent-docs` job fails the PR on drift.
