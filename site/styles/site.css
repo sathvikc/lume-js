@@ -363,6 +363,11 @@ select, input[type="search"], input[type="number"] {
 }
 .sidebar-list a:hover, .toc-list a:hover { color: var(--text); }
 
+/* The changelog has no "On this page" column, so its text runs from the
+   release index to the right edge of the header. */
+.docs.changelog { grid-template-columns: 15rem minmax(0, 1fr); }
+.changelog .prose { max-width: none; }
+
 /* Changelog index: the version, with its release date after it. */
 .release-index .sidebar-list a { display: flex; justify-content: space-between; gap: var(--space-3); }
 .release-date { color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -705,7 +710,7 @@ html:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--rule); }
 /* ── Narrower screens ───────────────────────────────────────────────────── */
 
 @media (max-width: 1100px) {
-  .docs { grid-template-columns: 14rem minmax(0, 1fr); }
+  .docs, .docs.changelog { grid-template-columns: 14rem minmax(0, 1fr); }
   .toc { display: none; }
 }
 
