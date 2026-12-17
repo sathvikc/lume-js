@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Keeps CHANGELOG.md entries short. Every top-level bullet in `[Unreleased]`
- * and in any release newer than RULES_SINCE must stay within MAX_WORDS words
- * (an indented `- Migration:` line is counted on its own, against the same
- * limit). Releases up to and including RULES_SINCE predate the writing rules
- * in AGENTS.md and are left as written.
+ * Keeps CHANGELOG.md entries short. Every top-level bullet under a release
+ * heading (`## [x.y.z]` or `## [Unreleased]`) must stay within MAX_WORDS
+ * words; an indented `- Migration:` line is counted on its own, against the
+ * same limit. Sections that aren't releases (like a closing Links list) are
+ * skipped.
  *
  * Words are counted on the text a reader sees: a markdown link counts its
  * label, not its URL.
@@ -20,7 +20,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const MAX_WORDS = 40;
-export const RULES_SINCE = '2.5.0';
 
 const RELEASE_RE = /^## \[([^\]]+)\]/;
 const HEADING_RE = /^#{1,6}\s/;
@@ -28,37 +27,16 @@ const TOP_BULLET_RE = /^[-*]\s+/;
 const MIGRATION_RE = /^\s+[-*]\s+(\*\*)?Migration:/;
 const LINK_RE = /\[([^\]]*)\]\([^)]*\)/g;
 
-function parseVersion(version) {
-  const match = /^(\d+)\.(\d+)\.(\d+)(-.+)?$/.exec(version);
-  if (!match) return null;
-  return { core: [Number(match[1]), Number(match[2]), Number(match[3])], pre: Boolean(match[4]) };
-}
-
-/** True when `version` sorts after `since` (a pre-release sorts before its own release). */
-export function isAfter(version, since) {
-  const a = parseVersion(version);
-  const b = parseVersion(since);
-  if (!a || !b) return false;
-  for (let i = 0; i < 3; i++) {
-    if (a.core[i] !== b.core[i]) return a.core[i] > b.core[i];
-  }
-  return !a.pre && b.pre;
-}
-
 export function countWords(text) {
   const visible = text.replace(LINK_RE, '$1').replace(/^\s*[-*]\s+/, '');
   return visible.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-}
-
-function isChecked(release, since) {
-  return release.toLowerCase() === 'unreleased' || isAfter(release, since);
 }
 
 /**
  * Returns one finding per entry over the limit:
  * { line, release, words, kind: 'entry' | 'migration', text }.
  */
-export function findLongEntries(markdown, { maxWords = MAX_WORDS, since = RULES_SINCE } = {}) {
+export function findLongEntries(markdown, { maxWords = MAX_WORDS } = {}) {
   const findings = [];
   let release = null;
   let current = null;
@@ -70,10 +48,10 @@ export function findLongEntries(markdown, { maxWords = MAX_WORDS, since = RULES_
 
   markdown.split('\n').forEach((raw, index) => {
     const line = index + 1;
-    const releaseMatch = RELEASE_RE.exec(raw);
-    if (releaseMatch) {
+    if (raw.startsWith('## ')) {
       close();
-      release = isChecked(releaseMatch[1], since) ? releaseMatch[1] : null;
+      const releaseMatch = RELEASE_RE.exec(raw);
+      release = releaseMatch ? releaseMatch[1] : null;
       return;
     }
     if (!release || HEADING_RE.test(raw) || raw.trim() === '') {
@@ -97,7 +75,7 @@ function main() {
   const file = path.resolve(root, process.argv[2] || 'CHANGELOG.md');
   const findings = findLongEntries(fs.readFileSync(file, 'utf8'));
   if (findings.length === 0) {
-    console.log(`CHANGELOG entries since ${RULES_SINCE} are within ${MAX_WORDS} words.`);
+    console.log(`All CHANGELOG entries are within ${MAX_WORDS} words.`);
     return;
   }
   const rel = path.relative(process.cwd(), file);

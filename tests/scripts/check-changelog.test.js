@@ -4,30 +4,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { countWords, findLongEntries, isAfter } from '../../scripts/check-changelog.js';
+import { countWords, findLongEntries } from '../../scripts/check-changelog.js';
 
 const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../scripts/check-changelog.js');
+const changelog = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../CHANGELOG.md');
 const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
-
-describe('isAfter', () => {
-  it('compares major, minor and patch', () => {
-    expect(isAfter('2.5.1', '2.5.0')).toBe(true);
-    expect(isAfter('2.6.0', '2.5.0')).toBe(true);
-    expect(isAfter('3.0.0', '2.5.0')).toBe(true);
-    expect(isAfter('2.5.0', '2.5.0')).toBe(false);
-    expect(isAfter('2.4.9', '2.5.0')).toBe(false);
-  });
-
-  it('sorts a pre-release before its own release and after the previous one', () => {
-    expect(isAfter('2.6.0-beta.1', '2.5.0')).toBe(true);
-    expect(isAfter('2.5.0-beta.1', '2.5.0')).toBe(false);
-    expect(isAfter('2.5.0', '2.5.0-beta.1')).toBe(true);
-  });
-
-  it('treats anything that is not a version as not after', () => {
-    expect(isAfter('next', '2.5.0')).toBe(false);
-  });
-});
 
 describe('countWords', () => {
   it('counts the bullet text without the marker', () => {
@@ -44,37 +25,39 @@ describe('countWords', () => {
 });
 
 describe('findLongEntries', () => {
-  const changelog = (body) => `# Changelog\n\n## [Unreleased]\n\n${body}\n\n## [2.5.0] - 2026-12-17\n\n### Added\n\n- ${words(80)}\n`;
+  const doc = (body) => `# Changelog\n\nIntro ${words(60)}\n\n## [Unreleased]\n\n${body}\n\n## Links\n\n- ${words(60)}\n`;
 
-  it('passes short entries and leaves 2.5.0 and older alone', () => {
-    expect(findLongEntries(changelog(`### Fixed\n\n- ${words(40)}`))).toEqual([]);
+  it('passes short entries and skips the intro and non-release sections', () => {
+    expect(findLongEntries(doc(`### Fixed\n\n- ${words(40)}`))).toEqual([]);
   });
 
-  it('flags an Unreleased entry over the limit with its line and count', () => {
-    const [finding, ...rest] = findLongEntries(changelog(`### Fixed\n\n- short one\n- ${words(41)}`));
+  it('flags an entry over the limit with its line, release and count', () => {
+    const [finding, ...rest] = findLongEntries(doc(`### Fixed\n\n- short one\n- ${words(41)}`));
     expect(rest).toEqual([]);
-    expect(finding).toMatchObject({ line: 8, release: 'Unreleased', kind: 'entry', words: 41 });
+    expect(finding).toMatchObject({ line: 10, release: 'Unreleased', kind: 'entry', words: 41 });
   });
 
-  it('checks releases after 2.5.0', () => {
-    const md = `## [2.6.0] - 2027-01-01\n\n### Changed\n\n- ${words(45)}\n\n## [2.5.0]\n\n- ${words(45)}`;
-    expect(findLongEntries(md).map((f) => f.release)).toEqual(['2.6.0']);
+  it('checks every release, old ones and pre-releases included', () => {
+    const md = `## [2.6.0] - 2027-01-01\n\n- ${words(45)}\n\n## [2.0.0-beta.1]\n\n- ${words(45)}\n\n## [0.1.0]\n\n- ${words(45)}`;
+    expect(findLongEntries(md).map((f) => f.release)).toEqual(['2.6.0', '2.0.0-beta.1', '0.1.0']);
   });
 
   it('adds wrapped continuation lines to their entry', () => {
-    expect(findLongEntries(changelog(`- ${words(30)}\n  ${words(11)}`))[0].words).toBe(41);
+    expect(findLongEntries(doc(`- ${words(30)}\n  ${words(11)}`))[0].words).toBe(41);
   });
 
   it('counts a Migration line on its own', () => {
-    const ok = changelog(`- ${words(35)}\n  - Migration: ${words(35)}`);
-    expect(findLongEntries(ok)).toEqual([]);
-    const long = changelog(`- ${words(10)}\n  - **Migration:** ${words(45)}`);
-    expect(findLongEntries(long)).toMatchObject([{ kind: 'migration', line: 6 }]);
+    expect(findLongEntries(doc(`- ${words(35)}\n  - Migration: ${words(35)}`))).toEqual([]);
+    const long = doc(`- ${words(10)}\n  - **Migration:** ${words(45)}`);
+    expect(findLongEntries(long)).toMatchObject([{ kind: 'migration', line: 8 }]);
   });
 
-  it('takes the limit and baseline as options', () => {
-    const md = `## [2.5.0]\n\n- ${words(12)}`;
-    expect(findLongEntries(md, { maxWords: 10, since: '2.4.0' })).toHaveLength(1);
+  it('takes the limit as an option', () => {
+    expect(findLongEntries(`## [1.0.0]\n\n- ${words(12)}`, { maxWords: 10 })).toHaveLength(1);
+  });
+
+  it('passes on the real CHANGELOG.md', () => {
+    expect(findLongEntries(fs.readFileSync(changelog, 'utf8'))).toEqual([]);
   });
 });
 
@@ -88,7 +71,7 @@ describe('CLI', () => {
     return result;
   };
 
-  it('exits 0 when every checked entry is short', () => {
+  it('exits 0 when every entry is short', () => {
     expect(run(`## [Unreleased]\n\n- ${words(20)}\n`).status).toBe(0);
   });
 
