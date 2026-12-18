@@ -76,6 +76,8 @@ export function classToggle(...names: string[]): Handler[];
  * Sets the attribute value as a string. Removes attribute when null/undefined.
  *
  * @param name - HTML attribute name (e.g., 'href', 'src', 'title')
+ * @throws {Error} If name is an event-handler attribute (`on*`, any case) or
+ * `srcdoc`, because a store value there would run as code. Use `on()` for events.
  *
  * @example
  * ```typescript
