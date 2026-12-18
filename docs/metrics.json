@@ -3,10 +3,10 @@
   "tests": 566,
   "sizes": {
     "state": "1.40",
-    "index": "2.85",
+    "index": "2.86",
     "handlers": "1.22",
-    "addons": "5.59",
-    "global": "7.81"
+    "addons": "5.61",
+    "global": "7.82"
   },
   "budgets": {
     "state": "1.75",

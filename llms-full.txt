@@ -2,7 +2,7 @@
 
 > Minimal reactive state management using only standard JavaScript and HTML —
 > no custom syntax, no build step, no framework lock-in. 1.40 KB universal
-> core (state/batch), 2.85 KB with DOM binding (bindDom/effect). Reactivity
+> core (state/batch), 2.86 KB with DOM binding (bindDom/effect). Reactivity
 > that follows web standards: stores are Proxies over plain objects, DOM
 > binding is declarative via valid data-* attributes, updates are
 > microtask-batched per store with an explicit batch() escape hatch for
@@ -56,7 +56,7 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | 2.85 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
+| `lume-js` | 2.86 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
 | `lume-js/state` | 1.40 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
@@ -276,7 +276,7 @@ FILE: README.md
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.40KB-blue.svg" alt="universal core 1.40KB"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.85KB-blue.svg" alt="core + DOM 2.85KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.86KB-blue.svg" alt="core + DOM 2.86KB"></a>
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
 </div>
@@ -285,7 +285,7 @@ FILE: README.md
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is 1.40 KB gzipped. With DOM binding, `lume-js` is 2.85 KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is 1.40 KB gzipped. With DOM binding, `lume-js` is 2.86 KB. Everything else is opt-in.
 
 ## Example
 
@@ -842,7 +842,7 @@ import { state, batch } from 'lume-js/state';
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.85 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.86 KB
 ```
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
@@ -948,7 +948,7 @@ Only reads made during the synchronous run of `fn` are reported.
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
 | `lume-js/state` (`dist/state.min.mjs`) | 1.40 KB | 1.75 KB |
-| `lume-js` (`dist/index.min.mjs`) | 2.85 KB | 3.00 KB |
+| `lume-js` (`dist/index.min.mjs`) | 2.86 KB | 3.00 KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
@@ -6298,7 +6298,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.85 KB gzipped with DOM binding, 1.40 KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.86 KB gzipped with DOM binding, 1.40 KB without.
 
 ## How is it different from Vue's reactivity?
 
