@@ -34,26 +34,17 @@
  */
 import { logError } from '../utils/log.js';
 
-/**
- * Call one plugin hook, if the plugin has it. An error is logged with the
- * plugin's name and swallowed (the call then returns undefined), so one
- * faulty plugin never breaks the store or the plugins after it.
- */
-function callHook(p, hook, ...args) {
-  try {
-    return p[hook]?.(...args);
-  } catch (e) {
-    logError(`[Lume.js] Plugin "${p.name}" error in ${hook}:`, e);
-  }
-}
-
 export function withPlugins(store, plugins = []) {
   if (!plugins.length) return store;
 
   // Call onInit hooks once at wrap time, then freeze each plugin to prevent
   // post-registration mutation of its hooks (defense-in-depth).
   for (const p of plugins) {
-    callHook(p, 'onInit');
+    try {
+      p.onInit?.();
+    } catch (e) {
+      logError(`[Lume.js] Plugin "${p.name}" error in onInit:`, e);
+    }
     Object.freeze(p);
   }
 
@@ -64,7 +55,13 @@ export function withPlugins(store, plugins = []) {
 
   function runNotifyHooks() {
     for (const [key, value] of pendingNotifications) {
-      for (const p of plugins) callHook(p, 'onNotify', key, value);
+      for (const p of plugins) {
+        try {
+          p.onNotify?.(key, value);
+        } catch (e) {
+          logError(`[Lume.js] Plugin "${p.name}" error in onNotify:`, e);
+        }
+      }
     }
     pendingNotifications.clear();
   }
@@ -86,13 +83,18 @@ export function withPlugins(store, plugins = []) {
       }
 
       // Pass $-prefixed meta methods through without interception
-      // (key[0] is undefined for a symbol key, so no type check is needed)
-      if (key[0] === '$') {
+      if (typeof key === 'string' && key.startsWith('$')) {
         const method = target[key];
         if (key === '$subscribe' && typeof method === 'function') {
           // Wrap $subscribe to call onSubscribe hooks
           return (subKey, fn) => {
-            for (const p of plugins) callHook(p, 'onSubscribe', subKey);
+            for (const p of plugins) {
+              try {
+                p.onSubscribe?.(subKey);
+              } catch (e) {
+                logError(`[Lume.js] Plugin "${p.name}" error in onSubscribe:`, e);
+              }
+            }
             return method(subKey, fn);
           };
         }
@@ -103,8 +105,12 @@ export function withPlugins(store, plugins = []) {
 
       // onGet chain
       for (const p of plugins) {
-        const r = callHook(p, 'onGet', key, value);
-        if (r !== undefined) value = r;
+        try {
+          const r = p.onGet?.(key, value);
+          if (r !== undefined) value = r;
+        } catch (e) {
+          logError(`[Lume.js] Plugin "${p.name}" error in onGet:`, e);
+        }
       }
 
       return value;
@@ -116,8 +122,12 @@ export function withPlugins(store, plugins = []) {
 
       // onSet chain
       for (const p of plugins) {
-        const r = callHook(p, 'onSet', key, newValue, oldValue);
-        if (r !== undefined) newValue = r;
+        try {
+          const r = p.onSet?.(key, newValue, oldValue);
+          if (r !== undefined) newValue = r;
+        } catch (e) {
+          logError(`[Lume.js] Plugin "${p.name}" error in onSet:`, e);
+        }
       }
 
       // Only queue onNotify if the value actually changed after plugin chain
