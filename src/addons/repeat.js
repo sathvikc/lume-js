@@ -407,17 +407,18 @@ export function repeat(container, store, arrayKey, options) {
   }
 
   /**
-   * Empty the container, preserving the in-container source template.
+   * Remove every container child except the in-container source template
+   * and the nodes in `staying` (an empty Set empties the container).
    * Manual removal (not replaceChildren) for two reasons: replaceChildren
    * is Chrome 86+/Safari 14+ — above the documented ES2020-era browser
    * floor — and re-inserting keepEl would re-parent a template the user
    * has since moved (or resurrect one they deleted).
    */
-  function clearContainer() {
+  function pruneContainer(staying) {
     let node = containerEl.firstChild;
     while (node) {
       const next = node.nextSibling;
-      if (node !== keepEl) containerEl.removeChild(node);
+      if (node !== keepEl && !staying.has(node)) containerEl.removeChild(node);
       node = next;
     }
   }
@@ -429,21 +430,15 @@ export function repeat(container, store, arrayKey, options) {
   // expensive part of a list update (layout invalidation, and iframes or
   // videos reset when reinserted), so a k-item change costs O(k) moves
   // instead of cascading into every node after the first mismatch.
-  function reconcileDOM(container, nextEls) {
+  function reconcileDOM(nextEls) {
     // Drop rows that left the list first, so they don't shift the
     // stability math (the source template is never a row).
-    const staying = new Set(nextEls);
-    let node = container.firstChild;
-    while (node) {
-      const next = node.nextSibling;
-      if (node !== keepEl && !staying.has(node)) container.removeChild(node);
-      node = next;
-    }
+    pruneContainer(new Set(nextEls));
 
     // Previous index of every surviving row.
     const prevIndex = new Map();
     let pi = 0;
-    for (let el = container.firstElementChild; el; el = el.nextElementSibling) {
+    for (let el = containerEl.firstElementChild; el; el = el.nextElementSibling) {
       if (el !== keepEl) prevIndex.set(el, pi++);
     }
 
@@ -461,15 +456,15 @@ export function repeat(container, store, arrayKey, options) {
         anchor = el;
         continue;
       }
-      container.insertBefore(el, anchor);
+      containerEl.insertBefore(el, anchor);
       anchor = el;
     }
   }
 
-  function applyPreservation(container, fn, isReorder) {
-    const shouldPreserve = document.body.contains(container);
-    const restoreFocus = shouldPreserve && preserveFocus ? preserveFocus(container) : null;
-    const restoreScroll = shouldPreserve && preserveScroll ? preserveScroll(container, { isReorder }) : null;
+  function applyPreservation(fn, isReorder) {
+    const shouldPreserve = document.body.contains(containerEl);
+    const restoreFocus = shouldPreserve && preserveFocus ? preserveFocus(containerEl) : null;
+    const restoreScroll = shouldPreserve && preserveScroll ? preserveScroll(containerEl, { isReorder }) : null;
 
     fn();
 
@@ -554,8 +549,8 @@ export function repeat(container, store, arrayKey, options) {
       nextEls.push(el);
     }
 
-    applyPreservation(containerEl, () => {
-      reconcileDOM(containerEl, nextEls);
+    applyPreservation(() => {
+      reconcileDOM(nextEls);
 
       // Drop rows whose key is not in seenKeys (new state)
       if (rows.size !== seenKeys.size) {
@@ -590,7 +585,7 @@ export function repeat(container, store, arrayKey, options) {
   function teardown() {
     if (selection) selection.unsub();
     for (const [k, row] of rows) disposeRow(k, row);
-    clearContainer();
+    pruneContainer(new Set());
     rows.clear();
     seenKeys.clear();
   }
