@@ -10,7 +10,7 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-566%20passing-brightgreen.svg" alt="566 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-570%20passing-brightgreen.svg" alt="570 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->
@@ -18,7 +18,7 @@
 <!-- /lume:badge-size-state -->
     &nbsp;
 <!-- lume:badge-size-index -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.87KB-blue.svg" alt="core + DOM 2.87KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.89KB-blue.svg" alt="core + DOM 2.89KB"></a>
 <!-- /lume:badge-size-index -->
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
@@ -28,7 +28,7 @@
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.41<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.87<!-- /lume:size-index --> KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.41<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.89<!-- /lume:size-index --> KB. Everything else is opt-in.
 
 ## Example
 
