@@ -187,7 +187,9 @@ export function state(obj) {
   function scheduleFlush() {
     // Inside batch(): the batch captures this state's flush step and
     // flushes synchronously at the end — skip the microtask.
-    if (enqueueIfBatching(flushStep)) return;
+    // NOINLINE: with module:true, terser would inline enqueueIfBatching as an
+    // IIFE here, allocating a function on every write (~50% slower writes).
+    if (/*#__NOINLINE__*/ enqueueIfBatching(flushStep)) return;
 
     if (flushScheduled) return;
 
