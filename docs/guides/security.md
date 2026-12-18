@@ -43,6 +43,8 @@ Other `data:` URLs, including images and `data:image/svg+xml`, are allowed. Brow
 
 Writes to `__proto__`, `constructor` and `prototype` on a store are dropped with a console warning, so `Object.assign(store, JSON.parse(untrusted))` can't change a store's prototype or reach `Object.prototype`. A store made from parsed JSON is safe as well: `JSON.parse` turns a `"__proto__"` key into an ordinary property, and `state()` leaves it that way.
 
+A two-way field never writes to a `$` key, so `<input data-bind="$subscribe">`, for example from injected markup, can't replace a store's methods.
+
 ## Limits on runaway code
 
 - At most 1000 subscribers per key. After that, `$subscribe` logs an error and returns a function that does nothing, so a subscription leak (subscribing in a loop without cleaning up) shows up as an error instead of growing memory.
