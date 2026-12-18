@@ -11,7 +11,7 @@
 | Compare the new value with the previous one | `watch()` |
 | Skip the first call | `watch(…, { immediate: false })` |
 
-| | Where the result goes | What it tracks | Runs straight away |
+| Primitive | Where the result goes | What it tracks | Runs straight away |
 |-|----------------------|----------------|-------------------|
 | `effect(fn)` | Wherever `fn` writes it, often back into the store | Every store key read in `fn` | Yes |
 | `computed(fn)` | `.value`, and `.subscribe()` callbacks | Every store key read in `fn` | Yes, so `.value` is set at once |
