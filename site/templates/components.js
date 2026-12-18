@@ -17,6 +17,9 @@ const MARK = raw(`<svg class="mark" width="20" height="20" viewBox="0 0 64 64" a
 </svg>`);
 
 /** Three bars, which turn into a cross while the menu is open (see site.css). */
+/** Arrow out of a box: marks a link that opens in a new tab. */
+const EXTERNAL_ICON = raw(`<svg class="external-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>`);
+
 const MENU_ICON = raw(`<svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
   <path class="menu-icon-bars" d="M4 7h16M4 12h16M4 17h16"/>
   <path class="menu-icon-close" d="M6 6l12 12M18 6L6 18"/>
@@ -75,7 +78,7 @@ export function siteHeader({ base, section, searchIndex, versionOptions }) {
           ${item('docs', `${base}docs/`, 'Docs')}
           ${item('examples', `${base}examples/`, 'Examples')}
           ${item('changelog', `${base}changelog/`, 'Changelog')}
-          <li><a href="${REPO}">GitHub</a></li>
+          <li><a href="${REPO}" target="_blank" rel="noopener">GitHub${EXTERNAL_ICON}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </nav>
       ${themeSelect()}

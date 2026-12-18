@@ -254,6 +254,7 @@ img { max-width: 100%; height: auto; }
 .site-nav ul { display: flex; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
 .site-nav a { color: var(--text-muted); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+.external-icon { margin-left: 0.25em; vertical-align: -0.05em; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
 
 .search { order: 1; margin-left: auto; }
@@ -579,6 +580,14 @@ th { font-weight: 650; border-bottom-color: var(--rule-strong); }
 /* With JavaScript the copy button moves up into the tab row. */
 .js .tabs .code-block pre { padding-right: var(--space-4); }
 .js .tabs .copy-button { top: -2.25rem; right: var(--space-2); }
+
+/* With JavaScript every panel sits in the same grid cell and the hidden ones
+   only turn invisible, so the box keeps the tallest panel's height and the
+   page below doesn't move when a tab is switched. visibility: hidden also
+   keeps them out of the tab order and the accessibility tree. */
+.js .tabs { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.js .tabs > .tab-panel { grid-row: 2; grid-column: 1; min-width: 0; }
+.js .tabs > .tab-panel[hidden] { display: block !important; visibility: hidden; }
 
 /* Without JavaScript nothing could switch tabs, so every panel shows. */
 html:not(.js) .tab-list { display: none; }
