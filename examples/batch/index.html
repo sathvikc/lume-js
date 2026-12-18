@@ -114,20 +114,20 @@
   <main>
   <h1>batch(): live stress test</h1>
   <p class="sub">
-    Every frame, this page writes a new value into <strong data-bind="storeLabel"></strong> independent stores, each driving its own cell below, plus one aggregate effect that reads all of them. Without <code>batch()</code> that aggregate re-runs once per store, every frame. Flip the toggle while it runs and watch the frame rate recover.
+    Every frame, this page writes a new value into <strong data-bind="storeLabel">1,000</strong> independent stores, each driving its own cell below, plus one aggregate effect that reads all of them. Without <code>batch()</code> that aggregate re-runs once per store, every frame. Flip the toggle while it runs and watch the frame rate recover.
   </p>
 
   <div class="card">
     <div class="controls-row">
       <button id="start">Start</button>
       <label class="toggle control"><input type="checkbox" id="use-batch" />use batch()</label>
-      <label class="control">stores <input type="range" id="stores" min="500" max="3000" step="500" value="1000" /> <strong data-bind="storeLabel"></strong></label>
+      <label class="control">stores <input type="range" id="stores" min="500" max="3000" step="500" value="1000" /> <strong data-bind="storeLabel">1,000</strong></label>
     </div>
 
     <div class="readouts">
-      <div class="readout"><div class="v" id="fps" data-bind="fps"></div><div class="l">frames per second</div></div>
-      <div class="readout"><div class="v small" data-bind="worst"></div><div class="l">worst frame (last second)</div></div>
-      <div class="readout"><div class="v small" data-bind="aggPerFrame"></div><div class="l">aggregate runs per frame</div></div>
+      <div class="readout"><div class="v" id="fps" data-bind="fps">—</div><div class="l">frames per second</div></div>
+      <div class="readout"><div class="v small" data-bind="worst">—</div><div class="l">worst frame (last second)</div></div>
+      <div class="readout"><div class="v small" data-bind="aggPerFrame">—</div><div class="l">aggregate runs per frame</div></div>
     </div>
 
     <div class="feel">
@@ -139,10 +139,10 @@
 
   <div class="card">
     <div class="stats">
-      <div class="stat"><div class="v" data-bind="sum"></div><div class="l">sum (by aggregate effect)</div></div>
-      <div class="stat"><div class="v" data-bind="avg"></div><div class="l">avg</div></div>
-      <div class="stat"><div class="v" data-bind="min"></div><div class="l">min</div></div>
-      <div class="stat"><div class="v" data-bind="max"></div><div class="l">max</div></div>
+      <div class="stat"><div class="v" data-bind="sum">—</div><div class="l">sum (by aggregate effect)</div></div>
+      <div class="stat"><div class="v" data-bind="avg">—</div><div class="l">avg</div></div>
+      <div class="stat"><div class="v" data-bind="min">—</div><div class="l">min</div></div>
+      <div class="stat"><div class="v" data-bind="max">—</div><div class="l">max</div></div>
     </div>
     <div id="grid"></div>
   </div>
