@@ -1,8 +1,8 @@
 /**
  * Lume-JS Cross-Store Batching
  *
- * While batchDepth > 0, states skip their microtask flush and enqueue a
- * small flush handle here instead (via enqueueIfBatching, called from
+ * While batchDepth > 0, states skip their microtask flush and enqueue
+ * their flush-step function here instead (via enqueueIfBatching, called from
  * state.js's scheduler); batch() drains the set synchronously when the
  * outermost batch ends. Effects collected from all enqueued states run
  * from one Set per wave, so an effect depending on several mutated stores
@@ -23,17 +23,18 @@ const batchedStates = new Set();
 
 /**
  * Called by state.js when a write is scheduled. Returns true if a batch is
- * active and the state's flush handle was captured (the caller must then
+ * active and the state's flush step was captured (the caller must then
  * skip its own microtask scheduling).
  *
  * Internal API between core modules — not exported from the package root.
  *
- * @param {{runBeforeFlushHooks: function, notifySubscribers: function, takeEffects: function}} handle
+ * @param {function(): function[]} flushStep - runs one flush pass of the
+ *   state (beforeFlush hooks, then subscribers) and returns its queued effects
  * @returns {boolean}
  */
-export function enqueueIfBatching(handle) {
+export function enqueueIfBatching(flushStep) {
   if (batchDepth === 0) return false;
-  batchedStates.add(handle);
+  batchedStates.add(flushStep);
   return true;
 }
 
@@ -47,10 +48,8 @@ function flushBatchedStates() {
     // Notify each state's subscribers, collecting effects into one
     // deduplicated set (the same effect queued by N stores runs once).
     const effects = new Set();
-    for (const s of wave) {
-      s.runBeforeFlushHooks();
-      s.notifySubscribers();
-      for (const fx of s.takeEffects()) effects.add(fx);
+    for (const flushStep of wave) {
+      for (const fx of flushStep()) effects.add(fx);
     }
 
     // Effects run after all subscribers of the wave. Writes they make

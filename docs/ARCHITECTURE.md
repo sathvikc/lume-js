@@ -34,7 +34,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 │   └─ notify read observers        │  │  or explicit │  │  delegated 'input'     │
 │  $subscribe / $beforeFlush        │  │  deps mode   │  │  listener (two-way)    │
 └───────────────┬───────────────────┘  └──────────────┘  └───────────┬────────────┘
-                │ enqueueIfBatching(handle)?                         │
+                │ enqueueIfBatching(flushStep)?                      │
                 ▼                                                    ▼
 ┌───────────────────────────────────┐               ┌───────────────────────────────┐
 │ core/batch.js                     │               │ handlers/* (opt-in)           │
@@ -63,7 +63,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 
 ### `core/batch.js` (about 140 lines)
 
-While `batchDepth` is above zero, a store that is written skips its microtask and adds a flush handle (`{ runBeforeFlushHooks, notifySubscribers, takeEffects }`) to a module-level set. When the outermost `batch()` ends, it drains that set synchronously in rounds: every subscriber in the round first, then every effect queued by any store in it, from one shared set. An effect that reads several written stores therefore runs once. Writes made during a round go into the set again and run in the next round, up to 100 rounds. A nested `batch()` adds nothing. If `fn` throws, the writes made before the throw are still applied. An async `fn` gets a console warning, because only the writes before its first `await` are batched.
+While `batchDepth` is above zero, a store that is written skips its microtask and adds its flush step (one function that runs the `$beforeFlush` hooks and `notifySubscribers`, then returns the queued effects) to a module-level set. When the outermost `batch()` ends, it drains that set synchronously in rounds: every subscriber in the round first, then every effect queued by any store in it, from one shared set. An effect that reads several written stores therefore runs once. Writes made during a round go into the set again and run in the next round, up to 100 rounds. A nested `batch()` adds nothing. If `fn` throws, the writes made before the throw are still applied. An async `fn` gets a console warning, because only the writes before its first `await` are batched.
 
 ### `core/effect.js` (about 240 lines)
 
