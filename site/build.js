@@ -394,7 +394,11 @@ for (const slug of exampleSlugs) {
   if (!/<head>/i.test(source)) throw new Error(`examples/${slug}/index.html has no <head>`);
   const { description } = EXAMPLES.find(e => e.slug === slug);
   const meta = /<meta name="description"/i.test(source) ? '' : `\n  <meta name="description" content="${escape(description)}">`;
-  fs.writeFileSync(indexFile, source.replace(/<head>/i, `<head>\n  ${exampleImports}${meta}`));
+  // Without an icon link the browser asks for /favicon.ico at the domain
+  // root, which is a 404 on a project site and logs a console error.
+  const icon = /<link[^>]+rel="icon"/i.test(source) ? '' : `\n  <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">`;
+  fs.writeFileSync(indexFile, source.replace(/<head>/i, `<head>\n  ${exampleImports}${meta}${icon}`));
+  sitemap.push(`${SITE_URL}examples/${slug}/`);
 }
 page('examples/index.html', {
   title: 'Examples · Lume.js',
