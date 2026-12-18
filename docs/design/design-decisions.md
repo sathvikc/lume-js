@@ -1036,6 +1036,23 @@ bindDom(root, store, {
 
 **Tradeoff:** Two documented entry points instead of one. Worth it: "1.45 KB universal / 2.66 KB with DOM" is the honest size story.
 
+### Why `addons.min.mjs` Loads the Core From `index.min.mjs` (2026-12)
+
+**Decision:** `state.min.mjs`, `index.min.mjs` and `handlers.min.mjs` stay single self-contained files. `addons.min.mjs` imports `effect` from `./index.min.mjs` instead of bundling its own copy of the core. The build (`scripts/build-cdn.js`) fails if an addon would bundle a stateful core module (`state.js`, `batch.js`, `effect.js`) or needs a name `index.min.mjs` doesn't export.
+
+**Reasoning:**
+- Each stateful module keeps module-level runtime state (the read-observer set, batch depth, the running effect). Two copies on one page split reactivity: a `computed()` from the old self-contained `addons.min.mjs` never saw reads of a store made with `index.min.mjs`.
+- Addons are never used without the core, so a page that loads `addons.min.mjs` loads `index.min.mjs` anyway. Importing it costs nothing extra and makes `addons.min.mjs` smaller.
+- `index.min.mjs` is the file most no-build users load alone, and `state.min.mjs` is the universal kernel. Splitting either into shared chunks would add a request and about 0.3 KB gz to both headline numbers.
+- Handlers hold no state, so a self-contained `handlers.min.mjs` is safe next to either core file.
+
+**Alternatives considered:**
+- ❌ Rollup shared chunks for all four files → `index.min.mjs` becomes a facade over two or three files, the core grows past its 3 KB budget once measured as what a page downloads, and internal bindings leak into public exports
+- ❌ `index.min.mjs` importing from `state.min.mjs` → same size and request cost for the most common page
+- ❌ Sharing runtime state through `globalThis` → global mutation; contradicts module-scoped effect context and `sideEffects: false`
+
+**Tradeoff:** `state.min.mjs` still can't be mixed with `index.min.mjs` or `addons.min.mjs`. The docs say to load one core file, and an import map can point `lume-js/state` at `index.min.mjs`, which exports everything `state.min.mjs` does.
+
 ---
 
 ## Tooling Decisions

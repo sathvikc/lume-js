@@ -12,7 +12,9 @@
  *     handlers.mjs       — ESM handlers (show, classToggle, on, boolAttr, …)
  *     shared-*.mjs       — shared code extracted by Rollup (automatic)
  *     lume.global.js     — IIFE all-in-one for <script> / CDN
- *     *.min.mjs          — self-contained minified CDN builds per entry
+ *     *.min.mjs          — minified CDN builds per entry; addons.min.mjs
+ *                          loads the core from index.min.mjs, the rest
+ *                          are self-contained
  *     *.map              — sourcemaps
  *
  * Usage:
@@ -26,8 +28,8 @@ import { fileURLToPath } from 'node:url';
 import { readdir, stat } from 'node:fs/promises';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
-import { readFile, writeFile } from 'node:fs/promises';
-import { minify as terserMinify } from 'terser';
+import { readFile } from 'node:fs/promises';
+import { buildCdnBundles } from './build-cdn.js';
 
 const gzipAsync = promisify(gzip);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -107,44 +109,7 @@ await build({
 // ── Step 3: Minified ESM bundles for CDN ────────────────────────────────────
 console.log('\n📦 Building minified ESM bundles for CDN…\n');
 
-const cdnEntries = {
-  index: resolve(root, 'src/index.js'),
-  state: resolve(root, 'src/state.js'),
-  addons: resolve(root, 'src/addons/index.js'),
-  handlers: resolve(root, 'src/handlers/index.js'),
-};
-
-for (const [name, entryPath] of Object.entries(cdnEntries)) {
-  await build({
-    root,
-    configFile: false,
-    build: {
-      lib: {
-        entry: entryPath,
-        formats: ['es'],
-        fileName: () => `${name}.min.mjs`,
-      },
-      outDir: 'dist',
-      emptyOutDir: false,
-      minify: false,
-      sourcemap: false,
-      rollupOptions: {
-        output: {
-          inlineDynamicImports: true,
-        },
-      },
-    },
-  });
-
-  const outFile = resolve(root, 'dist', `${name}.min.mjs`);
-  const raw = await readFile(outFile, 'utf-8');
-  const minified = await terserMinify(raw, {
-    ...terserOptions,
-    mangle: { toplevel: true },
-    sourceMap: false,
-  });
-  await writeFile(outFile, minified.code, 'utf-8');
-}
+await buildCdnBundles({ root, outDir: resolve(root, 'dist'), terserOptions });
 
 // ── Step 4: Report sizes ────────────────────────────────────────────────────
 console.log('\n📊 Bundle sizes:\n');

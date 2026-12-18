@@ -61,7 +61,7 @@ store.count++;                          // DOM + title update on next microtask
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
-CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/state.min.mjs`, `/dist/addons.min.mjs`, `/dist/handlers.min.mjs`).
+CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`).
 
 ## The rules — violating any of these produces silently broken code
 
@@ -272,7 +272,7 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-531%20passing-brightgreen.svg" alt="531 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-534%20passing-brightgreen.svg" alt="534 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.49KB-blue.svg" alt="universal core 1.49KB"></a>
     &nbsp;
@@ -309,7 +309,7 @@ Typing in the input changes `store.name`, and the heading follows. On inputs, te
 npm install lume-js
 ```
 
-Or load it from a CDN as above. For anything you ship, pin the version, and if you import from more than one entry point use the unminified `*.mjs` files through an import map, because each `*.min.mjs` file carries its own copy of the core. [Installation](docs/guides/installation.md) has the details.
+Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. [Installation](docs/guides/installation.md) has the details.
 
 | Import | Contains |
 |--------|----------|
@@ -419,17 +419,20 @@ jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x 
 
 ### Using more than one entry point
 
-Each `*.min.mjs` file is self-contained: it carries its own copy of the core. That is fine while you load only one of them. Once you import from two (say `lume-js` and `lume-js/addons`), the copies don't share state tracking, and `computed()` from the addons file won't see reads of a store created by the core file.
+`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either. Use the same version in every URL, because `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser and load two copies.
 
-For more than one entry point, use the unminified `*.mjs` files instead. They import a shared core, so everything stays connected. An import map keeps the URLs out of your code:
+`state.min.mjs` is the DOM-free core on its own. Don't load it next to the other files: `index.min.mjs` already exports everything it does, and a store made with one copy isn't tracked by the other.
+
+An import map keeps the URLs out of your code. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
 
 ```html
 <script type="importmap">
 {
   "imports": {
-    "lume-js":          "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-    "lume-js/addons":   "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs",
-    "lume-js/handlers": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/handlers.mjs"
+    "lume-js":          "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs",
+    "lume-js/state":    "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs",
+    "lume-js/addons":   "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs",
+    "lume-js/handlers": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/handlers.min.mjs"
   }
 }
 </script>
@@ -439,6 +442,8 @@ For more than one entry point, use the unminified `*.mjs` files instead. They im
   import { show } from 'lume-js/handlers';
 </script>
 ```
+
+The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd rather debug readable code.
 
 ### One classic script
 
@@ -840,7 +845,7 @@ In the browser, the main entry adds `bindDom()` and `effect()` to the same funct
 import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
 ```
 
-Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. The `*.min.mjs` files each carry their own copy of the core, so don't mix two of them: see [Installation](installation.md).
+Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
 
 ## A Node example
 
@@ -4134,7 +4139,7 @@ Create `index.html`:
 </html>
 ```
 
-The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. It points at the unminified `.mjs` files because those share one copy of the core. Don't mix the `*.min.mjs` files here: each one has its own copy, and `computed()` from one won't notice changes to a store made by the other. The [installation guide](../guides/installation.md) explains the options.
+The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. Keep the same version in both URLs: the addons file loads the core from the file next to it, so both entries share one copy and `computed()` sees your store. The [installation guide](../guides/installation.md) explains the options.
 
 Open the file through a local web server (for example `npx serve`), not as a `file://` URL. Browsers don't run module scripts from `file://`.
 
@@ -5971,6 +5976,23 @@ bindDom(root, store, {
 
 **Tradeoff:** Two documented entry points instead of one. Worth it: "1.45 KB universal / 2.66 KB with DOM" is the honest size story.
 
+### Why `addons.min.mjs` Loads the Core From `index.min.mjs` (2026-12)
+
+**Decision:** `state.min.mjs`, `index.min.mjs` and `handlers.min.mjs` stay single self-contained files. `addons.min.mjs` imports `effect` from `./index.min.mjs` instead of bundling its own copy of the core. The build (`scripts/build-cdn.js`) fails if an addon would bundle a stateful core module (`state.js`, `batch.js`, `effect.js`) or needs a name `index.min.mjs` doesn't export.
+
+**Reasoning:**
+- Each stateful module keeps module-level runtime state (the read-observer set, batch depth, the running effect). Two copies on one page split reactivity: a `computed()` from the old self-contained `addons.min.mjs` never saw reads of a store made with `index.min.mjs`.
+- Addons are never used without the core, so a page that loads `addons.min.mjs` loads `index.min.mjs` anyway. Importing it costs nothing extra and makes `addons.min.mjs` smaller.
+- `index.min.mjs` is the file most no-build users load alone, and `state.min.mjs` is the universal kernel. Splitting either into shared chunks would add a request and about 0.3 KB gz to both headline numbers.
+- Handlers hold no state, so a self-contained `handlers.min.mjs` is safe next to either core file.
+
+**Alternatives considered:**
+- ❌ Rollup shared chunks for all four files → `index.min.mjs` becomes a facade over two or three files, the core grows past its 3 KB budget once measured as what a page downloads, and internal bindings leak into public exports
+- ❌ `index.min.mjs` importing from `state.min.mjs` → same size and request cost for the most common page
+- ❌ Sharing runtime state through `globalThis` → global mutation; contradicts module-scoped effect context and `sideEffects: false`
+
+**Tradeoff:** `state.min.mjs` still can't be mixed with `index.min.mjs` or `addons.min.mjs`. The docs say to load one core file, and an import map can point `lume-js/state` at `index.min.mjs`, which exports everything `state.min.mjs` does.
+
 ---
 
 ## Tooling Decisions
@@ -6115,7 +6137,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 531 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 534 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 

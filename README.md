@@ -10,7 +10,7 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-531%20passing-brightgreen.svg" alt="531 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-534%20passing-brightgreen.svg" alt="534 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->
@@ -52,7 +52,7 @@ Typing in the input changes `store.name`, and the heading follows. On inputs, te
 npm install lume-js
 ```
 
-Or load it from a CDN as above. For anything you ship, pin the version, and if you import from more than one entry point use the unminified `*.mjs` files through an import map, because each `*.min.mjs` file carries its own copy of the core. [Installation](docs/guides/installation.md) has the details.
+Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. [Installation](docs/guides/installation.md) has the details.
 
 | Import | Contains |
 |--------|----------|

@@ -58,7 +58,7 @@ Create `index.html`:
 </html>
 ```
 
-The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. It points at the unminified `.mjs` files because those share one copy of the core. Don't mix the `*.min.mjs` files here: each one has its own copy, and `computed()` from one won't notice changes to a store made by the other. The [installation guide](../guides/installation.md) explains the options.
+The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. Keep the same version in both URLs: the addons file loads the core from the file next to it, so both entries share one copy and `computed()` sees your store. The [installation guide](../guides/installation.md) explains the options.
 
 Open the file through a local web server (for example `npx serve`), not as a `file://` URL. Browsers don't run module scripts from `file://`.
 

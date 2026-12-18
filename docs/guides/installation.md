@@ -24,17 +24,20 @@ jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x 
 
 ### Using more than one entry point
 
-Each `*.min.mjs` file is self-contained: it carries its own copy of the core. That is fine while you load only one of them. Once you import from two (say `lume-js` and `lume-js/addons`), the copies don't share state tracking, and `computed()` from the addons file won't see reads of a store created by the core file.
+`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either. Use the same version in every URL, because `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser and load two copies.
 
-For more than one entry point, use the unminified `*.mjs` files instead. They import a shared core, so everything stays connected. An import map keeps the URLs out of your code:
+`state.min.mjs` is the DOM-free core on its own. Don't load it next to the other files: `index.min.mjs` already exports everything it does, and a store made with one copy isn't tracked by the other.
+
+An import map keeps the URLs out of your code. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
 
 ```html
 <script type="importmap">
 {
   "imports": {
-    "lume-js":          "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-    "lume-js/addons":   "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs",
-    "lume-js/handlers": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/handlers.mjs"
+    "lume-js":          "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs",
+    "lume-js/state":    "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs",
+    "lume-js/addons":   "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs",
+    "lume-js/handlers": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/handlers.min.mjs"
   }
 }
 </script>
@@ -44,6 +47,8 @@ For more than one entry point, use the unminified `*.mjs` files instead. They im
   import { show } from 'lume-js/handlers';
 </script>
 ```
+
+The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd rather debug readable code.
 
 ### One classic script
 

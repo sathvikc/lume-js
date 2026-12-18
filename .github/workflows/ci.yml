@@ -354,7 +354,7 @@ jobs:
               const budgeted = sortFiles(pr.files.filter(f => f.budget != null));
               const splits   = sortFiles(pr.files.filter(f => f.budget == null));
 
-              body += `**CDN standalone builds** — budgeted (self-contained)\n\n`;
+              body += `**CDN builds** — budgeted (addons.min.mjs loads index.min.mjs; the rest are self-contained)\n\n`;
               body += `| File | Main | PR | Change | Budget | Status |\n`;
               body += `|------|------|----|--------|--------|--------|\n`;
               for (const f of budgeted) {
