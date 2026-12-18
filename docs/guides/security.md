@@ -35,6 +35,8 @@ el.querySelector('span').textContent = item.text;
 
 Other `data:` URLs, including images and `data:image/svg+xml`, are allowed. Browsers load them in a separate origin, cut off from your page, so treat a user-supplied `data:` URL in `<object data>` like any other untrusted embed rather than relying on this filter.
 
+`stringAttr()` also refuses names whose values the browser runs as code: event-handler attributes (`onclick`, `onerror`, any `on…` name in any case) and `srcdoc`. Calling `stringAttr('onclick')` throws, so a store value can never become an inline handler. Use `on()` for events.
+
 `data-bind` sets properties and text, never URL attributes, so it can't produce a link. Other attributes set with `stringAttr()`, such as `title` and `alt`, are plain strings and are never parsed as URLs or HTML.
 
 ## Prototype pollution

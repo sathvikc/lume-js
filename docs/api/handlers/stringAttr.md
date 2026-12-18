@@ -44,6 +44,14 @@ For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and 
 store.profileUrl = 'javascript:alert(1)'; // the link loses its href
 ```
 
+## Names that run code are refused
+
+`stringAttr()` throws when `name` is an event-handler attribute such as `onclick` or `onerror` (any name starting with `on`, in any case) or `srcdoc`, because the browser would run the store value as code. This happens when you create the handler, before anything is bound. To wire events, put a function in the store and use [on()](on.md).
+
+```js
+stringAttr('onclick'); // throws: use on('click') instead
+```
+
 ## stringAttr or data-bind
 
 `data-bind` sets an element's text, or the value of a form control. It never sets attributes such as `href` or `src`; use `stringAttr()` for those.

@@ -1114,6 +1114,14 @@ Short notes on defensive changes. Each records what is covered and why; none cha
 
 **Tradeoff:** None for real content; `<object data>` URLs pointing at media or documents are unaffected. `xlink:href` was considered and left out because `data-xlink:href` is not usable as a CSS attribute selector, so bindDom could never match it.
 
+### `stringAttr()` refuses event-handler and `srcdoc` names (2026-12)
+
+**Decision:** `stringAttr(name)` throws when `name` matches `/^on|^srcdoc$/i`.
+
+**Reasoning:** An `on*` attribute or `srcdoc` turns its value into running code, so `stringAttr('onclick')` let any store value (often user input) execute. The URL filter only covers URL attributes and never looked at these. Throwing at handler creation is loud and happens before any binding, matching how `bindLive()` and `persist()` reject bad setup.
+
+**Tradeoff:** Code that called `stringAttr('onclick')` on purpose now throws; `on()` is the supported way to wire events. Names that merely contain `on` (`aria-controls`, `title`) are unaffected. Costs 61 bytes gz in `handlers.min.mjs`.
+
 ---
 
 ## Future Considerations

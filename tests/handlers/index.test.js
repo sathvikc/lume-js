@@ -442,6 +442,26 @@ describe('handlers module', () => {
 
       cleanup();
     });
+
+    it('refuses event-handler and srcdoc attribute names, in any case', () => {
+      for (const name of ['onclick', 'onerror', 'onClick', 'ONLOAD', 'srcdoc', 'srcDoc']) {
+        expect(() => stringAttr(name)).toThrow(/would run code/);
+      }
+    });
+
+    it('still accepts names that only contain "on" or "srcdoc"', () => {
+      for (const name of ['title', 'aria-controls', 'data-onclick-label', 'srcdocs']) {
+        expect(() => stringAttr(name)).not.toThrow();
+      }
+    });
+
+    it('never sets an inline event handler from a store value', () => {
+      const root = setupDOM(`<div><button data-onclick="code"></button></div>`);
+      const store = state({ code: 'alert(1)' });
+
+      expect(() => bindDom(root, store, { handlers: [stringAttr('onclick')] })).toThrow();
+      expect(root.querySelector('button').hasAttribute('onclick')).toBe(false);
+    });
   });
 
   describe('custom handlers', () => {
