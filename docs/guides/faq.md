@@ -33,7 +33,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: <!-- lume:size-index -->2.95<!-- /lume:size-index --> KB gzipped with DOM binding, <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: <!-- lume:size-index -->2.85<!-- /lume:size-index --> KB gzipped with DOM binding, <!-- lume:size-state -->1.40<!-- /lume:size-state --> KB without.
 
 ## How is it different from Vue's reactivity?
 
