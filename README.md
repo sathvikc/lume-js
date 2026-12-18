@@ -10,7 +10,7 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-562%20passing-brightgreen.svg" alt="562 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-566%20passing-brightgreen.svg" alt="566 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->

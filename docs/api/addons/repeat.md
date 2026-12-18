@@ -104,6 +104,8 @@ repeat('#people', store, 'people', {
 });
 ```
 
+In template mode `repeat()` adds `data-bind-scope` to the container (an existing value is kept, and the attribute stays after cleanup), so a [`bindDom()`](../core/bindDom.md) or [`bindLive()`](bindLive.md) on an outer root never binds the rows to the store, whichever runs first.
+
 ## With render
 
 For lists that only show data, `render` is enough. It runs for every item on every change:

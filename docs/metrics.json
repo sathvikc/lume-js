@@ -1,12 +1,12 @@
 {
   "version": "2.5.0",
-  "tests": 562,
+  "tests": 566,
   "sizes": {
     "state": "1.49",
     "index": "2.95",
     "handlers": "1.23",
-    "addons": "5.71",
-    "global": "7.99"
+    "addons": "5.73",
+    "global": "8.00"
   },
   "budgets": {
     "state": "1.75",
