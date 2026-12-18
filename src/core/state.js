@@ -150,15 +150,19 @@ export function state(obj) {
     }
   }
 
-  /** Drain queued effects (Set deduplicates) into an array. */
-  function takeEffects() {
+  /**
+   * One flush pass: run the beforeFlush hooks, notify subscribers, then
+   * drain the queued effects (Set deduplicates) into an array for the
+   * caller to run. Also the handle this state gives batch(): one function,
+   * not an object, because property names survive minification.
+   */
+  function flushStep() {
+    runBeforeFlushHooks();
+    notifySubscribers();
     const effects = Array.from(pendingEffects);
     pendingEffects.clear();
     return effects;
   }
-
-  // Handle this state gives batch() — flush steps only, no live queues.
-  const batchHandle = { runBeforeFlushHooks, notifySubscribers, takeEffects };
 
   /**
    * Schedule a single microtask flush for this state object.
@@ -177,9 +181,9 @@ export function state(obj) {
    *   itself for the synchronous flush at the end of the batch.
    */
   function scheduleFlush() {
-    // Inside batch(): the batch captures this state's flush handle and
+    // Inside batch(): the batch captures this state's flush step and
     // flushes synchronously at the end — skip the microtask.
-    if (enqueueIfBatching(batchHandle)) return;
+    if (enqueueIfBatching(flushStep)) return;
 
     if (flushScheduled) return;
 
@@ -190,9 +194,7 @@ export function state(obj) {
       try {
         while ((pendingNotifications.size > 0 || pendingEffects.size > 0) && iterations < MAX_FLUSH_ITERATIONS) {
           iterations++;
-          runBeforeFlushHooks();
-          notifySubscribers();
-          const effects = takeEffects();
+          const effects = flushStep();
           for (let i = 0; i < effects.length; i++) {
             try {
               effects[i]();
