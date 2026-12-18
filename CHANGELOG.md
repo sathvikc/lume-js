@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **`bindLive()` addon binds HTML swapped in later** by htmx, Turbo or `innerHTML`, and removes the bindings of elements that leave the page. ([#PR](https://github.com/sathvikc/lume-js/pull/PR))
+- **`bindLive()` addon binds HTML swapped in later** by htmx, Turbo or `innerHTML`, and removes the bindings of elements that leave the page. ([#79](https://github.com/sathvikc/lume-js/pull/79))
 
 ### Fixed
 
