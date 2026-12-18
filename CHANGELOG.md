@@ -53,7 +53,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Security model guide:** what Lume guarantees, what it doesn't, and how to keep user data out of markup in your own `render` and `update` code. ([#70](https://github.com/sathvikc/lume-js/pull/70))
 - **`repeat()` `create` pitfall documented:** a listener added in `create` sees the row's first item, not later replacements for the same key; the docs show the safe pattern. ([#70](https://github.com/sathvikc/lume-js/pull/70))
 - **Documentation rewritten and checked against the code,** fixing several wrong claims; the tutorials no longer mix `*.min.mjs` bundles, which each carry their own copy of the core. ([#74](https://github.com/sathvikc/lume-js/pull/74))
-- **New docs site** at https://sathvikc.github.io/lume-js/ with docs for every release, search, and redirects from the old site's addresses. ([#74](https://github.com/sathvikc/lume-js/pull/74))
+- **New [docs site](https://sathvikc.github.io/lume-js/)** with docs for every release, search, and redirects from the old site's addresses. ([#74](https://github.com/sathvikc/lume-js/pull/74))
 
 ## [2.4.0] - 2026-07-20
 
@@ -244,7 +244,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Documentation
 
-- **Docs site and interactive examples** at https://sathvikc.github.io/lume-js/.
+- **[Docs site](https://sathvikc.github.io/lume-js/) and interactive examples.**
 
 ## [0.5.0] - 2025-11-28
 
@@ -320,6 +320,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Links
 
-- **Repository:** https://github.com/sathvikc/lume-js
-- **npm package:** https://www.npmjs.com/package/lume-js
-- **Bug reports:** https://github.com/sathvikc/lume-js/issues
+- **Repository:** [github.com/sathvikc/lume-js](https://github.com/sathvikc/lume-js)
+- **npm package:** [lume-js on npm](https://www.npmjs.com/package/lume-js)
+- **Bug reports:** [GitHub issues](https://github.com/sathvikc/lume-js/issues)
