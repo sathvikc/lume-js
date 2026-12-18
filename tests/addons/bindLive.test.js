@@ -360,4 +360,16 @@ describe('bindLive', () => {
     expect(root.firstChild.textContent).toBe('1');
     stop();
   });
+
+  it('keeps the text node when it updates a bound value', async () => {
+    const root = setupDOM('<b data-bind="count"></b>');
+    const store = state({ count: 1 });
+    const stop = bindLive(root, store, { immediate: true });
+    const node = root.querySelector('b').firstChild;
+    store.count = 2;
+    await tick();
+    expect(root.querySelector('b').firstChild).toBe(node);
+    expect(root.querySelector('b').textContent).toBe('2');
+    stop();
+  });
 });

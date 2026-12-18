@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **`bindLive()` addon binds HTML swapped in later** by htmx, Turbo or `innerHTML`, and removes the bindings of elements that leave the page. ([#79](https://github.com/sathvikc/lume-js/pull/79))
 
+### Changed
+
+- **`data-bind` text updates are about twice as fast:** the element's text node is updated in place instead of replaced, so other `MutationObserver`s on the page no longer see every update. ([#79](https://github.com/sathvikc/lume-js/pull/79))
+
 ### Fixed
 
 - **`computed()` and `watch()` from `addons.min.mjs` now track stores made with `index.min.mjs`:** the CDN addons file loads its core from the core file instead of carrying a copy. ([#78](https://github.com/sathvikc/lume-js/pull/78))
