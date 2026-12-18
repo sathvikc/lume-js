@@ -85,8 +85,11 @@ export function bindDom(root, store, options = {}) {
   const performBinding = () => {
     const [selector, bind, stop] = createBinder(root, store, handlers);
     const cleanups = [stop];
+    // A nested scope is always a descendant of root, so with none on the
+    // page skip the per-element closest() walk (the common case).
+    const scoped = root.querySelector('[data-bind-scope]');
     for (const el of root.querySelectorAll(selector)) {
-      if (!inNestedScope(el, root)) bind(el, cleanups);
+      if (!scoped || !inNestedScope(el, root)) bind(el, cleanups);
     }
     return () => cleanups.forEach(c => c());
   };
