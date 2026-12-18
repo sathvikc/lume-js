@@ -32,7 +32,7 @@
     }
     .card .hint {
       font-size: 13px;
-      color: #888;
+      color: #666;
       margin-bottom: 14px;
     }
     .code {
@@ -76,7 +76,7 @@
     .btn-secondary:hover { background: #d1d5db; }
     .btn-danger { background: #ef4444; color: #fff; }
     .btn-danger:hover { background: #dc2626; }
-    .btn-success { background: #10b981; color: #fff; }
+    .btn-success { background: #047857; color: #fff; }
     .btn-success:hover { background: #059669; }
 
     /* Demo-specific styles */
@@ -137,6 +137,7 @@
   </style>
 </head>
 <body>
+  <main>
   <h1>🔌 Handler System Demo</h1>
   <p class="subtitle">Extending <span class="code">bindDom()</span> with custom reactive attributes — new in v__LUME_VERSION__</p>
 
@@ -209,7 +210,7 @@ bindDom(root, store, {
       <button class="btn-primary" data-action="toggleReadonly">Toggle Readonly</button>
     </div>
     <label>Editable field:</label>
-    <input type="text" value="Try typing here..." data-readonly="isReadonly" />
+    <input type="text" value="Try typing here..." aria-label="Text field that can be made read-only" data-readonly="isReadonly" />
     <div class="status-bar">
       <span><span class="dot" id="readonly-dot"></span> readonly: <strong data-bind="isReadonly"></strong></span>
     </div>
@@ -234,11 +235,13 @@ bindDom(root, store, { handlers: [boolAttr('readonly')] });
               role="button">
         Toggle Button (aria-pressed)
       </button>
-      <button class="btn-secondary" data-action="toggleSelected2"
-              data-aria-selected="isSelected2"
-              role="option">
-        Option (aria-selected)
-      </button>
+      <span role="listbox" aria-label="Example options">
+        <button class="btn-secondary" data-action="toggleSelected2"
+                data-aria-selected="isSelected2"
+                role="option">
+          Option (aria-selected)
+        </button>
+      </span>
     </div>
     <div class="status-bar">
       <span><span class="dot" id="pressed-dot"></span> aria-pressed: <strong data-bind="isPressed"></strong></span>
@@ -327,6 +330,7 @@ bindDom(root, store, { handlers: [tooltip] });
 // HTML: &lt;div data-tooltip="tooltipText"&gt;Hover me&lt;/div&gt;</pre>
     </details>
   </div>
+  </main>
 
   <script type="module" src="./main.js"></script>
 </body>

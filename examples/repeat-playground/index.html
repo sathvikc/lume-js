@@ -105,7 +105,7 @@
     }
 
     footer { margin-top: 14px; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--accent); }
+    footer a { color: #818cf8; }
   </style>
 </head>
 <body>
@@ -113,6 +113,7 @@
     <h1><code>repeat()</code> playground</h1>
     <span class="hint">drag any tile — everything else stays put</span>
   </header>
+  <main>
 
   <div class="bar">
     <button id="shuffle">Shuffle</button>
@@ -136,6 +137,7 @@
   </div>
 
   <div id="board"></div>
+  </main>
 
   <footer>
     One drag across the whole grid is <strong>1</strong> DOM move — <a href="../../docs/api/addons/repeat/">repeat()</a> keeps every tile that's already in order and moves only what isn't.

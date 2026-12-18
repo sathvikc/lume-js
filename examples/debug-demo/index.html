@@ -10,7 +10,7 @@
       --bg: #0f0f23;
       --card-bg: #1a1a2e;
       --fg: #eee;
-      --muted: #888;
+      --muted: #b0b0b0;
       --border: #2a2a4a;
       --accent: #4CAF50;
       --secondary: #2196F3;
@@ -75,7 +75,7 @@
       padding: 14px;
     }
 
-    .card h3 {
+    .card h2 {
       font-size: 11px;
       margin: 0 0 10px;
       color: var(--muted);
@@ -206,7 +206,7 @@
     }
 
     /* Store cards */
-    .store-card h3 {
+    .store-card h2 {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -217,7 +217,7 @@
       padding: 2px 6px;
       border-radius: 3px;
       background: var(--accent);
-      color: white;
+      color: #10141a;
       font-weight: 600;
     }
 
@@ -237,7 +237,7 @@
       border: none;
       border-radius: 5px;
       background: var(--accent);
-      color: white;
+      color: #10141a;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -363,7 +363,7 @@
       margin-bottom: 8px;
     }
 
-    .card-header h3 {
+    .card-header h2 {
       margin: 0;
     }
 
@@ -461,12 +461,13 @@
     <h1>🔍 Debug Addon Demo</h1>
     <p class="sub">Interactive debugging for reactive state • Open DevTools (F12) for full logs</p>
   </header>
+  <main>
 
   <div class="layout">
     <!-- Left Column: Options -->
     <div class="column">
       <div class="card">
-        <h3>Log Options</h3>
+        <h2>Log Options</h2>
 
         <div class="option-btn" id="opt-get">
           <div class="icon"></div>
@@ -494,7 +495,7 @@
       </div>
 
       <div class="card">
-        <h3>Filter Logs</h3>
+        <h2>Filter Logs</h2>
         <div class="filter-input-row">
           <input type="text" id="filter-input" placeholder="Type key, press Enter">
         </div>
@@ -503,7 +504,7 @@
       </div>
 
       <div class="card">
-        <h3>Console Commands</h3>
+        <h2>Console Commands</h2>
         <div class="commands">
           <div><span>debug</span>.stats()</div>
           <div><span>debug</span>.filter('key')</div>
@@ -515,7 +516,7 @@
     <!-- Middle Column: Stores -->
     <div class="column">
       <div class="card store-card">
-        <h3><span class="badge">counter</span> Counter Store</h3>
+        <h2><span class="badge">counter</span> Counter Store</h2>
         <div class="store-buttons">
           <button id="decrement" class="danger">−</button>
           <button id="increment">+</button>
@@ -530,7 +531,7 @@
       </div>
 
       <div class="card store-card">
-        <h3><span class="badge blue">user</span> User Store</h3>
+        <h2><span class="badge blue">user</span> User Store</h2>
         <div class="user-form">
           <input type="text" id="name-input" placeholder="Name">
           <input type="number" id="age-input" placeholder="Age">
@@ -548,7 +549,7 @@
     <div class="column right-column">
       <div class="card stats-card">
         <div class="card-header">
-          <h3>📊 Live Stats</h3>
+          <h2>📊 Live Stats</h2>
           <button id="reset-stats" class="outline">Reset</button>
         </div>
         <div id="stats-container">
@@ -572,7 +573,7 @@
 
       <div class="card console-card">
         <div class="card-header">
-          <h3>🖥️ Console</h3>
+          <h2>🖥️ Console</h2>
           <button id="clear-console" class="outline">Clear</button>
         </div>
         <div id="console-preview" class="console-preview">
@@ -581,6 +582,7 @@
       </div>
     </div>
   </div>
+  </main>
 
   <script type="module" src="./main.js"></script>
 </body>

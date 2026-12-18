@@ -99,6 +99,7 @@
     .stat .l { color: var(--muted); font-size: 11px; }
 
     #grid { display: grid; gap: 1px; }
+    #grid:empty { aspect-ratio: 2 / 1; }
     #grid .cell {
       aspect-ratio: 1;
       min-height: 6px;
@@ -110,6 +111,7 @@
   </style>
 </head>
 <body>
+  <main>
   <h1>batch(): live stress test</h1>
   <p class="sub">
     Every frame, this page writes a new value into <strong data-bind="storeLabel"></strong> independent stores, each driving its own cell below, plus one aggregate effect that reads all of them. Without <code>batch()</code> that aggregate re-runs once per store, every frame. Flip the toggle while it runs and watch the frame rate recover.
@@ -159,6 +161,7 @@
       </p>
     </details>
   </div>
+  </main>
 
   <script type="module" src="./main.js"></script>
 </body>

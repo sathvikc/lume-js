@@ -27,7 +27,7 @@ import { collectVersions } from './lib/versions.js';
 import { buildNav, fileOrder } from './lib/nav.js';
 import { moduleGraph } from './lib/modules.js';
 import { splitChangelog, CHANGELOG_GROUPS } from './lib/changelog.js';
-import { textOf } from './lib/html.js';
+import { escape, textOf } from './lib/html.js';
 import { layout, importMap } from './templates/layout.js';
 import { REPO } from './templates/components.js';
 import { docsPage, homePage, examplesPage, changelogPage, versionsPage, notFoundPage, redirectPage } from './templates/pages.js';
@@ -392,7 +392,9 @@ for (const slug of exampleSlugs) {
   const indexFile = path.join(to, 'index.html');
   const source = fs.readFileSync(indexFile, 'utf8');
   if (!/<head>/i.test(source)) throw new Error(`examples/${slug}/index.html has no <head>`);
-  fs.writeFileSync(indexFile, source.replace(/<head>/i, `<head>\n  ${exampleImports}`));
+  const { description } = EXAMPLES.find(e => e.slug === slug);
+  const meta = /<meta name="description"/i.test(source) ? '' : `\n  <meta name="description" content="${escape(description)}">`;
+  fs.writeFileSync(indexFile, source.replace(/<head>/i, `<head>\n  ${exampleImports}${meta}`));
 }
 page('examples/index.html', {
   title: 'Examples · Lume.js',

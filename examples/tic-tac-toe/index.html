@@ -78,6 +78,7 @@
       gap: 8px;
       margin: 0 auto 16px;
       max-width: 360px;
+      aspect-ratio: 1;
       position: relative;
     }
     .cell {
@@ -160,7 +161,7 @@
       min-height: 200px;
       padding: 5px 0;
     }
-    .history h3 {
+    .history h2 {
       margin: 0 0 12px;
       font-size: 16px;
       color: var(--muted);
@@ -195,7 +196,7 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="main card">
       <h1>Tic-Tac-Toe</h1>
       <div class="sub">Classic game with time travel — built with <strong>Lume.js</strong></div>
@@ -221,11 +222,11 @@
 
     <div class="sidebar card">
       <div class="history" id="history">
-        <h3>Move History</h3>
+        <h2>Move History</h2>
         <div id="history-list"></div>
       </div>
     </div>
-  </div>
+  </main>
 
   <script type="module" src="./main.js"></script>
 </body>
