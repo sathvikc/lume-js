@@ -80,41 +80,59 @@ export function bindDom(root, store, options = {}) {
     throw new Error('bindDom() requires a reactive state object');
   }
 
-  const { immediate = false, handlers: userHandlers = [] } = options;
-  const handlers = mergeHandlers(DEFAULT_HANDLERS, userHandlers);
+  const { immediate = false, handlers = [] } = options;
 
   const performBinding = () => {
-    const cleanups = [];
-    const bindingMap = new WeakMap();
-
-    // Build compiled selector: data-bind (always) + all handler attrs
-    const selector = ['[data-bind]', ...handlers.map(h => `[${h.attr}]`)].join(',');
-    const elements = root.querySelectorAll(selector);
-
-    for (const el of elements) {
-      if (!inNestedScope(el, root)) bindElement(el, store, handlers, bindingMap, cleanups);
+    const [selector, bind, stop] = createBinder(root, store, handlers);
+    const cleanups = [stop];
+    for (const el of root.querySelectorAll(selector)) {
+      if (!inNestedScope(el, root)) bind(el, cleanups);
     }
-
-    // Event delegation for two-way bindings
-    const inputHandler = e => {
-      const binding = bindingMap.get(e.target);
-      if (binding?.target) binding.target[binding.key] = getInputValue(e.target);
-    };
-    root.addEventListener("input", inputHandler);
-    cleanups.push(() => root.removeEventListener("input", inputHandler));
-
     return () => cleanups.forEach(c => c());
   };
 
-  // Auto-wait for DOM if needed
-  if (!immediate && document.readyState === 'loading') {
-    let cleanup = null;
-    const onReady = () => { cleanup = performBinding(); };
-    document.addEventListener('DOMContentLoaded', onReady, { once: true });
-    return () => cleanup ? cleanup() : document.removeEventListener('DOMContentLoaded', onReady);
-  }
+  return whenReady(immediate, performBinding);
+}
 
-  return performBinding();
+/**
+ * Run start() now, or on DOMContentLoaded while the document is still
+ * loading (unless immediate). Returns a cleanup that also cancels a start
+ * that hasn't happened yet.
+ *
+ * Exported for internal reuse by the bindLive addon. Not part of the public
+ * package API.
+ */
+export function whenReady(immediate, start) {
+  if (immediate || document.readyState !== 'loading') return start();
+  let cleanup = null;
+  const onReady = () => { cleanup = start(); };
+  document.addEventListener('DOMContentLoaded', onReady, { once: true });
+  return () => cleanup ? cleanup() : document.removeEventListener('DOMContentLoaded', onReady);
+}
+
+/**
+ * Set up binding for one root: merges handlers, compiles the selector and
+ * adds the delegated input listener for two-way bindings. Returns
+ * [selector, bind, stop]: bind(el, cleanups) binds one element's own
+ * attributes and pushes their cleanups; stop() removes the listener.
+ * (An array, not an object: property names survive minification.)
+ *
+ * Exported for internal reuse (the bindLive addon binds elements one at a
+ * time as they enter the DOM). Not part of the public package API.
+ */
+export function createBinder(root, store, userHandlers) {
+  const handlers = mergeHandlers(DEFAULT_HANDLERS, userHandlers);
+  const bindingMap = new WeakMap();
+  const inputHandler = e => {
+    const binding = bindingMap.get(e.target);
+    if (binding?.target) binding.target[binding.key] = getInputValue(e.target);
+  };
+  root.addEventListener("input", inputHandler);
+  return [
+    ['[data-bind]', ...handlers.map(h => `[${h.attr}]`)].join(','),
+    (el, cleanups) => bindElement(el, store, handlers, bindingMap, cleanups),
+    () => root.removeEventListener("input", inputHandler),
+  ];
 }
 
 /**
@@ -139,8 +157,9 @@ function bindElement(el, store, handlers, bindingMap, cleanups) {
 /**
  * True when el sits inside a data-bind-scope below root: that region
  * belongs to another bindDom(). The scope element itself is not inside.
+ * Exported for internal reuse by the bindLive addon.
  */
-function inNestedScope(el, root) {
+export function inNestedScope(el, root) {
   const scope = el.parentElement.closest('[data-bind-scope]');
   return scope !== null && scope !== root && root.contains(scope);
 }

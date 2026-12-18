@@ -661,6 +661,30 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Late Binding Is a `bindLive()` Addon (2026-12)
+
+**Decision:** `bindLive(root, store, options)` in `lume-js/addons` is `bindDom()` for HTML that changes after load. It binds what is under `root`, then one `MutationObserver` on `root` (child list, subtree, and only the binding attributes) binds added elements against the store's current values, removes the bindings of elements that leave `root`, and rebinds an element whose binding attribute changes. An element moved within `root` keeps its bindings. It takes `bindDom()`'s signature and options and follows its rules: `root` is never bound, and `data-bind-scope` regions are skipped. It is opt-in by calling it instead of `bindDom()`; `bindDom()` itself is unchanged. Both bind through one internal binder (`createBinder` in `core/bindDom.js`). `bindLive()` is left out of `lume.global.js` for now (see Tradeoff).
+
+**Reasoning:**
+- htmx, Turbo, `fetch()` plus `innerHTML` and Astro server islands all swap HTML after load. With `bindDom()` the new elements stay unbound, and the swapped-out ones stay subscribed until someone calls the cleanup (the documented gotcha in the `bindDom` API page). Stimulus, Alpine and htmx itself pick up new DOM; this was lume's largest gap for server-driven pages.
+- The store lives outside the DOM, so a swapped-in fragment can be bound to current values at any time. Late binding needs no new kernel API, only a way to bind one element at a time and undo it.
+- An addon keeps the core budget: the `lume-js` entry had 0.10 KB left, and pages that never swap HTML pay nothing.
+- Per-element bookkeeping (a `Map` from element to its cleanups) gives the three behaviours that matter for swaps: no double binding when a parent and its children arrive in the same tick, cleanup for every removed element including ones bound at start, and no churn when a node is only moved (`repeat()` reorders, morphing). Removal is decided by `root.contains()` when the records are read, which is why a move is not a removal.
+- Watching the binding attributes is cheap with `attributeFilter`, and without it a morph swap (Idiomorph, htmx 4 morph swaps, Turbo morphing), which keeps elements and patches their attributes, would silently keep showing the old key.
+- Records are handled in the observer's microtask, so bindings land before the browser paints, with no polling and no rescans.
+
+**Alternatives considered:**
+- ❌ A `bindDom()` option (`spaMode`, `live: true`), as VISION planned → every `bindDom()` user downloads the observer code; the `lume-js` entry has no room for it.
+- ❌ Automatic: `bindDom()` always observes → a global behaviour change, an observer on every root, and "explicit over magic".
+- ❌ Rebind the whole root on any change → loses focus and input state, re-subscribes everything, and is O(page) per swap.
+- ❌ Listening to htmx or Turbo events → ties lume to one library; a `MutationObserver` covers every way HTML can arrive.
+- ❌ Bind only when visible (Astro-style `client:visible`) → useful later as an option, but it adds an `IntersectionObserver` and states where an element is in the DOM but not bound. Left for a later version.
+- ❌ The 2026-10 rejection of `MutationObserver` ("Why Path Bindings Follow Object Replacement") still stands: it was about re-linking paths after object replacement, which is a state problem. This is a DOM problem, which is what an observer is for.
+
+**Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` template rows inside a `bindLive()` root need `data-bind-scope` on the list container, the same as for a nested store. The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?

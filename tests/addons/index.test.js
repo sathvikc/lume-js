@@ -31,6 +31,10 @@ describe('addons public API', () => {
     expect(typeof addons.isReactive).toBe('function');
   });
 
+  it('exposes bindLive', () => {
+    expect(typeof addons.bindLive).toBe('function');
+  });
+
   it('exposes withPlugins', () => {
     expect(addons).toHaveProperty('withPlugins');
     expect(typeof addons.withPlugins).toBe('function');

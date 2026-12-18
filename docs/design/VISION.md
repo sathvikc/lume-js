@@ -73,7 +73,7 @@
 | Priority | What | Why Defer |
 |----------|------|-----------|
 | ~~**6**~~ | ~~**Decouple effect from state**~~ | ✅ **DONE** - `withReadObserver` scope-based read tracking; `state.js` has zero permanent effect references |
-| **7** | **spaMode for bindDom** | Only needed for SPAs with innerHTML; can wait for demand |
+| ~~**7**~~ | ~~**spaMode for bindDom**~~ | ✅ **DONE** (2026-12) - as the `bindLive()` addon rather than a `bindDom` option: binds swapped-in HTML, cleans up removed elements |
 | **8** | **Framework adapters** | Nice-to-have, but Lume already works with any framework manually |
 | **9** | **Form validation addon** | Common need, but users can build it themselves |
 | ~~**10**~~ | ~~**Explicit Effect Dependencies**~~ | ✅ **DONE** - Support `effect(fn, [deps])` with dual mode (auto/explicit) |
@@ -263,7 +263,7 @@ When `innerHTML` recreates DOM:
 ### Implementation Plan
 
 - **v2.0:** Delegation as internal implementation (no API change, performance win)
-- **v2.x:** Add `spaMode: true` option for full SPA support
+- **v2.x:** Add `spaMode: true` option for full SPA support. ✅ Shipped as the `bindLive()` addon (2026-12); see design-decisions.md.
 - **v3.0:** Full bindDom plugin system if demand warrants
 
 ### Why Built-in Over Plugins for Core Features
@@ -442,7 +442,7 @@ Babel/SWC plugin that analyzes reactive reads.
 
 | Library | Size (gzipped) | Build Required |
 |---------|----------------|----------------|
-| **Lume.js** | <!-- lume:size-state -->1.49<!-- /lume:size-state -->KB (state) / <!-- lume:size-index -->2.90<!-- /lume:size-index -->KB (with DOM) | No |
+| **Lume.js** | <!-- lume:size-state -->1.49<!-- /lume:size-state -->KB (state) / <!-- lume:size-index -->2.91<!-- /lume:size-index -->KB (with DOM) | No |
 | Alpine.js | ~15KB | No |
 | Preact | ~4KB | Yes |
 | Solid | ~7KB | Yes |

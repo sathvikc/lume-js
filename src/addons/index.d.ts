@@ -5,7 +5,7 @@
  * Import from "lume-js/addons" for tree-shaking.
  */
 
-import type { Unsubscribe, Subscriber, ReactiveState, TypedPlugin } from '../index.js';
+import type { Unsubscribe, Subscriber, ReactiveState, TypedPlugin, BindDomOptions } from '../index.js';
 
 export type { TypedPlugin };
 
@@ -616,3 +616,39 @@ export function persist(
   options?: PersistOptions
 ): Unsubscribe;
 
+
+/**
+ * bindDom() for HTML that changes after load: binds elements that are
+ * already under root, then keeps watching with a MutationObserver. Elements
+ * added later (htmx, Turbo, fetch + innerHTML) are bound to the store's
+ * current values; removed elements have their bindings cleaned up; an
+ * element whose binding attribute changes is rebound. Moves within root
+ * keep their bindings.
+ *
+ * Same options and attribute semantics as bindDom(), including
+ * data-bind-scope; root itself is never bound. Bindings are added and
+ * removed in a microtask after the DOM change. Use it instead of bindDom()
+ * on a root, not as well.
+ *
+ * @param root - Element whose subtree is bound and watched
+ * @param store - Reactive state object created with state()
+ * @param options - Same as bindDom(): immediate, handlers
+ * @returns Function that stops watching and removes every binding
+ * @throws {Error} If root is not an HTMLElement or store is not an object
+ *
+ * @example
+ * ```typescript
+ * import { state } from 'lume-js';
+ * import { bindLive } from 'lume-js/addons';
+ *
+ * const store = state({ cartCount: 0 });
+ * const stop = bindLive(document.body, store);
+ * // <span data-bind="cartCount"> swapped in by htmx shows the current count
+ * stop();
+ * ```
+ */
+export function bindLive(
+  root: HTMLElement,
+  store: ReactiveState<any>,
+  options?: BindDomOptions
+): Unsubscribe;

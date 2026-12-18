@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import * as api from 'src/index.js';
 import * as all from 'src/all.js';
+import * as addons from 'src/addons/index.js';
+import * as handlers from 'src/handlers/index.js';
 
 describe('public API', () => {
   it('exposes state, bindDom, and effect', () => {
@@ -28,6 +30,14 @@ describe('public API', () => {
     expect(all).toHaveProperty('createDebugPlugin');
     expect(all).toHaveProperty('show');
     expect(all).toHaveProperty('classToggle');
+  });
+
+  it('all.js exports every core, addon and handler export except bindLive', () => {
+    // Addons are listed by name in all.js; this catches a new addon that was
+    // not added to the global bundle by mistake.
+    const expected = [...Object.keys(api), ...Object.keys(addons), ...Object.keys(handlers)]
+      .filter(name => name !== 'bindLive');
+    expect(Object.keys(all).sort()).toEqual([...new Set(expected)].sort());
   });
 
   it('handles automatic microtask batching', async () => {

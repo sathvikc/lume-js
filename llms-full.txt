@@ -2,7 +2,7 @@
 
 > Minimal reactive state management using only standard JavaScript and HTML —
 > no custom syntax, no build step, no framework lock-in. 1.49 KB universal
-> core (state/batch), 2.90 KB with DOM binding (bindDom/effect). Reactivity
+> core (state/batch), 2.91 KB with DOM binding (bindDom/effect). Reactivity
 > that follows web standards: stores are Proxies over plain objects, DOM
 > binding is declarative via valid data-* attributes, updates are
 > microtask-batched per store with an explicit batch() escape hatch for
@@ -56,9 +56,9 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | 2.90 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
+| `lume-js` | 2.91 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
 | `lume-js/state` | 1.49 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
-| `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
+| `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
 CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`).
@@ -243,7 +243,7 @@ group.add(watch(store, 'query', async (q) => {
   const store = withPlugins(state({ count: 0 }), [createDebugPlugin({ label: 'cart' })]);
   debug.enable();          // global on/off switch; also debug.filter('key'), debug.stats()
   ```
-- Nothing updates? Check, in order: (1) mutated an array/nested object in place (rule 1/2), (2) asserted synchronously before the microtask flush (rule 3), (3) the read happened after an `await` inside an effect (rule 4), (4) `bindDom` was called before the element existed, or on a root that doesn't contain it.
+- Nothing updates? Check, in order: (1) mutated an array/nested object in place (rule 1/2), (2) asserted synchronously before the microtask flush (rule 3), (3) the read happened after an `await` inside an effect (rule 4), (4) `bindDom` was called before the element existed, or on a root that doesn't contain it. For HTML swapped in later (htmx, Turbo, `innerHTML`), use `bindLive` from `lume-js/addons` instead of `bindDom`.
 - Effect runs too often? Reading many stores in one effect while writing them separately — wrap the writes in `batch()` (rule 6).
 - Console error about subscriber limit (1000/key) or max flush iterations (100) = subscription leak in a loop, or an effect writing a key it also reads (infinite cascade).
 - Tests: jsdom + vitest work fine. Write state → `await Promise.resolve()` → assert DOM. See `docs/guides/testing.md`.
@@ -272,11 +272,11 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-534%20passing-brightgreen.svg" alt="534 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-558%20passing-brightgreen.svg" alt="558 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.49KB-blue.svg" alt="universal core 1.49KB"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.90KB-blue.svg" alt="core + DOM 2.90KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.91KB-blue.svg" alt="core + DOM 2.91KB"></a>
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
 </div>
@@ -285,7 +285,7 @@ FILE: README.md
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is 1.49 KB gzipped. With DOM binding, `lume-js` is 2.90 KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is 1.49 KB gzipped. With DOM binding, `lume-js` is 2.91 KB. Everything else is opt-in.
 
 ## Example
 
@@ -315,7 +315,7 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 |--------|----------|
 | `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code. |
 | `lume-js` | Everything in `lume-js/state`, plus `bindDom` and `effect`. |
-| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
+| `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
 | `lume-js/handlers` | Extra attributes: `show`, `classToggle`, `className`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, and the `htmlAttrs` preset. |
 
 The code is written for Chrome 80+, Firefox 74+, Safari 13.1+ and Edge 80+. It ships untranspiled ES2020 and relies on `Proxy`, so Internet Explorer can't run it.
@@ -842,7 +842,7 @@ import { state, batch } from 'lume-js/state';
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.91 KB
 ```
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
@@ -948,7 +948,7 @@ Only reads made during the synchronous run of `fn` are reported.
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
 | `lume-js/state` (`dist/state.min.mjs`) | 1.49 KB | 1.75 KB |
-| `lume-js` (`dist/index.min.mjs`) | 2.90 KB | 3.00 KB |
+| `lume-js` (`dist/index.min.mjs`) | 2.91 KB | 3.00 KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
@@ -2293,7 +2293,7 @@ bindDom(document.querySelector('#app'), store, {
 
 ## Elements added later
 
-Elements are found once, when `bindDom()` runs. Elements added to the page afterwards aren't bound. Use [`repeat()`](../addons/repeat.md) for lists, or undo and repeat the binding after replacing a section:
+Elements are found once, when `bindDom()` runs. Elements added to the page afterwards aren't bound. When other code swaps HTML in and out (htmx, Turbo, `innerHTML`), use [`bindLive()`](../addons/bindLive.md) instead: it binds added elements and cleans up removed ones. Use [`repeat()`](../addons/repeat.md) for lists, or undo and repeat the binding after replacing a section:
 
 ```js
 let unbind = bindDom(app, store);
@@ -2309,7 +2309,7 @@ Binding the same root twice without undoing the first binding binds every elemen
 
 ## Cleanup
 
-Subscriptions are held by the store, not by the elements. Removing elements from the page doesn't remove their subscriptions: as long as the store is in use, the removed elements stay in memory and keep being updated. Call the returned function when you remove a bound section.
+Subscriptions are held by the store, not by the elements. Removing elements from the page doesn't remove their subscriptions: as long as the store is in use, the removed elements stay in memory and keep being updated. Call the returned function when you remove a bound section, or use [`bindLive()`](../addons/bindLive.md), which does this for you.
 
 ## See also
 
@@ -2925,7 +2925,108 @@ repeat('#items', store, 'items', {
 
 ---
 
-**← Previous: [computed()](computed.md)** | **Next: [persist()](persist.md) →**
+**← Previous: [computed()](computed.md)** | **Next: [bindLive()](bindLive.md) →**
+
+
+========================================================================
+FILE: docs/api/addons/bindLive.md
+========================================================================
+
+# bindLive()
+
+Binds a part of the page to a store and keeps it bound while its HTML changes. Use it when another tool swaps HTML in and out: htmx, Turbo, `fetch()` plus `innerHTML`, or an Astro server island.
+
+> Added after 2.5.0. Earlier versions only have `bindDom()`, which binds elements once.
+
+```ts
+function bindLive(
+  root: HTMLElement,
+  store: ReactiveState<any>,
+  options?: BindDomOptions
+): () => void
+```
+
+```js
+import { bindLive } from 'lume-js/addons';
+```
+
+## Parameters
+
+The same as [`bindDom()`](../core/bindDom.md):
+
+- `root`: the element whose contents are bound and watched. `root` itself is not bound.
+- `store`: a store from `state()`.
+- `options.handlers`: extra handlers, as in `bindDom()`.
+- `options.immediate`: bind now even if the page is still loading. By default `bindLive()` waits for `DOMContentLoaded`, like `bindDom()`.
+
+## Returns
+
+A function that stops watching and removes every binding.
+
+## What it does
+
+`bindLive()` binds what is under `root` now, the way `bindDom()` does, then keeps watching:
+
+- **An element added later** is bound to the store's current values: a `<span data-bind="cartCount">` that arrives in new HTML shows the count straight away, and updates from then on. Two-way inputs work too.
+- **A removed element** has its bindings removed, so swapped-out HTML keeps no subscriptions and can be garbage collected.
+- **A moved element** stays bound. Moving a node inside `root` doesn't rebind it.
+- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key.
+
+Bindings are added and removed in a microtask after the DOM changes, before the browser paints. Code that runs synchronously right after an insertion, such as an `htmx:afterSwap` listener, sees the new elements before they are bound.
+
+## Example
+
+```html
+<header>
+  Cart: <span data-bind="cartCount"></span>
+</header>
+<main id="content"></main>
+```
+
+```js
+import { state } from 'lume-js';
+import { bindLive } from 'lume-js/addons';
+
+const store = state({ cartCount: 0 });
+bindLive(document.body, store);
+
+// Later, any code replaces part of the page:
+document.querySelector('#content').innerHTML = `
+  <p>You have <b data-bind="cartCount"></b> items.</p>
+`;
+// The new <b> shows the current count and updates with it.
+```
+
+With htmx nothing else is needed: call `bindLive()` once on the element that htmx swaps into (or on `document.body`), and every swap is bound and cleaned up.
+
+The store lives outside the DOM, so it survives swaps. If htmx replaces the whole header, the new header's `<span data-bind="cartCount">` shows the same count the old one did.
+
+## Islands and lists
+
+`data-bind-scope` works the same as with `bindDom()`: an element added inside a scope below `root` is left for that scope's own binding, and the scope element's own attributes still bind.
+
+Lists rendered by [`repeat()`](repeat.md) with `template` contain `data-bind` attributes that refer to item fields, not store keys. If such a list is inside a `bindLive()` root, put `data-bind-scope` on the list container so new rows aren't bound to the outer store.
+
+## Notes
+
+- Use `bindLive()` instead of `bindDom()` on a root, not as well. Binding the same elements with both binds them twice.
+- `bindLive()` watches the inside of `root`. If `root` itself is removed from the page, call the returned function.
+- Only the attributes `bindDom()` would bind are watched for changes (`data-bind`, the default handler attributes and your handlers' attributes). Changing other attributes costs nothing.
+- `bindLive()` is not in the all-in-one `lume.global.js` file yet, because it would take that file past its size budget. Load `addons.min.mjs` (with `index.min.mjs`) or install the npm package.
+
+## Security
+
+Every element that lands under `root` is bound, and its attribute values are read as state paths, as with `bindDom()`: HTML that carries `data-bind="secret"` can display any key it can name. Values are written as text, never as HTML. Swap in trusted HTML only, or sanitize it first. See [Security](../../guides/security.md).
+
+## See also
+
+- [bindDom()](../core/bindDom.md)
+- [repeat()](repeat.md) for lists rendered from an array
+- [Cleanup](../../guides/cleanup-and-dispose.md)
+
+---
+
+**← Previous: [repeat()](repeat.md)** | **Next: [persist()](persist.md) →**
 
 
 ========================================================================
@@ -3005,7 +3106,7 @@ persist(cart, 'app:cart', { keys: ['items'] });
 
 ---
 
-**← Previous: [repeat()](repeat.md)** | **Next: [createCleanupGroup()](createCleanupGroup.md) →**
+**← Previous: [bindLive()](bindLive.md)** | **Next: [createCleanupGroup()](createCleanupGroup.md) →**
 
 
 ========================================================================
@@ -5601,6 +5702,30 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Late Binding Is a `bindLive()` Addon (2026-12)
+
+**Decision:** `bindLive(root, store, options)` in `lume-js/addons` is `bindDom()` for HTML that changes after load. It binds what is under `root`, then one `MutationObserver` on `root` (child list, subtree, and only the binding attributes) binds added elements against the store's current values, removes the bindings of elements that leave `root`, and rebinds an element whose binding attribute changes. An element moved within `root` keeps its bindings. It takes `bindDom()`'s signature and options and follows its rules: `root` is never bound, and `data-bind-scope` regions are skipped. It is opt-in by calling it instead of `bindDom()`; `bindDom()` itself is unchanged. Both bind through one internal binder (`createBinder` in `core/bindDom.js`). `bindLive()` is left out of `lume.global.js` for now (see Tradeoff).
+
+**Reasoning:**
+- htmx, Turbo, `fetch()` plus `innerHTML` and Astro server islands all swap HTML after load. With `bindDom()` the new elements stay unbound, and the swapped-out ones stay subscribed until someone calls the cleanup (the documented gotcha in the `bindDom` API page). Stimulus, Alpine and htmx itself pick up new DOM; this was lume's largest gap for server-driven pages.
+- The store lives outside the DOM, so a swapped-in fragment can be bound to current values at any time. Late binding needs no new kernel API, only a way to bind one element at a time and undo it.
+- An addon keeps the core budget: the `lume-js` entry had 0.10 KB left, and pages that never swap HTML pay nothing.
+- Per-element bookkeeping (a `Map` from element to its cleanups) gives the three behaviours that matter for swaps: no double binding when a parent and its children arrive in the same tick, cleanup for every removed element including ones bound at start, and no churn when a node is only moved (`repeat()` reorders, morphing). Removal is decided by `root.contains()` when the records are read, which is why a move is not a removal.
+- Watching the binding attributes is cheap with `attributeFilter`, and without it a morph swap (Idiomorph, htmx 4 morph swaps, Turbo morphing), which keeps elements and patches their attributes, would silently keep showing the old key.
+- Records are handled in the observer's microtask, so bindings land before the browser paints, with no polling and no rescans.
+
+**Alternatives considered:**
+- ❌ A `bindDom()` option (`spaMode`, `live: true`), as VISION planned → every `bindDom()` user downloads the observer code; the `lume-js` entry has no room for it.
+- ❌ Automatic: `bindDom()` always observes → a global behaviour change, an observer on every root, and "explicit over magic".
+- ❌ Rebind the whole root on any change → loses focus and input state, re-subscribes everything, and is O(page) per swap.
+- ❌ Listening to htmx or Turbo events → ties lume to one library; a `MutationObserver` covers every way HTML can arrive.
+- ❌ Bind only when visible (Astro-style `client:visible`) → useful later as an option, but it adds an `IntersectionObserver` and states where an element is in the DOM but not bound. Left for a later version.
+- ❌ The 2026-10 rejection of `MutationObserver` ("Why Path Bindings Follow Object Replacement") still stands: it was about re-linking paths after object replacement, which is a state problem. This is a DOM problem, which is what an observer is for.
+
+**Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` template rows inside a `bindLive()` root need `data-bind-scope` on the list container, the same as for a nested store. The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?
@@ -6137,7 +6262,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 534 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 558 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -6168,7 +6293,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.90 KB gzipped with DOM binding, 1.49 KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.91 KB gzipped with DOM binding, 1.49 KB without.
 
 ## How is it different from Vue's reactivity?
 
