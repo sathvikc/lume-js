@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- **`repeat()` template rows show item values even when a `bindDom()` on an outer root runs after `repeat()`:** the list container now gets `data-bind-scope`. ([#79](https://github.com/sathvikc/lume-js/pull/79))
 - **`computed()` and `watch()` from `addons.min.mjs` now track stores made with `index.min.mjs`:** the CDN addons file loads its core from the core file instead of carrying a copy. ([#78](https://github.com/sathvikc/lume-js/pull/78))
 
 ### Documentation

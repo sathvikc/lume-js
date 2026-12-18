@@ -441,6 +441,8 @@ repeat('#list', store, 'people', { key: p => p.id, template: true });
 
 **Tradeoff:** `data-bind` inside a repeat template resolves against the item rather than the store — context-dependent meaning for one attribute, consistent with `data-bind`'s existing context-awareness (input vs span).
 
+**Amended (2026-12):** Because those attributes look like ordinary bindings, a `bindDom()` on an outer root that ran after `repeat()` (a module script, or `DOMContentLoaded`) bound the rows to the store and showed store values instead of item values; `bindLive()` hit the same thing on every update. Template mode now marks the container with `data-bind-scope`; it stays after cleanup, since removing only a mark `repeat()` added would put `lume.global.js` past its 8 KB budget and the emptied container has nothing left to bind. `repeat()` empties its container on every render except the source template, so nothing else in it was relying on the outer binding.
+
 
 ### Why Selection Is a `repeat()` Option (2026-10)
 
@@ -682,7 +684,7 @@ store.$subscribe('text', (value) => {
 - ❌ Bind only when visible (Astro-style `client:visible`) → useful later as an option, but it adds an `IntersectionObserver` and states where an element is in the DOM but not bound. Left for a later version.
 - ❌ The 2026-10 rejection of `MutationObserver` ("Why Path Bindings Follow Object Replacement") still stands: it was about re-linking paths after object replacement, which is a state problem. This is a DOM problem, which is what an observer is for.
 
-**Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` template rows inside a `bindLive()` root need `data-bind-scope` on the list container, the same as for a nested store. The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
+**Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` marks its container with `data-bind-scope` in template mode, so its rows are never bound to the outer store (see the template-mode amendment). The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
 
 ---
 

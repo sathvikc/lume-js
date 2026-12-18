@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { state } from 'src/core/state.js';
 import { bindLive } from 'src/addons/bindLive.js';
 import { show } from 'src/handlers/index.js';
+import { repeat } from 'src/addons/repeat.js';
 
 // MutationObserver callbacks and state flushes both run as microtasks;
 // a macrotask boundary lets both settle.
@@ -358,6 +359,21 @@ describe('bindLive', () => {
 
     const stop = bindLive(root, store, { immediate: true });
     expect(root.firstChild.textContent).toBe('1');
+    stop();
+  });
+
+  it('leaves repeat() template rows bound to their items', async () => {
+    const root = setupDOM('<ul id="list"><template><li><b data-bind="name"></b></li></template></ul>');
+    const store = state({ name: 'store', people: [{ id: 1, name: 'Ada' }] });
+    const stop = bindLive(root, store, { immediate: true });
+    const stopList = repeat('#list', store, 'people', { key: p => p.id, template: true });
+    store.people = [{ id: 1, name: 'Ada' }, { id: 2, name: 'Grace' }];
+    await tick();
+    expect([...root.querySelectorAll('b')].map(b => b.textContent)).toEqual(['Ada', 'Grace']);
+    store.name = 'changed';
+    await tick();
+    expect([...root.querySelectorAll('b')].map(b => b.textContent)).toEqual(['Ada', 'Grace']);
+    stopList();
     stop();
   });
 

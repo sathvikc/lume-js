@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { state } from 'src/core/state.js';
 import { repeat, defaultFocusPreservation, defaultScrollPreservation } from 'src/addons/repeat.js';
 import { computed } from 'src/addons/computed.js';
+import { bindDom } from 'src/core/bindDom.js';
 
 describe('repeat', () => {
   let container;
@@ -2356,5 +2357,40 @@ describe('repeat select option', () => {
     await tick();
     expect(marked()).toEqual([]);
     expect(warn).toHaveBeenCalled();
+  });
+
+  describe('template rows and outer bindings', () => {
+    it('marks the container as a scope so an outer bindDom() skips the rows', async () => {
+      container.innerHTML = '<template><li><b data-bind="name"></b></li></template>';
+      const store = state({ name: 'store', people: [{ id: 1, name: 'Ada' }] });
+      const stopList = repeat(container, store, 'people', { key: p => p.id, template: true });
+      expect(container.hasAttribute('data-bind-scope')).toBe(true);
+
+      // bindDom running after repeat() (module scripts, DOMContentLoaded)
+      const stopDom = bindDom(document.body, store, { immediate: true });
+      expect(container.querySelector('b').textContent).toBe('Ada');
+      store.name = 'changed';
+      await Promise.resolve();
+      expect(container.querySelector('b').textContent).toBe('Ada');
+
+      stopDom();
+      stopList();
+      // left in place: the container is empty after cleanup
+      expect(container.hasAttribute('data-bind-scope')).toBe(true);
+    });
+
+    it('keeps a data-bind-scope the container already had', () => {
+      container.innerHTML = '<template><li data-bind="$item"></li></template>';
+      container.setAttribute('data-bind-scope', 'mine');
+      const stop = repeat(container, state({ items: ['a'] }), 'items', { key: x => x, template: true });
+      stop();
+      expect(container.getAttribute('data-bind-scope')).toBe('mine');
+    });
+
+    it('does not mark the container without a template', () => {
+      const stop = repeat(container, state({ items: ['a'] }), 'items', { key: x => x, render: (x, el) => { el.textContent = x; } });
+      expect(container.hasAttribute('data-bind-scope')).toBe(false);
+      stop();
+    });
   });
 });

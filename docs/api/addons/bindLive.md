@@ -71,7 +71,7 @@ The store lives outside the DOM, so it survives swaps. If htmx replaces the whol
 
 `data-bind-scope` works the same as with `bindDom()`: an element added inside a scope below `root` is left for that scope's own binding, and the scope element's own attributes still bind.
 
-Lists rendered by [`repeat()`](repeat.md) with `template` contain `data-bind` attributes that refer to item fields, not store keys. If such a list is inside a `bindLive()` root, put `data-bind-scope` on the list container so new rows aren't bound to the outer store.
+Lists rendered by [`repeat()`](repeat.md) with `template` contain `data-bind` attributes that refer to item fields, not store keys. `repeat()` marks such a list's container with `data-bind-scope`, so `bindLive()` leaves the rows to it.
 
 ## Notes
 

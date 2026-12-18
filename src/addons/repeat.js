@@ -375,6 +375,11 @@ export function repeat(container, store, arrayKey, options) {
   // render/create/update are all optional on top of it.
   const { templateRoot, keepEl } = resolveTemplate(template, containerEl);
 
+  // Template rows bind data-bind to item fields, not to the store. Mark the
+  // container as its own scope so a bindDom()/bindLive() on an outer root
+  // never binds the rows to the store, whichever of them runs first.
+  if (templateRoot) containerEl.toggleAttribute('data-bind-scope', true);
+
   if (templateRoot && typeof render === 'function') {
     logWarn('[Lume.js] repeat(): options.render is ignored when options.template is set — use create/update instead');
   }
