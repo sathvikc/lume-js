@@ -2,7 +2,7 @@
 
 > Minimal reactive state management using only standard JavaScript and HTML —
 > no custom syntax, no build step, no framework lock-in. 1.41 KB universal
-> core (state/batch), 2.87 KB with DOM binding (bindDom/effect). Reactivity
+> core (state/batch), 2.89 KB with DOM binding (bindDom/effect). Reactivity
 > that follows web standards: stores are Proxies over plain objects, DOM
 > binding is declarative via valid data-* attributes, updates are
 > microtask-batched per store with an explicit batch() escape hatch for
@@ -56,7 +56,7 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | 2.87 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
+| `lume-js` | 2.89 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
 | `lume-js/state` | 1.41 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
@@ -272,11 +272,11 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-566%20passing-brightgreen.svg" alt="566 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-570%20passing-brightgreen.svg" alt="570 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.41KB-blue.svg" alt="universal core 1.41KB"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.87KB-blue.svg" alt="core + DOM 2.87KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.89KB-blue.svg" alt="core + DOM 2.89KB"></a>
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
 </div>
@@ -285,7 +285,7 @@ FILE: README.md
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is 1.41 KB gzipped. With DOM binding, `lume-js` is 2.87 KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is 1.41 KB gzipped. With DOM binding, `lume-js` is 2.89 KB. Everything else is opt-in.
 
 ## Example
 
@@ -842,7 +842,7 @@ import { state, batch } from 'lume-js/state';
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.87 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.89 KB
 ```
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
@@ -948,7 +948,7 @@ Only reads made during the synchronous run of `fn` are reported.
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
 | `lume-js/state` (`dist/state.min.mjs`) | 1.41 KB | 1.75 KB |
-| `lume-js` (`dist/index.min.mjs`) | 2.87 KB | 3.00 KB |
+| `lume-js` (`dist/index.min.mjs`) | 2.89 KB | 3.00 KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
@@ -1308,6 +1308,8 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 > Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
+Typing never writes to a key that starts with `$`, such as `$subscribe`: those keys are the store's own methods. A field bound to one shows its value but its input is ignored.
+
 ## One-way text
 
 Any element that isn't a form control gets its `textContent` set from the store and never writes back:
@@ -1521,11 +1523,15 @@ el.querySelector('span').textContent = item.text;
 
 Other `data:` URLs, including images and `data:image/svg+xml`, are allowed. Browsers load them in a separate origin, cut off from your page, so treat a user-supplied `data:` URL in `<object data>` like any other untrusted embed rather than relying on this filter.
 
+`stringAttr()` also refuses names whose values the browser runs as code: event-handler attributes (`onclick`, `onerror`, any `on…` name in any case) and `srcdoc`. Calling `stringAttr('onclick')` throws, so a store value can never become an inline handler. Use `on()` for events.
+
 `data-bind` sets properties and text, never URL attributes, so it can't produce a link. Other attributes set with `stringAttr()`, such as `title` and `alt`, are plain strings and are never parsed as URLs or HTML.
 
 ## Prototype pollution
 
 Writes to `__proto__`, `constructor` and `prototype` on a store are dropped with a console warning, so `Object.assign(store, JSON.parse(untrusted))` can't change a store's prototype or reach `Object.prototype`. A store made from parsed JSON is safe as well: `JSON.parse` turns a `"__proto__"` key into an ordinary property, and `state()` leaves it that way.
+
+A two-way field never writes to a `$` key, so `<input data-bind="$subscribe">`, for example from injected markup, can't replace a store's methods.
 
 ## Limits on runaway code
 
@@ -3999,6 +4005,14 @@ For attributes that hold a URL (`href`, `src`, `action`, `srcset`, `poster` and 
 store.profileUrl = 'javascript:alert(1)'; // the link loses its href
 ```
 
+## Names that run code are refused
+
+`stringAttr()` throws when `name` is an event-handler attribute such as `onclick` or `onerror` (any name starting with `on`, in any case) or `srcdoc`, because the browser would run the store value as code. This happens when you create the handler, before anything is bound. To wire events, put a function in the store and use [on()](on.md).
+
+```js
+stringAttr('onclick'); // throws: use on('click') instead
+```
+
 ## stringAttr or data-bind
 
 `data-bind` sets an element's text, or the value of a form control. It never sets attributes such as `href` or `src`; use `stringAttr()` for those.
@@ -6157,6 +6171,14 @@ Short notes on defensive changes. Each records what is covered and why; none cha
 
 **Tradeoff:** None for real content; `<object data>` URLs pointing at media or documents are unaffected. `xlink:href` was considered and left out because `data-xlink:href` is not usable as a CSS attribute selector, so bindDom could never match it.
 
+### `stringAttr()` refuses event-handler and `srcdoc` names (2026-12)
+
+**Decision:** `stringAttr(name)` throws when `name` matches `/^on|^srcdoc$/i`.
+
+**Reasoning:** An `on*` attribute or `srcdoc` turns its value into running code, so `stringAttr('onclick')` let any store value (often user input) execute. The URL filter only covers URL attributes and never looked at these. Throwing at handler creation is loud and happens before any binding, matching how `bindLive()` and `persist()` reject bad setup.
+
+**Tradeoff:** Code that called `stringAttr('onclick')` on purpose now throws; `on()` is the supported way to wire events. Names that merely contain `on` (`aria-controls`, `title`) are unaffected. Costs 61 bytes gz in `handlers.min.mjs`.
+
 ---
 
 ## Future Considerations
@@ -6267,7 +6289,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 566 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.5.0, tested by 570 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -6298,7 +6320,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.87 KB gzipped with DOM binding, 1.41 KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.89 KB gzipped with DOM binding, 1.41 KB without.
 
 ## How is it different from Vue's reactivity?
 
