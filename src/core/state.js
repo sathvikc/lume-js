@@ -51,6 +51,10 @@ import { REACTIVE_BRAND } from './brand.js';
 // own independent Set via ES module / CommonJS isolation.
 const readers = new Set();
 
+// Writes to these keys are dropped (prototype-pollution guard). One Set for
+// every store; Set.has() is false for symbol keys, so no type check needed.
+const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 // batch() lives in ./batch.js (which never imports this module — no cycle).
 // state.js participates through enqueueIfBatching in scheduleFlush below.
 
@@ -261,12 +265,11 @@ export function state(obj) {
     return addListener(key, callback, 'Effect subscription');
   };
 
-  const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-
   const proxy = new Proxy(obj, {
     get(target, key) {
-      // Skip effect tracking for internal meta methods (e.g. $subscribe)
-      if (typeof key === 'string' && key.startsWith('$')) {
+      // Skip effect tracking for internal meta methods (e.g. $subscribe).
+      // key[0] is undefined for a symbol key, so no type check is needed.
+      if (key[0] === '$') {
         return target[key];
       }
 
@@ -283,7 +286,7 @@ export function state(obj) {
     },
 
     set(target, key, value) {
-      if (typeof key === 'string' && BLOCKED_KEYS.has(key)) {
+      if (BLOCKED_KEYS.has(key)) {
         logWarn(`[Lume.js state] Blocked write to reserved key "${key}"`);
         return true;
       }
