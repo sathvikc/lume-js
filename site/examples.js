@@ -25,6 +25,12 @@ export const EXAMPLES = [
     uses: ['state', 'bindDom', 'repeat'],
   },
   {
+    slug: 'live-swap',
+    title: 'Swapped-in HTML',
+    description: 'htmx-style fragment swaps bound with bindLive(). New HTML shows the current values, and the cart count survives a header swap.',
+    uses: ['state', 'effect', 'bindLive'],
+  },
+  {
     slug: 'form-heavy',
     title: 'Multi-step form',
     description: 'A sign-up wizard with per-step validation, an async username check and fields that appear based on earlier answers.',

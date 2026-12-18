@@ -2,7 +2,7 @@
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is <!-- lume:version -->2.5.0<!-- /lume:version -->, tested by <!-- lume:tests -->534<!-- /lume:tests --> tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is <!-- lume:version -->2.5.0<!-- /lume:version -->, tested by <!-- lume:tests -->558<!-- /lume:tests --> tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -33,7 +33,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB gzipped with DOM binding, <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: <!-- lume:size-index -->2.91<!-- /lume:size-index --> KB gzipped with DOM binding, <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB without.
 
 ## How is it different from Vue's reactivity?
 

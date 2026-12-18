@@ -72,5 +72,5 @@ persist(cart, 'app:cart', { keys: ['items'] });
 ---
 
 <!-- lume:nav -->
-**← Previous: [repeat()](repeat.md)** | **Next: [createCleanupGroup()](createCleanupGroup.md) →**
+**← Previous: [bindLive()](bindLive.md)** | **Next: [createCleanupGroup()](createCleanupGroup.md) →**
 <!-- /lume:nav -->

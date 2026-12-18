@@ -10,7 +10,7 @@ In the browser, the main entry adds `bindDom()` and `effect()` to the same funct
 
 <!-- lume:comment-size-index -->
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.90 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.91 KB
 ```
 <!-- /lume:comment-size-index -->
 
@@ -117,7 +117,7 @@ Only reads made during the synchronous run of `fn` are reported.
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
 | `lume-js/state` (`dist/state.min.mjs`) | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.91<!-- /lume:size-index --> KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 

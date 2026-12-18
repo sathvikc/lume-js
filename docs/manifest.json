@@ -50,6 +50,7 @@
         {"path": "docs/api/addons/watch.md", "title": "watch()", "description": "Run a callback when one key changes"},
         {"path": "docs/api/addons/computed.md", "title": "computed()", "description": "A value worked out from stores"},
         {"path": "docs/api/addons/repeat.md", "title": "repeat()", "description": "Render an array as a keyed list"},
+        {"path": "docs/api/addons/bindLive.md", "title": "bindLive()", "description": "Keep binding HTML that is swapped in later"},
         {"path": "docs/api/addons/persist.md", "title": "persist()", "description": "Save keys to localStorage"},
         {"path": "docs/api/addons/createCleanupGroup.md", "title": "createCleanupGroup()", "description": "Run many cleanup functions at once"},
         {"path": "docs/api/addons/hydrateState.md", "title": "hydrateState()", "description": "Read initial state from the page"},

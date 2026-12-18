@@ -29,9 +29,9 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
+| `lume-js` | <!-- lume:size-index -->2.91<!-- /lume:size-index --> KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
 | `lume-js/state` | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
-| `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
+| `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
 CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`).
@@ -216,7 +216,7 @@ group.add(watch(store, 'query', async (q) => {
   const store = withPlugins(state({ count: 0 }), [createDebugPlugin({ label: 'cart' })]);
   debug.enable();          // global on/off switch; also debug.filter('key'), debug.stats()
   ```
-- Nothing updates? Check, in order: (1) mutated an array/nested object in place (rule 1/2), (2) asserted synchronously before the microtask flush (rule 3), (3) the read happened after an `await` inside an effect (rule 4), (4) `bindDom` was called before the element existed, or on a root that doesn't contain it.
+- Nothing updates? Check, in order: (1) mutated an array/nested object in place (rule 1/2), (2) asserted synchronously before the microtask flush (rule 3), (3) the read happened after an `await` inside an effect (rule 4), (4) `bindDom` was called before the element existed, or on a root that doesn't contain it. For HTML swapped in later (htmx, Turbo, `innerHTML`), use `bindLive` from `lume-js/addons` instead of `bindDom`.
 - Effect runs too often? Reading many stores in one effect while writing them separately — wrap the writes in `batch()` (rule 6).
 - Console error about subscriber limit (1000/key) or max flush iterations (100) = subscription leak in a loop, or an effect writing a key it also reads (infinite cascade).
 - Tests: jsdom + vitest work fine. Write state → `await Promise.resolve()` → assert DOM. See `docs/guides/testing.md`.

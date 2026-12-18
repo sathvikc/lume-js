@@ -213,5 +213,5 @@ repeat('#items', store, 'items', {
 ---
 
 <!-- lume:nav -->
-**← Previous: [computed()](computed.md)** | **Next: [persist()](persist.md) →**
+**← Previous: [computed()](computed.md)** | **Next: [bindLive()](bindLive.md) →**
 <!-- /lume:nav -->

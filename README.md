@@ -10,7 +10,7 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-534%20passing-brightgreen.svg" alt="534 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-558%20passing-brightgreen.svg" alt="558 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->
@@ -18,7 +18,7 @@
 <!-- /lume:badge-size-state -->
     &nbsp;
 <!-- lume:badge-size-index -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.90KB-blue.svg" alt="core + DOM 2.90KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.91KB-blue.svg" alt="core + DOM 2.91KB"></a>
 <!-- /lume:badge-size-index -->
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
@@ -28,7 +28,7 @@
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.91<!-- /lume:size-index --> KB. Everything else is opt-in.
 
 ## Example
 
@@ -58,7 +58,7 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 |--------|----------|
 | `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code. |
 | `lume-js` | Everything in `lume-js/state`, plus `bindDom` and `effect`. |
-| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
+| `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
 | `lume-js/handlers` | Extra attributes: `show`, `classToggle`, `className`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, and the `htmlAttrs` preset. |
 
 The code is written for Chrome <!-- lume:browser-chrome -->80+<!-- /lume:browser-chrome -->, Firefox <!-- lume:browser-firefox -->74+<!-- /lume:browser-firefox -->, Safari <!-- lume:browser-safari -->13.1+<!-- /lume:browser-safari --> and Edge <!-- lume:browser-edge -->80+<!-- /lume:browser-edge -->. It ships untranspiled ES2020 and relies on `Proxy`, so Internet Explorer can't run it.

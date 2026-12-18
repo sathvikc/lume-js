@@ -135,7 +135,7 @@ bindDom(document.querySelector('#app'), store, {
 
 ## Elements added later
 
-Elements are found once, when `bindDom()` runs. Elements added to the page afterwards aren't bound. Use [`repeat()`](../addons/repeat.md) for lists, or undo and repeat the binding after replacing a section:
+Elements are found once, when `bindDom()` runs. Elements added to the page afterwards aren't bound. When other code swaps HTML in and out (htmx, Turbo, `innerHTML`), use [`bindLive()`](../addons/bindLive.md) instead: it binds added elements and cleans up removed ones. Use [`repeat()`](../addons/repeat.md) for lists, or undo and repeat the binding after replacing a section:
 
 ```js
 let unbind = bindDom(app, store);
@@ -151,7 +151,7 @@ Binding the same root twice without undoing the first binding binds every elemen
 
 ## Cleanup
 
-Subscriptions are held by the store, not by the elements. Removing elements from the page doesn't remove their subscriptions: as long as the store is in use, the removed elements stay in memory and keep being updated. Call the returned function when you remove a bound section.
+Subscriptions are held by the store, not by the elements. Removing elements from the page doesn't remove their subscriptions: as long as the store is in use, the removed elements stay in memory and keep being updated. Call the returned function when you remove a bound section, or use [`bindLive()`](../addons/bindLive.md), which does this for you.
 
 ## See also
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lume.js - bindLive() with swapped HTML</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #222;
+      max-width: 760px;
+      margin: 18px auto;
+      padding: 0 16px;
+      line-height: 1.45;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: #666; margin: 0 0 16px; font-size: 14px; }
+    #site-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    #site-header .stamp { color: #666; font-size: 12px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    button {
+      padding: 7px 14px; border: 1px solid #2563eb; border-radius: 8px;
+      background: #fff; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 14px;
+    }
+    button:hover { background: #eff6ff; }
+    button.primary { background: #2563eb; color: #fff; }
+    #main { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; min-height: 140px; }
+    #main[aria-busy="true"] { opacity: .5; }
+    .product { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+    label { display: block; margin: 8px 0; }
+    input { padding: 6px 8px; font-size: 15px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    pre { background: #f3f4f6; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+    #log { color: #666; font-size: 13px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>bindLive(): HTML swapped in later stays bound</h1>
+  <p class="sub">
+    Each button below replaces part of the page with a new HTML fragment, the way
+    <code>hx-get</code> and <code>hx-target</code> do in htmx. The page calls
+    <code>bindLive(document.body, store)</code> once. New fragments show the store's
+    current values; removed ones are unsubscribed.
+  </p>
+
+  <div id="header-slot">
+    <header id="site-header">
+      <strong>Hi, <span data-bind="user"></span></strong>
+      <span>Cart: <b id="cart-count" data-bind="cart"></b> <span class="stamp">(original header)</span></span>
+    </header>
+  </div>
+
+  <nav>
+    <button data-swap="products" data-target="#main">Products</button>
+    <button data-swap="cart" data-target="#main">Cart</button>
+    <button data-swap="profile" data-target="#main">Profile</button>
+    <button data-swap="header" data-target="#header-slot">Replace the header</button>
+  </nav>
+
+  <main id="main"><p>Pick a page above. Nothing is loaded yet.</p></main>
+  <p id="log">Swaps so far: <span data-bind="swaps"></span></p>
+
+  <pre><code>// With htmx, the whole page script is this:
+import { state } from 'lume-js';
+import { bindLive } from 'lume-js/addons';
+
+const store = state({ user: 'Ada', cart: 0 });
+bindLive(document.body, store);
+
+// &lt;button hx-get="/fragments/cart" hx-target="#main"&gt;Cart&lt;/button&gt;</code></pre>
+
+  <!-- The "server": HTML fragments a backend would return. -->
+  <template id="fragment-products">
+    <h2>Products</h2>
+    <div class="product"><span>Coffee beans</span><button class="primary" data-add>Add to cart</button></div>
+    <div class="product"><span>Grinder</span><button class="primary" data-add>Add to cart</button></div>
+    <p>In your cart: <b data-bind="cart"></b></p>
+  </template>
+  <template id="fragment-cart">
+    <h2>Cart</h2>
+    <p id="cart-summary"><b data-bind="cart"></b> items for <span data-bind="user"></span>.</p>
+    <p data-hidden="hasItems">Your cart is empty.</p>
+    <button data-clear>Empty the cart</button>
+  </template>
+  <template id="fragment-profile">
+    <h2>Profile</h2>
+    <label>Name <input id="name-input" data-bind="user"></label>
+    <p>The header greeting follows what you type, and so does every page you load next.</p>
+  </template>
+  <template id="fragment-header">
+    <header id="site-header">
+      <strong>Welcome back, <span data-bind="user"></span></strong>
+      <span>Cart: <b id="cart-count" data-bind="cart"></b> <span class="stamp">(new header from the server)</span></span>
+    </header>
+  </template>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
