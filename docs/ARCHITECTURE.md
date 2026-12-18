@@ -13,7 +13,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 | `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
 | `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.90<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.23<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.03<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->4.63<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
 | CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->7.96<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
 
 ## System diagram
@@ -46,7 +46,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
         computed · watch · repeat · persist · hydrateState · cleanupGroup · withPlugins · debug
 ```
 
-**Dependency directions.** `core/state.js` imports only `core/batch.js` and `utils/log.js`, and `batch.js` never imports `state.js`, so there is no cycle. Addons import core and never each other. Handlers import nothing except, at most, `utils/log.js`. Every module's top level is free of side effects, because the package declares `sideEffects: false`. Review enforces these rules; no tool does.
+**Dependency directions.** `core/state.js` imports only `core/batch.js`, `core/brand.js` and `utils/log.js`, and `batch.js` never imports `state.js`, so there is no cycle. Addons import core and never each other. Handlers import nothing except, at most, `utils/log.js`. Every module's top level is free of side effects, because the package declares `sideEffects: false`. Review enforces these rules; no tool does.
 
 ## Module walkthrough
 
@@ -57,7 +57,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 - The flush runs in a microtask, once per store. Each pass runs the `$beforeFlush` hooks, then `notifySubscribers`, then the queued effects (kept in a `Set`, so each runs once). `notifySubscribers` empties the map before it calls anyone, so a subscriber that writes back lands in the next pass instead of being lost or delivered twice. After 100 passes the flush stops and logs an error.
 - The get trap ignores `$`-prefixed keys. For every other key it tells the module-level `readers` set, which holds the active read observers. That is the whole auto-tracking hook.
 - `withReadObserver(onRead, fn)` runs `fn` with an observer registered. Several can be active at once, which nested effects and dev tools rely on.
-- `REACTIVE_BRAND = Symbol.for('lume.reactive')` marks stores for `isReactive()`, including stores from another copy of the library. It is non-enumerable, so spreading a store doesn't copy it, and it is not a security boundary.
+- `REACTIVE_BRAND = Symbol.for('lume.reactive')` (in `core/brand.js`, so addons can import it without the kernel) marks stores for `isReactive()`, including stores from another copy of the library. It is non-enumerable, so spreading a store doesn't copy it, and it is not a security boundary.
 - Each key takes at most 1000 subscribers. Past that, `$subscribe` logs an error and returns a function that does nothing, which turns a subscription leak into a visible error.
 - `$subscribe(key, fn)` calls `fn` straight away with the current value, then on each change.
 
@@ -98,7 +98,7 @@ Each handler is a `{ attr, apply }` object or a function that returns one: `show
 
 ### Build and site
 
-`scripts/build.js` writes `dist/`: an `.mjs` and a minified `.min.mjs` per entry, plus the classic-script build, all with source maps. `check-size.js` enforces the gzip budget of each entry, `complexity.js` enforces cyclomatic complexity of at most 10 per function and a maintainability index of at least 50 per file, and `bench-core.js` runs micro-benchmarks. `build-metrics.js` and `sync-docs.js` write the version, sizes, budgets and test count into the docs (see `AGENTS.md`).
+`scripts/build.js` writes `dist/`: an `.mjs` and a minified `.min.mjs` per entry, plus the classic-script build, all with source maps. The `.mjs` files share chunks. Of the `.min.mjs` files (built by `build-cdn.js`), `state`, `index` and `handlers` are single files, and `addons.min.mjs` imports `effect` from `./index.min.mjs` so the two share one core; the build fails if an addon would bundle a stateful core module or needs a name `index.min.mjs` doesn't export. `check-size.js` enforces the gzip budget of each entry, `complexity.js` enforces cyclomatic complexity of at most 10 per function and a maintainability index of at least 50 per file, and `bench-core.js` runs micro-benchmarks. `build-metrics.js` and `sync-docs.js` write the version, sizes, budgets and test count into the docs (see `AGENTS.md`).
 
 `site/build.js` generates the docs site into `site/dist/` from the markdown in `docs/`, and from each release tag's `docs/` for the version picker. The site's own client code in `site/client/` runs on Lume.js. `.github/workflows/gh-pages.yml` deploys it, `ci.yml` runs every gate, and `publish.yml` publishes to npm when a GitHub release is published (`prepublishOnly` runs `validate` first).
 

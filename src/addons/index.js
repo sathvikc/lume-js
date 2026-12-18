@@ -1,4 +1,4 @@
-import { REACTIVE_BRAND } from "../core/state.js";
+import { REACTIVE_BRAND } from "../core/brand.js";
 
 export { computed } from "./computed.js";
 export { watch } from "./watch.js";

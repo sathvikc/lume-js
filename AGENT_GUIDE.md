@@ -34,7 +34,7 @@ store.count++;                          // DOM + title update on next microtask
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
-CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/state.min.mjs`, `/dist/addons.min.mjs`, `/dist/handlers.min.mjs`).
+CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`).
 
 ## The rules — violating any of these produces silently broken code
 

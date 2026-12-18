@@ -25,6 +25,7 @@
 
 import { logError, logWarn } from '../utils/log.js';
 import { enqueueIfBatching, MAX_FLUSH_ITERATIONS } from './batch.js';
+import { REACTIVE_BRAND } from './brand.js';
 
 // Per-state batching – each state object maintains its own microtask flush.
 // This keeps effects simple and aligned with Lume's minimal philosophy.
@@ -49,19 +50,6 @@ import { enqueueIfBatching, MAX_FLUSH_ITERATIONS } from './batch.js';
 // of the lume-js module (e.g. from different bundled chunks) each get their
 // own independent Set via ES module / CommonJS isolation.
 const readers = new Set();
-
-/**
- * Brand symbol stamped on every object passed to state().
- *
- * Uses the global symbol registry (Symbol.for) so independent copies of
- * lume-js on the same page (e.g. a CDN build next to a bundled chunk)
- * agree on the same brand. This is a type tag for reliable detection
- * (see isReactive in addons), not a security boundary — any code can
- * stamp it.
- *
- * Internal API — exported for addons; not re-exported from the package root.
- */
-export const REACTIVE_BRAND = Symbol.for('lume.reactive');
 
 // batch() lives in ./batch.js (which never imports this module — no cycle).
 // state.js participates through enqueueIfBatching in scheduleFlush below.
