@@ -251,8 +251,20 @@ export function applyBindValue(el, val) {
   } else if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
     el.value = val ?? '';
   } else {
-    el.textContent = val ?? '';
+    setText(el, val ?? '');
   }
+}
+
+/**
+ * Write text into an element. Its one text node is updated in place
+ * instead of replaced: half the work, the node (and anything holding it)
+ * survives, and MutationObservers on the page see no child-list change.
+ * An empty value still goes through textContent so the element is :empty.
+ */
+function setText(el, s) {
+  const text = el.firstChild;
+  if (s !== '' && text instanceof Text && !text.nextSibling) text.data = s;
+  else el.textContent = s;
 }
 
 /**

@@ -1148,4 +1148,59 @@ describe('bindDom', () => {
       cleanup();
     });
   });
+
+  describe('text updates', () => {
+    it('updates the existing text node in place', async () => {
+      const root = setupDOM('<p><b data-bind="count"></b></p>');
+      const store = state({ count: 1 });
+      const cleanup = bindDom(root, store);
+      const b = root.querySelector('b');
+      const node = b.firstChild;
+      const records = [];
+      const observer = new MutationObserver(r => records.push(...r));
+      observer.observe(root, { childList: true, subtree: true });
+
+      store.count = 2;
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(b.textContent).toBe('2');
+      expect(b.firstChild).toBe(node);
+      expect(records).toEqual([]); // other observers see no node churn
+      observer.disconnect();
+      cleanup();
+    });
+
+    it('empties the element for an empty value so it matches :empty', async () => {
+      const root = setupDOM('<p><b data-bind="name"></b></p>');
+      const store = state({ name: 'Ada' });
+      const cleanup = bindDom(root, store);
+      const b = root.querySelector('b');
+
+      store.name = '';
+      await Promise.resolve();
+      expect(b.childNodes.length).toBe(0);
+      expect(b.matches(':empty')).toBe(true);
+
+      store.name = null;
+      await Promise.resolve();
+      expect(b.childNodes.length).toBe(0);
+
+      store.name = 0;
+      await Promise.resolve();
+      expect(b.textContent).toBe('0');
+      cleanup();
+    });
+
+    it('replaces element children or several nodes with one text node', () => {
+      const root = setupDOM('<p><b data-bind="a"><i>old</i></b><b data-bind="b">x<i>y</i></b><b data-bind="c"><!--c--></b></p>');
+      const cleanup = bindDom(root, state({ a: 'A', b: 'B', c: 'C' }));
+      for (const [el, text] of [...root.querySelectorAll('b')].map((el, i) => [el, 'ABC'[i]])) {
+        expect(el.childNodes.length).toBe(1);
+        expect(el.firstChild.nodeType).toBe(3);
+        expect(el.textContent).toBe(text);
+      }
+      cleanup();
+    });
+  });
 });

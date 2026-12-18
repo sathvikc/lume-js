@@ -93,6 +93,10 @@ await build({
       formats: ['iife'],
       fileName: () => 'lume.global.js',
     },
+    rollupOptions: {
+      // no Symbol.toStringTag stamp on the global object
+      output: { generatedCode: { symbols: false } },
+    },
     outDir: 'dist',
     emptyOutDir: false,
     minify: 'terser',

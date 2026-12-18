@@ -11,10 +11,10 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 | Entry | Contents | Size (gz) | Budget |
 |---|---|---|---|
 | `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.49<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.91<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.95<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.23<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.68<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
-| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->7.98<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
+| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.71<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->7.99<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
 
 ## System diagram
 
@@ -80,7 +80,7 @@ Both return a function that removes every subscription.
 
 Paths such as `user.address.city` are followed by a chain of subscriptions (`watchPath` and `follow`). A plain key is one `$subscribe`. For a longer path, every intermediate key is subscribed too, and when one changes, everything below it is unsubscribed and linked again to the new value, so replacing `user`, or assigning it after `null`, moves the binding. The `input` listener writes to the object the chain ends on at that moment. Plain objects and arrays along the path are stepped through once and not watched, so `list.0.name` works over an array of stores. A broken chain renders empty, and a missing key, a primitive in the middle, or a last key on a plain object logs a warning.
 
-Elements are still matched once, when `bindDom()` runs; there is no `MutationObserver` and no rescan in the core (the `bindLive` addon adds one). `applyBindValue` sets `value` or `checked` on form controls and `textContent` on everything else, never `innerHTML`, which is the library's protection against injected markup. If the document is still loading, binding waits for `DOMContentLoaded`.
+Elements are still matched once, when `bindDom()` runs; there is no `MutationObserver` and no rescan in the core (the `bindLive` addon adds one). `applyBindValue` sets `value` or `checked` on form controls and text on everything else: it updates the element's one text node in place when it has one, and otherwise sets `textContent`. Never `innerHTML`, which is the library's protection against injected markup. If the document is still loading, binding waits for `DOMContentLoaded`.
 
 ### `handlers/`
 
