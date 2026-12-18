@@ -151,18 +151,18 @@ function stableChainMarkers(positions) {
 
 /**
  * options.select: one subscription to the selected key, and two classList
- * writes per selection change (old row off, new row on) via the key→element
+ * writes per selection change (old row off, new row on) via the key→row
  * map, however long the list is. mark() re-applies the class to the selected
  * row whenever the list renders it (new rows, or render() rewriting className).
  */
-function trackSelection(select, store, elementsByKey) {
+function trackSelection(select, store, rows) {
   const cls = select.className || 'selected';
   const source = select.store || store;
   let current;
   const unsub = source.$subscribe(select.key, next => {
-    elementsByKey.get(current)?.classList.remove(cls);
+    rows.get(current)?.el.classList.remove(cls);
     current = next;
-    elementsByKey.get(next)?.classList.add(cls);
+    rows.get(next)?.el.classList.add(cls);
   });
   return {
     unsub,
@@ -390,16 +390,13 @@ export function repeat(container, store, arrayKey, options) {
     throw new Error('[Lume.js] repeat(): options.render or options.create must be a function');
   }
 
-  // key -> HTMLElement
-  const elementsByKey = new Map();
-  // key -> previous item (for reference comparison)
-  const prevItemsByKey = new Map();
-  // key -> previous index (for reorder detection)
-  const prevIndexByKey = new Map();
-  // key -> cleanup function returned by create()
-  const cleanupByKey = new Map();
-  // key -> compiled [data-bind] nodes of the clone (template mode only)
-  const bindingsByKey = new Map();
+  // key -> row: { el, item, index, cleanup, bindings }
+  //   el       the row's element
+  //   item     item at the last render (reference comparison)
+  //   index    index at the last render (reorder detection)
+  //   cleanup  function returned by create(), if any
+  //   bindings compiled [data-bind] nodes of the clone (template mode only)
+  const rows = new Map();
   const seenKeys = new Set();
 
   function createElement() {
@@ -490,12 +487,12 @@ export function repeat(container, store, arrayKey, options) {
     }
 
     // Only compute isReorder if scroll preservation needs it.
-    // Uses elementsByKey (previous state) and items directly — no Set allocations.
+    // Uses rows (previous state) and items directly — no Set allocations.
     let isReorder = false;
-    if (preserveScroll && elementsByKey.size === items.length) {
+    if (preserveScroll && rows.size === items.length) {
       isReorder = true;
       for (let i = 0; i < items.length; i++) {
-        if (!elementsByKey.has(key(items[i]))) { isReorder = false; break; }
+        if (!rows.has(key(items[i]))) { isReorder = false; break; }
       }
     }
 
@@ -513,39 +510,30 @@ export function repeat(container, store, arrayKey, options) {
       }
       seenKeys.add(k);
 
-      let el = elementsByKey.get(k);
-      const isFirstRender = !el;
+      let row = rows.get(k);
+      const isFirstRender = !row;
 
       if (isFirstRender) {
-        el = createElement();
-        elementsByKey.set(k, el);
-        if (templateRoot) {
-          bindingsByKey.set(k, collectItemBindings(el));
-        }
+        const created = createElement();
+        row = { el: created, bindings: templateRoot && collectItemBindings(created) };
+        rows.set(k, row);
       }
+      const el = row.el;
 
       try {
         // Call create for new elements (DOM structure / event listeners)
         if (isFirstRender && create) {
           const cleanup = create(item, el, i);
-          if (typeof cleanup === 'function') {
-            cleanupByKey.set(k, cleanup);
-          }
+          if (typeof cleanup === 'function') row.cleanup = cleanup;
         }
 
-        // Data binding (new and existing elements)
-        // Skip if same item reference AND same index (optimization)
-        const prevItem = prevItemsByKey.get(k);
-        const prevIndex = prevIndexByKey.get(k);
-        if (templateRoot) {
-          if (prevItem !== item || prevIndex !== i) {
-            applyItemBindings(bindingsByKey.get(k), item, i);
+        // Data binding (new and existing elements). The template and
+        // update skip a row whose item reference AND index are unchanged.
+        if (templateRoot || update) {
+          if (row.item !== item || row.index !== i) {
+            if (templateRoot) applyItemBindings(row.bindings, item, i);
             // update is optional extra binding on top of the template
             if (update) update(item, el, i, { isFirstRender });
-          }
-        } else if (update) {
-          if (prevItem !== item || prevIndex !== i) {
-            update(item, el, i, { isFirstRender });
           }
         } else if (render) {
           // Backward compatibility: render handles both create and update
@@ -553,8 +541,8 @@ export function repeat(container, store, arrayKey, options) {
         }
 
         // Store reference and index for next comparison
-        prevItemsByKey.set(k, item);
-        prevIndexByKey.set(k, i);
+        row.item = item;
+        row.index = i;
 
       } catch (err) {
         logError(`[Lume.js] repeat(): error rendering key "${k}":`, err);
@@ -569,16 +557,12 @@ export function repeat(container, store, arrayKey, options) {
     applyPreservation(containerEl, () => {
       reconcileDOM(containerEl, nextEls);
 
-      // Clean maps: remove keys not in seenKeys (new state)
-      if (elementsByKey.size !== seenKeys.size) {
-        for (const [k, el] of elementsByKey) {
+      // Drop rows whose key is not in seenKeys (new state)
+      if (rows.size !== seenKeys.size) {
+        for (const [k, row] of rows) {
           if (!seenKeys.has(k)) {
-            disposeRow(k, el);
-            elementsByKey.delete(k);
-            prevItemsByKey.delete(k);
-            prevIndexByKey.delete(k);
-            cleanupByKey.delete(k);
-            bindingsByKey.delete(k);
+            disposeRow(k, row);
+            rows.delete(k);
           }
         }
       }
@@ -586,33 +570,28 @@ export function repeat(container, store, arrayKey, options) {
   }
 
   // Subscribed before the list so the first render knows the selected key
-  const selection = select && trackSelection(select, store, elementsByKey);
+  const selection = select && trackSelection(select, store, rows);
 
   // A row leaves (list update or teardown): the cleanup create() returned
   // runs first (its errors are logged, not thrown), then options.remove.
-  function disposeRow(k, el) {
-    const cleanup = cleanupByKey.get(k);
-    if (cleanup) {
+  function disposeRow(k, row) {
+    if (row.cleanup) {
       try {
-        cleanup();
+        row.cleanup();
       } catch (err) {
         logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
       }
     }
-    if (typeof remove === 'function') remove(prevItemsByKey.get(k), el);
+    if (typeof remove === 'function') remove(row.item, row.el);
   }
 
   // Run create-returned cleanups and remove callbacks for every row, then
   // empty the container (preserving the source template, if any).
   function teardown() {
     if (selection) selection.unsub();
-    for (const [k, el] of elementsByKey) disposeRow(k, el);
+    for (const [k, row] of rows) disposeRow(k, row);
     clearContainer();
-    elementsByKey.clear();
-    prevItemsByKey.clear();
-    prevIndexByKey.clear();
-    cleanupByKey.clear();
-    bindingsByKey.clear();
+    rows.clear();
     seenKeys.clear();
   }
 
