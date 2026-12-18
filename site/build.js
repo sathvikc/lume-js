@@ -75,15 +75,15 @@ function copyDir(from, to, filter = () => true) {
 }
 
 /**
- * Minifies the site's own stylesheets and scripts in place. Pages show the
- * demo's source from site/client, so minifying the served copy changes only
- * what the browser downloads.
+ * Minifies the site's stylesheets and scripts in place, and its copy of the
+ * library. Pages show the demo's source from site/client, so minifying the
+ * served copy changes only what the browser downloads.
  */
 function minifyDir(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) { minifyDir(file); continue; }
-    const loader = { '.css': 'css', '.js': 'js' }[path.extname(file)];
+    const loader = { '.css': 'css', '.js': 'js', '.mjs': 'js' }[path.extname(file)];
     if (!loader) continue;
     const { code } = transformSync(fs.readFileSync(file, 'utf8'), { loader, minify: true, format: loader === 'js' ? 'esm' : undefined, legalComments: 'none' });
     fs.writeFileSync(file, code);
@@ -235,7 +235,10 @@ copyDir(path.join(SITE_DIR, 'static'), OUT);
 copyDir(path.join(SITE_DIR, 'styles'), path.join(OUT, 'assets'));
 copyDir(path.join(SITE_DIR, 'client'), path.join(OUT, 'assets/client'));
 minifyDir(path.join(OUT, 'assets'));
-copyDir(path.join(ROOT, 'dist'), path.join(OUT, 'vendor/lume-js'), src => /\.mjs(\.map)?$/.test(src) && !/\.min\.mjs/.test(src));
+// The library's ES modules, minified in place. The source maps are left out
+// because they would no longer match.
+copyDir(path.join(ROOT, 'dist'), path.join(OUT, 'vendor/lume-js'), src => /\.mjs$/.test(src) && !/\.min\.mjs/.test(src));
+minifyDir(path.join(OUT, 'vendor/lume-js'));
 for (const file of ['llms.txt', 'llms-full.txt']) {
   fs.copyFileSync(path.join(ROOT, file), path.join(OUT, file));
 }

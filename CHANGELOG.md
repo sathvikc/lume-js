@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Docs site pages open without a full reload,** and Back, Forward and scroll position still work. ([#76](https://github.com/sathvikc/lume-js/pull/76))
 - **Changelog has a release index** and is split in two: 2.x releases on `changelog/`, older ones on `changelog/older/`. ([#76](https://github.com/sathvikc/lume-js/pull/76))
 - **Wider home page and icon copy buttons:** the home page matches the header width on desktop, and code blocks show their copy button on hover or keyboard focus. ([#76](https://github.com/sathvikc/lume-js/pull/76))
+- **Docs site loads a minified copy of the library:** the copy in `vendor/` goes through the same minify step as the site's own scripts, without source maps. ([#80](https://github.com/sathvikc/lume-js/pull/80))
 
 ## [2.5.0] - 2026-12-17
 
