@@ -197,13 +197,15 @@ function resolveTemplateEl(template, containerEl) {
  * must leave that child alone — it's the user's markup, and removing it
  * would break re-binding with `template: true` after cleanup. keepEl is
  * null when there is no template or it lives outside the container.
+ * Returns [templateRoot, keepEl] (an array: property names survive
+ * minification).
  */
 function resolveTemplate(template, containerEl) {
-  if (!template) return { templateRoot: null, keepEl: null };
+  if (!template) return [null, null];
   const templateEl = resolveTemplateEl(template, containerEl);
   let keepEl = templateEl;
   while (keepEl && keepEl.parentNode !== containerEl) keepEl = keepEl.parentNode;
-  return { templateRoot: templateEl.content.firstElementChild, keepEl };
+  return [templateEl.content.firstElementChild, keepEl];
 }
 
 /**
@@ -373,7 +375,7 @@ export function repeat(container, store, arrayKey, options) {
 
   // Template mode: structure and data binding come from the <template>;
   // render/create/update are all optional on top of it.
-  const { templateRoot, keepEl } = resolveTemplate(template, containerEl);
+  const [templateRoot, keepEl] = resolveTemplate(template, containerEl);
 
   // Template rows bind data-bind to item fields, not to the store. Mark the
   // container as its own scope so a bindDom()/bindLive() on an outer root
@@ -564,28 +566,14 @@ export function repeat(container, store, arrayKey, options) {
       nextEls.push(el);
     }
 
-    // eslint-disable-next-line sonarjs/cognitive-complexity -- DOM cleanup pass: remove stale nodes, call per-item cleanup callbacks, update maps
     applyPreservation(containerEl, () => {
       reconcileDOM(containerEl, nextEls);
 
       // Clean maps: remove keys not in seenKeys (new state)
       if (elementsByKey.size !== seenKeys.size) {
-        for (const k of elementsByKey.keys()) {
+        for (const [k, el] of elementsByKey) {
           if (!seenKeys.has(k)) {
-            const el = elementsByKey.get(k);
-            const prevItem = prevItemsByKey.get(k);
-            // Call create-returned cleanup first, then remove callback
-            const cleanup = cleanupByKey.get(k);
-            if (typeof cleanup === 'function') {
-              try {
-                cleanup();
-              } catch (err) {
-                logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
-              }
-            }
-            if (typeof remove === 'function' && el) {
-              remove(prevItem, el);
-            }
+            disposeRow(k, el);
             elementsByKey.delete(k);
             prevItemsByKey.delete(k);
             prevIndexByKey.delete(k);
@@ -600,24 +588,25 @@ export function repeat(container, store, arrayKey, options) {
   // Subscribed before the list so the first render knows the selected key
   const selection = select && trackSelection(select, store, elementsByKey);
 
+  // A row leaves (list update or teardown): the cleanup create() returned
+  // runs first (its errors are logged, not thrown), then options.remove.
+  function disposeRow(k, el) {
+    const cleanup = cleanupByKey.get(k);
+    if (cleanup) {
+      try {
+        cleanup();
+      } catch (err) {
+        logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
+      }
+    }
+    if (typeof remove === 'function') remove(prevItemsByKey.get(k), el);
+  }
+
   // Run create-returned cleanups and remove callbacks for every row, then
   // empty the container (preserving the source template, if any).
   function teardown() {
     if (selection) selection.unsub();
-    for (const [k, el] of elementsByKey) {
-      const prevItem = prevItemsByKey.get(k);
-      const cleanup = cleanupByKey.get(k);
-      if (typeof cleanup === 'function') {
-        try {
-          cleanup();
-        } catch (err) {
-          logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
-        }
-      }
-      if (typeof remove === 'function') {
-        remove(prevItem, el);
-      }
-    }
+    for (const [k, el] of elementsByKey) disposeRow(k, el);
     clearContainer();
     elementsByKey.clear();
     prevItemsByKey.clear();
