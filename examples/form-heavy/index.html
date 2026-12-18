@@ -272,13 +272,13 @@
     
     <!-- Stepper -->
     <div class="stepper">
-      <div class="step" data-step-indicator="1"></div>
+      <div class="step active" data-step-indicator="1"></div>
       <div class="step" data-step-indicator="2"></div>
       <div class="step" data-step-indicator="3"></div>
       <div class="step" data-step-indicator="4"></div>
     </div>
     <div class="step-labels">
-      <span data-step-label="1">Personal</span>
+      <span data-step-label="1" class="active">Personal</span>
       <span data-step-label="2">Account</span>
       <span data-step-label="3">Preferences</span>
       <span data-step-label="4">Review</span>
@@ -287,7 +287,7 @@
     <form id="multiForm" autocomplete="off">
       <div class="step-container">
         <!-- Step 1: Personal Info -->
-        <div id="step1" class="step-content">
+        <div id="step1" class="step-content active">
           <div class="field-group">
             <label for="firstName">First Name *</label>
             <input id="firstName" type="text" data-bind="personal.firstName" required />
@@ -449,7 +449,7 @@
       </div>
 
       <div class="actions">
-        <button type="button" id="prevBtn">Previous</button>
+        <button type="button" id="prevBtn" style="display: none">Previous</button>
         <button type="button" id="nextBtn">Next</button>
         <button type="submit" id="submitBtn" class="hidden">Submit</button>
       </div>
