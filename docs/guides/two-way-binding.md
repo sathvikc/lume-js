@@ -65,6 +65,8 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 > Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
+Typing never writes to a key that starts with `$`, such as `$subscribe`: those keys are the store's own methods. A field bound to one shows its value but its input is ignored.
+
 ## One-way text
 
 Any element that isn't a form control gets its `textContent` set from the store and never writes back:

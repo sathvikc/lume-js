@@ -548,6 +548,33 @@ describe('bindDom', () => {
       cleanup();
     });
 
+    it('never lets typing overwrite $-prefixed meta keys such as $subscribe', async () => {
+      const root = setupDOM(`
+        <div>
+          <input id="meta" data-bind="$subscribe" />
+          <input id="nested" data-bind="user.$subscribe" />
+        </div>
+      `);
+      const user = state({ name: 'Ada' });
+      const store = state({ user });
+      const cleanup = bindDom(root, store);
+
+      for (const id of ['meta', 'nested']) {
+        const input = root.querySelector('#' + id);
+        input.value = 'oops';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      expect(typeof store.$subscribe).toBe('function');
+      expect(typeof user.$subscribe).toBe('function');
+      const seen = [];
+      user.$subscribe('name', v => seen.push(v));
+      user.name = 'Grace';
+      await Promise.resolve();
+      expect(seen).toEqual(['Ada', 'Grace']);
+      cleanup();
+    });
+
     it('handles multiple different input types with single delegated listener', () => {
       const root = setupDOM(`
         <div>

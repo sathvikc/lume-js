@@ -125,7 +125,9 @@ export function createBinder(root, store, userHandlers) {
   const bindingMap = new WeakMap();
   const inputHandler = e => {
     const binding = bindingMap.get(e.target);
-    if (binding?.target) binding.target[binding.key] = getInputValue(e.target);
+    // $-keys are the store's meta API ($subscribe, ...): typing must never
+    // overwrite them, or a stray data-bind="$subscribe" breaks the store.
+    if (binding?.target && binding.key[0] !== '$') binding.target[binding.key] = getInputValue(e.target);
   };
   root.addEventListener("input", inputHandler);
   return [
