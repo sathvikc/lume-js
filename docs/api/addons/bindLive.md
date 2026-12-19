@@ -2,7 +2,7 @@
 
 Binds a part of the page to a store and keeps it bound while its HTML changes. Use it when another tool swaps HTML in and out: htmx, Turbo, `fetch()` plus `innerHTML`, or an Astro server island.
 
-> Added after 2.5.0. Earlier versions only have `bindDom()`, which binds elements once.
+> Added in 2.6.0. Earlier versions only have `bindDom()`, which binds elements once.
 
 ```ts
 function bindLive(

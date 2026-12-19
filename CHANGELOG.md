@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-18
+
 ### Added
 
 - **`bindLive()` addon binds HTML swapped in later** by htmx, Turbo or `innerHTML`, and removes the bindings of elements that leave the page. ([#79](https://github.com/sathvikc/lume-js/pull/79))
@@ -24,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Security
 
 - **`stringAttr()` refuses event-handler and `srcdoc` names:** `stringAttr('onclick')` now throws, because a store value there would run as code. Use `on()` for events. ([#82](https://github.com/sathvikc/lume-js/pull/82))
+  - Migration: replace `stringAttr('onclick')` with `on('click')` and keep a function in the store instead of a code string.
 - **Typing can't overwrite a store's `$` methods:** an input bound to `$subscribe` or another `$` key no longer replaces it and breaks the store. ([#82](https://github.com/sathvikc/lume-js/pull/82))
 
 ### Documentation
