@@ -25,6 +25,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,6 +54,7 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
@@ -63,6 +66,34 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      # actions/deploy-pages names each deployment after the commit SHA, and
+      # Pages keeps the first deployment of a given name. A release tag
+      # usually points at the commit main already deployed, so the release
+      # build (the one that lists the new version as latest) was ignored.
+      # This step makes the same API calls with a name unique to the run.
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        with:
+          script: |
+            const version = `${context.sha}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`;
+            const { data: created } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              ...context.repo,
+              artifact_id: Number(process.env.ARTIFACT_ID),
+              pages_build_version: version,
+              oidc_token: await core.getIDToken(),
+            });
+            const id = created.id || created.status_url.split('/').pop();
+            core.setOutput('page_url', created.page_url);
+            core.info(`Created deployment ${id} for build version ${version}`);
+            const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
+            for (let i = 0; i < 120; i++) {
+              await new Promise(resolve => setTimeout(resolve, 5000));
+              const { data } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', { ...context.repo, id });
+              if (data.status === 'succeed') return core.info('Deployed.');
+              if (failed.includes(data.status)) return core.setFailed(`Pages deployment ended with status ${data.status}`);
+              core.info(`Current status: ${data.status}`);
+            }
+            core.setFailed('Pages deployment did not finish within 10 minutes');
