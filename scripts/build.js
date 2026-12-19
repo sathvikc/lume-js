@@ -36,6 +36,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 
 const terserOptions = {
+  ecma: 2020,
   compress: {
     passes: 2,
     unsafe: true,
