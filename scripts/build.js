@@ -70,7 +70,7 @@ await build({
     outDir: 'dist',
     emptyOutDir: true,
     minify: 'terser',
-    terserOptions,
+    terserOptions: { ...terserOptions, module: true },
     sourcemap: true,
     rollupOptions: {
       output: {
@@ -113,7 +113,7 @@ await build({
 // ── Step 3: Minified ESM bundles for CDN ────────────────────────────────────
 console.log('\n📦 Building minified ESM bundles for CDN…\n');
 
-await buildCdnBundles({ root, outDir: resolve(root, 'dist'), terserOptions });
+await buildCdnBundles({ root, outDir: resolve(root, 'dist'), terserOptions: { ...terserOptions, module: true } });
 
 // ── Step 4: Report sizes ────────────────────────────────────────────────────
 console.log('\n📊 Bundle sizes:\n');
