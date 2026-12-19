@@ -38,6 +38,7 @@ const root = resolve(__dirname, '..');
 const terserOptions = {
   compress: {
     passes: 2,
+    hoist_funs: true,
     unsafe: true,
     unsafe_comps: true,
     unsafe_methods: true,
