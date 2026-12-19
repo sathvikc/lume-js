@@ -25,6 +25,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,6 +34,23 @@ jobs:
           # The version picker builds older docs from release tags.
           fetch-depth: 0
           fetch-tags: true
+
+      # Pages serves one deployment per commit: a second deploy of a commit
+      # that is already live is ignored. A release tag points at the
+      # release-prep merge, so if that push deployed first, the release's own
+      # deploy (the one listing the new version as latest) never shows. While
+      # package.json names a version with no tag yet, pushes build but don't
+      # deploy, and the release deploy is the first one of that commit.
+      - name: Decide whether to deploy
+        id: gate
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_EVENT_NAME" = push ] && ! git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::package.json is at $version and v$version isn't tagged yet: built, not deployed. Publishing the release deploys this commit."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -57,6 +76,7 @@ jobs:
           path: site/dist
 
   deploy:
+    if: needs.build.outputs.deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
