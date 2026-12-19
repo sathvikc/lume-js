@@ -75,10 +75,12 @@ jobs:
       - name: Write job summary
         run: cat perf.md >> "$GITHUB_STEP_SUMMARY"
 
+      # The attempt number keeps a re-run from downloading the first
+      # attempt's report, which shares the run.
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
-          name: perf-report
+          name: perf-report-${{ github.run_attempt }}
           path: |
             perf.json
             perf.md
@@ -100,7 +102,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: perf-report
+          name: perf-report-${{ github.run_attempt }}
           path: perf-report
 
       - name: Post or update the perf comment
