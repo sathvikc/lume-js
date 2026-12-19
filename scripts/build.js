@@ -54,10 +54,6 @@ const terserOptions = {
   },
 };
 
-// The ESM bundles are modules: strict mode and a private top-level scope,
-// which lets terser inline and drop more. Not for the IIFE, whose top-level
-// `var Lume` is the global it exists to create.
-const esmTerserOptions = { ...terserOptions, module: true };
 
 // ── Step 1: ESM library bundles ─────────────────────────────────────────────
 console.log('\n📦 Building ESM bundles…\n');
@@ -79,7 +75,7 @@ await build({
     outDir: 'dist',
     emptyOutDir: true,
     minify: 'terser',
-    terserOptions: esmTerserOptions,
+    terserOptions,
     sourcemap: true,
     rollupOptions: {
       output: {
@@ -122,7 +118,7 @@ await build({
 // ── Step 3: Minified ESM bundles for CDN ────────────────────────────────────
 console.log('\n📦 Building minified ESM bundles for CDN…\n');
 
-await buildCdnBundles({ root, outDir: resolve(root, 'dist'), terserOptions: esmTerserOptions });
+await buildCdnBundles({ root, outDir: resolve(root, 'dist'), terserOptions });
 
 // ── Step 4: Report sizes ────────────────────────────────────────────────────
 console.log('\n📊 Bundle sizes:\n');
