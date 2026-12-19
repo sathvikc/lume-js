@@ -10,10 +10,10 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 
 | Entry | Contents | Size (gz) | Budget |
 |---|---|---|---|
-| `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.40<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.86<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.41<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
+| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.87<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.22<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.61<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.65<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
 | CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->7.82<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
 
 ## System diagram

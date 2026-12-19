@@ -2,10 +2,10 @@
   "version": "2.5.0",
   "tests": 566,
   "sizes": {
-    "state": "1.40",
-    "index": "2.86",
+    "state": "1.41",
+    "index": "2.87",
     "handlers": "1.22",
-    "addons": "5.61",
+    "addons": "5.65",
     "global": "7.82"
   },
   "budgets": {
