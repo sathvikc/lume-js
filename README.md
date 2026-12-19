@@ -6,7 +6,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
     &nbsp;
 <!-- lume:badge-version -->
-    <a href="package.json"><img src="https://img.shields.io/badge/version-2.5.0-orange.svg" alt="v2.5.0"></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/version-2.6.0-orange.svg" alt="v2.6.0"></a>
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
