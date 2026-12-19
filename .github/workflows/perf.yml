@@ -1,0 +1,136 @@
+name: Perf
+
+# Times the library's hot paths on the PR build against main and posts the
+# numbers as one PR comment, updated in place on every push. It never fails
+# on a slowdown and is not a required check: it reports, the reviewer decides.
+#
+# Security: the benchmark job runs the PR's code (its build and its copy of
+# the bench scripts), so it gets a read-only token and no secrets. Only the
+# comment job can write, and it runs no PR code: it reads the report the
+# benchmark job uploaded. PRs from forks get a read-only token from GitHub,
+# so they skip the comment and read the table in the job summary instead.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/build.js'
+      - 'scripts/build-cdn.js'
+      - 'scripts/bench-compare.js'
+      - 'scripts/bench-cases.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/perf.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  bench:
+    name: Benchmark (PR vs main)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out PR
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base-branch
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Build PR
+        run: npm ci && npm run build
+
+      - name: Build main
+        working-directory: base-branch
+        run: npm ci && npm run build
+
+      # Both builds run in one process, interleaved, with an A/A copy of main
+      # as the noise reference. See scripts/bench-compare.js.
+      - name: Compare PR against main
+        run: >-
+          node --expose-gc scripts/bench-compare.js
+          --base base-branch/dist --head dist --rounds 18
+          --base-label main --head-label PR
+          --json perf.json --md perf.md
+
+      - name: Write job summary
+        run: cat perf.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-report
+          path: |
+            perf.json
+            perf.md
+          retention-days: 14
+
+  comment:
+    name: Post perf comment
+    needs: bench
+    # Runs when the benchmark failed too, to say so. Skipped for forks, whose
+    # token cannot write comments.
+    if: >-
+      always() && needs.bench.result != 'cancelled' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: perf-report
+          path: perf-report
+
+      - name: Post or update the perf comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const MARKER = '<!-- lume-perf-report -->';
+            const pr = context.payload.pull_request;
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const short = sha => sha.slice(0, 7);
+
+            let report = fs.existsSync('perf-report/perf.md')
+              ? fs.readFileSync('perf-report/perf.md', 'utf8')
+              : `## Performance\n\n⚠️ The benchmark could not run on this push. See [the job log](${run}).\n`;
+            // GitHub caps comments at 65,536 characters.
+            if (report.length > 60000) report = report.slice(0, 60000) + '\n\n… (cut; full table in the job summary)\n';
+
+            const body = `${MARKER}\n${report}\n<sub>PR \`${short(pr.head.sha)}\` against main \`${short(pr.base.sha)}\` · [run](${run})</sub>\n`;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              per_page: 100,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.includes(MARKER));
+            const params = { owner: context.repo.owner, repo: context.repo.repo, body };
+            if (existing) {
+              await github.rest.issues.updateComment({ ...params, comment_id: existing.id });
+            } else {
+              await github.rest.issues.createComment({ ...params, issue_number: pr.number });
+            }
