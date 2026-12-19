@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **Smaller bundles:** `lume.global.js` is about 190 bytes smaller gzipped, and `lume-js`, `lume-js/state` and the addons shrink too, with no API change. ([#81](https://github.com/sathvikc/lume-js/pull/81))
+- **Smaller bundles:** `lume.global.js` is about 180 bytes smaller gzipped, and `lume-js`, `lume-js/state` and the addons shrink too, with no API change. ([#81](https://github.com/sathvikc/lume-js/pull/81))
 - **`data-bind` text updates are about twice as fast:** the element's text node is updated in place instead of replaced, so other `MutationObserver`s on the page no longer see every update. ([#79](https://github.com/sathvikc/lume-js/pull/79))
 
 ### Fixed
