@@ -262,7 +262,9 @@ export function applyBindValue(el, val) {
   if (el.tagName === "INPUT") {
     if (el.type === "checkbox") el.checked = Boolean(val);
     else if (el.type === "radio") el.checked = el.value === String(val);
-    else el.value = val ?? '';
+    // Skip when the field already reads as val: assigning would wipe a
+    // half-typed number ("1e-" reads as NaN) and move the caret.
+    else if (!Object.is(getInputValue(el), val)) el.value = val ?? '';
   } else if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
     el.value = val ?? '';
   } else {

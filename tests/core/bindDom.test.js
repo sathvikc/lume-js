@@ -351,6 +351,82 @@ describe('bindDom', () => {
     cleanup();
   });
 
+  describe('the value written back into a field the user is editing', () => {
+    it('leaves a number field alone when it already holds the stored number', async () => {
+      const root = setupDOM(`<div><input type="number" step="any" data-bind="n" /></div>`);
+      const store = state({ n: null });
+      const cleanup = bindDom(root, store);
+      const input = root.querySelector('input');
+      const writes = vi.spyOn(input, 'value', 'set');
+
+      input.value = '1.50';
+      writes.mockClear();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await Promise.resolve();
+      expect(store.n).toBe(1.5);
+      expect(writes).not.toHaveBeenCalled();
+      expect(input.value).toBe('1.50');
+      cleanup();
+    });
+
+    it('does not overwrite an unfinished number with NaN', async () => {
+      // A browser reports "1e-" (half-typed exponent) as valueAsNumber NaN
+      // and value "". Writing NaN back would wipe what the user typed.
+      const root = setupDOM(`<div><input type="number" step="any" data-bind="n" /></div>`);
+      const store = state({ n: 5 });
+      const cleanup = bindDom(root, store);
+      const input = root.querySelector('input');
+      const writes = vi.spyOn(input, 'value', 'set');
+
+      input.value = '';
+      writes.mockClear();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await Promise.resolve();
+      expect(Number.isNaN(store.n)).toBe(true);
+      expect(writes).not.toHaveBeenCalled();
+      cleanup();
+    });
+
+    it('still shows store writes that change the number or clear it', async () => {
+      const root = setupDOM(`<div><input type="number" data-bind="n" /></div>`);
+      const store = state({ n: 1 });
+      const cleanup = bindDom(root, store);
+      const input = root.querySelector('input');
+      expect(input.value).toBe('1');
+
+      store.n = 2;
+      await Promise.resolve();
+      expect(input.value).toBe('2');
+      store.n = null;
+      await Promise.resolve();
+      expect(input.value).toBe('');
+      store.n = 3;
+      await Promise.resolve();
+      expect(input.value).toBe('3');
+      cleanup();
+    });
+
+    it('leaves a text field alone when it already holds the stored text', async () => {
+      const root = setupDOM(`<div><input data-bind="t" /></div>`);
+      const store = state({ t: '' });
+      const cleanup = bindDom(root, store);
+      const input = root.querySelector('input');
+      const writes = vi.spyOn(input, 'value', 'set');
+
+      input.value = 'abc';
+      writes.mockClear();
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await Promise.resolve();
+      expect(store.t).toBe('abc');
+      expect(writes).not.toHaveBeenCalled();
+
+      store.t = 5;
+      await Promise.resolve();
+      expect(input.value).toBe('5');
+      cleanup();
+    });
+  });
+
   it('range input uses valueAsNumber (right side of OR)', async () => {
     const root = setupDOM(`<div><input type="range" min="0" max="10" data-bind="level" /></div>`);
     const store = state({ level: 0 });
