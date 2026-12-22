@@ -4,6 +4,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { state, effect, batch } from '../../src/index.js';
 import { computed } from '../../src/addons/computed.js';
+import { watch } from '../../src/addons/watch.js';
 
 describe('effect', () => {
   it('should throw error if not given a function', () => {
@@ -217,6 +218,148 @@ describe('effect', () => {
     // After microtask flush, effect runs again — not synchronously
     await Promise.resolve();
     expect(runs).toBe(2);
+  });
+
+  describe('a stopped effect stays stopped', () => {
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+
+    it('a run already queued when stop() is called never happens', async () => {
+      const s = state({ x: 0 });
+      const log = [];
+      const stop = effect(() => log.push(s.x));
+      watch(s, 'x', v => { if (v === 1) stop(); });
+
+      s.x = 1;
+      await settle();
+      s.x = 2;
+      await settle();
+      expect(log).toEqual([0]);
+    });
+
+    it('holds when the stopping subscriber is registered first', async () => {
+      const s = state({ x: 0 });
+      const log = [];
+      let stop = null;
+      watch(s, 'x', v => { if (v === 1) stop(); });
+      stop = effect(() => log.push(s.x));
+
+      s.x = 1;
+      await settle();
+      s.x = 2;
+      await settle();
+      expect(log).toEqual([0]);
+    });
+
+    it('holds under batch() delivery', async () => {
+      const s = state({ x: 0 });
+      const log = [];
+      const stop = effect(() => log.push(s.x));
+      watch(s, 'x', v => { if (v === 1) stop(); });
+
+      batch(() => { s.x = 1; });
+      batch(() => { s.x = 2; });
+      await settle();
+      expect(log).toEqual([0]);
+    });
+
+    it('an effect that stops itself mid-run makes no subscriptions after the stop', async () => {
+      const s = state({ a: 0, b: 0 });
+      let stop = null;
+      let runs = 0;
+      stop = effect(() => {
+        runs++;
+        s.a;
+        if (stop) {
+          stop();
+          s.b; // read after stopping: must not subscribe
+        }
+      });
+      s.a = 1;
+      await settle();
+      expect(runs).toBe(2);
+
+      // Nothing observes the store now, so a write schedules no flush at all
+      const schedule = vi.spyOn(globalThis, 'queueMicrotask');
+      s.a = 2;
+      s.b = 2;
+      expect(schedule).not.toHaveBeenCalled();
+      schedule.mockRestore();
+      await settle();
+      expect(runs).toBe(2);
+    });
+
+    it('a nested effect stopped by its parent stays stopped', async () => {
+      const s = state({ x: 0, show: true });
+      const inner = [];
+      let stopInner = null;
+      effect(() => {
+        if (s.show) {
+          if (!stopInner) stopInner = effect(() => inner.push(s.x));
+        } else if (stopInner) {
+          stopInner();
+        }
+      });
+      batch(() => {
+        s.x = 1;
+        s.show = false;
+      });
+      await settle();
+      s.x = 2;
+      await settle();
+      expect(inner[inner.length - 1]).not.toBe(2);
+      expect(inner).not.toContain(2);
+    });
+
+    it('calling stop() twice is harmless', async () => {
+      const s = state({ x: 0 });
+      const log = [];
+      const stop = effect(() => log.push(s.x));
+      stop();
+      stop();
+      s.x = 1;
+      await settle();
+      expect(log).toEqual([0]);
+    });
+  });
+
+  describe('a run requested while the effect is running', () => {
+    it('re-runs once the current run finishes when a nested batch() wrote a dependency', async () => {
+      const s = state({ x: 0 });
+      const log = [];
+      effect(() => {
+        log.push(s.x);
+        if (s.x === 2) batch(() => { s.x = 1; });
+      });
+      s.x = 2; // microtask flush: the batch inside the run flushes on its own
+      await Promise.resolve();
+      expect(log).toEqual([0, 2, 1]);
+      expect(s.x).toBe(1);
+    });
+
+    it('the same holds when the triggering write is itself batched', () => {
+      const s = state({ x: 0 });
+      const log = [];
+      effect(() => {
+        log.push(s.x);
+        if (s.x === 2) batch(() => { s.x = 1; });
+      });
+      batch(() => { s.x = 2; });
+      expect(log).toEqual([0, 2, 1]);
+    });
+
+    it('stops a run that keeps re-requesting itself and logs an error', () => {
+      const s = state({ x: 0 });
+      const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+      let runs = 0;
+      effect(() => {
+        runs++;
+        const v = s.x;
+        batch(() => { s.x = v + 1; });
+      });
+      expect(runs).toBeLessThan(200);
+      expect(errors).toHaveBeenCalled();
+      errors.mockRestore();
+    });
   });
 
   // ========================================
