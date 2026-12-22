@@ -2452,4 +2452,22 @@ describe('repeat(): row teardown, first render and selection', () => {
     expect(calls).toBe(1);
     expect(container.children.length).toBe(1);
   });
+
+  it('keeps the selection direction of a focused input across a reorder', async () => {
+    const store = state({ items: [{ id: 1, t: 'abcdef' }, { id: 2, t: 'ghi' }] });
+    repeat(container, store, 'items', {
+      key: i => i.id,
+      create: (item, el) => { const input = document.createElement('input'); input.value = item.t; el.appendChild(input); },
+    });
+    const input = container.querySelector('input');
+    input.focus();
+    input.setSelectionRange(1, 3, 'backward');
+
+    store.items = [store.items[1], store.items[0]];
+    await Promise.resolve();
+
+    expect(document.activeElement).toBe(input);
+    expect(container.lastElementChild.firstChild).toBe(input);
+    expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([1, 3, 'backward']);
+  });
 });
