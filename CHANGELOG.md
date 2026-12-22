@@ -8,30 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **Shorter, clearer core warnings:** the infinite-loop, subscriber-limit and async `batch()` messages now say what went wrong and what to check, in fewer words.
+- **Shorter, clearer core warnings:** the infinite-loop, subscriber-limit and async `batch()` messages now say what went wrong and what to check, in fewer words. ([#96](https://github.com/sathvikc/lume-js/pull/96))
 
 ### Fixed
 
-- **Subscribers no longer get an older value after a newer one** when a subscriber's `batch()` changes a key that was still waiting in the same update, or a key is unsubscribed and subscribed again before it flushes.
-- **A subscriber added after a write, before it flushes, gets that value once:** `$subscribe()` and `watch()` no longer deliver it a second time when the flush runs.
-- **Unsubscribe functions remove only their own subscription,** even when called twice, and a `$beforeFlush` hook that removes itself no longer makes the next hook miss the update.
-- **`withReadObserver()` keeps observing** after a nested call with the same observer returns.
-- **A stopped `effect()` stays stopped:** a run its stores had already queued no longer happens and subscribes it again.
-- **An `effect()` or `computed()` re-runs when a `batch()` inside its own run changes something it read,** instead of keeping the stale result.
-- **A `bindLive()` input writes only to its current binding:** not to its old key after `data-bind` changes or goes away, and not to both stores after moving into a nested `data-bind-scope`.
-- **Typing into a bound number field keeps what you type:** values such as `1e-3`, `1e2` and `-2.5` are no longer cut short while you type them, and a field already showing the stored value is left alone.
-- **A `computed()` subscriber that throws or unsubscribes no longer affects the others:** the value stays correct, the other subscribers still get it, and the error is logged as a subscriber error.
-- **A `repeat()` `remove` callback that throws no longer stops the other rows from being removed:** the error is logged and teardown finishes.
-- **`repeat()` over a `computed()` renders each row once when it starts,** instead of running `render` or `update` twice for every row.
-- **`repeat()` keeps the selection direction of a focused input when rows move,** so a selection made with Shift and the arrow keys extends the right way afterwards.
-- **`watch(null, …)` throws its own error** saying the store must come from `state()`, instead of a TypeError.
-- **Minified and script-tag builds log safely where `console` is missing:** a warning is skipped there instead of throwing a ReferenceError.
+- **Subscribers no longer get an older value after a newer one** when a subscriber's `batch()` changes a key that was still waiting in the same update, or a key is unsubscribed and subscribed again before it flushes. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **A subscriber added after a write, before it flushes, gets that value once:** `$subscribe()` and `watch()` no longer deliver it a second time when the flush runs. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **Unsubscribe functions remove only their own subscription,** even when called twice, and a `$beforeFlush` hook that removes itself no longer makes the next hook miss the update. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **`withReadObserver()` keeps observing** after a nested call with the same observer returns. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **A stopped `effect()` stays stopped:** a run its stores had already queued no longer happens and subscribes it again. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **An `effect()` or `computed()` re-runs when a `batch()` inside its own run changes something it read,** instead of keeping the stale result. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **A `bindLive()` input writes only to its current binding:** not to its old key after `data-bind` changes or goes away, and not to both stores after moving into a nested `data-bind-scope`. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **Typing into a bound number field keeps what you type:** values such as `1e-3`, `1e2` and `-2.5` are no longer cut short while you type them, and a field already showing the stored value is left alone. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **A `computed()` subscriber that throws or unsubscribes no longer affects the others:** the value stays correct, the other subscribers still get it, and the error is logged as a subscriber error. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **A `repeat()` `remove` callback that throws no longer stops the other rows from being removed:** the error is logged and teardown finishes. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **`repeat()` over a `computed()` renders each row once when it starts,** instead of running `render` or `update` twice for every row. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **`repeat()` keeps the selection direction of a focused input when rows move,** so a selection made with Shift and the arrow keys extends the right way afterwards. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **`watch(null, …)` throws its own error** saying the store must come from `state()`, instead of a TypeError. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **Minified and script-tag builds log safely where `console` is missing:** a warning is skipped there instead of throwing a ReferenceError. ([#96](https://github.com/sathvikc/lume-js/pull/96))
 
 ### Documentation
 
 - **Redesigned examples you can download:** every demo matches the docs site, works better from the keyboard, and comes as a single HTML file that runs in your browser. ([#95](https://github.com/sathvikc/lume-js/pull/95))
-- **Installation guide lists `bindLive()`** among the addons and says the script-tag build leaves it out.
-- **`withPlugins()` page notes that an empty plugin list returns the store itself,** which has no `$dispose()`.
+- **Installation guide lists `bindLive()`** among the addons and says the script-tag build leaves it out. ([#96](https://github.com/sathvikc/lume-js/pull/96))
+- **`withPlugins()` page notes that an empty plugin list returns the store itself,** which has no `$dispose()`. ([#96](https://github.com/sathvikc/lume-js/pull/96))
 
 ## [2.6.0] - 2026-12-18
 
