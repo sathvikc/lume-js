@@ -52,7 +52,7 @@ The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd
 
 ### One classic script
 
-`dist/lume.global.js` contains everything in one minified file and puts it on `window.Lume`. Use it where module scripts aren't an option:
+`dist/lume.global.js` puts the core, the handlers and every addon except `bindLive()` on `window.Lume`, in one minified file. Use it where module scripts aren't an option. For `bindLive()`, load `addons.min.mjs` next to `index.min.mjs` in a module script:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/lume-js@2/dist/lume.global.js"></script>
@@ -83,7 +83,7 @@ The package is marked side-effect free, so a bundler drops whatever you don't im
 |--------|---------|
 | `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
 | `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Using the core outside the browser](universal-core.md). |
-| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
+| `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
 ## Browser support
