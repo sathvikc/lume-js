@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Subscribers no longer get an older value after a newer one** when a subscriber's `batch()` changes a key that was still waiting in the same update, or a key is unsubscribed and subscribed again before it flushes.
 - **Unsubscribe functions remove only their own subscription,** even when called twice, and a `$beforeFlush` hook that removes itself no longer makes the next hook miss the update.
 - **`withReadObserver()` keeps observing** after a nested call with the same observer returns.
+- **A stopped `effect()` stays stopped:** a run its stores had already queued no longer happens and subscribes it again.
+- **An `effect()` or `computed()` re-runs when a `batch()` inside its own run changes something it read,** instead of keeping the stale result.
 
 ### Documentation
 

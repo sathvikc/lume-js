@@ -1,5 +1,6 @@
 import { withReadObserver } from './state.js';
 import { logError } from '../utils/log.js';
+import { MAX_FLUSH_ITERATIONS } from './batch.js';
 
 /**
  * Lume-JS Effect
@@ -65,11 +66,16 @@ function autoTrackedEffect(fn) {
   let seen = 0; // existing records re-read this run
   let added = 0; // new subscriptions made this run
   let isRunning = false;
+  let rerun = false; // a run was requested while this one was in progress
+  let passes = 0; // back-to-back re-runs so far
+  let disposed = false;
   const context = {}; // identity: attributes reads to this effect, not a nested one
 
   const onRead = (proxy, key, registerEffect) => {
-    // Only the currently active effect (not a nested one) tracks the read
-    if (currentEffect !== context) return;
+    // Only the currently active effect (not a nested one) tracks the read,
+    // and a stopped one never subscribes again, even to reads made later in
+    // the run that stopped it.
+    if (currentEffect !== context || disposed) return;
     let byKey = deps.get(proxy);
     if (!byKey) {
       byKey = new Map();
@@ -101,9 +107,19 @@ function autoTrackedEffect(fn) {
     }
   }
 
+  // A run can be requested while one is in progress: a batch() opened
+  // inside fn (or by a subscriber fn notifies, as computed() does) flushes
+  // synchronously and queues this effect again. Dropping that request left
+  // the effect stale, so finish the current run and then run again, with
+  // the same 100-pass cap as a flush for an effect that never settles.
   function run() {
-    /* v8 ignore next -- defensive guard: synchronous re-entry is unreachable through the public API */
-    if (isRunning) return;
+    // Also stops a run its stores queued before the effect was stopped
+    if (disposed) return;
+    if (isRunning) {
+      rerun = true;
+      return;
+    }
+    rerun = false;
     gen = ++runGen;
     seen = 0;
     added = 0;
@@ -126,11 +142,25 @@ function autoTrackedEffect(fn) {
     // keep the old subscriptions) or every pre-existing record was re-read
     // (the stable case: nothing to drop, skip the walk entirely).
     if (seen + added > 0 && seen < totalDeps - added) sweep();
+    if (!rerun) {
+      passes = 0;
+    } else if (++passes < MAX_FLUSH_ITERATIONS) {
+      run();
+    } else {
+      passes = 0;
+      logError(
+        '[Lume.js effect] Maximum re-runs reached (100). ' +
+        'This usually indicates an infinite loop caused by an effect or computed mutating state it depends on.'
+      );
+    }
   }
 
   run();
 
   return () => {
+    // Also stops a run its stores already queued: the flush that delivers
+    // it may still call run() after this.
+    disposed = true;
     for (const byKey of deps.values()) {
       for (const rec of byKey.values()) rec.unsub();
     }
@@ -170,23 +200,17 @@ export function effect(fn, deps) {
   }
 
   const cleanups = [];
-  let isRunning = false;
 
   /**
-   * Execute the effect function
+   * Execute the effect function. It never re-enters itself: every re-run is
+   * scheduled on a microtask (below), so it can't start inside its own run.
    */
   const execute = () => {
-    /* v8 ignore next -- re-entry guard: unreachable because $subscribe fires via microtask after isRunning resets in finally */
-    if (isRunning) return;
-    isRunning = true;
-
     try {
       fn();
     } catch (error) {
       logError('[Lume.js effect] Error in effect:', error);
       throw error;
-    } finally {
-      isRunning = false;
     }
   };
 

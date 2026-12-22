@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { state } from 'src/core/state.js';
 import { effect } from 'src/core/effect.js';
+import { batch } from 'src/core/batch.js';
 import { computed } from 'src/addons/computed.js';
 
 describe('computed', () => {
@@ -282,5 +283,35 @@ describe('computed', () => {
     // After dispose, isInitialized is set to false
     // So accessing value should throw the initialization error
     expect(() => c.value).toThrow('Computed value accessed before initialization');
+  });
+
+  it('recomputes when its own subscriber batches a dependency write', async () => {
+    const s = state({ x: 0 });
+    const c = computed(() => s.x * 2);
+    const seen = [];
+    c.subscribe(v => {
+      seen.push(v);
+      if (v > 2) batch(() => { s.x = 1; });
+    });
+
+    s.x = 2;
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(s.x).toBe(1);
+    expect(c.value).toBe(2);
+    expect(seen).toEqual([0, 4, 2]);
+  });
+
+  it('recomputes the same way when the first write is batched', () => {
+    const s = state({ x: 0 });
+    const c = computed(() => s.x * 2);
+    const seen = [];
+    c.subscribe(v => {
+      seen.push(v);
+      if (v > 2) batch(() => { s.x = 1; });
+    });
+
+    batch(() => { s.x = 2; });
+    expect(c.value).toBe(2);
+    expect(seen).toEqual([0, 4, 2]);
   });
 });
