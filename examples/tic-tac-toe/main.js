@@ -56,93 +56,61 @@ const gameStatus = computed(() => {
 // Get DOM elements first (before effect)
 const boardEl = document.getElementById('board');
 const historyListEl = document.getElementById('history-list');
+const resetButton = document.getElementById('reset');
 
 // Use repeat for history list with element reuse
 const repeatCleanup = repeat(historyListEl, store, 'history', {
-  element: 'div',
+  element: 'button',
   key: item => item.id,
   create: (item, btn) => {
-    // Called ONCE - set up DOM structure and event listeners
     btn.className = 'history-item';
-    btn.setAttribute('tabindex', '0');
-    btn.setAttribute('role', 'button');
-
-    // Use stable ID lookup instead of captured index (index can become stale on reorder)
-    const handleJump = () => {
-      const moveId = Number(btn.dataset.moveId);
-      const idx = store.history.findIndex(entry => entry.id === moveId);
-      if (idx !== -1) jumpToMove(idx);
-    };
-
-    btn.addEventListener('click', handleJump);
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleJump();
-      }
+    btn.type = 'button';
+    btn.textContent = item.move;
+    btn.addEventListener('click', () => {
+      const index = store.history.findIndex(entry => entry.id === item.id);
+      if (index !== -1) store.currentMove = index;
     });
   },
-  update: (item, btn, index) => {
-    // Called on every update - bind data
-    btn.dataset.moveId = String(item.id);  // Keep stable ID for event handlers
-    btn.textContent = item.move;
-    btn.classList.toggle('current', index === store.currentMove);
-  }
 });
 
-// Use effect to automatically handle all updates when state changes
+// repeat() updates the history buttons before this effect marks the current move.
 const effectCleanup = effect(() => {
-  // Track the complete game state - this will trigger when either property changes
-  // but we only need to track once since they represent the same logical state change
-  const gameState = `${store.currentMove}-${store.history.length}`;
-
-  // Update game status in document title
+  const index = store.currentMove;
+  const currentMove = store.history[index];
   const status = gameStatus.value;
-  console.log('Game status updated:', status);
   document.title = `Tic-Tac-Toe - ${status}`;
+  document.getElementById('status').textContent = status;
 
-  // Update status element if it exists
-  const statusEl = document.getElementById('status');
-  if (statusEl) {
-    statusEl.textContent = status;
-  }
+  Array.from(historyListEl.children).forEach((button, moveIndex) => {
+    const current = moveIndex === index;
+    button.classList.toggle('current', current);
+    if (current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
 
-  // Render the board
-  renderBoard();
+  renderBoard(currentMove.squares);
 });
 
 // Render board
-function renderBoard() {
-  const squares = currentSquares.value;
+function renderBoard(squares) {
   const currentWinner = winner.value;
   const gameOver = currentWinner || isBoardFull(squares);
   boardEl.innerHTML = '';
 
   for (let i = 0; i < 9; i++) {
-    const cell = document.createElement('div');
+    const value = squares[i];
+    const playable = !value && !gameOver;
+    const cell = document.createElement(playable ? 'button' : 'div');
     cell.className = 'cell';
 
-    const value = squares[i];
     if (value) {
       cell.textContent = value;
       cell.classList.add('filled', value.toLowerCase());
-      cell.setAttribute('aria-label', `Cell ${i + 1}: ${value}`);
-    } else if (!gameOver) {
-      // Only make empty cells interactive if game is not over
-      cell.setAttribute('tabindex', '0');
-      cell.setAttribute('role', 'button');
+    } else if (playable) {
+      cell.type = 'button';
       cell.setAttribute('aria-label', `Cell ${i + 1}`);
       cell.dataset.index = i;
       cell.addEventListener('click', () => handleClick(i));
-      cell.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleClick(i);
-        }
-      });
-    } else {
-      // Game over - make non-interactive
-      cell.setAttribute('aria-label', `Cell ${i + 1}`);
     }
 
     boardEl.appendChild(cell);
@@ -155,6 +123,7 @@ function renderBoard() {
   if (overlayWinner || isDraw) {
     const overlay = document.createElement('div');
     overlay.className = 'winner-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
 
     if (overlayWinner) {
       overlay.classList.add(`winner-${overlayWinner.toLowerCase()}`);
@@ -190,8 +159,7 @@ function handleClick(index) {
   const currentWinner = winner.value;
   if (currentWinner || squares[index]) return;
 
-  // Store the clicked cell index to restore focus
-  const clickedIndex = index;
+  const hadBoardFocus = boardEl.contains(document.activeElement);
 
   // Create new board state (Immutable update)
   // See: docs/tutorials/working-with-arrays.md
@@ -215,34 +183,31 @@ function handleClick(index) {
   store.history = newHistory;
   store.currentMove = newHistory.length - 1;
 
-  // Restore focus to the same cell after re-render
-  setTimeout(() => {
-    const cells = boardEl.querySelectorAll('.cell');
-    if (cells[clickedIndex]) {
-      cells[clickedIndex].focus();
-    }
-  }, 0);
-}
-
-// Time travel
-function jumpToMove(moveIndex) {
-  store.currentMove = moveIndex;
+  // Keep keyboard focus in the game after replacing the board.
+  if (hadBoardFocus) {
+    requestAnimationFrame(() => {
+      const nextCell = Array.from(boardEl.querySelectorAll('button'))
+        .find(cell => Number(cell.dataset.index) > index) || boardEl.querySelector('button');
+      (nextCell || resetButton).focus();
+    });
+  }
 }
 
 // Reset game
 function resetGame() {
   // Create fresh history with new array reference
-  const newHistory = [{ squares: Array(9).fill(null), move: 'Game start' }];
+  const newHistory = [{ id: historyId++, squares: Array(9).fill(null), move: 'Game start' }];
 
   // Update both properties to trigger re-renders
   store.currentMove = 0;
   store.history = newHistory;
 }
 
-document.getElementById('reset').addEventListener('click', resetGame);
+resetButton.addEventListener('click', resetGame);
 
 // Cleanup
-window.addEventListener('beforeunload', () => {
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
   cleanup();
   effectCleanup();
   repeatCleanup();

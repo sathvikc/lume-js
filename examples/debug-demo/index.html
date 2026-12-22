@@ -4,508 +4,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lume.js - Debug Addon Demo</title>
+  <title>Debug logging · Lume.js Examples</title>
+  <link rel="stylesheet" href="../examples.css">
   <style>
-    :root {
-      --bg: #0f0f23;
-      --card-bg: #1a1a2e;
-      --fg: #eee;
-      --muted: #b0b0b0;
-      --border: #2a2a4a;
-      --accent: #4CAF50;
-      --secondary: #2196F3;
-      --warning: #FF9800;
-      --danger: #F44336;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      margin: 0;
-      padding: 16px;
-      line-height: 1.5;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 24px;
-      margin: 0 0 4px;
-      color: var(--accent);
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* 3-Column Layout */
-    .layout {
-      display: grid;
-      grid-template-columns: 220px 1fr 280px;
-      gap: 12px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .card h2 {
-      font-size: 11px;
-      margin: 0 0 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* Option buttons */
-    .option-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 6px;
-      cursor: pointer;
-      transition: all 0.15s;
-      font-size: 13px;
-    }
-
-    .option-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .option-btn.active {
-      border-color: var(--accent);
-      background: rgba(76, 175, 80, 0.1);
-    }
-
-    .option-btn .icon {
-      width: 16px;
-      height: 16px;
-      border: 2px solid var(--border);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-
-    .option-btn.active .icon {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-    }
-
-    .option-btn .text {
-      flex: 1;
-    }
-
-    .option-btn .hint {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Filter with tags */
-    .filter-input-row {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .filter-input-row input {
-      flex: 1;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 12px;
-    }
-
-    .filter-input-row input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .filter-input-row input::placeholder {
-      color: var(--muted);
-    }
-
-    .filter-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .filter-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 6px;
-      background: var(--secondary);
-      color: white;
-      border-radius: 4px;
-      font-size: 11px;
-    }
-
-    .filter-tag .remove {
-      cursor: pointer;
-      opacity: 0.7;
-    }
-
-    .filter-tag .remove:hover {
-      opacity: 1;
-    }
-
-    .filter-hint {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* Console commands */
-    .commands {
-      font-size: 11px;
-      font-family: monospace;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .commands span {
-      color: var(--accent);
-    }
-
-    /* Store cards */
-    .store-card h2 {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge {
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: var(--accent);
-      color: #10141a;
-      font-weight: 600;
-    }
-
-    .badge.blue {
-      background: var(--secondary);
-    }
-
-    .store-buttons {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    button {
-      padding: 6px 12px;
-      border: none;
-      border-radius: 5px;
-      background: var(--accent);
-      color: #10141a;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:hover {
-      filter: brightness(1.1);
-    }
-
-    button.danger {
-      background: var(--danger);
-    }
-
-    button.warning {
-      background: var(--warning);
-    }
-
-    button.outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--fg);
-    }
-
-    .store-value {
-      background: var(--bg);
-      padding: 10px;
-      border-radius: 6px;
-      font-family: monospace;
-      text-align: center;
-    }
-
-    .store-value .label {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .store-value .val {
-      font-size: 20px;
-      color: var(--accent);
-    }
-
-    .hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 10px;
-      padding: 6px 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 4px;
-      border-left: 2px solid var(--accent);
-    }
-
-    .hint code {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 1px 4px;
-      border-radius: 3px;
-      font-size: 10px;
-    }
-
-    .user-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .user-form input {
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 12px;
-    }
-
-    .user-form input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .user-display {
-      background: var(--bg);
-      padding: 8px;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 12px;
-    }
-
-    .user-display .row {
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .user-display .key {
-      color: var(--secondary);
-    }
-
-    .user-display .val {
-      color: var(--accent);
-    }
-
-    /* Right column - Stats + Console */
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .stats-card {
-      flex-shrink: 0;
-    }
-
-    .console-card {
-      flex: 1;
-      min-height: 200px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .card-header h2 {
-      margin: 0;
-    }
-
-    .card-header button {
-      padding: 3px 6px;
-      font-size: 10px;
-    }
-
-    .stats-table {
-      width: 100%;
-      font-size: 11px;
-      border-collapse: collapse;
-    }
-
-    .stats-table th {
-      text-align: left;
-      padding: 4px 6px;
-      border-bottom: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stats-table td {
-      padding: 4px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stats-table .store {
-      color: var(--secondary);
-      font-weight: 600;
-    }
-
-    .stats-table .key {
-      color: var(--accent);
-    }
-
-    .stats-table .num {
-      text-align: center;
-      font-family: monospace;
-    }
-
-    .stats-empty {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      padding: 10px;
-    }
-
-    .console-preview {
-      flex: 1;
-      background: #1e1e1e;
-      border-radius: 6px;
-      padding: 8px;
-      font-family: monospace;
-      font-size: 10px;
-      overflow-y: auto;
-      min-height: 150px;
-      max-height: 300px;
-    }
-
-    .console-preview .log {
-      padding: 2px 0;
-      border-bottom: 1px solid #2a2a2a;
-    }
-
-    .console-preview .log:last-child {
-      border-bottom: 0;
-    }
-
-    .console-preview .log-set {
-      color: #FF9800;
-    }
-
-    .console-preview .log-get {
-      color: #4CAF50;
-    }
-
-    .console-preview .log-notify {
-      color: #E91E63;
-    }
-
-    .console-preview .log-key {
-      color: #2196F3;
-      font-weight: bold;
-    }
-
-    .console-preview .empty {
-      color: var(--muted);
-    }
+    :root { --demo-width: 72rem; }
+
+    .layout { display: grid; grid-template-columns: minmax(13rem, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.3fr); gap: 1.5rem; }
+    .column { min-width: 0; }
+    .option-btn { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-top: 0.5rem; text-align: left; }
+    .option-btn[aria-pressed="true"] { background: var(--bg-sunken); color: var(--text); }
+    .option-btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--bg-code); border-color: var(--accent); }
+    .option-btn .meta { display: block; font-weight: 400; }
+    .option-btn .icon { flex: 0 0 1rem; }
+    .filter-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+    .filter-tag { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 100%; padding-left: 0.5rem; background: var(--bg-sunken); border-radius: var(--radius); overflow-wrap: anywhere; }
+    .filter-tag .remove { padding: 0.15rem 0.45rem; min-block-size: 1.75rem; }
+    .commands, .user-display, .console-preview { font: 0.875rem/1.6 var(--font-code); }
+    .user-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .user-form .field { margin: 0; }
+    .store-value, .user-display { margin: 0.75rem 0 0.5rem; }
+    .store-value .val { font: 650 1.75rem/1.2 var(--font-code); }
+    .panel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .panel-heading h2 { margin: 0; }
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; overflow-wrap: anywhere; }
+    .stats-table th, .stats-table td { padding: 0.25rem; text-align: left; border-bottom: 1px solid var(--rule); }
+    .stats-empty { color: var(--text-muted); }
+    .console-preview { max-height: 20rem; min-height: 5rem; overflow: auto; }
+    .console-preview .log + .log { border-top: 1px solid var(--rule); }
+    .console-preview .key, .console-preview .store { color: var(--info); }
+    .console-preview .log-set { color: var(--link); }
+    .console-preview .log-notify { color: var(--success); }
+    @media (max-width: 62rem) and (min-width: 43.01rem) {
+      .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+      .right-column { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 43rem) { .layout { display: block; } }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>🔍 Debug Addon Demo</h1>
-    <p class="sub">Interactive debugging for reactive state • Open DevTools (F12) for full logs</p>
-  </header>
-  <main>
-
+  <main class="example-shell">
+    <header class="example-intro">
+      <h1>Debug logging</h1>
+      <p>Change a store value to see its reads, writes and notifications. Filter by key here or open your browser’s developer console for the full logs.</p>
+    </header>
   <div class="layout">
     <!-- Left Column: Options -->
     <div class="column">
-      <div class="card">
-        <h2>Log Options</h2>
+      <div class="demo-section">
+        <h2>Log options</h2>
 
-        <div class="option-btn" id="opt-get">
-          <div class="icon"></div>
-          <div class="text">GET<div class="hint">Log property reads</div>
-          </div>
-        </div>
+        <button type="button" class="option-btn" id="opt-get" aria-pressed="false">
+          <span class="icon" aria-hidden="true"></span>
+          <span>GET <span class="meta">Log property reads</span></span>
+        </button>
 
-        <div class="option-btn" id="opt-set">
-          <div class="icon"></div>
-          <div class="text">SET<div class="hint">Log property writes</div>
-          </div>
-        </div>
+        <button type="button" class="option-btn" id="opt-set" aria-pressed="false">
+          <span class="icon" aria-hidden="true"></span>
+          <span>SET <span class="meta">Log property writes</span></span>
+        </button>
 
-        <div class="option-btn" id="opt-notify">
-          <div class="icon"></div>
-          <div class="text">NOTIFY<div class="hint">Log notifications</div>
-          </div>
-        </div>
+        <button type="button" class="option-btn" id="opt-notify" aria-pressed="false">
+          <span class="icon" aria-hidden="true"></span>
+          <span>NOTIFY <span class="meta">Log notifications</span></span>
+        </button>
 
-        <div class="option-btn" id="opt-trace">
-          <div class="icon"></div>
-          <div class="text">Stack Trace<div class="hint">Show in DevTools</div>
-          </div>
-        </div>
+        <button type="button" class="option-btn" id="opt-trace" aria-pressed="false">
+          <span class="icon" aria-hidden="true"></span>
+          <span>Stack Trace <span class="meta">Show in DevTools</span></span>
+        </button>
       </div>
 
-      <div class="card">
-        <h2>Filter Logs</h2>
+      <div class="demo-section">
+        <h2>Filter logs</h2>
         <div class="filter-input-row">
-          <input type="text" id="filter-input" placeholder="Type key, press Enter">
+          <label class="field">Key filter <input type="text" id="filter-input" placeholder="e.g. count"></label>
         </div>
         <div class="filter-tags" id="filter-tags"></div>
-        <div class="filter-hint">Press Enter to add filter. Click ✕ to remove.</div>
+        <div class="meta">Press Enter to add the filter.</div>
       </div>
 
-      <div class="card">
-        <h2>Console Commands</h2>
-        <div class="commands">
+      <div class="demo-section">
+        <h2>Console commands</h2>
+        <div class="commands surface">
           <div><span>debug</span>.stats()</div>
           <div><span>debug</span>.filter('key')</div>
           <div><span>counterStore</span>.count = 99</div>
@@ -515,52 +95,52 @@
 
     <!-- Middle Column: Stores -->
     <div class="column">
-      <div class="card store-card">
-        <h2><span class="badge">counter</span> Counter Store</h2>
-        <div class="store-buttons">
-          <button id="decrement" class="danger">−</button>
-          <button id="increment">+</button>
-          <button id="add-ten" class="outline">+10</button>
-          <button id="reset" class="warning">Reset</button>
+      <div class="demo-section store-card">
+        <h2>Counter store</h2>
+        <div class="control-row">
+          <button id="decrement" aria-label="Decrement by one">−</button>
+          <button id="increment" aria-label="Increment by one">+</button>
+          <button id="add-ten" aria-label="Add ten">+10</button>
+          <button id="reset" aria-label="Reset count">Reset</button>
         </div>
-        <div class="store-value">
+        <div class="store-value surface">
           <div class="label">count</div>
           <div class="val" data-bind="count">0</div>
         </div>
-        <div class="hint">💡 <code>count++</code> triggers GET + SET (reads current value first)</div>
+        <div class="meta"><code>count++</code> triggers GET + SET (reads current value first)</div>
       </div>
 
-      <div class="card store-card">
-        <h2><span class="badge blue">user</span> User Store</h2>
+      <div class="demo-section store-card">
+        <h2>User store</h2>
         <div class="user-form">
-          <input type="text" id="name-input" placeholder="Name">
-          <input type="number" id="age-input" placeholder="Age">
+          <label class="field">Name <input type="text" id="name-input"></label>
+          <label class="field">Age <input type="number" id="age-input"></label>
         </div>
-        <button id="update-user" style="width: 100%; margin-bottom: 8px;">Update</button>
-        <div class="user-display">
+        <button id="update-user" class="primary">Update</button>
+        <div class="user-display surface">
           <div class="row"><span class="key">name:</span> <span class="val" data-bind="name">""</span></div>
           <div class="row"><span class="key">age:</span> <span class="val" data-bind="age">0</span></div>
         </div>
-        <div class="hint">💡 Direct assignment (<code>name = x</code>) is SET only, no GET</div>
+        <div class="meta">Direct assignment (<code>name = x</code>) is SET only, no GET</div>
       </div>
     </div>
 
     <!-- Right Column: Stats + Console -->
     <div class="column right-column">
-      <div class="card stats-card">
-        <div class="card-header">
-          <h2>📊 Live Stats</h2>
-          <button id="reset-stats" class="outline">Reset</button>
+      <div class="demo-section stats-card">
+        <div class="panel-heading">
+          <h2>Live stats</h2>
+          <button id="reset-stats" aria-label="Reset statistics">Reset</button>
         </div>
         <div id="stats-container">
-          <table class="stats-table">
+          <table class="stats-table" aria-label="Operation counts by store and key">
             <thead>
               <tr>
-                <th>Store</th>
-                <th>Key</th>
-                <th>G</th>
-                <th>S</th>
-                <th>N</th>
+                <th scope="col">Store</th>
+                <th scope="col">Key</th>
+                <th scope="col"><abbr title="Gets">G</abbr></th>
+                <th scope="col"><abbr title="Sets">S</abbr></th>
+                <th scope="col"><abbr title="Notifications">N</abbr></th>
               </tr>
             </thead>
             <tbody id="stats-body">
@@ -571,12 +151,12 @@
         </div>
       </div>
 
-      <div class="card console-card">
-        <div class="card-header">
-          <h2>🖥️ Console</h2>
-          <button id="clear-console" class="outline">Clear</button>
+      <div class="demo-section console-card">
+        <div class="panel-heading">
+          <h2>Console</h2>
+          <button id="clear-console" aria-label="Clear console">Clear</button>
         </div>
-        <div id="console-preview" class="console-preview">
+        <div id="console-preview" class="console-preview surface" role="region" aria-label="Console output" tabindex="0">
           <!-- Logs rendered by repeat() -->
         </div>
       </div>
@@ -586,5 +166,4 @@
 
   <script type="module" src="./main.js"></script>
 </body>
-
 </html>

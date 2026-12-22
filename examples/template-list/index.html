@@ -3,115 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lume.js - Template Lists</title>
+  <title>Lists from a template · Lume.js Examples</title>
+  <link rel="stylesheet" href="../examples.css">
   <style>
-    :root {
-      --bg: #fff;
-      --fg: #222;
-      --muted: #666;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --danger: #dc2626;
+    .people-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: end; }
+    #people { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+    #people li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: 0.5rem; border-bottom: 1px solid var(--rule); cursor: pointer; }
+    #people li.selected { background: var(--bg-sunken); box-shadow: inset 3px 0 var(--accent); }
+    .person { display: flex; align-items: baseline; justify-content: start; gap: 0.65rem; text-align: left; overflow-wrap: anywhere; }
+    .person .idx { color: var(--text-muted); font: 0.875rem var(--font-code); }
+    .city { overflow-wrap: anywhere; }
+    @media (max-width: 36rem) {
+      .people-controls { grid-template-columns: 1fr 1fr; }
+      .people-controls .control-row { grid-column: 1 / -1; }
     }
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 16px;
-      line-height: 1.6;
-    }
-    h1 { font-size: 28px; margin: 0 0 8px; }
-    .sub { color: var(--muted); margin-bottom: 16px; }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 16px;
-      background: #fff;
-    }
-    .row { display: flex; gap: 8px; margin-bottom: 12px; }
-    input[type="text"] {
-      flex: 1;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    button {
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: var(--accent-hover); }
-    ul#people { list-style: none; padding: 0; margin: 0; }
-    ul#people li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    ul#people li:last-child { border-bottom: 0; }
-    ul#people li { cursor: pointer; border-radius: 6px; }
-    ul#people li.selected { background: #eef2ff; box-shadow: inset 3px 0 0 var(--accent); }
-    .idx {
-      color: var(--muted);
-      font-style: normal;
-      font-size: 12px;
-      min-width: 20px;
-    }
-    .name { font-weight: 600; }
-    .city { color: var(--muted); flex: 1; }
-    li button.remove {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      font-size: 13px;
-    }
-    li button.remove:hover { background: #fef2f2; }
-    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
   </style>
 </head>
 <body>
-  <main>
-  <h1>Template Lists</h1>
-  <p class="sub">
-    The row structure is a standard <code>&lt;template&gt;</code> in the HTML.
-    <code>data-bind</code> paths bind into each item — no <code>createElement</code>,
-    no <code>innerHTML</code>, no manual <code>textContent</code> in JS.
-    Click a row to select it: the <code>select</code> option moves one class between two rows,
-    however long the list is.
-  </p>
+  <main class="example-shell">
+    <header class="example-intro">
+      <h1>Lists from a template</h1>
+      <p>Add a person, shuffle the list or select a row. Each row is cloned from a standard <code>&lt;template&gt;</code> and bound to that person.</p>
+    </header>
+    <div class="demo-section">
+      <div class="people-controls">
+        <label class="field">Name <input type="text" data-bind="newName" placeholder="Marie"></label>
+        <label class="field">City <input type="text" data-bind="newCity" placeholder="Paris"></label>
+        <div class="control-row">
+          <button id="add" class="primary">Add</button>
+          <button id="shuffle">Shuffle</button>
+        </div>
+      </div>
 
-  <div class="card">
-    <div class="row">
-      <input type="text" data-bind="newName" placeholder="Name (try: Marie)">
-      <input type="text" data-bind="newCity" placeholder="City (try: Paris)">
-      <button id="add">Add</button>
-      <button id="shuffle">Shuffle</button>
+      <ul id="people" aria-label="People">
+        <template>
+          <li>
+            <button type="button" class="person" aria-pressed="false">
+              <span class="idx" data-bind="$index" aria-hidden="true"></span>
+              <span class="name" data-bind="name"></span>
+            </button>
+            <span class="city" data-bind="address.city"></span>
+            <button type="button" class="remove">Remove</button>
+          </li>
+        </template>
+      </ul>
     </div>
 
-    <ul id="people">
-      <!-- The row template: valid, inert, standard HTML -->
-      <template>
-        <li>
-          <em class="idx" data-bind="$index"></em>
-          <span class="name" data-bind="name"></span>
-          <span class="city" data-bind="address.city"></span>
-          <button class="remove">remove</button>
-        </li>
-      </template>
-    </ul>
-  </div>
+    <details>
+      <summary>How it works</summary>
+      <p><code>repeat()</code> keys each row by ID, so shuffling keeps existing DOM nodes. Its <code>select</code> option moves the selection class between the old and new rows.</p>
+    </details>
   </main>
 
   <script type="module" src="./main.js"></script>

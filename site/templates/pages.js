@@ -137,19 +137,6 @@ Copied 3 of 3 files</samp></pre>
 </main>`;
 }
 
-export function examplesPage({ base, examples }) {
-  return html`
-<main id="main" class="page">
-  <h1>Examples</h1>
-  <p class="lede">Each example is a standalone page. They load Lume.js from this site, built from the main branch at the commit shown in the footer. The source of each is in the <a href="${REPO}/tree/main/examples">examples folder</a> on GitHub.</p>
-  <dl class="example-list">
-    ${examples.map(ex => html`
-    <dt><a href="${base}examples/${ex.slug}/">${ex.title}</a></dt>
-    <dd>${ex.description} <span class="uses">Uses ${ex.uses.map((u, i) => html`${i ? ', ' : ''}<code>${u}</code>`)}.</span> <a class="source" href="${REPO}/tree/main/examples/${ex.slug}">Source</a></dd>`)}
-  </dl>
-</main>`;
-}
-
 /**
  * A changelog page: the index of every release on the left (a panel on
  * phones, like the docs contents) and this page's releases beside it.

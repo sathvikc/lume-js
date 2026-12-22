@@ -3,125 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lume.js - batch() live stress test</title>
+  <title>batch() under load · Lume.js Examples</title>
+  <link rel="stylesheet" href="../examples.css">
   <style>
-    :root {
-      --bg: #fff;
-      --fg: #222;
-      --muted: #666;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --ok: #16a34a;
-      --warn: #d97706;
-      --bad: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      max-width: 960px;
-      margin: 18px auto;
-      padding: 0 16px;
-      line-height: 1.45;
-    }
-    h1 { font-size: 22px; margin: 0 0 4px; }
-    .sub { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #fff;
-    }
-    button {
-      padding: 9px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    button:hover { background: var(--accent-hover); }
-    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
-    pre { background: #f3f4f6; padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
-    pre code { background: none; padding: 0; }
+    :root { --demo-width: 64rem; }
 
-    .controls-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .control { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-    .control input[type="range"] { width: 160px; }
-    .toggle { font-weight: 600; user-select: none; cursor: pointer; }
-    .toggle input { transform: scale(1.3); margin-right: 6px; cursor: pointer; }
-
-    /* Readouts: FPS is THE number */
-    .readouts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .readout {
-      flex: 1; min-width: 150px;
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 14px; text-align: center;
-    }
-    .readout .v { font-size: 42px; font-weight: 700; line-height: 1.1; }
-    .readout .v.small { font-size: 28px; padding-top: 8px; }
-    .readout .l { color: var(--muted); font-size: 12px; margin-top: 2px; }
-    .fps-good { color: var(--ok); }
-    .fps-mid { color: var(--warn); }
-    .fps-bad { color: var(--bad); }
-
-    /* Feel the main thread: JS-driven dot + an input to type into */
-    .feel { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
-    .track {
-      position: relative; width: 120px; height: 20px;
-      border: 1px solid var(--border); border-radius: 10px;
-    }
-    .track .dot {
-      position: absolute; top: 3px; left: 3px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--accent);
-      will-change: transform;
-    }
-    .feel input[type="text"] {
-      flex: 1; min-width: 200px;
-      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 14px;
-    }
-    .feel .hint { color: var(--muted); font-size: 12.5px; }
-
-    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .stat {
-      flex: 1; min-width: 90px;
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 10px; text-align: center;
-    }
-    .stat .v { font-size: 18px; font-weight: 700; }
-    .stat .l { color: var(--muted); font-size: 11px; }
-
+    .controls-row, .control, .feel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+    .control { font-size: 0.875rem; gap: 0.5rem; }
+    .control input[type="range"] { width: 8rem; }
+    .feel .field { flex: 1 1 14rem; }
+    .feel .meta { flex-basis: 100%; }
+    .track { position: relative; width: 7.5rem; height: 1.25rem; border: 1px solid var(--control-border); border-radius: 1rem; }
+    .track .dot { position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .stats { margin-top: 0; }
+    .stats .v { font-size: 1.125rem; }
     #grid { display: grid; gap: 1px; }
-    #grid:empty { aspect-ratio: 2 / 1; }
-    #grid .cell {
-      aspect-ratio: 1;
-      min-height: 6px;
-      border-radius: 1px;
-      background: hsl(var(--h, 200) 75% 55%);
-    }
-    .footnote { color: var(--muted); font-size: 12.5px; }
-    details summary { cursor: pointer; font-weight: 600; }
+    #grid:empty { min-height: 12rem; background: var(--bg-sunken); }
+    #grid .cell { aspect-ratio: 1; min-width: 0; background: hsl(var(--h, 200) 60% 52%); }
+    @media (prefers-reduced-motion: reduce) { .track { visibility: hidden; } }
   </style>
 </head>
 <body>
-  <main>
-  <h1>batch(): live stress test</h1>
-  <p class="sub">
-    Every frame, this page writes a new value into <strong data-bind="storeLabel">1,000</strong> independent stores, each driving its own cell below, plus one aggregate effect that reads all of them. Without <code>batch()</code> that aggregate re-runs once per store, every frame. Flip the toggle while it runs and watch the frame rate recover.
-  </p>
-
-  <div class="card">
+  <main class="example-shell">
+    <header class="example-intro">
+      <h1><code>batch()</code> under load</h1>
+      <p>Start writing to <strong data-bind="storeLabel">1,000</strong> independent stores per frame, then turn on <code>batch()</code>. Compare how many times the aggregate effect runs in each frame.</p>
+    </header>
+  <div class="demo-section">
     <div class="controls-row">
-      <button id="start">Start</button>
-      <label class="toggle control"><input type="checkbox" id="use-batch" />use batch()</label>
-      <label class="control">stores <input type="range" id="stores" min="500" max="3000" step="500" value="1000" /> <strong data-bind="storeLabel">1,000</strong></label>
+      <button id="start" class="primary">Start</button>
+      <label class="toggle control"><input type="checkbox" id="use-batch" /> Use <code>batch()</code></label>
+      <label class="control">Stores <input type="range" id="stores" min="500" max="3000" step="500" value="1000" /> <strong data-bind="storeLabel">1,000</strong></label>
     </div>
 
     <div class="readouts">
@@ -131,33 +43,33 @@
     </div>
 
     <div class="feel">
-      <span class="track"><span class="dot" id="dot"></span></span>
-      <input type="text" placeholder="Type here while it runs" />
-      <span class="hint">Both are driven by the main thread. When it stalls, they stall.</span>
+      <span class="track" aria-hidden="true"><span class="dot" id="dot"></span></span>
+      <label class="field">Typing latency <input type="text" placeholder="Type while the test runs"></label>
+      <span class="meta">Both are driven by the main thread. When it stalls, they stall.</span>
     </div>
   </div>
 
-  <div class="card">
-    <div class="stats">
-      <div class="stat"><div class="v" data-bind="sum">—</div><div class="l">sum (by aggregate effect)</div></div>
-      <div class="stat"><div class="v" data-bind="avg">—</div><div class="l">avg</div></div>
-      <div class="stat"><div class="v" data-bind="min">—</div><div class="l">min</div></div>
-      <div class="stat"><div class="v" data-bind="max">—</div><div class="l">max</div></div>
+  <div class="demo-section">
+    <div class="readouts stats">
+      <div class="readout"><div class="v" data-bind="sum">—</div><div class="l">Sum</div></div>
+      <div class="readout"><div class="v" data-bind="avg">—</div><div class="l">Average</div></div>
+      <div class="readout"><div class="v" data-bind="min">—</div><div class="l">Minimum</div></div>
+      <div class="readout"><div class="v" data-bind="max">—</div><div class="l">Maximum</div></div>
     </div>
-    <div id="grid"></div>
+    <div id="grid" aria-hidden="true"></div>
   </div>
 
-  <div class="card">
+  <div class="demo-section">
     <details>
-      <summary>What batch() actually changes</summary>
+      <summary>How batching changes the result</summary>
       <p>
         Lume already batches per store: many writes to one store in a tick trigger one flush. But an effect that reads many stores still re-runs once per store that flushed. <code>batch(fn)</code> flushes every store touched inside <code>fn</code> together, so cross-store effects run exactly once:
       </p>
-      <pre><code>batch(() => {
+      <pre tabindex="0"><code>batch(() => {
   for (const s of stores) s.value = next(s.value);
 });</code></pre>
-      <p class="footnote">
-        The per-cell effects run the same number of times in both modes; batch() never makes granular updates coarser. Only the cross-store aggregate is deduplicated, and that is what "aggregate runs per frame" shows: store count without batch, 1 with it. Everything on this page (the stores, the effects, the DOM binding, the batcher) is under 3 KB gzipped of library, no build step, valid HTML.
+      <p class="meta">
+        The per-cell effects run the same number of times in both modes; batch() never makes granular updates coarser. Only the cross-store aggregate is deduplicated, and that is what "aggregate runs per frame" shows: store count without batch, 1 with it.
       </p>
     </details>
   </div>

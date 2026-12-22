@@ -11,7 +11,7 @@ const SITE_URL = 'https://sathvikc.github.io/lume-js/';
 // contents panel is only collapsed when the script that opens it can run) and
 // applies the saved colour scheme, read from the storage entry that persist()
 // writes in client/main.js.
-const THEME_BOOT = `(function(){document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('lume-site')||'{}');if(s.theme==='light'||s.theme==='dark')document.documentElement.dataset.theme=s.theme}catch(e){}})();`;
+export const THEME_BOOT = `(function(){document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('lume-site')||'{}');if(s.theme==='light'||s.theme==='dark')document.documentElement.dataset.theme=s.theme}catch(e){}})();`;
 
 // Google Analytics, loaded once the page is idle so it never delays reading.
 const ANALYTICS = `(function(){function load(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-JMQZGCQ6L9';s.async=true;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-JMQZGCQ6L9')}if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:4000});else addEventListener('load',load,{once:true})})();`;

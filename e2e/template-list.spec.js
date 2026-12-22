@@ -16,7 +16,8 @@ test('renders rows from the template with nested paths and $index', async ({ pag
 });
 
 test('two-way inputs feed the store and clear when the store resets them', async ({ page }) => {
-  const [nameInput, cityInput] = await page.locator('.row input').all();
+  const nameInput = page.getByRole('textbox', { name: 'Name' });
+  const cityInput = page.getByRole('textbox', { name: 'City' });
   await nameInput.fill('Marie');
   await cityInput.fill('Paris');
   await page.click('#add');
@@ -61,9 +62,12 @@ test('select moves one class between rows', async ({ page }) => {
   await expect(page.locator('#people li.selected')).toHaveCount(1);
   await expect(rows.nth(1)).toHaveClass(/selected/);
 
-  await rows.nth(0).click();
+  const ada = page.getByRole('button', { name: 'Ada', exact: true });
+  await ada.press('Space');
   await expect(page.locator('#people li.selected')).toHaveCount(1);
   await expect(rows.nth(0)).toHaveClass(/selected/);
+  await expect(ada).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Grace', exact: true })).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('removing a row drops only that row', async ({ page }) => {
