@@ -110,7 +110,8 @@ export function state(obj) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
     throw new Error('state() requires a plain object');
   }
-  if (Object.isFrozen(obj) || Object.isSealed(obj)) {
+  // A frozen object is always sealed too, so this one check rejects both.
+  if (Object.isSealed(obj)) {
     throw new Error('state() requires a mutable plain object');
   }
 
