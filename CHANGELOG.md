@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Shorter, clearer core warnings:** the infinite-loop, subscriber-limit and async `batch()` messages now say what went wrong and what to check, in fewer words.
+
 ### Fixed
 
 - **Subscribers no longer get an older value after a newer one** when a subscriber's `batch()` changes a key that was still waiting in the same update, or a key is unsubscribed and subscribed again before it flushes.
