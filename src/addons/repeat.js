@@ -599,13 +599,7 @@ export function repeat(container, store, arrayKey, options) {
   if (typeof store.$subscribe === 'function') {
     unsubscribe = store.$subscribe(arrayKey, updateList);
   } else if (typeof store.subscribe === 'function') {
-    // Generic subscribe (e.g. computed) — subscribe first, then initial render
-    const subResult = store.subscribe(() => updateList());
-    updateList();
-    // Normalize both function-style and object-style (RxJS Subscription) returns
-    unsubscribe = typeof subResult === 'function'
-      ? subResult
-      : () => { subResult?.unsubscribe?.(); };
+    unsubscribe = subscribeGeneric(store, updateList);
   } else {
     // Non-reactive store — render once and return cleanup
     updateList();
@@ -617,4 +611,22 @@ export function repeat(container, store, arrayKey, options) {
     unsubscribe();
     teardown();
   };
+}
+
+/**
+ * Subscribe to a generic source (e.g. computed()) and render once. A source
+ * that calls back right away has already rendered; a lazy one still needs
+ * the initial render. Returns an unsubscribe for both function-style and
+ * object-style (RxJS Subscription) returns.
+ */
+function subscribeGeneric(store, updateList) {
+  let rendered = false;
+  const subResult = store.subscribe(() => {
+    rendered = true;
+    updateList();
+  });
+  if (!rendered) updateList();
+  return typeof subResult === 'function'
+    ? subResult
+    : () => { subResult?.unsubscribe?.(); };
 }

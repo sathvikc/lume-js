@@ -2434,4 +2434,22 @@ describe('repeat(): row teardown, first render and selection', () => {
     expect([...container.children].map(el => el.textContent)).toEqual(['2']);
     errSpy.mockRestore();
   });
+
+  it('renders a computed list once on mount', () => {
+    let calls = 0;
+    repeat(container, computed(() => [1, 2]), 'value', {
+      key: x => x,
+      render: () => { calls++; },
+    });
+    expect(calls).toBe(2); // one call per item, one pass
+  });
+
+  it('still renders a lazy source whose subscribe() does not emit immediately', () => {
+    const listeners = [];
+    const source = { value: [1], subscribe: fn => { listeners.push(fn); return () => {}; } };
+    let calls = 0;
+    repeat(container, source, 'value', { key: x => x, render: () => { calls++; } });
+    expect(calls).toBe(1);
+    expect(container.children.length).toBe(1);
+  });
 });
