@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **An `effect()` or `computed()` re-runs when a `batch()` inside its own run changes something it read,** instead of keeping the stale result.
 - **A `bindLive()` input writes only to its current binding:** not to its old key after `data-bind` changes or goes away, and not to both stores after moving into a nested `data-bind-scope`.
 - **Typing into a bound number field keeps what you type:** values such as `1e-3`, `1e2` and `-2.5` are no longer cut short while you type them, and a field already showing the stored value is left alone.
+- **A `computed()` subscriber that throws or unsubscribes no longer affects the others:** the value stays correct, the other subscribers still get it, and the error is logged as a subscriber error.
 
 ### Documentation
 
