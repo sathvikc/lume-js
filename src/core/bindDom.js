@@ -182,11 +182,21 @@ function applyHandler(el, store, path, handler) {
  * path currently ends on, so typing follows a replaced intermediate state.
  */
 function handleDataBind(el, store, path, bindingMap) {
-  const input = isFormInput(el);
-  return watchPath(store, path, (val, target, key) => {
-    if (input && bindingMap.get(el)?.target !== target) bindingMap.set(el, { target, key });
+  if (!isFormInput(el)) return watchPath(store, path, val => applyBindValue(el, val));
+  // One slot per binding, updated in place: the input listener writes to
+  // whatever this binding currently ends on, and to nothing once it stops.
+  // (bindLive always runs an element's old cleanup before rebinding it.)
+  const slot = {};
+  bindingMap.set(el, slot);
+  const stop = watchPath(store, path, (val, target, key) => {
+    slot.target = target;
+    slot.key = key;
     applyBindValue(el, val);
   });
+  return () => {
+    if (stop) stop();
+    bindingMap.delete(el);
+  };
 }
 
 /**
