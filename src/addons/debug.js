@@ -17,12 +17,12 @@
  * @module addons/debug
  */
 
-// Global debug state
 // Console styles shared by every log line below.
 const DIM = 'color: #888; font-weight: bold';
 const KEYSTYLE = 'color: #2196F3; font-weight: bold';
 const PLAIN = 'color: inherit';
 
+// Global debug state
 let globalEnabled = true;
 let globalFilter = null; // string, RegExp, or null
 const stats = new Map(); // label -> { gets: Map, sets: Map, notifies: Map }
