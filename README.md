@@ -10,15 +10,15 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-609%20passing-brightgreen.svg" alt="609 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-618%20passing-brightgreen.svg" alt="618 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.45KB-blue.svg" alt="universal core 1.45KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.42KB-blue.svg" alt="universal core 1.42KB"></a>
 <!-- /lume:badge-size-state -->
     &nbsp;
 <!-- lume:badge-size-index -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.99KB-blue.svg" alt="core + DOM 2.99KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.96KB-blue.svg" alt="core + DOM 2.96KB"></a>
 <!-- /lume:badge-size-index -->
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
@@ -28,7 +28,7 @@
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.42<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.96<!-- /lume:size-index --> KB. Everything else is opt-in.
 
 ## Example
 
