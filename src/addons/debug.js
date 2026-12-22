@@ -18,6 +18,11 @@
  */
 
 // Global debug state
+// Console styles shared by every log line below.
+const DIM = 'color: #888; font-weight: bold';
+const KEYSTYLE = 'color: #2196F3; font-weight: bold';
+const PLAIN = 'color: inherit';
+
 let globalEnabled = true;
 let globalFilter = null; // string, RegExp, or null
 const stats = new Map(); // label -> { gets: Map, sets: Map, notifies: Map }
@@ -121,7 +126,7 @@ export function createDebugPlugin(options = {}) {
 
     onInit: () => {
       if (globalEnabled) {
-        console.log(`%c[${label}]%c initialized`, 'color: #888; font-weight: bold', 'color: inherit');
+        console.log(`%c[${label}]%c initialized`, DIM, PLAIN);
       }
     },
 
@@ -136,10 +141,10 @@ export function createDebugPlugin(options = {}) {
       if (globalEnabled && getOpt('logGet', false) && matchesFilter(key)) {
         console.log(
           `%c[${label}]%c GET %c${key}%c = ${formatValue(value)}`,
-          'color: #888; font-weight: bold',
+          DIM,
           'color: #4CAF50',
-          'color: #2196F3; font-weight: bold',
-          'color: inherit'
+          KEYSTYLE,
+          PLAIN
         );
       }
 
@@ -157,10 +162,10 @@ export function createDebugPlugin(options = {}) {
       if (globalEnabled && getOpt('logSet', true) && matchesFilter(key)) {
         console.log(
           `%c[${label}]%c SET %c${key}%c: ${formatValue(oldValue)} → ${formatValue(newValue)}`,
-          'color: #888; font-weight: bold',
+          DIM,
           'color: #FF9800',
-          'color: #2196F3; font-weight: bold',
-          'color: inherit'
+          KEYSTYLE,
+          PLAIN
         );
 
         // Show stack trace if enabled (helps find where state changes originate)
@@ -176,9 +181,9 @@ export function createDebugPlugin(options = {}) {
       if (globalEnabled && matchesFilter(key)) {
         console.log(
           `%c[${label}]%c SUBSCRIBE %c${key}`,
-          'color: #888; font-weight: bold',
+          DIM,
           'color: #9C27B0',
-          'color: #2196F3; font-weight: bold'
+          KEYSTYLE
         );
       }
     },
@@ -194,10 +199,10 @@ export function createDebugPlugin(options = {}) {
       if (globalEnabled && getOpt('logNotify', true) && matchesFilter(key)) {
         console.log(
           `%c[${label}]%c NOTIFY %c${key}%c = ${formatValue(value)}`,
-          'color: #888; font-weight: bold',
+          DIM,
           'color: #E91E63',
-          'color: #2196F3; font-weight: bold',
-          'color: inherit'
+          KEYSTYLE,
+          PLAIN
         );
       }
     }
@@ -213,7 +218,7 @@ export const debug = {
    */
   enable() {
     globalEnabled = true;
-    console.log('%c[lume-debug]%c Logging enabled', 'color: #888; font-weight: bold', 'color: #4CAF50');
+    console.log('%c[lume-debug]%c Logging enabled', DIM, 'color: #4CAF50');
   },
 
   /**
@@ -221,7 +226,7 @@ export const debug = {
    */
   disable() {
     globalEnabled = false;
-    console.log('%c[lume-debug]%c Logging disabled', 'color: #888; font-weight: bold', 'color: #F44336');
+    console.log('%c[lume-debug]%c Logging disabled', DIM, 'color: #F44336');
   },
 
   /**
@@ -239,9 +244,9 @@ export const debug = {
   filter(pattern) {
     globalFilter = pattern;
     if (pattern === null) {
-      console.log('%c[lume-debug]%c Filter cleared', 'color: #888; font-weight: bold', 'color: inherit');
+      console.log('%c[lume-debug]%c Filter cleared', DIM, PLAIN);
     } else {
-      console.log(`%c[lume-debug]%c Filter set: ${pattern}`, 'color: #888; font-weight: bold', 'color: inherit');
+      console.log(`%c[lume-debug]%c Filter set: ${pattern}`, DIM, PLAIN);
     }
   },
 
@@ -280,14 +285,14 @@ export const debug = {
     const result = this.stats();
 
     if (Object.keys(result).length === 0) {
-      console.log('%c[lume-debug]%c No stats collected yet', 'color: #888; font-weight: bold', 'color: inherit');
+      console.log('%c[lume-debug]%c No stats collected yet', DIM, PLAIN);
       return result;
     }
 
-    console.group('%c[lume-debug] Statistics', 'color: #888; font-weight: bold');
+    console.group('%c[lume-debug] Statistics', DIM);
 
     for (const [label, data] of Object.entries(result)) {
-      console.group(`%c${label}`, 'color: #2196F3; font-weight: bold');
+      console.group(`%c${label}`, KEYSTYLE);
 
       // Use console.table for better formatted output
       const tableData = [];
@@ -323,6 +328,6 @@ export const debug = {
    */
   resetStats() {
     stats.clear();
-    console.log('%c[lume-debug]%c Stats reset', 'color: #888; font-weight: bold', 'color: inherit');
+    console.log('%c[lume-debug]%c Stats reset', DIM, PLAIN);
   }
 };
