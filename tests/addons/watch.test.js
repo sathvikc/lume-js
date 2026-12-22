@@ -146,4 +146,19 @@ describe('watch', () => {
       expect(spy.mock.calls[0][1]).toBe(prev);
     });
   });
+
+  it('a watch registered after a write, before its flush, reports nothing until a real change', async () => {
+    const store = state({ n: 0 });
+    store.$subscribe('n', () => {});
+    store.n = 1;
+    const calls = [];
+    watch(store, 'n', (v, prev) => calls.push([v, prev]), { immediate: false });
+
+    await Promise.resolve();
+    expect(calls).toEqual([]);
+
+    store.n = 2;
+    await Promise.resolve();
+    expect(calls).toEqual([[2, 1]]);
+  });
 });

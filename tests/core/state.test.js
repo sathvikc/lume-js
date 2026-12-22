@@ -737,4 +737,27 @@ describe('no-subscriber fast path', () => {
     expect(runs).toHaveBeenCalledTimes(1);
     cleanup();
   });
+
+  it('a subscriber added between a write and its flush gets no duplicate, observed store or not', async () => {
+    const store = state({ n: 0 });
+    store.$subscribe('n', () => {}); // keeps the store observed
+    store.n = 1;
+    const late = vi.fn();
+    store.$subscribe('n', late);
+
+    await Promise.resolve();
+    expect(late).toHaveBeenCalledTimes(1);
+    expect(late).toHaveBeenCalledWith(1);
+  });
+
+  it('a subscriber added inside batch() after a write gets only its immediate call', () => {
+    const store = state({ n: 0 });
+    store.$subscribe('n', () => {});
+    const seen = [];
+    batch(() => {
+      store.n = 1;
+      store.$subscribe('n', v => seen.push(v));
+    });
+    expect(seen).toEqual([1]);
+  });
 });
