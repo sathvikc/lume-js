@@ -272,7 +272,7 @@ effect(() => {
 // ============================================================================
 
 // Apply error classes to all input fields (consolidated)
-const errorFields = ['firstName', 'lastName', 'email', 'username', 'password', 'confirm'];
+const errorFields = ['firstName', 'lastName', 'email', 'username', 'password', 'confirm', 'terms'];
 errorFields.forEach(field => {
   effect(() => {
     const input = document.getElementById(field);
@@ -280,6 +280,7 @@ errorFields.forEach(field => {
     
     const hasError = !!errors[field];
     input.classList.toggle('error-field', hasError);
+    input.setAttribute('aria-invalid', String(hasError));
     
     // Special case: username success state
     if (field === 'username') {
@@ -303,13 +304,13 @@ effect(() => {
     const stepEl = document.getElementById(`step${i}`);
     if (stepEl) stepEl.classList.toggle('active', i === currentStep);
     
-    // Stepper indicators (progress dots)
-    const indicator = document.querySelector(`[data-step-indicator="${i}"]`);
-    if (indicator) indicator.classList.toggle('active', i <= currentStep);
-    
-    // Step labels
     const label = document.querySelector(`[data-step-label="${i}"]`);
-    if (label) label.classList.toggle('active', i === currentStep);
+    if (label) {
+      label.classList.toggle('complete', i < currentStep);
+      label.classList.toggle('active', i === currentStep);
+      if (i === currentStep) label.setAttribute('aria-current', 'step');
+      else label.removeAttribute('aria-current');
+    }
   }
 });
 
@@ -436,26 +437,39 @@ effect(() => {
 // NAVIGATION HANDLERS (Manual event listeners for buttons only)
 // ============================================================================
 
+function focusStep() {
+  requestAnimationFrame(() => {
+    document.getElementById(`step-heading-${store.ui.currentStep}`).focus();
+  });
+}
+
 function goToNextStep() {
   if (store.ui.currentStep < 4) {
     store.ui.currentStep++;
+    focusStep();
   }
 }
 
 function goToPrevStep() {
   if (store.ui.currentStep > 1) {
     store.ui.currentStep--;
+    focusStep();
   }
 }
 
 async function submitForm(e) {
   e.preventDefault();
-  
+  if (store.ui.currentStep < 4) {
+    if (!document.getElementById('nextBtn').disabled) goToNextStep();
+    return;
+  }
+
   // Mark that user attempted to submit
   store.ui.attemptedSubmit = true;
   
   if (!store.terms) {
     store.errors.terms = 'You must agree to the terms';
+    document.getElementById('terms').focus();
     return;
   }
   
@@ -480,6 +494,7 @@ async function submitForm(e) {
   });
   
   store.ui.submitted = true;
+  requestAnimationFrame(() => document.getElementById('success-heading').focus());
 }
 
 function resetForm() {
@@ -522,6 +537,7 @@ function resetForm() {
   }
   
   usernameRequestId = 0;
+  focusStep();
 }
 
 // Attach button event listeners
@@ -539,7 +555,8 @@ if (resetBtn) {
 // CLEANUP
 // ============================================================================
 
-window.addEventListener('beforeunload', () => {
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
   cleanup();
 });
 

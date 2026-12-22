@@ -136,10 +136,7 @@ board.addEventListener('pointermove', (event) => {
     const tiles = store.tiles;
     const from = tiles.findIndex((tile) => tile.id === draggedId);
     if (from === -1 || from === target) return;
-    const next = [...tiles];
-    const [moved] = next.splice(from, 1);
-    next.splice(target, 0, moved);
-    commit(next);
+    moveTile(from, target);
   });
 });
 
@@ -156,6 +153,31 @@ board.addEventListener('pointerup', endDrag);
 board.addEventListener('pointercancel', endDrag);
 
 // ── Controls ────────────────────────────────────────────────────────────────
+function moveTile(from, to) {
+  const next = [...store.tiles];
+  const [moved] = next.splice(from, 1);
+  next.splice(to, 0, moved);
+  commit(next);
+}
+
+document.getElementById('tile-move').addEventListener('submit', event => {
+  event.preventDefault();
+  const from = document.getElementById('tile-from').valueAsNumber;
+  const to = document.getElementById('tile-to').valueAsNumber;
+  const status = document.getElementById('tile-move-status');
+  const count = store.tiles.length;
+  if (from > count || to > count) {
+    status.textContent = `Choose positions from 1 to ${count}.`;
+    return;
+  }
+  if (from === to) {
+    status.textContent = 'Choose two different positions.';
+    return;
+  }
+  moveTile(from - 1, to - 1);
+  status.textContent = `Moved tile from position ${from} to ${to}.`;
+});
+
 function shuffled(tiles) {
   const next = [...tiles];
   for (let i = next.length - 1; i > 0; i--) {
@@ -221,8 +243,7 @@ async function stormLoop() {
 
 stormBtn.addEventListener('click', () => {
   stormOn = !stormOn;
-  stormBtn.classList.toggle('storm-on', stormOn);
-  stormBtn.textContent = stormOn ? 'Stop' : 'Storm';
+  stormBtn.setAttribute('aria-pressed', String(stormOn));
   if (stormOn) stormLoop();
 });
 

@@ -69,13 +69,18 @@ const repeatCleanup = repeat(listEl, filteredTodos, 'value', {
 
     // Event listeners attached once
     li.querySelector('input').addEventListener('input', () => toggleTodo(todo.id));
-    li.querySelector('button').addEventListener('click', () => deleteTodo(todo.id));
+    li.querySelector('button').addEventListener('click', () => {
+      const neighbor = li.nextElementSibling || li.previousElementSibling;
+      deleteTodo(todo.id);
+      (neighbor?.querySelector('button') || document.getElementById('new-todo')).focus();
+    });
   },
   update: (todo, li) => {
     // Called on every update - bind data
     const checkbox = li.querySelector('input');
     const titleSpan = li.querySelector('.title');
     checkbox.checked = todo.done;
+    li.querySelector('button').setAttribute('aria-label', `Delete ${todo.title}`);
     titleSpan.textContent = todo.title;
     titleSpan.className = todo.done ? 'title done' : 'title';
   }
@@ -124,7 +129,6 @@ function clearCompleted() {
 
 // Wire up form
 const form = document.getElementById('new-todo-form');
-const input = document.getElementById('new-todo');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -140,15 +144,8 @@ function updateFilterUI() {
   });
 }
 filterButtons.forEach(btn => {
-  const setFilter = () => {
-    store.filter = btn.getAttribute('data-filter');
-  };
-  btn.addEventListener('click', setFilter);
-  btn.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setFilter();
-    }
+  btn.addEventListener('click', () => {
+    store.filter = btn.dataset.filter;
   });
 });
 
@@ -161,7 +158,8 @@ const unsubscribeFilter = store.$subscribe('filter', updateFilterUI);
 updateFilterUI();
 
 // Cleanup
-window.addEventListener('beforeunload', () => {
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
   cleanup();
   emptyStateCleanup();
   repeatCleanup();

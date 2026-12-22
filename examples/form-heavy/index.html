@@ -3,305 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lume.js Multi-Step Form</title>
+  <title>Multi-step form · Lume.js Examples</title>
+  <link rel="stylesheet" href="../examples.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2em;
-    }
-    .container {
-      max-width: 520px;
-      width: 100%;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-      padding: 1.5em;
-    }
-    h1 {
-      text-align: center;
-      color: #333;
-      margin-bottom: 0.3em;
-      font-size: 1.6em;
-    }
-    .subtitle {
-      text-align: center;
-      color: #666;
-      margin-bottom: 1.2em;
-      font-size: 0.9em;
-    }
-    
-    /* Stepper */
-    .stepper {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 1em;
-    }
-    .step {
-      flex: 1;
-      height: 4px;
-      background: #e0e0e0;
-      border-radius: 2px;
-      transition: background 0.3s ease;
-    }
-    .step.active {
-      background: linear-gradient(90deg, #667eea, #764ba2);
-    }
-    .step-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 1.5em;
-      font-size: 0.85em;
-      color: #666;
-    }
-    .step-labels span {
-      transition: color 0.3s ease, font-weight 0.3s ease;
-    }
-    .step-labels span.active {
-      color: #4c51bf;
-      font-weight: 600;
-    }
-    
-    /* Step containers - use display instead of innerHTML */
-    .step-container {
-      min-height: 320px;
-    }
-    .step-content {
-      display: none;
-    }
-    .step-content.active {
-      display: block;
-      animation: fadeIn 0.3s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    /* Field Groups */
-    .field-group {
-      margin-bottom: 1.2em;
-    }
-    .field-group label {
-      display: block;
-      margin-bottom: 0.5em;
-      font-weight: 500;
-      color: #333;
-      font-size: 0.95em;
-    }
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      padding: 0.75em;
-      border: 2px solid #e0e0e0;
-      border-radius: 6px;
-      font-size: 1em;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .field-group input:focus,
-    .field-group select:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
-    .field-group input.error-field {
-      border-color: #ef4444;
-    }
-    .field-group input.input-success {
-      border-color: #10b981;
-    }
-    
-    /* Messages */
-    .error {
-      color: #ef4444;
-      font-size: 0.85em;
-      margin-top: 0.4em;
-      display: block;
-      /* min-height: 1.2em; */
-    }
-    .username-status {
-      font-size: 0.85em;
-      margin-top: 0.4em;
-      display: block;
-      /* min-height: 1.2em; */
-    }
-    .username-status.loading {
-      color: #4c51bf;
-    }
-    .username-status.available {
-      color: #10b981;
-      font-weight: 500;
-    }
-    .username-status.taken {
-      color: #ef4444;
-    }
-    
-    /* Password Strength */
-    .password-strength {
-      margin-top: 0.5em;
-      font-size: 0.85em;
-    }
-    .strength-bar {
-      height: 4px;
-      background: #e0e0e0;
-      border-radius: 2px;
-      margin-top: 0.3em;
-      overflow: hidden;
-    }
-    .strength-fill {
-      height: 100%;
-      transition: width 0.3s ease, background 0.3s ease;
-      border-radius: 2px;
-    }
-    .strength-fill.weak { width: 33%; background: #ef4444; }
-    .strength-fill.medium { width: 66%; background: #f59e0b; }
-    .strength-fill.strong { width: 100%; background: #10b981; }
-    
-    /* Radio/Checkbox */
-    .radio-group,
-    .checkbox-group {
-      display: flex;
-      gap: 1.5em;
-      flex-wrap: wrap;
-    }
-    .radio-group label,
-    .checkbox-group label {
-      display: flex;
-      align-items: center;
-      margin-bottom: 0;
-      font-weight: normal;
-      cursor: pointer;
-    }
-    .radio-group input,
-    .checkbox-group input {
-      width: auto;
-      margin-right: 0.5em;
-    }
-    
-    /* Review */
-    .review-list {
-      background: #f9fafb;
-      padding: 1.5em;
-      border-radius: 8px;
-      margin-bottom: 1em;
-    }
-    .review-list h3 {
-      margin-bottom: 1em;
-      color: #333;
-      font-size: 1.1em;
-    }
-    .review-item {
-      padding: 0.5em 0;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .review-item:last-child {
-      border-bottom: none;
-    }
-    .review-item strong {
-      color: #4c51bf;
-      margin-right: 0.5em;
-    }
-    
-    /* Actions */
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 1em;
-      margin-top: 1.5em;
-    }
-    button {
-      flex: 1;
-      padding: 0.9em 1.5em;
-      border: none;
-      border-radius: 6px;
-      font-size: 1em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    #prevBtn {
-      background: #e0e0e0;
-      color: #333;
-    }
-    #prevBtn:hover:not(:disabled) {
-      background: #d0d0d0;
-    }
-    #nextBtn,
-    #submitBtn {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-    }
-    #nextBtn:hover:not(:disabled),
-    #submitBtn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-    }
-    
-    /* Utility */
-    .hidden { display: none !important; }
-    .success-message {
-      text-align: center;
-      padding: 2em;
-      animation: fadeIn 0.4s ease;
-    }
-    .success-message h2 {
-      color: #10b981;
-      margin-bottom: 0.5em;
-    }
-    .success-message p {
-      margin-bottom: 1.5em;
-    }
-    .success-message button {
-      margin-top: 1em;
-    }
+    :root { --demo-width: 38rem; }
+
+    .stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0 0 1.5rem; padding: 0; gap: 0.25rem; font-size: 0.875rem; }
+    .stepper li { border-top: 3px solid var(--rule-strong); padding: 0.35rem 0; overflow-wrap: anywhere; color: var(--text-muted); }
+    .stepper .complete { border-color: var(--accent); }
+    .stepper .active { border-color: var(--accent); color: var(--link); font-weight: 750; }
+    .step-content { display: none; }
+    .step-content.active { display: block; }
+    .field-group { margin-bottom: 0.75rem; }
+    .field-group > label { display: block; margin-bottom: 0.25rem; }
+    .checkbox-group label, .radio-group label { font-weight: 400; }
+    .radio-group { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+    .error, .username-status, .password-strength { color: var(--text-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+    .error { color: var(--danger); }
+    .username-status.available { color: var(--success); }
+    input.error-field { border-color: var(--danger) !important; }
+    input.input-success { border-color: var(--success) !important; }
+    .strength-bar { height: 0.3rem; border-radius: 1rem; background: var(--bg-sunken); margin-block: 0.25rem; }
+    .strength-fill { height: 100%; border-radius: inherit; }
+    .strength-fill.weak { width: 33%; background: var(--danger); }
+    .strength-fill.medium { width: 67%; background: var(--warning); }
+    .strength-fill.strong { width: 100%; background: var(--success); }
+    .review-list { margin-bottom: 1rem; }
+    .review-item { border-bottom: 1px solid var(--rule); padding: 0.4rem 0; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+    .success-message { border-left: 3px solid var(--success); padding-left: 1rem; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Create Your Account</h1>
-    
-    <!-- Stepper -->
-    <div class="stepper">
-      <div class="step active" data-step-indicator="1"></div>
-      <div class="step" data-step-indicator="2"></div>
-      <div class="step" data-step-indicator="3"></div>
-      <div class="step" data-step-indicator="4"></div>
-    </div>
-    <div class="step-labels">
-      <span data-step-label="1" class="active">Personal</span>
-      <span data-step-label="2">Account</span>
-      <span data-step-label="3">Preferences</span>
-      <span data-step-label="4">Review</span>
-    </div>
-    
-    <form id="multiForm" autocomplete="off">
+  <main class="example-shell">
+    <header class="example-intro">
+      <h1>Multi-step form</h1>
+      <p>Try a sample sign-up with per-step validation, an asynchronous username check and fields that change with your account type.</p>
+    </header>
+
+    <ol class="stepper" aria-label="Form progress">
+      <li data-step-label="1" class="active" aria-current="step">Personal</li>
+      <li data-step-label="2">Account</li>
+      <li data-step-label="3">Preferences</li>
+      <li data-step-label="4">Review</li>
+    </ol>
+    <form id="multiForm" autocomplete="off" novalidate>
       <div class="step-container">
         <!-- Step 1: Personal Info -->
         <div id="step1" class="step-content active">
+          <h2 id="step-heading-1" tabindex="-1">Personal information</h2>
           <div class="field-group">
-            <label for="firstName">First Name *</label>
-            <input id="firstName" type="text" data-bind="personal.firstName" required />
-            <span class="error" data-bind="errors.firstName"></span>
+            <label for="firstName">First name *</label>
+            <input id="firstName" aria-describedby="firstName-error" type="text" data-bind="personal.firstName" required />
+            <span class="error" id="firstName-error" data-bind="errors.firstName"></span>
           </div>
           <div class="field-group">
-            <label for="lastName">Last Name *</label>
-            <input id="lastName" type="text" data-bind="personal.lastName" required />
-            <span class="error" data-bind="errors.lastName"></span>
+            <label for="lastName">Last name *</label>
+            <input id="lastName" aria-describedby="lastName-error" type="text" data-bind="personal.lastName" required />
+            <span class="error" id="lastName-error" data-bind="errors.lastName"></span>
           </div>
           <div class="field-group">
             <label for="email">Email *</label>
-            <input id="email" type="email" data-bind="personal.email" required />
-            <span class="error" data-bind="errors.email"></span>
+            <input id="email" aria-describedby="email-error" type="email" data-bind="personal.email" required />
+            <span class="error" id="email-error" data-bind="errors.email"></span>
           </div>
           <div class="field-group">
             <label for="phone">Phone (optional)</label>
@@ -311,25 +75,26 @@
 
         <!-- Step 2: Account Info -->
         <div id="step2" class="step-content">
+          <h2 id="step-heading-2" tabindex="-1">Account details</h2>
           <div class="field-group">
             <label for="username">Username *</label>
-            <input id="username" type="text" data-bind="account.username" required />
-            <span id="usernameStatus" class="username-status"></span>
-            <span class="error" data-bind="errors.username"></span>
+            <input id="username" aria-describedby="usernameStatus username-error" type="text" data-bind="account.username" required />
+            <span id="usernameStatus" class="username-status" role="status"></span>
+            <span class="error" id="username-error" data-bind="errors.username"></span>
           </div>
           <div class="field-group">
             <label for="password">Password *</label>
-            <input id="password" type="password" data-bind="account.password" required />
+            <input id="password" aria-describedby="password-error passwordStrength" type="password" data-bind="account.password" required />
             <div id="passwordStrength" class="password-strength"></div>
-            <span class="error" data-bind="errors.password"></span>
+            <span class="error" id="password-error" data-bind="errors.password"></span>
           </div>
           <div class="field-group">
-            <label for="confirm">Confirm Password *</label>
-            <input id="confirm" type="password" data-bind="account.confirm" required />
-            <span class="error" data-bind="errors.confirm"></span>
+            <label for="confirm">Confirm password *</label>
+            <input id="confirm" aria-describedby="confirm-error" type="password" data-bind="account.confirm" required />
+            <span class="error" id="confirm-error" data-bind="errors.confirm"></span>
           </div>
-          <div class="field-group">
-            <label>Account Type</label>
+          <fieldset class="field-group">
+            <legend>Account type</legend>
             <div class="radio-group">
               <label>
                 <input type="radio" name="type" value="free" data-bind="account.type" />
@@ -340,11 +105,12 @@
                 Premium
               </label>
             </div>
-          </div>
+          </fieldset>
         </div>
 
         <!-- Step 3: Preferences -->
         <div id="step3" class="step-content">
+          <h2 id="step-heading-3" tabindex="-1">Preferences</h2>
           <div class="field-group">
             <div class="checkbox-group">
               <label>
@@ -353,7 +119,7 @@
               </label>
             </div>
           </div>
-          
+
           <!-- Premium-only fields -->
           <div id="premiumFields">
             <div class="field-group">
@@ -363,8 +129,8 @@
                 <option value="yearly">Yearly ($99.99 - Save 17%)</option>
               </select>
             </div>
-            <div class="field-group">
-              <label>Payment Method</label>
+            <fieldset class="field-group">
+              <legend>Payment method</legend>
               <div class="radio-group">
                 <label>
                   <input type="radio" name="payment" value="credit" data-bind="preferences.payment" />
@@ -375,9 +141,9 @@
                   PayPal
                 </label>
               </div>
-            </div>
+            </fieldset>
           </div>
-          
+
           <!-- Free-only fields -->
           <div id="freeFields">
             <div class="field-group">
@@ -389,8 +155,8 @@
 
         <!-- Step 4: Review -->
         <div id="step4" class="step-content">
+          <h2 id="step-heading-4" tabindex="-1">Review your information</h2>
           <div class="review-list">
-            <h3>Review Your Information</h3>
             <div class="review-item">
               <strong>Name:</strong>
               <span data-bind="personal.firstName"></span>
@@ -432,26 +198,26 @@
           <div class="field-group">
             <div class="checkbox-group">
               <label>
-                <input type="checkbox" id="terms" data-bind="terms" />
+                <input type="checkbox" id="terms" aria-describedby="terms-error" data-bind="terms" />
                 I agree to the terms & conditions *
               </label>
             </div>
-            <span class="error" data-bind="errors.terms"></span>
+            <span class="error" id="terms-error" data-bind="errors.terms"></span>
           </div>
         </div>
 
         <!-- Success Message (hidden initially) -->
         <div id="successMessage" class="success-message hidden">
-          <h2>🎉 Registration Successful!</h2>
-          <p>Welcome, <span data-bind="personal.firstName"></span>! Your account has been created.</p>
-          <button type="button" id="resetBtn">Start Over</button>
+          <h2 id="success-heading" tabindex="-1">Registration successful</h2>
+          <p>Welcome, <span data-bind="personal.firstName"></span>! You completed the sample form.</p>
+          <button type="button" id="resetBtn">Start over</button>
         </div>
       </div>
 
       <div class="actions">
         <button type="button" id="prevBtn" style="display: none">Previous</button>
-        <button type="button" id="nextBtn">Next</button>
-        <button type="submit" id="submitBtn" class="hidden">Submit</button>
+        <button type="button" id="nextBtn" class="primary">Next</button>
+        <button type="submit" id="submitBtn" class="primary hidden">Submit</button>
       </div>
     </form>
   </main>

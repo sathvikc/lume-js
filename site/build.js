@@ -28,10 +28,12 @@ import { buildNav, fileOrder } from './lib/nav.js';
 import { moduleGraph } from './lib/modules.js';
 import { splitChangelog, CHANGELOG_GROUPS } from './lib/changelog.js';
 import { escape, textOf } from './lib/html.js';
-import { layout, importMap } from './templates/layout.js';
+import { layout, importMap, THEME_BOOT } from './templates/layout.js';
 import { REPO } from './templates/components.js';
-import { docsPage, homePage, examplesPage, changelogPage, versionsPage, notFoundPage, redirectPage } from './templates/pages.js';
+import { docsPage, homePage, changelogPage, versionsPage, notFoundPage, redirectPage } from './templates/pages.js';
 import { EXAMPLES, UNLISTED } from './examples.js';
+import { examplesPage } from './templates/examples.js';
+import { standaloneExample } from './lib/example-source.js';
 
 const SITE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SITE_DIR, '..');
@@ -375,36 +377,57 @@ page('versions/index.html', {
   body: versionsPage({ versions, pageUrlFor: v => `${BASE}${v.prefix}` }),
 });
 
-// Examples: each folder is copied as is, with an import map pointing the
-// bare 'lume-js' imports at this site's copy of the library.
-const exampleDirs = fs.readdirSync(path.join(ROOT, 'examples'), { withFileTypes: true })
+// Example pages share a stylesheet and run their original modules against the
+// site's library. A separate plain-text file gives readers standalone HTML.
+const exampleRoot = path.join(ROOT, 'examples');
+const exampleDirs = fs.readdirSync(exampleRoot, { withFileTypes: true })
   .filter(e => e.isDirectory()).map(e => e.name);
 const unknown = exampleDirs.filter(d => !exampleSlugs.has(d) && !UNLISTED.includes(d));
 if (unknown.length) {
   console.error(`site: examples/${unknown.join(', examples/')} not listed in site/examples.js. Add it to EXAMPLES or UNLISTED.`);
   process.exit(1);
 }
+const exampleCss = fs.readFileSync(path.join(exampleRoot, 'examples.css'), 'utf8');
+write('examples/examples.css', exampleCss);
 const exampleImports = `<script type="importmap">${importMap(BASE)}</script>`;
-for (const slug of exampleSlugs) {
-  const from = path.join(ROOT, 'examples', slug);
-  const to = path.join(OUT, 'examples', slug);
-  copyDir(from, to, src => !src.endsWith('README.md'));
-  const indexFile = path.join(to, 'index.html');
-  const source = fs.readFileSync(indexFile, 'utf8');
-  if (!/<head>/i.test(source)) throw new Error(`examples/${slug}/index.html has no <head>`);
-  const { description } = EXAMPLES.find(e => e.slug === slug);
+for (const { slug, description } of EXAMPLES) {
+  const from = path.join(exampleRoot, slug);
+  const directory = `examples/${slug}/`;
+  copyDir(from, path.join(OUT, directory), src => !src.endsWith('README.md'));
+  const source = fs.readFileSync(path.join(from, 'index.html'), 'utf8');
+  const script = fs.readFileSync(path.join(from, 'main.js'), 'utf8');
+  if (!/<head>/i.test(source) || !/<body>/i.test(source)) throw new Error(`${directory}index.html needs a <head> and <body>`);
   const meta = /<meta name="description"/i.test(source) ? '' : `\n  <meta name="description" content="${escape(description)}">`;
-  // Without an icon link the browser asks for /favicon.ico at the domain
-  // root, which is a 404 on a project site and logs a console error.
+  // Without an icon link the browser requests the domain's favicon.
   const icon = /<link[^>]+rel="icon"/i.test(source) ? '' : `\n  <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">`;
-  fs.writeFileSync(indexFile, source.replace(/<head>/i, `<head>\n  ${exampleImports}${meta}${icon}`));
-  sitemap.push(`${SITE_URL}examples/${slug}/`);
+  const nav = `<nav class="example-nav" aria-label="Example">
+    <div class="example-nav-inner">
+      <a class="example-back" href="../">← All examples</a>
+      <div class="example-links">
+        <a href="./source.txt">View source</a>
+        <a href="./source.txt" download="${slug}.html">Download HTML</a>
+      </div>
+    </div>
+  </nav>`;
+  write(`${directory}index.html`, source
+    .replace(/<head>/i, () => `<head>\n  ${exampleImports}\n  <script>${THEME_BOOT}</script>${meta}${icon}`)
+    .replace(/<body>/i, () => `<body>\n  ${nav}`));
+  // A BOM keeps browsers from guessing a legacy encoding when a static host
+  // serves the plain-text copy without a charset.
+  write(`${directory}source.txt`, '\uFEFF' + standaloneExample({
+    html: source,
+    script,
+    css: exampleCss,
+    version: latest.version,
+    siteUrl: SITE_URL,
+  }));
+  sitemap.push(`${SITE_URL}${directory}`);
 }
 page('examples/index.html', {
   title: 'Examples · Lume.js',
   description: 'Runnable Lume.js examples: a todo list, a game, forms, lists, handlers and plugins.',
   section: 'examples',
-  body: examplesPage({ base: BASE, examples: EXAMPLES }),
+  body: examplesPage({ directory: `${BASE}examples/`, sourceFor: slug => `${BASE}examples/${slug}/source.txt` }),
 });
 
 // Not found page. GitHub Pages serves it for any unknown path.

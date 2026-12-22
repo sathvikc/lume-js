@@ -242,7 +242,7 @@ function updateHistoryUI() {
   list.innerHTML = '';
   
   if (history.undoStack.length === 0 && history.redoStack.length === 0) {
-    list.innerHTML = '<li style="color: #666;">No history yet</li>';
+    list.innerHTML = '<li class="meta">No history yet</li>';
     return;
   }
   

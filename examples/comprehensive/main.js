@@ -119,8 +119,9 @@ document.getElementById('updateCrossState')?.addEventListener('click', () => {
     store.user.name = store.user.name === 'Guest' ? 'Member' : 'Guest';
 });
 
-// Cleanup on page unload (good practice)
-window.addEventListener('beforeunload', () => {
+// Dispose when leaving the page without putting it in the back/forward cache.
+window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
     group.dispose();
     if (timerUnsub) timerUnsub();
 });

@@ -233,13 +233,8 @@ function setupOption(id, configKey) {
     // Effect: sync UI to config state (reactive)
     effect(() => {
         const isActive = config[configKey];
-        if (isActive) {
-            el.classList.add('active');
-            el.querySelector('.icon').textContent = '✓';
-        } else {
-            el.classList.remove('active');
-            el.querySelector('.icon').textContent = '';
-        }
+        el.setAttribute('aria-pressed', String(isActive));
+        el.querySelector('.icon').textContent = isActive ? '✓' : '';
     });
 
     // Click handler: toggle config (which triggers effect above)
@@ -270,10 +265,15 @@ repeat('#filter-tags', filterStore, 'tags', {
         el.className = 'filter-tag';
         // Use textContent for user input to prevent XSS
         const textNode = document.createTextNode(tag.text);
-        const removeBtn = document.createElement('span');
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
         removeBtn.className = 'remove';
         removeBtn.textContent = '✕';
-        removeBtn.addEventListener('click', () => removeFilter(tag.id));
+        removeBtn.setAttribute('aria-label', `Remove filter: ${tag.text}`);
+        removeBtn.addEventListener('click', () => {
+            removeFilter(tag.id);
+            document.getElementById('filter-input').focus();
+        });
         el.appendChild(textNode);
         el.appendChild(removeBtn);
     },
