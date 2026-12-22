@@ -62,7 +62,7 @@ function checkSharedCore(name, chunk, statefulCore, coreFile, coreExports) {
  * @param {object} opts
  * @param {string} opts.root           repo root
  * @param {string} opts.outDir         where the *.min.mjs files go (not emptied)
- * @param {object} opts.terserOptions  shared terser settings from build.js
+ * @param {object} opts.terserOptions  shared terser settings (scripts/terser-options.js)
  * @param {string} [opts.logLevel]     vite log level
  */
 export async function buildCdnBundles({ root, outDir, terserOptions, logLevel }) {
