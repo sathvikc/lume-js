@@ -8,7 +8,7 @@
 > microtask-batched per store with an explicit batch() escape hatch for
 > cross-store writes.
 
-Version: 2.6.0. Install: `npm install lume-js` or import from
+Version: 2.6.1. Install: `npm install lume-js` or import from
 `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs`.
 
 Key facts agents get wrong without reading the docs: arrays and nested
@@ -270,7 +270,7 @@ FILE: README.md
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
     &nbsp;
-<a href="package.json"><img src="https://img.shields.io/badge/version-2.6.0-orange.svg" alt="v2.6.0"></a>
+<a href="package.json"><img src="https://img.shields.io/badge/version-2.6.1-orange.svg" alt="v2.6.1"></a>
     &nbsp;
 <a href="tests/"><img src="https://img.shields.io/badge/tests-618%20passing-brightgreen.svg" alt="618 tests"></a>
     &nbsp;
@@ -412,7 +412,7 @@ Import it in a module script:
 A URL without a version gets the latest release. For anything you ship, pin the exact version so a new release can't change your page:
 
 ```js
-import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.6.0/dist/index.min.mjs';
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.6.1/dist/index.min.mjs';
 ```
 
 jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x releases without crossing into 3.0. The examples below use that form; swap in an exact version when you ship.
@@ -6289,7 +6289,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.6.0, tested by 618 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.6.1, tested by 618 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 

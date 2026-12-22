@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-22
+
 ### Changed
 
 - **Shorter, clearer core warnings:** the infinite-loop, subscriber-limit and async `batch()` messages now say what went wrong and what to check, in fewer words. ([#96](https://github.com/sathvikc/lume-js/pull/96))
