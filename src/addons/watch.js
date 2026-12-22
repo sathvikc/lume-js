@@ -9,7 +9,7 @@
  * @returns {Function} unsubscribe function
  */
 export function watch(store, key, callback, { immediate = true } = {}) {
-  if (!store.$subscribe) {
+  if (!store?.$subscribe) {
     throw new Error("store must be created with state()");
   }
   // With immediate: false the first (subscribe-time) delivery only sets the
