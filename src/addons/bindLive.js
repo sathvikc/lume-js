@@ -78,9 +78,10 @@ function observe(root, store, handlers) {
     }
   };
   // Removed or moved out of root. A node moved within root shows up as a
-  // removal too, but is still inside when the records are read: keep it.
+  // removal too, but is still inside when the records are read: keep it,
+  // unless it moved into a nested data-bind-scope, which another binder owns.
   const removed = node => {
-    if (node.nodeType === 1 && !root.contains(node)) {
+    if (node.nodeType === 1 && (!root.contains(node) || inNestedScope(node, root))) {
       unbind(node);
       for (const el of node.getElementsByTagName('*')) unbind(el);
     }

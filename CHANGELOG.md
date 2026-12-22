@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **`withReadObserver()` keeps observing** after a nested call with the same observer returns.
 - **A stopped `effect()` stays stopped:** a run its stores had already queued no longer happens and subscribes it again.
 - **An `effect()` or `computed()` re-runs when a `batch()` inside its own run changes something it read,** instead of keeping the stale result.
+- **A `bindLive()` input writes only to its current binding:** not to its old key after `data-bind` changes or goes away, and not to both stores after moving into a nested `data-bind-scope`.
 
 ### Documentation
 

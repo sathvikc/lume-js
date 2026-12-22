@@ -388,4 +388,159 @@ describe('bindLive', () => {
     expect(root.querySelector('b').textContent).toBe('2');
     stop();
   });
+  describe('the input a binding writes to follows the current attribute', () => {
+    const type = (el, v) => {
+      el.value = v;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    it('writes the new key after data-bind changes on the same store', async () => {
+      const root = setupDOM(`<input data-bind="billing">`);
+      const store = state({ billing: 'A', shipping: 'B' });
+      const stop = bindLive(root, store);
+      const input = root.querySelector('input');
+
+      input.setAttribute('data-bind', 'shipping');
+      await tick();
+      expect(input.value).toBe('B');
+      type(input, 'edit');
+      expect(store.billing).toBe('A');
+      expect(store.shipping).toBe('edit');
+      stop();
+    });
+
+    it('stops writing once data-bind is removed or emptied', async () => {
+      const root = setupDOM(`<input data-bind="a">`);
+      const store = state({ a: 'A' });
+      const stop = bindLive(root, store);
+      const input = root.querySelector('input');
+
+      input.setAttribute('data-bind', '');
+      await tick();
+      type(input, 'x');
+      expect(store.a).toBe('A');
+
+      input.setAttribute('data-bind', 'a');
+      await tick();
+      input.removeAttribute('data-bind');
+      await tick();
+      type(input, 'y');
+      expect(store.a).toBe('A');
+      stop();
+    });
+
+    it('follows sibling keys of one nested store and repeated swaps', async () => {
+      const root = setupDOM(`<input data-bind="user.first">`);
+      const user = state({ first: 'Ann', last: 'Lee' });
+      const store = state({ user });
+      const stop = bindLive(root, store);
+      const input = root.querySelector('input');
+
+      for (const [path, key] of [['user.last', 'last'], ['user.first', 'first'], ['user.last', 'last']]) {
+        input.setAttribute('data-bind', path);
+        await tick();
+        type(input, `to-${key}`);
+        expect(user[key]).toBe(`to-${key}`);
+      }
+      expect(user.first).toBe('to-first');
+      stop();
+    });
+
+    it('keeps following a replaced intermediate after a rename', async () => {
+      const root = setupDOM(`<input data-bind="user.first">`);
+      const store = state({ user: state({ first: 'Ann', last: 'Lee' }) });
+      const stop = bindLive(root, store);
+      const input = root.querySelector('input');
+
+      input.setAttribute('data-bind', 'user.last');
+      await tick();
+      const next = state({ first: 'Bo', last: 'Ng' });
+      store.user = next;
+      await tick();
+      expect(input.value).toBe('Ng');
+      type(input, 'Ma');
+      expect(next.last).toBe('Ma');
+      expect(next.first).toBe('Bo');
+
+      store.user = null;
+      await tick();
+      type(input, 'gone');
+      expect(next.last).toBe('Ma');
+      stop();
+    });
+
+    it('a node removed and added back writes to its current key', async () => {
+      const root = setupDOM(`<input data-bind="a">`);
+      const store = state({ a: 'A', b: 'B' });
+      const stop = bindLive(root, store);
+      const input = root.querySelector('input');
+
+      input.remove();
+      await tick();
+      type(input, 'detached');
+      expect(store.a).toBe('A');
+      input.setAttribute('data-bind', 'b');
+      root.appendChild(input);
+      await tick();
+      type(input, 'new');
+      expect(store).toMatchObject({ a: 'A', b: 'new' });
+      stop();
+    });
+  });
+
+  describe('moves across a data-bind-scope boundary', () => {
+    const type = (el, v) => {
+      el.value = v;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const setup = () => {
+      const root = setupDOM(`<label><input data-bind="q"></label><section data-bind-scope><b data-bind="q"></b></section>`);
+      const outer = state({ q: 'outer' });
+      const inner = state({ q: 'inner' });
+      const scope = root.querySelector('section');
+      const stops = [bindLive(root, outer), bindLive(scope, inner)];
+      return { root, outer, inner, scope, stop: () => stops.forEach(s => s()) };
+    };
+
+    it('an input moved into a nested scope writes only to the inner store', async () => {
+      const { root, outer, inner, scope, stop } = setup();
+      const input = root.querySelector('input');
+      scope.appendChild(input);
+      await tick();
+
+      expect(input.value).toBe('inner');
+      type(input, 'typed');
+      expect(inner.q).toBe('typed');
+      expect(outer.q).toBe('outer');
+      outer.q = 'outer2';
+      await tick();
+      expect(input.value).toBe('typed');
+      stop();
+    });
+
+    it('the same holds for a wrapper moved in with the input inside it', async () => {
+      const { root, outer, inner, scope, stop } = setup();
+      const label = root.querySelector('label');
+      scope.appendChild(label);
+      await tick();
+
+      type(label.querySelector('input'), 'typed');
+      expect(inner.q).toBe('typed');
+      expect(outer.q).toBe('outer');
+      stop();
+    });
+
+    it('an element moved out of a nested scope binds to the outer store only', async () => {
+      const { root, outer, inner, stop } = setup();
+      const b = root.querySelector('b');
+      root.appendChild(b);
+      await tick();
+
+      expect(b.textContent).toBe('outer');
+      inner.q = 'inner2';
+      await tick();
+      expect(b.textContent).toBe('outer');
+      stop();
+    });
+  });
 });
