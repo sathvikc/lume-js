@@ -314,4 +314,81 @@ describe('computed', () => {
     expect(c.value).toBe(2);
     expect(seen).toEqual([0, 4, 2]);
   });
+
+  describe('subscriber failures and removals', () => {
+    it('a throwing subscriber is logged and does not clear the value or starve the others', () => {
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const seen = [];
+      total.subscribe(v => { if (v === 2) throw new Error('display failed'); });
+      total.subscribe(v => seen.push(v));
+
+      batch(() => { s.n = 1; });
+      expect(total.value).toBe(2);
+      expect(seen).toEqual([0, 2]);
+      expect(errSpy).toHaveBeenCalledWith(expect.stringContaining('subscriber'), expect.any(Error));
+      expect(errSpy).not.toHaveBeenCalledWith(expect.stringContaining('Error in computation'), expect.anything());
+      errSpy.mockRestore();
+    });
+
+    it('order does not matter: a throwing subscriber after a healthy one', () => {
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const seen = [];
+      total.subscribe(v => seen.push(v));
+      total.subscribe(v => { if (v === 2) throw new Error('x'); });
+
+      batch(() => { s.n = 1; });
+      expect(total.value).toBe(2);
+      expect(seen).toEqual([0, 2]);
+      errSpy.mockRestore();
+    });
+
+    it('a subscriber that unsubscribes itself does not make the next one miss the update', () => {
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const seen = [];
+      let off = null;
+      off = total.subscribe(v => { if (v === 2) off(); });
+      total.subscribe(v => seen.push(v));
+
+      batch(() => { s.n = 1; });
+      expect(seen).toEqual([0, 2]);
+
+      batch(() => { s.n = 2; });
+      expect(seen).toEqual([0, 2, 4]);
+    });
+
+    it('a subscriber removed by an earlier one during delivery is not called', () => {
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const removedCalls = [];
+      let offB = null;
+      total.subscribe(v => { if (v === 2) offB(); });
+      offB = total.subscribe(v => removedCalls.push(v));
+
+      batch(() => { s.n = 1; });
+      expect(removedCalls).toEqual([0]);
+    });
+
+    it('still reports a real computation error as undefined and recovers', () => {
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const s = state({ n: 1 });
+      const c = computed(() => {
+        if (s.n === 2) throw new Error('bad');
+        return s.n;
+      });
+      const seen = [];
+      c.subscribe(v => seen.push(v));
+
+      batch(() => { s.n = 2; });
+      expect(c.value).toBeUndefined();
+      batch(() => { s.n = 3; });
+      expect(c.value).toBe(3);
+      expect(seen).toEqual([1, undefined, 3]);
+      errSpy.mockRestore();
+    });
+  });
 });

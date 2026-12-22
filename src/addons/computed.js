@@ -64,35 +64,41 @@ export function computed(fn) {
 
   let cachedValue;
   let isInitialized = false;
-  let disposed = false;
   const subscribers = [];
 
+  // Deliver to each subscriber on its own: one that throws is logged and
+  // skipped, and one that unsubscribes (itself or a later one) mid-delivery
+  // shifts the array without making its neighbour miss the value.
+  const notify = () => {
+    let i = 0;
+    while (i < subscribers.length) {
+      const callback = subscribers[i];
+      try {
+        callback(cachedValue);
+      } catch (error) {
+        logError('[Lume.js computed] Error in subscriber:', error);
+      }
+      if (subscribers[i] === callback) i++;
+    }
+  };
+
   // Use effect to automatically track dependencies
+  // (A run already queued when dispose() stops the effect never happens:
+  // effect() itself drops it.)
   const cleanupEffect = effect(() => {
-    // A flush that collected this effect before dispose() may still call it
-    if (disposed) return;
-
+    let newValue;
     try {
-      const newValue = fn();
-
-      // Check if value actually changed - Object.is() handles NaN and -0
-      if (!isInitialized || !Object.is(newValue, cachedValue)) {
-        cachedValue = newValue;
-        isInitialized = true;
-
-        // Notify all subscribers
-        subscribers.forEach(callback => callback(cachedValue));
-      }
+      newValue = fn();
     } catch (error) {
+      // The value becomes undefined while the computation throws
       logError('[Lume.js computed] Error in computation:', error);
-      // Set to undefined on error, mark as initialized
-      if (!isInitialized || cachedValue !== undefined) {
-        cachedValue = undefined;
-        isInitialized = true;
+    }
 
-        // Notify subscribers of error state
-        subscribers.forEach(callback => callback(cachedValue));
-      }
+    // Object.is() handles NaN and -0; the first run always sets the value
+    if (!isInitialized || !Object.is(newValue, cachedValue)) {
+      cachedValue = newValue;
+      isInitialized = true;
+      notify();
     }
   });
 
@@ -138,7 +144,6 @@ export function computed(fn) {
      * Clean up computed value and stop tracking
      */
     dispose() {
-      disposed = true;
       cleanupEffect();
       subscribers.length = 0;
       isInitialized = false;
