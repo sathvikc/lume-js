@@ -30,30 +30,11 @@ import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { buildCdnBundles } from './build-cdn.js';
+import { terserOptions } from './terser-options.js';
 
 const gzipAsync = promisify(gzip);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
-
-// ecma 2020 matches the browser floor (Chrome 80 / Firefox 74 / Safari 13.1),
-// so terser may emit ES2020 syntax such as shorthand properties.
-const terserOptions = {
-  ecma: 2020,
-  compress: {
-    passes: 2,
-    hoist_funs: true,
-    unsafe: true,
-    unsafe_comps: true,
-    unsafe_methods: true,
-  },
-  mangle: {
-    toplevel: true,
-  },
-  format: {
-    comments: false,
-  },
-};
-
 
 // ── Step 1: ESM library bundles ─────────────────────────────────────────────
 console.log('\n📦 Building ESM bundles…\n');

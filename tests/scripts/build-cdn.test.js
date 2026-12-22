@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildCdnBundles } from '../../scripts/build-cdn.js';
+import { terserOptions } from '../../scripts/terser-options.js';
 
 // Builds the real *.min.mjs files into a temp dir and loads them the way a
 // no-build page does: separate files, relative imports between them. Before
@@ -12,7 +13,6 @@ import { buildCdnBundles } from '../../scripts/build-cdn.js';
 // from it never saw reads of a store made with index.min.mjs.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const terserOptions = { compress: { passes: 2 }, mangle: { toplevel: true }, format: { comments: false } };
 
 let dir;
 const load = (file) => import(pathToFileURL(path.join(dir, file)).href);
@@ -54,6 +54,20 @@ describe('minified CDN builds', () => {
     for (const file of ['state.min.mjs', 'index.min.mjs', 'handlers.min.mjs']) {
       const code = fs.readFileSync(path.join(dir, file), 'utf8');
       expect(code, file).not.toMatch(/\bfrom\s*"/);
+    }
+  });
+
+  it('logging stays safe where console is not defined', async () => {
+    const { state, batch } = await load('index.min.mjs');
+    const store = state({ n: 0 });
+    const saved = globalThis.console;
+    delete globalThis.console;
+    try {
+      // batch() warns about an async function; with no console the warning
+      // must be skipped, not turned into a ReferenceError.
+      expect(() => batch(async () => { store.n = 1; })).not.toThrow();
+    } finally {
+      globalThis.console = saved;
     }
   });
 });
