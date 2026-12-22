@@ -24,7 +24,7 @@ import { withPlugins } from 'lume-js/addons';
 
 ## Returns
 
-A new proxy around `store`. Use it in place of the store: reads, writes and `$subscribe` calls made through it go through the plugins. Reads and writes made on the original store don't. With an empty `plugins` array, `store` itself is returned.
+A new proxy around `store`. Use it in place of the store: reads, writes and `$subscribe` calls made through it go through the plugins. Reads and writes made on the original store don't. With an empty `plugins` array, `store` itself is returned, and it has no `$dispose()`: when the list can be empty, call `wrapped.$dispose?.()`.
 
 The wrapper also has a `$dispose()` method, which stops `onNotify` from being called.
 
