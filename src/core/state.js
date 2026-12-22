@@ -75,11 +75,33 @@ const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
  * @param {function} fn - The function to run under observation
  */
 export function withReadObserver(onRead, fn) {
+  // Nested inside a scope with the same observer: leave removal to that
+  // outer scope, or its later reads would go unobserved.
+  const nested = readers.has(onRead);
   readers.add(onRead);
   try {
     return fn();
   } finally {
-    readers.delete(onRead);
+    if (!nested) readers.delete(onRead);
+  }
+}
+
+/**
+ * Call every subscriber in subs with value. A subscriber that throws is
+ * logged and skipped; one that unsubscribes mid-delivery shifts the array,
+ * so the index only advances when the slot still holds the one just called.
+ * Module-level so creating a store allocates no extra closure.
+ */
+function deliver(subs, key, value) {
+  let i = 0;
+  while (i < subs.length) {
+    const fn = subs[i];
+    try {
+      fn(value);
+    } catch (err) {
+      logError(`[Lume.js state] Error notifying subscriber for key "${String(key)}":`, err);
+    }
+    if (subs[i] === fn) i++;
   }
 }
 
@@ -108,12 +130,16 @@ export function state(obj) {
   // Named pieces shared by the per-state microtask flush and batch().
 
   function runBeforeFlushHooks() {
-    for (let i = 0; i < beforeFlushHooks.length; i++) {
+    let i = 0;
+    while (i < beforeFlushHooks.length) {
+      const hook = beforeFlushHooks[i];
       try {
-        beforeFlushHooks[i]();
+        hook();
       } catch (err) {
         logError('[Lume.js state] Error in beforeFlush hook:', err);
       }
+      // A hook that removed itself shifted the next one into slot i
+      if (beforeFlushHooks[i] === hook) i++;
     }
   }
 
@@ -137,20 +163,9 @@ export function state(obj) {
     const entries = Array.from(pendingNotifications);
     pendingNotifications.clear();
     for (const [key, value] of entries) {
-      if (listeners[key]) {
-        const subs = listeners[key];
-        let i = 0;
-        while (i < subs.length) {
-          const fn = subs[i];
-          try {
-            fn(value);
-          } catch (err) {
-            logError(`[Lume.js state] Error notifying subscriber for key "${String(key)}":`, err);
-          }
-          // Only advance if fn wasn't removed (something shifted into its place)
-          if (subs[i] === fn) i++;
-        }
-      }
+      // A batch() opened by an earlier subscriber in this pass may have
+      // rewritten key and delivered it already: the snapshot is stale.
+      if (listeners[key] && Object.is(obj[key], value)) deliver(listeners[key], key, value);
     }
   }
 
@@ -245,14 +260,17 @@ export function state(obj) {
     }
     listeners[key].push(fn);
     listenerCount++;
+    // Single use: calling a handle again must not remove a second
+    // registration of the same fn. While this handle is live, at least one
+    // copy of fn is still in the list (each handle removes exactly one).
+    let live = true;
     return () => {
-      if (listeners[key]) {
-        const idx = listeners[key].indexOf(fn);
-        if (idx !== -1) {
-          listeners[key].splice(idx, 1);
-          listenerCount--; // inside the idx guard: a double-unsubscribe is a no-op
-          if (listeners[key].length === 0) delete listeners[key];
-        }
+      if (live) {
+        live = false;
+        const subs = listeners[key];
+        subs.splice(subs.indexOf(fn), 1);
+        listenerCount--;
+        if (subs.length === 0) delete listeners[key];
       }
     };
   }

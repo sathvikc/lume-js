@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { state } from 'src/core/state.js';
 import { bindDom } from 'src/core/bindDom.js';
+import { batch } from 'src/core/batch.js';
 
 function setupDOM(html) {
   document.body.innerHTML = html;
@@ -325,6 +326,28 @@ describe('bindDom', () => {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     expect(Number.isNaN(store.age)).toBe(true);
 
+    cleanup();
+  });
+
+  it('an input follows the record a mid-flush batch() switched to', async () => {
+    const root = setupDOM(`<div><input data-bind="user.name" /></div>`);
+    const first = state({ name: 'old' });
+    const second = state({ name: 'new' });
+    const store = state({ go: false, user: null });
+    store.$subscribe('go', v => { if (v) batch(() => { store.user = second; }); });
+    const cleanup = bindDom(root, store);
+    const input = root.querySelector('input');
+
+    store.go = true;
+    store.user = first;
+    await Promise.resolve();
+    expect(store.user).toBe(second);
+    expect(input.value).toBe('new');
+
+    input.value = 'typed';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(second.name).toBe('typed');
+    expect(first.name).toBe('old');
     cleanup();
   });
 

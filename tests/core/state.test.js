@@ -427,6 +427,49 @@ describe('state edge cases', () => {
     expect(order).toEqual(['beforeFlush', 'subscriber']);
   });
 
+  it('each unsubscribe handle removes only its own registration, however often it is called', async () => {
+    const store = state({ x: 0 });
+    const spy = vi.fn();
+    const first = store.$subscribe('x', spy);
+    store.$subscribe('x', spy);
+    spy.mockClear();
+
+    first();
+    first(); // must not remove the second registration
+    store.x = 1;
+    await Promise.resolve();
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('an effect subscription handle is also single-use', async () => {
+    // Two effects reading the same key share nothing; stopping one twice
+    // leaves the other running.
+    const store = state({ x: 0 });
+    const a = vi.fn(() => store.x);
+    const b = vi.fn(() => store.x);
+    const stopA = effect(a);
+    effect(b);
+    stopA();
+    stopA();
+    store.x = 1;
+    await Promise.resolve();
+    expect(b).toHaveBeenCalledTimes(2);
+    expect(a).toHaveBeenCalledTimes(1);
+  });
+
+  it('a $beforeFlush hook that removes itself does not make the next hook miss the flush', async () => {
+    const store = state({ count: 0 });
+    store.$subscribe('count', () => {});
+    const second = vi.fn();
+    let offFirst = null;
+    offFirst = store.$beforeFlush(() => offFirst());
+    store.$beforeFlush(second);
+
+    store.count = 1;
+    await Promise.resolve();
+    expect(second).toHaveBeenCalledTimes(1);
+  });
+
   it('$beforeFlush returns an unsubscribe function', async () => {
     const store = state({ count: 0 });
     const spy = vi.fn();
@@ -588,6 +631,36 @@ describe('no-subscriber fast path', () => {
     await Promise.resolve();
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith(1);
+  });
+
+  it('unsubscribing and resubscribing before the flush never replays an older value', async () => {
+    const store = state({ n: 0 });
+    const seen = [];
+    const off = store.$subscribe('n', () => {});
+    store.n = 1; // queued while observed
+    off();
+    store.n = 2; // unobserved write
+    store.$subscribe('n', v => seen.push(v));
+
+    await Promise.resolve();
+    expect(seen).toEqual([2]);
+    expect(store.n).toBe(2);
+  });
+
+  it('a late subscriber still receives a newer write made before the flush', async () => {
+    const store = state({ n: 0 });
+    store.$subscribe('n', () => {});
+    store.n = 1;
+    const seen = [];
+    store.$subscribe('n', v => seen.push(v));
+    store.n = 2;
+
+    await Promise.resolve();
+    expect(seen).toEqual([1, 2]);
+
+    store.n = 1; // later deliveries are unaffected, even back to the first value
+    await Promise.resolve();
+    expect(seen).toEqual([1, 2, 1]);
   });
 
   it('unsubscribing the last listener re-arms the fast path without losing state', async () => {

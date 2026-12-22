@@ -314,6 +314,55 @@ describe('batch', () => {
     expect(store.a).toBe(50);
   });
 
+  it('a batch opened mid-flush supersedes a later key still waiting in that flush', async () => {
+    // Reverse of the already-delivered case above: b is written by the
+    // nested batch BEFORE the outer flush reaches its own (older) b entry.
+    const store = state({ a: 0, b: 0 });
+    const seenB = [];
+    store.$subscribe('a', v => { if (v) batch(() => { store.b = 2; }); });
+    store.$subscribe('b', v => seenB.push(v));
+
+    store.a = 1;
+    store.b = 1;
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(store.b).toBe(2);
+    expect(seenB).toEqual([0, 2]);
+
+    // The next real change still delivers normally
+    store.b = 3;
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(seenB).toEqual([0, 2, 3]);
+  });
+
+  it('the same sequence inside an outer batch() delivers the final value once', () => {
+    const store = state({ a: 0, b: 0 });
+    const seenB = [];
+    store.$subscribe('a', v => { if (v) batch(() => { store.b = 2; }); });
+    store.$subscribe('b', v => seenB.push(v));
+
+    batch(() => {
+      store.a = 1;
+      store.b = 1;
+    });
+
+    expect(store.b).toBe(2);
+    expect(seenB).toEqual([0, 2]);
+  });
+
+  it('a write that returns to the flushed value is still delivered', async () => {
+    // Write-and-revert within one tick is coalesced, not dropped: the
+    // pending value equals the store's value, so it is delivered.
+    const store = state({ n: 0 });
+    const seen = [];
+    store.$subscribe('n', v => seen.push(v));
+
+    store.n = 1;
+    store.n = 0;
+    await Promise.resolve();
+    expect(seen).toEqual([0, 0]);
+  });
+
   it('effects queued by a batch and by a later microtask both run once', async () => {
     const store = state({ x: 0 });
     let effectRuns = 0;
