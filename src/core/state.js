@@ -368,7 +368,19 @@ export function state(obj) {
       throw new Error('Subscriber must be a function');
     }
 
-    const unsubscribe = addListener(key, fn, 'New subscriber');
+    // A write to key is waiting for its flush: the immediate call below
+    // already shows that value, so let this listener skip its delivery.
+    let listener = fn;
+    if (pendingNotifications.has(key)) {
+      const seen = obj[key];
+      let first = true;
+      listener = v => {
+        if (!first || !Object.is(v, seen)) fn(v);
+        first = false;
+      };
+    }
+
+    const unsubscribe = addListener(key, listener, 'New subscriber');
 
     // Over the cap: listener was not added, skip the immediate call too
     if (unsubscribe === noopUnsubscribe) return unsubscribe;
