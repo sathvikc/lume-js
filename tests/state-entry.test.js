@@ -55,6 +55,35 @@ describe('lume-js/state universal entry', () => {
     expect(reads).toEqual(['x']);
   });
 
+  it('nesting the same observer keeps it active for the outer scope', () => {
+    const store = state({ a: 1, b: 2, c: 3 });
+    const reads = [];
+    const observer = (_proxy, key) => reads.push(key);
+
+    withReadObserver(observer, () => {
+      void store.a;
+      withReadObserver(observer, () => { void store.b; });
+      void store.c;
+    });
+    void store.a; // outside every scope: not observed
+
+    expect(reads).toEqual(['a', 'b', 'c']);
+  });
+
+  it('a nested observer that throws still restores the outer one', () => {
+    const store = state({ a: 1, b: 2 });
+    const reads = [];
+    const observer = (_proxy, key) => reads.push(key);
+
+    withReadObserver(observer, () => {
+      try {
+        withReadObserver(observer, () => { throw new Error('x'); });
+      } catch { /* expected */ }
+      void store.b;
+    });
+    expect(reads).toEqual(['b']);
+  });
+
   it('there is no document in this environment (proves DOM-free)', () => {
     expect(typeof document).toBe('undefined');
   });
