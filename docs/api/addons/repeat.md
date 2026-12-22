@@ -180,7 +180,7 @@ The [design decisions](../../design/design-decisions.md#why-create--update-inste
 
 To reorder, `repeat()` keeps in place the longest run of rows that are already in the right order and moves only the others, so swapping two far-apart rows moves two elements. `update` runs for every row whose position in the array changed, moved in the page or not: removing the first item gives every later row a new index, so they all get `update`. Rows that don't move in the page keep what's happening inside them: a playing `<video>`, an `<iframe>`, a running CSS transition.
 
-If the key holds something other than an array, a warning is logged and the list is left as it is. If two items have the same key, a warning is logged and only the first is rendered. If `render`, `create` or `update` throws for a row, the error is logged and the other rows are still rendered.
+If the key holds something other than an array, a warning is logged and the list is left as it is. If two items have the same key, a warning is logged and only the first is rendered. If `render`, `create` or `update` throws for a row, the error is logged and the other rows are still rendered. If a cleanup or `remove` throws, the error is logged and the other rows are still removed.
 
 ## Selection
 

@@ -568,16 +568,19 @@ export function repeat(container, store, arrayKey, options) {
   const selection = select && trackSelection(select, store, rows);
 
   // A row leaves (list update or teardown): the cleanup create() returned
-  // runs first (its errors are logged, not thrown), then options.remove.
+  // runs first, then options.remove. Errors from either are logged, not
+  // thrown, so one failing row never stops the others from being removed.
   function disposeRow(k, row) {
-    if (row.cleanup) {
-      try {
-        row.cleanup();
-      } catch (err) {
-        logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
-      }
+    try {
+      if (row.cleanup) row.cleanup();
+    } catch (err) {
+      logError(`[Lume.js] repeat(): cleanup error for key "${k}":`, err);
     }
-    if (typeof remove === 'function') remove(row.item, row.el);
+    try {
+      if (typeof remove === 'function') remove(row.item, row.el);
+    } catch (err) {
+      logError(`[Lume.js] repeat(): remove error for key "${k}":`, err);
+    }
   }
 
   // Run create-returned cleanups and remove callbacks for every row, then

@@ -2394,3 +2394,44 @@ describe('repeat select option', () => {
     });
   });
 });
+
+describe('repeat(): row teardown, first render and selection', () => {
+  let container;
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+  });
+  afterEach(() => container.remove());
+  it('a throwing remove() does not stop other rows from being cleaned up', () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = state({ items: [1, 2] });
+    const cleaned = [];
+    const stop = repeat(container, store, 'items', {
+      key: x => x,
+      create: (x) => () => cleaned.push(x),
+      update: (x, el) => { el.textContent = String(x); },
+      remove: (x) => { if (x === 1) throw new Error('remove failed'); },
+    });
+
+    stop();
+    expect(cleaned).toEqual([1, 2]);
+    expect(container.children.length).toBe(0);
+    expect(errSpy).toHaveBeenCalled();
+    errSpy.mockRestore();
+  });
+
+  it('a throwing remove() during a list update still removes the row', async () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = state({ items: [1, 2] });
+    repeat(container, store, 'items', {
+      key: x => x,
+      render: (x, el) => { el.textContent = String(x); },
+      remove: () => { throw new Error('remove failed'); },
+    });
+
+    store.items = [2];
+    await Promise.resolve();
+    expect([...container.children].map(el => el.textContent)).toEqual(['2']);
+    errSpy.mockRestore();
+  });
+});
