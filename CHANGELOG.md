@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Documentation
+
+- **Redesigned examples you can download:** every demo matches the docs site, works better from the keyboard, and comes as a single HTML file that runs in your browser. ([#95](https://github.com/sathvikc/lume-js/pull/95))
+
 ## [2.6.0] - 2026-12-18
 
 ### Added
