@@ -25,6 +25,8 @@ describe('watch', () => {
 
   it('throws if not a state store', () => {
     expect(() => watch({}, 'x', () => {})).toThrow('store must be created with state()');
+    expect(() => watch(null, 'x', () => {})).toThrow('store must be created with state()');
+    expect(() => watch(undefined, 'x', () => {})).toThrow('store must be created with state()');
   });
 
   describe('{ immediate: false }', () => {
