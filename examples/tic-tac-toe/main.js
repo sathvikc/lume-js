@@ -186,6 +186,7 @@ function handleClick(index) {
   // Keep keyboard focus in the game after replacing the board.
   if (hadBoardFocus) {
     requestAnimationFrame(() => {
+      if (document.activeElement !== document.body) return;
       const nextCell = Array.from(boardEl.querySelectorAll('button'))
         .find(cell => Number(cell.dataset.index) > index) || boardEl.querySelector('button');
       (nextCell || resetButton).focus();
