@@ -2,7 +2,7 @@
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is <!-- lume:version -->2.6.0<!-- /lume:version -->, tested by <!-- lume:tests -->618<!-- /lume:tests --> tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is <!-- lume:version -->2.6.1<!-- /lume:version -->, tested by <!-- lume:tests -->618<!-- /lume:tests --> tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
