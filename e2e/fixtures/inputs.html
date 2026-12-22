@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Input binding fixture</title>
+</head>
+<body>
+  <main id="static">
+    <input id="num" type="number" step="any" data-bind="n">
+  </main>
+  <main id="live">
+    <input id="live-input" data-bind="billing">
+    <section id="scope" data-bind-scope>
+      <b id="inner-out" data-bind="q"></b>
+    </section>
+    <input id="mover" data-bind="q">
+  </main>
+
+  <script type="module">
+    import { state, bindDom } from 'lume-js';
+    import { bindLive } from 'lume-js/addons';
+
+    window.numbers = state({ n: null });
+    bindDom(document.getElementById('static'), window.numbers);
+
+    window.outer = state({ billing: 'A', shipping: 'B', q: 'outer' });
+    window.inner = state({ q: 'inner' });
+    bindLive(document.getElementById('live'), window.outer);
+    bindLive(document.getElementById('scope'), window.inner);
+    window.ready = true;
+  </script>
+</body>
+</html>
