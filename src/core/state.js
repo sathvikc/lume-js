@@ -228,8 +228,7 @@ export function state(obj) {
 
       if (iterations >= MAX_FLUSH_ITERATIONS) {
         logError(
-          '[Lume.js state] Maximum flush iterations reached (100). ' +
-          'This usually indicates an infinite loop caused by an effect or computed mutating state it depends on.'
+          '[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
         );
       }
     });
@@ -253,8 +252,7 @@ export function state(obj) {
     if (listeners[key].length >= MAX_SUBSCRIBERS) {
       logError(
         `[Lume.js state] Subscriber limit (${MAX_SUBSCRIBERS}) reached for key "${String(key)}". ` +
-        `${kind} ignored — it will NOT receive updates. ` +
-        'This usually means subscriptions are created in a loop without cleanup.'
+        `${kind} ignored, so it won't update. Are subscriptions created in a loop without cleanup?`
       );
       return noopUnsubscribe;
     }

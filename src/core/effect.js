@@ -149,8 +149,7 @@ function autoTrackedEffect(fn) {
     } else {
       passes = 0;
       logError(
-        '[Lume.js effect] Maximum re-runs reached (100). ' +
-        'This usually indicates an infinite loop caused by an effect or computed mutating state it depends on.'
+        '[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
       );
     }
   }

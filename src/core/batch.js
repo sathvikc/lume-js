@@ -65,8 +65,7 @@ function flushBatchedStates() {
     // and flush it on their next write via the normal microtask path.
     batchedStates.clear();
     logError(
-      '[Lume.js state] Maximum batch flush iterations reached (100). ' +
-      'This usually indicates an infinite loop caused by an effect or computed mutating state it depends on.'
+      '[Lume.js state] Maximum batch flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
     );
   }
 }
@@ -119,8 +118,7 @@ export function batch(fn) {
     result = fn();
     if (result && typeof result.then === 'function') {
       logWarn(
-        '[Lume.js batch] batch() received an async function. Only writes before the first await are batched; ' +
-        'later writes flush via normal microtasks.'
+        '[Lume.js batch] batch() received an async function. Only writes before the first await are batched.'
       );
     }
     return result;
