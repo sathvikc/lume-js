@@ -259,17 +259,19 @@ export function defaultFocusPreservation(container) {
 
   let selectionStart = null;
   let selectionEnd = null;
+  let selectionDirection;
 
   if (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') {
     selectionStart = activeEl.selectionStart;
     selectionEnd = activeEl.selectionEnd;
+    selectionDirection = activeEl.selectionDirection;
   }
 
   return () => {
     if (document.body.contains(activeEl)) {
       activeEl.focus();
       if (selectionStart !== null && selectionEnd !== null) {
-        activeEl.setSelectionRange(selectionStart, selectionEnd);
+        activeEl.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
       }
     }
   };
