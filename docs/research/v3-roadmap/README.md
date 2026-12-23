@@ -1,5 +1,8 @@
 # Lume.js v3 decision proposal
 
+> [!IMPORTANT]
+> **Historical proposal under the earlier brief.** Start with [v3 discovery](DISCOVERY.md) for the expanded review. The recommendation below, fixed budgets, acceptance gates, API assumptions and exclusions throughout the earlier reports are superseded as decision criteria. The experiments remain evidence under their stated conditions. No architecture, implementation, release or Fry Labs change has been approved.
+
 **Recommend one more experiment. Hold the major release.** A developer should be able to define a filtered list or a price once in JavaScript, use it immediately in business logic, bind it to ordinary HTML in several places, and replace that HTML without leaving a listener behind. Keep `state({ … })` and shallow property access. Test a shared, lazy dependency graph under it and explicit ownership of each binding. The value of the change is how much synchronization code the developer can delete.
 
 The strongest alternative is to stay on v2 with plain functions, `batch`, better recipes and narrow repairs. Take that route if it solves the same workflows as simply or the full candidate misses the gates below. An organization move, a different graph algorithm or an extra primitive alone gives no reason to upgrade.
