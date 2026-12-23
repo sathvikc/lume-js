@@ -30,7 +30,7 @@ Import only the ones you use.
 | `className` | `data-classname` | Sets the whole `class` attribute to the value |
 | `stringAttr('href')` | `data-href` | Sets the attribute to the value; removes it for `null` or `undefined` |
 | `boolAttr('readonly')` | `data-readonly` | Adds or removes a boolean attribute |
-| `ariaAttr('pressed')` | `data-aria-pressed` | Sets the ARIA attribute to `"true"` or `"false"` |
+| `ariaAttr('pressed')` | `data-aria-pressed` | Sets the ARIA attribute to `"true"` or `"false"`; for names that take text, an id or a number, such as `label`, sets the value itself |
 | `on('click', …)` | `data-onclick` | Attaches the function stored at the key as an event listener |
 | `htmlAttrs()` | many | `show`, plus boolean, string and ARIA handlers for a long list of standard attributes (not `classToggle`, `className` or `on`) |
 | `formHandlers`, `a11yHandlers` | a few | Small ready-made arrays |

@@ -66,7 +66,7 @@
         {"path": "docs/api/handlers/show.md", "title": "show", "description": "Show or hide an element"},
         {"path": "docs/api/handlers/className.md", "title": "className", "description": "Set the class attribute"},
         {"path": "docs/api/handlers/boolAttr.md", "title": "boolAttr()", "description": "Add or remove a boolean attribute"},
-        {"path": "docs/api/handlers/ariaAttr.md", "title": "ariaAttr()", "description": "Set an ARIA attribute to true or false"},
+        {"path": "docs/api/handlers/ariaAttr.md", "title": "ariaAttr()", "description": "Set an ARIA attribute to true or false, or to a value"},
         {"path": "docs/api/handlers/classToggle.md", "title": "classToggle()", "description": "Add or remove one class"},
         {"path": "docs/api/handlers/stringAttr.md", "title": "stringAttr()", "description": "Set an attribute's text"},
         {"path": "docs/api/handlers/on.md", "title": "on()", "description": "Attach event listeners from the store"},
