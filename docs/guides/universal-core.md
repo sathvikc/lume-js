@@ -1,6 +1,6 @@
 # Using the core outside the browser
 
-`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, <!-- lume:size-state -->1.42<!-- /lume:size-state --> KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
+`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
 
 ```js
 import { state, batch } from 'lume-js/state';
@@ -10,7 +10,7 @@ In the browser, the main entry adds `bindDom()` and `effect()` to the same funct
 
 <!-- lume:comment-size-index -->
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.96 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.98 KB
 ```
 <!-- /lume:comment-size-index -->
 
@@ -116,8 +116,8 @@ Only reads made during the synchronous run of `fn` are reported.
 
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
-| `lume-js/state` (`dist/state.min.mjs`) | <!-- lume:size-state -->1.42<!-- /lume:size-state --> KB | <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.96<!-- /lume:size-index --> KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js/state` (`dist/state.min.mjs`) | <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB | <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
+| `lume-js` (`dist/index.min.mjs`) | <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
