@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - **`bindLive()` in the script-tag build:** pages that load `lume.global.js` with a classic script tag, such as htmx or Turbo pages, can now use `Lume.bindLive()` for HTML swapped in after load.
+- **`hydrateState<T>()` keeps your state's keys in TypeScript:** it returns `Partial<T>`; the call without a type still returns `object`.
 
 ### Fixed
 

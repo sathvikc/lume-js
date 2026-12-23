@@ -541,6 +541,7 @@ export function createCleanupGroup(): CleanupGroup;
  * ```
  */
 export function hydrateState(selector?: string, validate?: (data: unknown) => boolean): object;
+export function hydrateState<T extends object>(selector?: string, validate?: (data: unknown) => boolean): Partial<T>;
 
 /**
  * Options for persist()
