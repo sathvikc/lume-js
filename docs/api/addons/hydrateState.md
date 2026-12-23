@@ -7,6 +7,12 @@ function hydrateState(
   selector?: string,
   validate?: (data: unknown) => boolean
 ): object
+
+// TypeScript: name your state's type to keep its keys (since 2.7.0)
+function hydrateState<T extends object>(
+  selector?: string,
+  validate?: (data: unknown) => boolean
+): Partial<T>
 ```
 
 ```js
@@ -73,6 +79,19 @@ const cart = state(hydrateState('#cart-data'));
 ```
 
 On the server, escape `<` in the JSON (as `\u003c`) so that a value containing `</script>` can't end the element early. Most server JSON helpers for HTML have an option for this.
+
+## TypeScript
+
+Called without a type, `hydrateState()` returns `object`. Name your state's type to keep its keys; the result is `Partial`, because any key can be missing from the page:
+
+```ts
+interface Page { title: string; count: number }
+
+const store = state({ title: '', count: 0, ...hydrateState<Page>() });
+store.count.toFixed(); // number
+```
+
+The type is a promise about the data, not a check. Use `validate` when the JSON could have another shape.
 
 ## See also
 
