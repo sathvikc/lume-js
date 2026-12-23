@@ -34,7 +34,7 @@ const store = state({
   },
 });
 
-bindDom(document.body, store, { handlers: [on('click', 'keydown')] });
+const unbind = bindDom(document.body, store, { handlers: [on('click', 'keydown')] });
 ```
 
 | The key holds | Result |
@@ -58,12 +58,19 @@ An injected `data-on*` attribute can only point at a function that is already in
 
 ## Cleanup
 
-The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set the keys to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask:
+The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
 
 ```js
-batch(() => { store.save = null; });
+import { batch } from 'lume-js';
+
+batch(() => {
+  store.add = null;
+  store.submitOnEnter = null;
+});
 unbind();
 ```
+
+With [`bindLive()`](../addons/bindLive.md), removing a `data-on…` attribute from an element doesn't detach its listener either. Set the key to `null`, or remove the element.
 
 ## See also
 
