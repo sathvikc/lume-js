@@ -134,7 +134,7 @@ git push origin vX.Y.Z
 
 - [ ] Go to GitHub → Releases → Draft a new release
 - [ ] Tag: `vX.Y.Z` (the tag you just pushed)
-- [ ] Title: `Lume.js vX.Y.Z`
+- [ ] Title: `vX.Y.Z` (the tag on its own, without "Lume.js")
 - [ ] Body: use `.github/RELEASE_TEMPLATE.md` as a starting point
 - [ ] Publish release
 
