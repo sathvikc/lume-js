@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **`bindLive()` in the script-tag build:** pages that load `lume.global.js` with a classic script tag, such as htmx or Turbo pages, can now use `Lume.bindLive()` for HTML swapped in after load.
 
+### Fixed
+
+- **`ariaAttr()` writes the value for attributes that take text, an id or a number:** `ariaAttr('label')` now sets `aria-label="Close"` instead of `"true"`. True/false states such as `aria-pressed` are unchanged.
+
 ## [2.6.2] - 2026-12-22
 
 ### Fixed

@@ -2,6 +2,7 @@ import { show }       from './show.js';
 import { boolAttr }   from './boolAttr.js';
 import { ariaAttr }   from './ariaAttr.js';
 import { stringAttr } from './stringAttr.js';
+import { ARIA_STRING_ATTRS } from './ariaNames.js';
 
 /** @see https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes#boolean_attributes */
 const BOOL_ATTRS = [
@@ -28,17 +29,6 @@ const ARIA_BOOL_ATTRS = [
   'busy', 'modal', 'multiselectable', 'multiline', 'readonly', 'atomic',
 ];
 
-/** ARIA string/token/numeric attributes — value passed through as-is. */
-const ARIA_STRING_ATTRS = [
-  'current', 'live', 'relevant', 'haspopup',
-  'sort', 'autocomplete', 'orientation',
-  'label', 'describedby', 'labelledby', 'controls', 'owns',
-  'activedescendant', 'errormessage', 'details', 'flowto',
-  'valuenow', 'valuemin', 'valuemax', 'valuetext',
-  'colcount', 'colindex', 'colspan', 'rowcount', 'rowindex', 'rowspan',
-  'level', 'setsize', 'posinset', 'placeholder', 'roledescription',
-  'keyshortcuts', 'braillelabel', 'brailleroledescription',
-];
 
 /**
  * One-import preset that enables all standard HTML attributes as reactive handlers.
