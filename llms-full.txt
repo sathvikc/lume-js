@@ -447,7 +447,7 @@ The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd
 
 ### One classic script
 
-`dist/lume.global.js` puts the core, the handlers and every addon except `bindLive()` on `window.Lume`, in one minified file. Use it where module scripts aren't an option. For `bindLive()`, load `addons.min.mjs` next to `index.min.mjs` in a module script:
+`dist/lume.global.js` puts the core, the handlers and every addon, `bindLive()` included since 2.7.0, on `window.Lume`, in one minified file. Use it where module scripts aren't an option:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/lume-js@2/dist/lume.global.js"></script>
@@ -3020,7 +3020,7 @@ Lists rendered by [`repeat()`](repeat.md) with `template` contain `data-bind` at
 - Use `bindLive()` instead of `bindDom()` on a root, not as well. Binding the same elements with both binds them twice.
 - `bindLive()` watches the inside of `root`. If `root` itself is removed from the page, call the returned function.
 - Only the attributes `bindDom()` would bind are watched for changes (`data-bind`, the default handler attributes and your handlers' attributes). Changing other attributes costs nothing.
-- `bindLive()` is not in the all-in-one `lume.global.js` file yet, because it would take that file past its size budget. Load `addons.min.mjs` (with `index.min.mjs`) or install the npm package.
+- With a classic script tag, `bindLive()` is on `window.Lume` in `lume.global.js` (since 2.7.0), next to everything else.
 
 ## Security
 
@@ -5744,6 +5744,8 @@ store.$subscribe('text', (value) => {
 - ❌ The 2026-10 rejection of `MutationObserver` ("Why Path Bindings Follow Object Replacement") still stands: it was about re-linking paths after object replacement, which is a state problem. This is a DOM problem, which is what an observer is for.
 
 **Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` marks its container with `data-bind-scope` in template mode, so its rows are never bound to the outer store (see the template-mode amendment). The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
+
+**Amended (2026-12-23):** `bindLive()` is now in `lume.global.js`. It is for pages that swap HTML in (htmx, Turbo, plain `fetch`), and many of those load lume-js with one classic script tag, so leaving it out of that file left out the people it was built for. The budget question was settled by raising the `lume.global.js` budget to 8.5 KB once, in 2.6.2, for this and the cross-store loop fix. It adds about 0.31 KB gz (8.21 → 8.52 KB). `all.js` still lists addons by name, so the next addon joins the global file only on purpose.
 
 ---
 

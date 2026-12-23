@@ -34,7 +34,7 @@ src/
   utils/log.js       # logError/logWarn (the only module handlers may import)
   *.d.ts             # HANDWRITTEN type declarations — update in the same commit as signature changes
 tests/               # vitest + jsdom; mirrors src/ layout; 100% coverage enforced
-e2e/                 # Playwright smoke tests (headless Chromium) over examples/ pages + fixtures
+e2e/                 # Playwright smoke tests (headless Chromium) over examples/ pages + fixtures (one loads dist/lume.global.js)
 docs/api/            # one reference page per public export
 docs/guides/         # universal-core, choosing-reactive-primitives, cleanup, SSR
 docs/design/         # design-decisions.md (contract) + VISION.md (roadmap)
@@ -56,7 +56,7 @@ node scripts/complexity.js   # per-function CC ≤ 10, per-file MI ≥ 50
 npm run size          # build + per-entry gzip budgets (see AGENTS.md table)
 npm run typecheck     # tsc --noEmit against handwritten .d.ts
 npm run validate      # all of the above — run before any commit
-npm run test:e2e      # not in validate; CI runs it. Playwright smoke tests in headless Chromium (first run: npx playwright install chromium)
+npm run test:e2e      # not in validate; CI runs it. Builds dist/, then Playwright smoke tests in headless Chromium (first run: npx playwright install chromium)
 npm run dev           # vite dev server for examples/
 npm run preview:site  # build the docs site and serve it at localhost:4173
 npm run bench         # core micro-benchmarks

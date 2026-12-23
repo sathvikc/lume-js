@@ -32,11 +32,10 @@ describe('public API', () => {
     expect(all).toHaveProperty('classToggle');
   });
 
-  it('all.js exports every core, addon and handler export except bindLive', () => {
+  it('all.js exports every core, addon and handler export', () => {
     // Addons are listed by name in all.js; this catches a new addon that was
     // not added to the global bundle by mistake.
-    const expected = [...Object.keys(api), ...Object.keys(addons), ...Object.keys(handlers)]
-      .filter(name => name !== 'bindLive');
+    const expected = [...Object.keys(api), ...Object.keys(addons), ...Object.keys(handlers)];
     expect(Object.keys(all).sort()).toEqual([...new Set(expected)].sort());
   });
 

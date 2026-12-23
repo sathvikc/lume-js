@@ -52,7 +52,7 @@ The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd
 
 ### One classic script
 
-`dist/lume.global.js` puts the core, the handlers and every addon except `bindLive()` on `window.Lume`, in one minified file. Use it where module scripts aren't an option. For `bindLive()`, load `addons.min.mjs` next to `index.min.mjs` in a module script:
+`dist/lume.global.js` puts the core, the handlers and every addon, `bindLive()` included since 2.7.0, on `window.Lume`, in one minified file. Use it where module scripts aren't an option:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/lume-js@2/dist/lume.global.js"></script>

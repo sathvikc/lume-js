@@ -78,7 +78,7 @@ Lists rendered by [`repeat()`](repeat.md) with `template` contain `data-bind` at
 - Use `bindLive()` instead of `bindDom()` on a root, not as well. Binding the same elements with both binds them twice.
 - `bindLive()` watches the inside of `root`. If `root` itself is removed from the page, call the returned function.
 - Only the attributes `bindDom()` would bind are watched for changes (`data-bind`, the default handler attributes and your handlers' attributes). Changing other attributes costs nothing.
-- `bindLive()` is not in the all-in-one `lume.global.js` file yet, because it would take that file past its size budget. Load `addons.min.mjs` (with `index.min.mjs`) or install the npm package.
+- With a classic script tag, `bindLive()` is on `window.Lume` in `lume.global.js` (since 2.7.0), next to everything else.
 
 ## Security
 

@@ -688,6 +688,8 @@ store.$subscribe('text', (value) => {
 
 **Tradeoff:** Bindings are applied a microtask after the insertion, so code that reads a bound element synchronously right after inserting it sees it unbound. Attribute changes other than the binding attributes are not watched. `repeat()` marks its container with `data-bind-scope` in template mode, so its rows are never bound to the outer store (see the template-mode amendment). The internal binder costs the `lume-js` entry +0.01 KB gz; the addon adds about 0.3 KB to `addons.min.mjs`, plus about 0.8 KB of binding code that file carries itself (`bindDom.js` holds no module state, so it is bundled rather than imported from `index.min.mjs`). Including it in `lume.global.js` would take that file to about 8.27 KB, past its 8 KB budget, so `all.js` lists addons by name and leaves `bindLive` out until the budget question is settled; a test checks that every other export is still in the global file.
 
+**Amended (2026-12-23):** `bindLive()` is now in `lume.global.js`. It is for pages that swap HTML in (htmx, Turbo, plain `fetch`), and many of those load lume-js with one classic script tag, so leaving it out of that file left out the people it was built for. The budget question was settled by raising the `lume.global.js` budget to 8.5 KB once, in 2.6.2, for this and the cross-store loop fix. It adds about 0.31 KB gz (8.21 → 8.52 KB). `all.js` still lists addons by name, so the next addon joins the global file only on purpose.
+
 ---
 
 ## Performance Decisions
