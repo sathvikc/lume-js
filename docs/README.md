@@ -71,7 +71,7 @@ Optional extras live in two more entry points. `lume-js/addons` has `watch()` fo
 |--------|---------|
 | `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
 | `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code, so it also runs outside the browser, in Node or a worker for example. |
-| `lume-js/addons` | `watch`, `computed`, `repeat`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
+| `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
 ## Contents
