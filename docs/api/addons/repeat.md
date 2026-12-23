@@ -26,6 +26,8 @@ function repeat<T>(
 import { repeat } from 'lume-js/addons';
 ```
 
+In TypeScript, pass the item type yourself, as in `repeat<Todo>(…)`. Without it, `item` is `unknown` in your callbacks.
+
 ## Parameters
 
 - `container`: the element to render into, or a CSS selector for it. If nothing matches, `repeat()` logs a warning and returns a function that does nothing.

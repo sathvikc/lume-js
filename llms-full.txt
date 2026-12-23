@@ -1525,6 +1525,8 @@ const open = computed(() => store.todos.filter(t => !t.done));
 repeat('#open', open, 'value', { key: t => t.id, template: true });
 ```
 
+In TypeScript, name the item type, as in `repeat<Todo>('#open', open, 'value', { … })`. It can't be worked out from the key, so without it `t` is `unknown`.
+
 ## Stopping
 
 `repeat()` returns a function that unsubscribes, runs every row's cleanup and empties the list (keeping the `<template>`).
@@ -2251,7 +2253,7 @@ Connects the `data-*` attributes under an element to a store.
 function bindDom(
   root: HTMLElement,
   store: ReactiveState<any>,
-  options?: { immediate?: boolean; handlers?: Handler[] }
+  options?: { immediate?: boolean; handlers?: (Handler | Handler[])[] }
 ): () => void
 ```
 
@@ -2709,8 +2711,8 @@ Keeps a value derived from stores, and recalculates it when the store keys it re
 
 ```ts
 function computed<T>(fn: () => T): {
-  readonly value: T;
-  subscribe(callback: (value: T) => void): () => void;
+  readonly value: T | undefined;
+  subscribe(callback: (value: T | undefined) => void): () => void;
   dispose(): void;
 }
 ```
@@ -2725,7 +2727,7 @@ import { computed } from 'lume-js/addons';
 
 ## Returns
 
-- `value`: the last result.
+- `value`: the last result, or `undefined` if `fn` threw.
 - `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes.
 - `dispose()`: stops tracking and removes all subscribers. Reading `value` after that throws.
 
@@ -2759,7 +2761,7 @@ If `fn` throws, the error is logged and `value` becomes `undefined` until a late
 
 ```js
 total.subscribe(value => {
-  totalElement.textContent = value.toFixed(2);
+  totalElement.textContent = value === undefined ? '' : value.toFixed(2);
 });
 ```
 
@@ -2826,6 +2828,8 @@ function repeat<T>(
 ```js
 import { repeat } from 'lume-js/addons';
 ```
+
+In TypeScript, pass the item type yourself, as in `repeat<Todo>(…)`. Without it, `item` is `unknown` in your callbacks.
 
 ## Parameters
 

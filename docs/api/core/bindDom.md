@@ -6,7 +6,7 @@ Connects the `data-*` attributes under an element to a store.
 function bindDom(
   root: HTMLElement,
   store: ReactiveState<any>,
-  options?: { immediate?: boolean; handlers?: Handler[] }
+  options?: { immediate?: boolean; handlers?: (Handler | Handler[])[] }
 ): () => void
 ```
 

@@ -5,7 +5,7 @@
  * Uses core effect() for automatic dependency tracking.
  * 
  * Usage:
- *   import { computed } from "lume-js/addons/computed";
+ *   import { computed } from "lume-js/addons";
  *   
  *   const doubled = computed(() => store.count * 2);
  *   console.log(doubled.value); // Auto-updates when store.count changes

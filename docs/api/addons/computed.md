@@ -4,8 +4,8 @@ Keeps a value derived from stores, and recalculates it when the store keys it re
 
 ```ts
 function computed<T>(fn: () => T): {
-  readonly value: T;
-  subscribe(callback: (value: T) => void): () => void;
+  readonly value: T | undefined;
+  subscribe(callback: (value: T | undefined) => void): () => void;
   dispose(): void;
 }
 ```
@@ -20,7 +20,7 @@ import { computed } from 'lume-js/addons';
 
 ## Returns
 
-- `value`: the last result.
+- `value`: the last result, or `undefined` if `fn` threw.
 - `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes.
 - `dispose()`: stops tracking and removes all subscribers. Reading `value` after that throws.
 
@@ -54,7 +54,7 @@ If `fn` throws, the error is logged and `value` becomes `undefined` until a late
 
 ```js
 total.subscribe(value => {
-  totalElement.textContent = value.toFixed(2);
+  totalElement.textContent = value === undefined ? '' : value.toFixed(2);
 });
 ```
 
