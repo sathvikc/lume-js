@@ -52,7 +52,7 @@ Typing in the input changes `store.name`, and the heading follows. On inputs, te
 npm install lume-js
 ```
 
-Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. [Installation](docs/guides/installation.md) has the details.
+Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. Don't mix them with the readable files (`index.mjs`, `addons.mjs`), which have their own copy of the core. [Installation](docs/guides/installation.md) has the details.
 
 | Import | Contains |
 |--------|----------|
@@ -64,6 +64,8 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 The code is written for Chrome <!-- lume:browser-chrome -->80+<!-- /lume:browser-chrome -->, Firefox <!-- lume:browser-firefox -->74+<!-- /lume:browser-firefox -->, Safari <!-- lume:browser-safari -->13.1+<!-- /lume:browser-safari --> and Edge <!-- lume:browser-edge -->80+<!-- /lume:browser-edge -->. It ships untranspiled ES2020 and relies on `Proxy`, so Internet Explorer can't run it.
 
 ## A little more
+
+These snippets use the npm import names. Without a bundler, import from the [CDN URLs](docs/guides/installation.md#from-a-cdn) instead.
 
 An effect reruns when a key it read changes:
 

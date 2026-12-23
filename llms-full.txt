@@ -61,7 +61,7 @@ store.count++;                          // DOM + title update on next microtask
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `debug` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
-CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`).
+CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also `/dist/addons.min.mjs` and `/dist/handlers.min.mjs`, which share its core when loaded from the same version; `/dist/state.min.mjs` is the DOM-free core on its own, so never load it next to `index.min.mjs`). Never mix `.min.mjs` files with the readable `.mjs` ones on a page: each set has its own core, and `computed()` or `effect()` from one silently ignores stores from the other.
 
 ## The rules — violating any of these produces silently broken code
 
@@ -309,7 +309,7 @@ Typing in the input changes `store.name`, and the heading follows. On inputs, te
 npm install lume-js
 ```
 
-Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. [Installation](docs/guides/installation.md) has the details.
+Or load it from a CDN as above. For anything you ship, pin the version. `addons.min.mjs` and `handlers.min.mjs` work next to `index.min.mjs` and share its core, as long as every URL uses the same version. Don't mix them with the readable files (`index.mjs`, `addons.mjs`), which have their own copy of the core. [Installation](docs/guides/installation.md) has the details.
 
 | Import | Contains |
 |--------|----------|
@@ -321,6 +321,8 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 The code is written for Chrome 80+, Firefox 74+, Safari 13.1+ and Edge 80+. It ships untranspiled ES2020 and relies on `Proxy`, so Internet Explorer can't run it.
 
 ## A little more
+
+These snippets use the npm import names. Without a bundler, import from the [CDN URLs](docs/guides/installation.md#from-a-cdn) instead.
 
 An effect reruns when a key it read changes:
 
@@ -419,11 +421,16 @@ jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x 
 
 ### Using more than one entry point
 
-`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either. Use the same version in every URL, because `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser and load two copies.
+`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either.
+
+If the page ends up with two copies of the core, nothing throws or warns. `computed()` and `effect()` from one copy just don't see changes to a store from the other, and stay at their first value. Two rules prevent that:
+
+- **Use the same version in every URL.** `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser, so it loads both.
+- **Use only minified files or only readable ones.** The readable files (`index.mjs`, `addons.mjs`, `state.mjs`) share their own copy of the core, separate from the one in `index.min.mjs`. With `state` from `index.mjs` and `computed` from `addons.min.mjs`, the computed never updates.
 
 `state.min.mjs` is the DOM-free core on its own. Don't load it next to the other files: `index.min.mjs` already exports everything it does, and a store made with one copy isn't tracked by the other.
 
-An import map keeps the URLs out of your code. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
+An import map keeps the URLs out of your code. It needs a newer browser than Lume.js itself does: Chrome or Edge 89, Firefox 108 or Safari 16.4. To support older ones, write the full URLs in your imports instead. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
 
 ```html
 <script type="importmap">
@@ -443,7 +450,7 @@ An import map keeps the URLs out of your code. Point `lume-js/state` at `index.m
 </script>
 ```
 
-The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd rather debug readable code.
+To debug readable code, change every URL to the file without `.min`: `index.mjs`, `addons.mjs`, `handlers.mjs`. These share one core too, `state.mjs` included.
 
 ### One classic script
 
@@ -462,7 +469,7 @@ The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd
 npm install lume-js
 ```
 
-Then import by entry point. Any bundler that understands package `exports` (Vite, Rollup, esbuild, webpack 5) resolves them:
+Then import by entry point. Node resolves these names, and so does any bundler that understands package `exports` (Vite, Rollup, esbuild, webpack 5). A browser on its own doesn't: without a bundler, use the [CDN URLs](#from-a-cdn) or an import map.
 
 ```js
 import { state, bindDom, effect } from 'lume-js';
@@ -510,6 +517,8 @@ FILE: docs/guides/quick-start.md
 
 This page builds a small page with a name field and a click counter, one step at a time.
 
+The steps import from `'lume-js'`, the npm name, which needs a bundler. To follow along in a plain HTML file, start from [the whole file](#the-whole-file) at the end: it's the same code with a CDN URL.
+
 ## 1. Write the HTML
 
 Mark each element that shows or edits a value with `data-bind` and the name of a key. It is an ordinary `data-*` attribute, so the HTML stays valid.
@@ -555,7 +564,7 @@ There is no special event syntax. Write to the store from any ordinary listener 
 
 ## 5. Open it
 
-Put the script in a `<script type="module">` tag (with the CDN URL from [Installation](installation.md), or through your bundler) and open the page. Typing in the field changes the heading; clicking the button counts up.
+Put the script in a `<script type="module">` tag, with the CDN URL in place of `'lume-js'` if you have no bundler, and open the page. ([Installation](installation.md) covers both.) Typing in the field changes the heading; clicking the button counts up.
 
 Updates are applied in a microtask after you write, so several writes in a row turn into one update. [How reactivity works](reactivity.md) explains the timing.
 
@@ -4269,14 +4278,6 @@ Create `index.html`:
     li.done .text { text-decoration: line-through; color: #777; }
     [aria-pressed="true"] { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <h1>Todos</h1>
@@ -4291,8 +4292,8 @@ Create `index.html`:
   <p><span data-bind="remaining"></span> left</p>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat, computed, persist } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat, computed, persist } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     // The code from the next steps goes here.
   </script>
@@ -4300,9 +4301,9 @@ Create `index.html`:
 </html>
 ```
 
-The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. Keep the same version in both URLs: the addons file loads the core from the file next to it, so both entries share one copy and `computed()` sees your store. The [installation guide](../guides/installation.md) explains the options.
+The two imports load the library from a CDN. Keep the same version in both URLs, and `.min.mjs` in both: the addons file loads the core from the `index.min.mjs` next to it, so both share one copy and `computed()` sees your store. With npm and a bundler, import from `'lume-js'` and `'lume-js/addons'` instead. The [installation guide](../guides/installation.md) explains the options.
 
-Open the file through a local web server (for example `npx serve`), not as a `file://` URL. Browsers don't run module scripts from `file://`.
+Open the file in your browser, or serve it from a local web server (for example `npx serve`). You need the server once you move the script into a file of its own, because browsers don't load module files from `file://`.
 
 ## 2. The state
 
@@ -4489,14 +4490,6 @@ Call it right after creating the store. Only `todos` is saved; the draft, the co
     li.done .text { text-decoration: line-through; color: #777; }
     [aria-pressed="true"] { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <h1>Todos</h1>
@@ -4517,8 +4510,8 @@ Call it right after creating the store. Only `todos` is saved; the draft, the co
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat, computed, persist } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat, computed, persist } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     const store = state({
       todos: [],
@@ -4643,14 +4636,6 @@ Create `index.html`:
     .square.win { background: #ffe58a; }
     .moves .current button { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="game" id="game">
@@ -4670,8 +4655,8 @@ Create `index.html`:
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     // The code from the next steps goes here.
   </script>
@@ -4679,7 +4664,7 @@ Create `index.html`:
 </html>
 ```
 
-The `<template>` elements hold the markup for one square and one move. `repeat()` will copy them once for each item. Serve the file from a local web server (for example `npx serve`); browsers don't run module scripts from `file://`.
+The `<template>` elements hold the markup for one square and one move. `repeat()` will copy them once for each item. Open the file in your browser, or serve it from a local web server (for example `npx serve`). You need the server once you move the script into a file of its own, because browsers don't load module files from `file://`.
 
 ## 2. Finding a winner
 
@@ -4841,14 +4826,6 @@ Open the page and play. Clicking a move in the list jumps back to it, and playin
     .square.win { background: #ffe58a; }
     .moves .current button { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="game" id="game">
@@ -4868,8 +4845,8 @@ Open the page and play. Clicking a move in the list jumps back to it, and playin
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     const LINES = [
       [0, 1, 2], [3, 4, 5], [6, 7, 8],

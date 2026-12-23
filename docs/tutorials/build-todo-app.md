@@ -27,14 +27,6 @@ Create `index.html`:
     li.done .text { text-decoration: line-through; color: #777; }
     [aria-pressed="true"] { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <h1>Todos</h1>
@@ -49,8 +41,8 @@ Create `index.html`:
   <p><span data-bind="remaining"></span> left</p>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat, computed, persist } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat, computed, persist } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     // The code from the next steps goes here.
   </script>
@@ -58,9 +50,9 @@ Create `index.html`:
 </html>
 ```
 
-The import map lets the code say `'lume-js'` and `'lume-js/addons'`, the same names you'd use with npm. Keep the same version in both URLs: the addons file loads the core from the file next to it, so both entries share one copy and `computed()` sees your store. The [installation guide](../guides/installation.md) explains the options.
+The two imports load the library from a CDN. Keep the same version in both URLs, and `.min.mjs` in both: the addons file loads the core from the `index.min.mjs` next to it, so both share one copy and `computed()` sees your store. With npm and a bundler, import from `'lume-js'` and `'lume-js/addons'` instead. The [installation guide](../guides/installation.md) explains the options.
 
-Open the file through a local web server (for example `npx serve`), not as a `file://` URL. Browsers don't run module scripts from `file://`.
+Open the file in your browser, or serve it from a local web server (for example `npx serve`). You need the server once you move the script into a file of its own, because browsers don't load module files from `file://`.
 
 ## 2. The state
 
@@ -247,14 +239,6 @@ Call it right after creating the store. Only `todos` is saved; the draft, the co
     li.done .text { text-decoration: line-through; color: #777; }
     [aria-pressed="true"] { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <h1>Todos</h1>
@@ -275,8 +259,8 @@ Call it right after creating the store. Only `todos` is saved; the draft, the co
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat, computed, persist } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat, computed, persist } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     const store = state({
       todos: [],

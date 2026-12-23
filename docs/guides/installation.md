@@ -24,11 +24,16 @@ jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x 
 
 ### Using more than one entry point
 
-`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either. Use the same version in every URL, because `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser and load two copies.
+`addons.min.mjs` loads the core from the `index.min.mjs` next to it, so the two share one copy: `computed()` from the addons file sees every store you make with `state()` from the core file. `handlers.min.mjs` holds no state, so it works next to either.
+
+If the page ends up with two copies of the core, nothing throws or warns. `computed()` and `effect()` from one copy just don't see changes to a store from the other, and stay at their first value. Two rules prevent that:
+
+- **Use the same version in every URL.** `lume-js@2` and `lume-js@2.6.0` are different addresses to the browser, so it loads both.
+- **Use only minified files or only readable ones.** The readable files (`index.mjs`, `addons.mjs`, `state.mjs`) share their own copy of the core, separate from the one in `index.min.mjs`. With `state` from `index.mjs` and `computed` from `addons.min.mjs`, the computed never updates.
 
 `state.min.mjs` is the DOM-free core on its own. Don't load it next to the other files: `index.min.mjs` already exports everything it does, and a store made with one copy isn't tracked by the other.
 
-An import map keeps the URLs out of your code. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
+An import map keeps the URLs out of your code. It needs a newer browser than Lume.js itself does: Chrome or Edge 89, Firefox 108 or Safari 16.4. To support older ones, write the full URLs in your imports instead. Point `lume-js/state` at `index.min.mjs` too, so every import gets the same core:
 
 ```html
 <script type="importmap">
@@ -48,7 +53,7 @@ An import map keeps the URLs out of your code. Point `lume-js/state` at `index.m
 </script>
 ```
 
-The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd rather debug readable code.
+To debug readable code, change every URL to the file without `.min`: `index.mjs`, `addons.mjs`, `handlers.mjs`. These share one core too, `state.mjs` included.
 
 ### One classic script
 
@@ -67,7 +72,7 @@ The unminified `*.mjs` files also share one core, `state.mjs` included, if you'd
 npm install lume-js
 ```
 
-Then import by entry point. Any bundler that understands package `exports` (Vite, Rollup, esbuild, webpack 5) resolves them:
+Then import by entry point. Node resolves these names, and so does any bundler that understands package `exports` (Vite, Rollup, esbuild, webpack 5). A browser on its own doesn't: without a bundler, use the [CDN URLs](#from-a-cdn) or an import map.
 
 ```js
 import { state, bindDom, effect } from 'lume-js';
