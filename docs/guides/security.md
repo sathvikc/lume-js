@@ -48,7 +48,7 @@ A two-way field never writes to a `$` key, so `<input data-bind="$subscribe">`, 
 ## Limits on runaway code
 
 - At most 1000 subscribers per key. After that, `$subscribe` logs an error and returns a function that does nothing, so a subscription leak (subscribing in a loop without cleaning up) shows up as an error instead of growing memory.
-- An effect or computed that keeps writing state it reads is stopped after 100 passes with a logged error, instead of freezing the page.
+- An effect or computed that keeps writing state it reads is stopped after 100 passes with a logged error, instead of freezing the page, including when the writes pass back and forth between stores.
 
 ## What Lume.js doesn't do
 

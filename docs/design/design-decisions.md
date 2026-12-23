@@ -146,6 +146,8 @@ store.count = 3;
 
 **Tradeoff:** Effects depending on multiple states may run multiple times (acceptable as the *default*; see `batch()` below for the explicit, opt-in way to group writes across stores).
 
+**Amended (2026-12-23):** Isolation let a loop escape the flush cap. When two stores' effects keep writing each other, each store's microtask flush runs one pass and schedules the other's, so neither count ever passes 100 and the microtask chain never ends: no error, timers never run, the page freezes. A flush scheduled while another store's flush is running now starts its count at that flush's pass (one module-level number, reset to zero when each flush ends; microtask flushes never nest), so a cross-store loop meets the same cap and message. Stores still flush on their own; only the loop count is shared along a chain. Alternatives considered: a time or depth limit across all microtasks (cannot tell a loop from unrelated work queued in the same tick), and a per-effect re-run count (misses loops made of subscribers). Tradeoff: one module-level variable and one per-store variable in the kernel, 16 gz bytes in core; a chain of more than 100 distinct stores each scheduling the next would now be stopped, which ordinary code does not do.
+
 ---
 
 ### Why `batch()` Is Part of the Kernel (v2.3)

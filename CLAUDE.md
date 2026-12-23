@@ -76,7 +76,7 @@ npm run bench:compare -- --base <main dist> --head dist   # A/B timing of two bu
 - **`$`-prefixed keys** bypass read tracking and the set trap (meta API namespace).
 - **Writes to `__proto__`/`constructor`/`prototype` are silently blocked** (logged warning) — prototype-pollution guard.
 - **Subscriber cap:** 1000 per key; past it, subscriptions become loud no-ops.
-- **Flush loops cap at 100 iterations** (both microtask and batch paths) then error-log — the infinite-loop breaker for effects that mutate their own deps.
+- **Flush loops cap at 100 iterations** (both microtask and batch paths) then error-log — the infinite-loop breaker for effects that mutate their own deps. On the microtask path the count carries across stores: a flush scheduled from inside another store's flush starts at that flush's pass.
 - **`sideEffects: false` is load-bearing** — module top-levels must stay pure. This killed a previous pluggable-scheduler branch.
 - **ES2020 ceiling** in `src/` (browser floor Chrome 80/FF 74/Safari 13.1): no `Object.hasOwn`, `.at()`, `??=`, `structuredClone`, `replaceAll`.
 - **`textContent`, never `innerHTML`** in the render path — this is the XSS posture. Don't introduce HTML injection in a handler.
