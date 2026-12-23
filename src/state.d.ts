@@ -48,9 +48,9 @@ declare const lumeReactiveSymbol: unique symbol;
  */
 export interface Plugin {
   /**
-   * Plugin name (for debugging)
+   * Plugin name, shown in error messages
    */
-  name: string;
+  name?: string;
 
   /**
    * Called when state object is created

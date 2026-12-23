@@ -11,9 +11,9 @@ function withPlugins<T extends object>(
 interface Plugin {
   name?: string;
   onInit?(): void;
-  onGet?(key: string, value: unknown): unknown;
-  onSet?(key: string, newValue: unknown, oldValue: unknown): unknown;
-  onNotify?(key: string, value: unknown): void;
+  onGet?(key: string, value: any): any;
+  onSet?(key: string, newValue: any, oldValue: any): any;
+  onNotify?(key: string, value: any): void;
   onSubscribe?(key: string): void;
 }
 ```
@@ -140,7 +140,7 @@ To save state to `localStorage`, use [`persist()`](persist.md) rather than a plu
 
 ## TypeScript
 
-`lume-js/addons` exports the `Plugin` type shown above, and `TypedPlugin<T>`, which types each hook's `key` and values from your state:
+`lume-js` and `lume-js/addons` export the same `Plugin` type, shown above (before 2.7.0 they were two different types). `name` is optional, but set it: error messages use it to say which plugin failed. `TypedPlugin<T>` types each hook's `key` and values from your state:
 
 ```ts
 import type { TypedPlugin } from 'lume-js/addons';

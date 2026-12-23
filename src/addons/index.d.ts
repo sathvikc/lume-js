@@ -5,9 +5,9 @@
  * Import from "lume-js/addons" for tree-shaking.
  */
 
-import type { Unsubscribe, Subscriber, ReactiveState, TypedPlugin, BindDomOptions } from '../index.js';
+import type { Unsubscribe, Subscriber, ReactiveState, Plugin, TypedPlugin, BindDomOptions } from '../index.js';
 
-export type { TypedPlugin };
+export type { Plugin, TypedPlugin };
 
 /**
  * Computed value container returned by computed().
@@ -370,13 +370,8 @@ export interface DebugPluginOptions {
 /**
  * State plugin with lifecycle hooks for debugging
  */
-export interface DebugPlugin {
+export interface DebugPlugin extends Plugin {
   name: string;
-  onInit?: () => void;
-  onGet?: (key: string, value: any) => any;
-  onSet?: (key: string, newValue: any, oldValue: any) => any;
-  onSubscribe?: (key: string) => void;
-  onNotify?: (key: string, value: any) => void;
 }
 
 /**
@@ -466,25 +461,6 @@ export const debug: Debug;
  * ```
  */
 export function isReactive(obj: unknown): obj is ReactiveState<object>;
-
-/**
- * Plugin interface for withPlugins().
- * All hooks are optional.
- */
-export interface Plugin {
-  /** Display name used in error messages */
-  name?: string;
-  /** Called once when withPlugins() is called */
-  onInit?(): void;
-  /** Intercept/transform property reads. Return a value to override, or void to pass through. */
-  onGet?(key: string, value: unknown): unknown;
-  /** Intercept/transform property writes. Return a value to override, or void to pass through. */
-  onSet?(key: string, newValue: unknown, oldValue: unknown): unknown;
-  /** Called before subscribers are notified of a change. */
-  onNotify?(key: string, value: unknown): void;
-  /** Called when $subscribe is invoked on the store. */
-  onSubscribe?(key: string): void;
-}
 
 /**
  * Wrap a reactive state proxy with plugin hooks.
