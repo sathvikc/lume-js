@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Documentation
+
+- **Installation guide says which CDN files work together:** mixing readable files such as `index.mjs` with `addons.min.mjs` makes `computed()` and `effect()` silently miss changes.
+- **Both tutorials run in every supported browser:** they import from full CDN URLs, because import maps need a newer browser than Lume.js does.
+- **Corrected guides:** detaching `on()` listeners, file inputs, dotted paths, what `repeat()` rows keep, and the `computed()` and `bindDom()` types now match how the library behaves.
+
 ## [2.7.0] - 2026-12-22
 
 ### Added
