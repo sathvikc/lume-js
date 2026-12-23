@@ -1,0 +1,102 @@
+{
+  "node": "v24.24.0",
+  "version": "2.7.0",
+  "entry": "lume-js + lume-js/state + lume-js/addons",
+  "nativeMicrotask": true,
+  "results": {
+    "computedChain": {
+      "immediate": [
+        2,
+        3,
+        [
+          2
+        ]
+      ],
+      "after": [
+        10,
+        3,
+        [
+          2
+        ]
+      ]
+    },
+    "mixedSourceDerived": [
+      [
+        3,
+        4
+      ]
+    ],
+    "defaultAcrossStores": {
+      "immediate": [
+        3
+      ],
+      "after": [
+        3,
+        5,
+        5
+      ]
+    },
+    "nestedExplicitBatch": [
+      3,
+      5,
+      5,
+      9
+    ],
+    "explicitDependencyEffect": {
+      "immediate": [
+        9
+      ],
+      "after": [
+        9,
+        11
+      ]
+    },
+    "stoppedEffects": {
+      "auto": [
+        3,
+        5,
+        5,
+        9,
+        11
+      ],
+      "explicit": [
+        9,
+        11
+      ]
+    },
+    "teardown": {
+      "queuedStop": [
+        1
+      ],
+      "duplicateCallbackCalls": 2
+    },
+    "cartManual": {
+      "inside": [
+        20,
+        22
+      ],
+      "postBatch": [
+        40,
+        38.5
+      ],
+      "after": [
+        40,
+        38.5
+      ],
+      "trace": [
+        22,
+        38.5
+      ]
+    },
+    "filterManual": {
+      "count": 2,
+      "seen": [
+        2
+      ],
+      "visible": [
+        "tea",
+        "green tea"
+      ]
+    }
+  }
+}

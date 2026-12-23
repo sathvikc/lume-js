@@ -1,0 +1,149 @@
+{
+  "node": "v24.24.0",
+  "prototype": "research-only value-snapshot graph",
+  "results": {
+    "chain": {
+      "immediate": [
+        10,
+        11,
+        [
+          3
+        ]
+      ],
+      "after": [
+        10,
+        11,
+        [
+          3,
+          11
+        ]
+      ],
+      "twiceSeen": [
+        2,
+        10
+      ],
+      "evaluations": 2
+    },
+    "inverseRegistrationMixed": [
+      [
+        3,
+        6
+      ]
+    ],
+    "transactions": {
+      "immediate": [
+        3
+      ],
+      "after": [
+        3,
+        5,
+        9,
+        10
+      ],
+      "nestedReadWasFresh": true,
+      "returned": 17,
+      "stoppedBeforeFlush": true
+    },
+    "diamond": [
+      4,
+      10
+    ],
+    "chain100": [
+      101,
+      103
+    ],
+    "dynamicAndZeroRead": {
+      "seen": [
+        1,
+        9,
+        10
+      ],
+      "afterSweep": {
+        "edges": 0,
+        "pending": 0
+      }
+    },
+    "equality": {
+      "parity": [
+        1,
+        0
+      ],
+      "numeric": [
+        "NaN",
+        "0",
+        "-0"
+      ]
+    },
+    "errorIsolation": {
+      "initialRuns": 1,
+      "unrelatedSeen": [
+        1,
+        2,
+        3
+      ],
+      "reported": [
+        "later"
+      ]
+    },
+    "computedError": {
+      "seen": [
+        2,
+        "error",
+        6
+      ],
+      "cycleRejected": true,
+      "writeRejected": true
+    },
+    "reentrant": [
+      2,
+      4
+    ],
+    "cartCandidate": {
+      "inside": [
+        40,
+        38.5
+      ],
+      "after": [
+        40,
+        38.5
+      ],
+      "trace": [
+        22,
+        38.5
+      ]
+    },
+    "filterCandidate": {
+      "inside": [
+        "tea",
+        "green tea"
+      ],
+      "seen": [
+        2
+      ],
+      "visibleSeen": [
+        [
+          "tea",
+          "coffee"
+        ],
+        [
+          "tea",
+          "green tea"
+        ]
+      ]
+    },
+    "observerCycle": {
+      "runs": 101,
+      "report": "observer cycle limit"
+    },
+    "untrackedRead": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  }
+}

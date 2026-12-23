@@ -38,6 +38,8 @@ These are committed [metrics](../../metrics.json), not fresh build output. They 
 
 ## Baseline observations
 
+**Follow-up evidence:** [packed baseline and research-only graph proof](proof/graph/README.md) now reproduces A/B and the teardown cases through real public ESM entries and Node's native microtask queue. The mock demonstrates coherent chained/combined reads, lazy derivation, once-per-commit observer effects and the synthetic cart/filter workflows, with known production gaps. [Actual baseline traces](proof/graph/baseline.json) and [candidate traces](proof/graph/candidate.json) are retained. This is not a runtime or package change and does not select the mock algorithm for production.
+
 Executed exact source in isolated V8 JavaScript evaluation, stripping only ESM import/export statements, assembling original functions and using Promise.resolve().then(fn) as queueMicrotask substitute because evaluator lacks queueMicrotask. No actual Node/browser package, timings or allocation claims. Replicate in packed consumer with native queueMicrotask. Source/docs corroborate central semantics.
 
 ### A. Derived composition and freshness — major opportunity
