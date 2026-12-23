@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **`ariaAttr()` writes the value for attributes that take text, an id or a number:** `ariaAttr('label')` now sets `aria-label="Close"` instead of `"true"`. True/false states such as `aria-pressed` are unchanged.
 - **One `Plugin` type from both `lume-js` and `lume-js/addons`:** `name` is optional in both and hook values are `any`, so a plugin that compiled against either still compiles.
 
+### Documentation
+
+- **`withPlugins()` page explains a known bug:** inside an effect, a write through the wrapper can overwrite later changes to that key; write through the original store there until 3.0 fixes it.
+
 ## [2.6.2] - 2026-12-22
 
 ### Fixed
