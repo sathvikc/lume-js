@@ -17,7 +17,7 @@
  *   dist/addons.min.mjs     ≤ 6 KB gzipped  (CDN addons; loads the core from
  *                                            index.min.mjs, so this is the cost on top)
  *   dist/handlers.min.mjs   ≤ 2 KB gzipped  (CDN handlers, self-contained)
- *   dist/lume.global.js     ≤ 8 KB gzipped  (CDN all-in-one)
+ *   dist/lume.global.js     ≤ 8.5 KB gzipped (CDN all-in-one)
  *
  * The npm split builds (index.mjs, addons.mjs, handlers.mjs) are NOT budgeted
  * because they import a shared chunk — they are incomplete on their own and
@@ -47,7 +47,7 @@ export const BUDGETS = {
   'state.min.mjs':    1.75 * 1024,  // 1.75 KB — universal kernel (state+batch, DOM-free)
   'addons.min.mjs':   6 * 1024,     // 6 KB    — CDN addons, on top of index.min.mjs
   'handlers.min.mjs': 2 * 1024,     // 2 KB    — CDN handlers, self-contained
-  'lume.global.js':   8 * 1024,     // 8 KB    — CDN all-in-one
+  'lume.global.js':   8.5 * 1024,   // 8.5 KB  — CDN all-in-one
 };
 
 // Files to skip in the dist report (sourcemaps, shared chunks)

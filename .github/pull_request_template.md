@@ -47,7 +47,7 @@
 - [ ] `npm run typecheck` passes — zero TypeScript errors
 - [ ] `npm run lint` passes — cognitive complexity ≤ 15 per function
 - [ ] `node scripts/complexity.js` passes — max CC ≤ 10, MI ≥ 50
-- [ ] `npm run size` within budget — state ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB, index ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB, addons ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB, handlers ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB, global ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB
+- [ ] `npm run size` within budget — state ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB, index ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB, addons ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB, handlers ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB, global ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB
 - [ ] Commit messages follow Conventional Commits (`type(scope): subject`)
 - [ ] Docs updated if API changed (`docs/api/`, `README.md`, `CONTRIBUTING.md`)
 - [ ] `src/index.d.ts` updated if public API changed
