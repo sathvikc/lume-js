@@ -91,6 +91,24 @@ upper.name;                   // 'ADA'
 
 **`onGet` runs on every read.** Effects, `computed()` and your own code read often, so keep `onGet` cheap and free of side effects. Put side effects in `onNotify`.
 
+**Inside an effect, write through the original store.** A write through the wrapper reads the key's old value first, so an `effect()` that only writes a key also starts depending on it. When anything else changes that key later, the effect runs again and writes its own value back over the change. This is a known bug, to be fixed in 3.0.
+
+```js
+const store = state({ query: '', draft: '' });
+const log = { name: 'log', onSet: (key, value) => console.log(key, value) };
+const wrapped = withPlugins(store, [log]);
+
+// Overwrites edits: this effect re-runs whenever draft changes
+effect(() => { wrapped.draft = store.query.toUpperCase(); });
+
+// Keeps edits: the effect depends on query only
+effect(() => { store.draft = store.query.toUpperCase(); });
+
+wrapped.draft = 'my edit'; // stays 'my edit' with the second effect
+```
+
+A write through the original store skips the plugins: `onSet` and `onNotify` don't run for it. `$subscribe` callbacks on the wrapper still get the new value, and later reads through the wrapper still go through `onGet`.
+
 ## Examples of plugins
 
 Clean up input before it's stored:
