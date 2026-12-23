@@ -1,6 +1,6 @@
 # Lists
 
-`bindDom()` binds the elements that exist when you call it, so a list that grows and shrinks needs [`repeat()`](../api/addons/repeat.md) from `lume-js/addons`. It renders one element per array item, matches items to elements by a key you supply, and on each change adds, removes, moves or updates only the elements that need it. Elements that stay keep their focus, text selection and input state.
+`bindDom()` binds the elements that exist when you call it, so a list that grows and shrinks needs [`repeat()`](../api/addons/repeat.md) from `lume-js/addons`. It renders one element per array item, matches items to elements by a key you supply, and on each change adds, removes, moves or updates only the elements that need it. Elements that stay keep their focus and text selection.
 
 ## With a template
 
@@ -36,7 +36,28 @@ repeat('#todos', store, 'todos', {
 
 Two special paths are available inside a template: `$item` is the item itself (handy for an array of strings) and `$index` is its position. The template must have exactly one root element. `template` can also be a CSS selector or a `<template>` element kept elsewhere in the page.
 
-Template bindings set text and form values only. For classes, attributes or event listeners, add an `update` function, described below; it runs after the template bindings.
+Template bindings go one way, from the item to the row, and set text and form values only. For classes or attributes, add an `update` function, described below; it runs after the template bindings.
+
+Typing in a row's field doesn't change the item, and the typed text is overwritten the next time the row is filled in, which happens when its item or its position changes. To save what's typed, add a listener in `create` and replace the item:
+
+```html
+<ul id="names">
+  <template><li><input data-bind="text"></li></template>
+</ul>
+```
+
+```js
+repeat('#names', store, 'todos', {
+  key: todo => todo.id,
+  template: true,
+  create(todo, el) {
+    el.querySelector('input').addEventListener('input', event => {
+      const text = event.target.value;
+      store.todos = store.todos.map(t => (t.id === todo.id ? { ...t, text } : t));
+    });
+  },
+});
+```
 
 ## With code
 
@@ -103,6 +124,8 @@ What `repeat()` does with a new array:
 | Same key, new item object | That item gets `update` |
 | Same object, new position in the array | That item gets `update` (inserting or removing near the start shifts every later item) |
 | Same key, same object, same place | Nothing |
+
+The last three rows are about templates and `update`. If you use `render`, it runs for every item each time, changed or not.
 
 ## Keys
 

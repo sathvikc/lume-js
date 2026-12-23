@@ -79,6 +79,8 @@ store.items = store.items.map(it => (it.id === 1 ? { ...it, done: true } : it));
 
 Items you don't change keep their object, so their rows are left alone. Only the changed row's `update` runs.
 
+This skipping applies to rows filled by a `<template>` or by `update`. A `render` function runs for every row each time a new array is assigned.
+
 ## Arrays in bindings and effects
 
 The same rule holds everywhere:

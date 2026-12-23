@@ -173,7 +173,9 @@ repeat('#moves', store, 'moves', {
 
 The listeners in `create` only use `cell.index` and `move.step`, which are also the keys and so never change for a row.
 
-Call `bindDom()` before `repeat()`. `bindDom()` binds every `data-bind` it finds under its root when it runs; if the rows were already there, it would try to bind `mark` and `label` to the store.
+`bindDom()` leaves the rows alone: `repeat()` marks a list that uses a template as its own scope, so `mark` and `label` are read from each item, not from the store. The two calls can go in either order.
+
+> Before 2.6.0, call `bindDom()` first. Otherwise it also tries to bind the rows to the store.
 
 ## 6. Playing a move
 
