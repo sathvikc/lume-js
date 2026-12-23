@@ -1035,6 +1035,22 @@ bindDom(root, store, {
 
 ---
 
+### Why `ariaAttr()` Writes Some Attributes as Their Value (2026-12)
+
+**Decision:** `ariaAttr(name)` writes the value itself for ARIA attributes that hold text, a token, an id or a number (`aria-label`, `aria-current`, `aria-valuenow`, `aria-describedby` and the rest of the list in `handlers/ariaNames.js`), and `null` or `undefined` removes them, as with `stringAttr()`. Every other name keeps writing `"true"` or `"false"` from the value's truthiness.
+
+**Reasoning:**
+- `ariaAttr('label')` wrote `aria-label="true"`, which a screen reader reads out as the element's name. The page looks right, so the mistake is easy to miss.
+- `htmlAttrs()` already wrote these attributes as values. The same attribute now behaves the same through both, from one shared list.
+
+**Alternatives considered:**
+- **Keep true/false only and point to `stringAttr('aria-label')`:** that was the documented rule, but nothing warned when it was broken.
+- **Choose by the value's type (a string is written as is):** changes true/false states bound to a string for its truthiness, such as `aria-pressed` on an open panel's id.
+
+**Tradeoff:** Code that bound a listed name to any truthy value, such as `ariaAttr('current')` on a selected id, now gets that value instead of `"true"`. A name missing from the list falls back to true/false. Costs 16 bytes gz in `handlers.min.mjs`.
+
+---
+
 ### Why a `persist()` Addon (v2.3)
 
 **Decision:** Ship localStorage/sessionStorage sync as an addon: hydrate watched keys on call, save on change.

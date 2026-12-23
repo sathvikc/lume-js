@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - **`ariaAttr()` writes the value for attributes that take text, an id or a number:** `ariaAttr('label')` now sets `aria-label="Close"` instead of `"true"`. True/false states such as `aria-pressed` are unchanged.
+  - Migration: if you bound one of these to a value only for being truthy, such as `ariaAttr('current')` on a selected id, store `true`, `false` or the exact token instead. `null` now removes the attribute.
 - **One `Plugin` type from both `lume-js` and `lume-js/addons`:** `name` is optional in both and hook values are `any`, so a plugin that compiled against either still compiles.
 
 ### Documentation
