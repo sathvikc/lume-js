@@ -2,7 +2,7 @@
 
 Lume.js connects a JavaScript object to your HTML. You wrap an object with `state()`, mark elements with `data-*` attributes that name its keys, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and nothing needs compiling.
 
-> Version <!-- lume:version -->2.6.2<!-- /lume:version -->. The DOM-free core (`lume-js/state`) is <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped; with DOM binding (`lume-js`) it is <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB. <!-- lume:tests -->622<!-- /lume:tests --> tests, no runtime dependencies.
+> Version <!-- lume:version -->2.6.2<!-- /lume:version -->. The DOM-free core (`lume-js/state`) is <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped; with DOM binding (`lume-js`) it is <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB. <!-- lume:tests -->624<!-- /lume:tests --> tests, no runtime dependencies.
 
 ## When it fits
 
