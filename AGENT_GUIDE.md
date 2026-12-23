@@ -89,7 +89,7 @@ CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also 
 
 7. **Stores hold plain objects.** `state()` throws on non-objects, arrays, and frozen/sealed objects at the top level. `Map`/`Set` are not reactive (use arrays/objects). Class instances mostly work but private fields bypass the proxy. Functions stored on state stay plain (usable with the `on()` handler). Keys starting with `$` are reserved meta API (`$subscribe`, `$beforeFlush`); writes to `__proto__`/`constructor`/ `prototype` are blocked.
 
-8. **`data-*` attribute values are state keys, never expressions.** `data-bind="user.name"`, `data-show="count > 0"` — ❌ not supported. Derive a flat key in JS instead:
+8. **`data-*` attribute values are state keys or dotted paths, never expressions.** `data-bind="count"` and `data-bind="user.name"` work (rule 2 covers paths); `data-show="count > 0"` and `data-show="!loading"` don't ❌. Derive a key in JS instead:
    ```javascript
    effect(() => { store.hasItems = store.items.length > 0; });
    ```

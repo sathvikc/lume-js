@@ -66,7 +66,7 @@ const good = state({ user: state({ name: 'Ada' }) });
 good.user.name = 'Grace'; // notifies subscribers of name
 ```
 
-A binding such as `data-bind="user.name"` subscribes to every step of its path. Replacing `user` with another store, or assigning it later when it started as `null`, moves the binding to the new object.
+A binding such as `data-bind="user.name"` subscribes to every store along its path. Replacing `user` with another store, or assigning it later when it started as `null`, moves the binding to the new object. A path can also pass through a plain object or array, but the binding isn't told when something inside that one is replaced. The last key always has to be on a store. The [`bindDom()` reference](../api/core/bindDom.md#paths) has the details.
 
 Arrays work the same way. Assigning a new array to the key notifies; changing the array in place doesn't, because the key still holds the same array:
 

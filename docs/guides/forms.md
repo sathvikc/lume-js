@@ -96,6 +96,16 @@ select.addEventListener('change', () => {
 });
 ```
 
+## File inputs
+
+Don't put `data-bind` on `<input type="file">`. A page isn't allowed to set a file input's value, so if the key already holds text, `bindDom()` throws an `InvalidStateError`. What it could read back is only a made-up path such as `C:\fakepath\photo.png`, not the file. Read `files` in a `change` listener instead:
+
+```js
+fileInput.addEventListener('change', () => {
+  form.photo = fileInput.files[0] ?? null;
+});
+```
+
 ---
 
 <!-- lume:nav -->
