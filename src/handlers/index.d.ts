@@ -44,6 +44,9 @@ export function boolAttr(name: string): Handler;
 /**
  * Create a handler for an ARIA attribute.
  * Use for ARIA attrs beyond the built-in aria-expanded/aria-hidden.
+ * True/false states (aria-pressed, aria-selected…) get "true"/"false".
+ * Attributes that hold text, an id or a number (aria-label, aria-valuenow,
+ * aria-current…) get the value itself; null/undefined removes them.
  *
  * @param name - ARIA name, with or without "aria-" prefix
  *

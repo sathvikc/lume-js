@@ -266,6 +266,43 @@ describe('handlers module', () => {
 
       cleanup();
     });
+
+    it('writes text, id and number ARIA attributes as their value', async () => {
+      const root = setupDOM(`<div><button data-aria-label="label" data-aria-valuenow="level" data-aria-current="page">x</button></div>`);
+      const store = state({ label: 'Close dialog', level: 0, page: 'page' });
+
+      const cleanup = bindDom(root, store, {
+        handlers: [ariaAttr('label'), ariaAttr('aria-valuenow'), ariaAttr('current')],
+      });
+      const button = root.querySelector('button');
+
+      expect(button.getAttribute('aria-label')).toBe('Close dialog');
+      expect(button.getAttribute('aria-valuenow')).toBe('0');
+      expect(button.getAttribute('aria-current')).toBe('page');
+
+      store.label = null;
+      store.level = 7;
+      await Promise.resolve();
+      expect(button.hasAttribute('aria-label')).toBe(false);
+      expect(button.getAttribute('aria-valuenow')).toBe('7');
+
+      cleanup();
+    });
+
+    it('keeps true/false ARIA states as "true"/"false" for any value', async () => {
+      const root = setupDOM(`<div><button data-aria-pressed="openId">x</button></div>`);
+      const store = state({ openId: 'panel-3' });
+
+      const cleanup = bindDom(root, store, { handlers: [ariaAttr('pressed')] });
+      const button = root.querySelector('button');
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+
+      store.openId = '';
+      await Promise.resolve();
+      expect(button.getAttribute('aria-pressed')).toBe('false');
+
+      cleanup();
+    });
   });
 
   describe('stringAttr factory', () => {

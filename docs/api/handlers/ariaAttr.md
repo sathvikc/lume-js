@@ -1,6 +1,6 @@
 # ariaAttr()
 
-Makes a handler that sets an ARIA attribute to `"true"` or `"false"`.
+Makes a handler that sets an ARIA attribute: `"true"` or `"false"` for true/false states, or the value itself for attributes that take text, an id or a number.
 
 ```ts
 function ariaAttr(name: string): Handler
@@ -10,7 +10,7 @@ function ariaAttr(name: string): Handler
 import { ariaAttr } from 'lume-js/handlers';
 ```
 
-`name` can be given with or without `aria-`: `ariaAttr('pressed')` and `ariaAttr('aria-pressed')` are the same. Attribute: `data-aria-<name>="path"`. A truthy value sets `aria-<name>="true"`, a falsy one `"false"`. The attribute is never removed.
+`name` can be given with or without `aria-`: `ariaAttr('pressed')` and `ariaAttr('aria-pressed')` are the same. Attribute: `data-aria-<name>="path"`. For a true/false state such as `aria-pressed`, a truthy value sets `aria-<name>="true"` and a falsy one `"false"`; that attribute is never removed.
 
 ```js
 import { state, bindDom } from 'lume-js';
@@ -32,15 +32,22 @@ bindDom(document.body, store, {
 
 ## True/false or text
 
-`ariaAttr()` is for ARIA states that are true or false. For ARIA attributes that take text or a token, such as `aria-label`, `aria-live` or `aria-sort`, use [`stringAttr()`](stringAttr.md):
+Attributes that take text, a token, an id or a number, such as `aria-label`, `aria-current`, `aria-valuenow` or `aria-describedby`, get the value itself, as with [`stringAttr()`](stringAttr.md): `null` and `undefined` remove the attribute. Before 2.7.0 they got `"true"` too, which screen readers would read out.
 
 ```js
-import { ariaAttr, stringAttr } from 'lume-js/handlers';
+const store = state({ muted: false, label: 'Mute sound', volume: 40 });
 
 bindDom(root, store, {
-  handlers: [ariaAttr('pressed'), stringAttr('aria-label'), stringAttr('aria-live')],
+  handlers: [ariaAttr('pressed'), ariaAttr('label'), ariaAttr('valuenow')],
 });
 ```
+
+```html
+<button data-aria-pressed="muted" data-aria-label="label">Mute</button>
+<div role="slider" data-aria-valuenow="volume"></div>
+```
+
+The list of these attributes is the same one [`htmlAttrs()`](htmlAttrs.md) uses. Any name not on it is treated as a true/false state.
 
 `a11yHandlers` is `[ariaAttr('pressed'), ariaAttr('selected'), ariaAttr('disabled')]`.
 
