@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-22
+
 ### Added
 
 - **`bindLive()` in the script-tag build:** pages that load `lume.global.js` with a classic script tag, such as htmx or Turbo pages, can now use `Lume.bindLive()` for HTML swapped in after load. ([#100](https://github.com/sathvikc/lume-js/pull/100))

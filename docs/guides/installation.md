@@ -16,7 +16,7 @@ A URL without a version gets the latest release. For anything you ship, pin the 
 
 <!-- lume:pin-url -->
 ```js
-import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.6.2/dist/index.min.mjs';
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.7.0/dist/index.min.mjs';
 ```
 <!-- /lume:pin-url -->
 
