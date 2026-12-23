@@ -41,7 +41,7 @@ stop();
 - Keys starting with `$` are not tracked.
 - Writes to `__proto__`, `constructor` and `prototype` are ignored, with a warning in the console.
 - At most 1000 subscribers per key. Past that, `$subscribe` logs an error and returns a function that does nothing.
-- If updates keep causing more updates (for example an effect that writes a key it reads), the store stops after 100 passes and logs an error.
+- If updates keep causing more updates (for example an effect that writes a key it reads), the store stops after 100 passes and logs an error. This also holds when the updates pass between stores, such as two effects in different stores that keep writing each other.
 
 `state()` changes the object you pass it: `$subscribe`, `$beforeFlush` and a hidden marker are added to it, and the store reads and writes its keys. Writing to the original object directly changes the value without notifying anyone, so use the store.
 

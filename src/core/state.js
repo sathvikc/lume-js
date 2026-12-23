@@ -105,6 +105,10 @@ function deliver(subs, key, value) {
   }
 }
 
+// Iteration count of the store flush running right now, carried into any
+// flush it schedules (0 outside a flush).
+let chainIterations = 0;
+
 export function state(obj) {
   // Validate input
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
@@ -121,6 +125,7 @@ export function state(obj) {
   const pendingEffects = new Set(); // Dedupe effects per state
   const beforeFlushHooks = [];
   let flushScheduled = false;
+  let flushStart = 0; // pass count this store's next flush starts from
   // Live count of listeners across all keys ($subscribe callbacks and effect
   // subscriptions both register through addListener, which keeps this in
   // sync). Lets the set trap skip the whole notify/flush pipeline for a
@@ -191,7 +196,9 @@ export function state(obj) {
    * 1) Notify subscribers for changed keys (key → subscribers)
    * 2) Run each queued effect exactly once (Set-based dedupe)
    * 3) Repeat up to 100 iterations to handle cascading updates,
-   *    then log an error to prevent infinite loops.
+   *    then log an error to prevent infinite loops. A flush that another
+   *    store's flush scheduled starts from that flush's count, so a loop
+   *    passed between stores hits the same cap.
    *
    * Notes:
    * - Batching is per state; effects that depend on multiple states
@@ -203,17 +210,22 @@ export function state(obj) {
   function scheduleFlush() {
     // Inside batch(): the batch captures this state's flush step and
     // flushes synchronously at the end — skip the microtask.
-    if (enqueueIfBatching(flushStep)) return;
-
-    if (flushScheduled) return;
+    if (enqueueIfBatching(flushStep) || flushScheduled) return;
 
     flushScheduled = true;
+    // A flush scheduled while another store's flush runs continues its
+    // count: two stores whose effects keep writing each other would
+    // otherwise pass the loop back and forth through microtasks forever,
+    // each flush staying under the cap on its own. (A plain assignment, not
+    // a const plus a new function: either one makes this a function created
+    // on every write or on every store.)
+    flushStart = chainIterations;
     queueMicrotask(() => {
-      let iterations = 0;
+      let iterations = flushStart;
 
       try {
         while ((pendingNotifications.size > 0 || pendingEffects.size > 0) && iterations < MAX_FLUSH_ITERATIONS) {
-          iterations++;
+          chainIterations = ++iterations;
           const effects = flushStep();
           for (let i = 0; i < effects.length; i++) {
             try {
@@ -225,12 +237,13 @@ export function state(obj) {
         }
       } finally {
         flushScheduled = false;
+        // Microtask flushes never nest, so the next one starts from zero
+        // unless this flush scheduled it.
+        chainIterations = 0;
       }
 
       if (iterations >= MAX_FLUSH_ITERATIONS) {
-        logError(
-          '[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
-        );
+        logError('[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.');
       }
     });
   }

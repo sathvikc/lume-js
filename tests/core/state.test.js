@@ -605,6 +605,89 @@ describe('state edge cases', () => {
     cleanup();
     logErrorSpy.mockRestore();
   });
+
+  describe('flush loops that pass between stores', () => {
+    const settle = () => new Promise((r) => setTimeout(r, 0));
+    const capErrors = (spy) => spy.mock.calls.filter(
+      ([msg]) => typeof msg === 'string' && msg.includes('Maximum flush iterations reached')
+    );
+
+    it('stops two stores whose effects keep writing each other', async () => {
+      const logErrorSpy = vi.spyOn(log, 'logError').mockImplementation(() => {});
+      const a = state({ x: 0 });
+      const b = state({ x: 0 });
+      let runs = 0;
+      // The 1000-run stop only keeps this test from hanging when the cap
+      // misses the loop: each store's flush stays under 100 passes on its own.
+      const stopB = effect(() => { const v = a.x; if (++runs < 1000) b.x = v + 1; });
+      const stopA = effect(() => { const v = b.x; if (++runs < 1000) a.x = v + 1; });
+
+      await settle();
+
+      expect(capErrors(logErrorSpy).length).toBeGreaterThan(0);
+      expect(runs).toBeLessThan(250);
+      stopA();
+      stopB();
+      logErrorSpy.mockRestore();
+    });
+
+    it('lets a chain between stores that settles finish without an error', async () => {
+      const logErrorSpy = vi.spyOn(log, 'logError').mockImplementation(() => {});
+      const a = state({ x: 0 });
+      const b = state({ x: 0 });
+      const stopB = effect(() => { b.x = Math.min(a.x + 1, 20); });
+      const stopA = effect(() => { a.x = Math.min(b.x + 1, 20); });
+
+      await settle();
+
+      expect([a.x, b.x]).toEqual([20, 20]);
+      expect(capErrors(logErrorSpy)).toEqual([]);
+      stopA();
+      stopB();
+      logErrorSpy.mockRestore();
+    });
+
+    it('does not count one flush that writes many stores as a loop', async () => {
+      const logErrorSpy = vi.spyOn(log, 'logError').mockImplementation(() => {});
+      const source = state({ n: 0 });
+      const targets = Array.from({ length: 150 }, () => state({ n: 0 }));
+      const seen = [];
+      targets.forEach((t, i) => t.$subscribe('n', (v) => { if (v) seen[i] = v; }));
+      const stop = effect(() => { const n = source.n; for (const t of targets) t.n = n; });
+
+      source.n = 7;
+      await settle();
+
+      expect(seen.filter((v) => v === 7).length).toBe(150);
+      expect(capErrors(logErrorSpy)).toEqual([]);
+      stop();
+      logErrorSpy.mockRestore();
+    });
+
+    it('starts a later, unrelated flush from zero after a stopped loop', async () => {
+      const logErrorSpy = vi.spyOn(log, 'logError').mockImplementation(() => {});
+      const a = state({ x: 0 });
+      const b = state({ x: 0 });
+      let runs = 0;
+      const stopB = effect(() => { const v = a.x; if (++runs < 1000) b.x = v + 1; });
+      const stopA = effect(() => { const v = b.x; if (++runs < 1000) a.x = v + 1; });
+      await settle();
+      stopA();
+      stopB();
+      logErrorSpy.mockClear();
+
+      // A converging self-write needs a few passes; it must not inherit the
+      // stopped loop's count.
+      const c = state({ n: 0 });
+      const stopC = effect(() => { if (c.n < 50) c.n = c.n + 1; });
+      await settle();
+
+      expect(c.n).toBe(50);
+      expect(capErrors(logErrorSpy)).toEqual([]);
+      stopC();
+      logErrorSpy.mockRestore();
+    });
+  });
 });
 
 describe('no-subscriber fast path', () => {

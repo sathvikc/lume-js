@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **Effects in two stores that keep writing each other no longer freeze the page:** the loop now stops after 100 passes and logs the usual error.
+
 ## [2.6.1] - 2026-12-22
 
 ### Changed

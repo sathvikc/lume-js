@@ -1536,7 +1536,7 @@ A two-way field never writes to a `$` key, so `<input data-bind="$subscribe">`, 
 ## Limits on runaway code
 
 - At most 1000 subscribers per key. After that, `$subscribe` logs an error and returns a function that does nothing, so a subscription leak (subscribing in a loop without cleaning up) shows up as an error instead of growing memory.
-- An effect or computed that keeps writing state it reads is stopped after 100 passes with a logged error, instead of freezing the page.
+- An effect or computed that keeps writing state it reads is stopped after 100 passes with a logged error, instead of freezing the page, including when the writes pass back and forth between stores.
 
 ## What Lume.js doesn't do
 
@@ -2121,7 +2121,7 @@ stop();
 - Keys starting with `$` are not tracked.
 - Writes to `__proto__`, `constructor` and `prototype` are ignored, with a warning in the console.
 - At most 1000 subscribers per key. Past that, `$subscribe` logs an error and returns a function that does nothing.
-- If updates keep causing more updates (for example an effect that writes a key it reads), the store stops after 100 passes and logs an error.
+- If updates keep causing more updates (for example an effect that writes a key it reads), the store stops after 100 passes and logs an error. This also holds when the updates pass between stores, such as two effects in different stores that keep writing each other.
 
 `state()` changes the object you pass it: `$subscribe`, `$beforeFlush` and a hidden marker are added to it, and the store reads and writes its keys. Writing to the original object directly changes the value without notifying anyone, so use the store.
 
@@ -5202,6 +5202,8 @@ store.count = 3;
 - ❌ Global scheduler (like Vue/React) → More complex, harder to test, tighter coupling
 
 **Tradeoff:** Effects depending on multiple states may run multiple times (acceptable as the *default*; see `batch()` below for the explicit, opt-in way to group writes across stores).
+
+**Amended (2026-12-23):** Isolation let a loop escape the flush cap. When two stores' effects keep writing each other, each store's microtask flush runs one pass and schedules the other's, so neither count ever passes 100 and the microtask chain never ends: no error, timers never run, the page freezes. A flush scheduled while another store's flush is running now starts its count at that flush's pass (one module-level number, reset to zero when each flush ends; microtask flushes never nest), so a cross-store loop meets the same cap and message. Stores still flush on their own; only the loop count is shared along a chain. Alternatives considered: a time or depth limit across all microtasks (cannot tell a loop from unrelated work queued in the same tick), and a per-effect re-run count (misses loops made of subscribers). Tradeoff: one module-level variable and one per-store variable in the kernel, 16 gz bytes in core; a chain of more than 100 distinct stores each scheduling the next would now be stopped, which ordinary code does not do.
 
 ---
 
