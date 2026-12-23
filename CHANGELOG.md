@@ -8,18 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **`bindLive()` in the script-tag build:** pages that load `lume.global.js` with a classic script tag, such as htmx or Turbo pages, can now use `Lume.bindLive()` for HTML swapped in after load.
-- **`hydrateState<T>()` keeps your state's keys in TypeScript:** it returns `Partial<T>`; the call without a type still returns `object`.
+- **`bindLive()` in the script-tag build:** pages that load `lume.global.js` with a classic script tag, such as htmx or Turbo pages, can now use `Lume.bindLive()` for HTML swapped in after load. ([#100](https://github.com/sathvikc/lume-js/pull/100))
+- **`hydrateState<T>()` keeps your state's keys in TypeScript:** it returns `Partial<T>`; the call without a type still returns `object`. ([#100](https://github.com/sathvikc/lume-js/pull/100))
 
 ### Fixed
 
-- **`ariaAttr()` writes the value for attributes that take text, an id or a number:** `ariaAttr('label')` now sets `aria-label="Close"` instead of `"true"`. True/false states such as `aria-pressed` are unchanged.
+- **`ariaAttr()` writes the value for attributes that take text, an id or a number:** `ariaAttr('label')` now sets `aria-label="Close"` instead of `"true"`. True/false states such as `aria-pressed` are unchanged. ([#100](https://github.com/sathvikc/lume-js/pull/100))
   - Migration: if you bound one of these to a value only for being truthy, such as `ariaAttr('current')` on a selected id, store `true`, `false` or the exact token instead. `null` now removes the attribute.
-- **One `Plugin` type from both `lume-js` and `lume-js/addons`:** `name` is optional in both and hook values are `any`, so a plugin that compiled against either still compiles.
+- **One `Plugin` type from both `lume-js` and `lume-js/addons`:** `name` is optional in both and hook values are `any`, so a plugin that compiled against either still compiles. ([#100](https://github.com/sathvikc/lume-js/pull/100))
 
 ### Documentation
 
-- **`withPlugins()` page explains a known bug:** inside an effect, a write through the wrapper can overwrite later changes to that key; write through the original store there until 3.0 fixes it.
+- **`withPlugins()` page explains a known bug:** inside an effect, a write through the wrapper can overwrite later changes to that key; write through the original store there until 3.0 fixes it. ([#100](https://github.com/sathvikc/lume-js/pull/100))
 
 ## [2.6.2] - 2026-12-22
 
