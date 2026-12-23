@@ -1,5 +1,7 @@
 # Lume.js v3 — reactivity landscape and product direction
 
+See the [decision proposal](README.md) and [additional controls](proof/README.md) for the stronger v2 comparison, browser results and release gates.
+
 **Research checkpoint, December 23, 2026.** Companion to [architecture audit](./ARCHITECTURE-AUDIT.md), source baseline [d03d08b](https://github.com/sathvikc/lume-js/commit/d03d08b05336e83635b9eafefc8f39daddde182f). No source, package, version or implementation changes. Ecosystem claims below are documentation, release or source evidence, not newly executed competitor benchmarks. Where an exact registry release could not be verified, the source line or documentation date is given; pin packages and integrity hashes for the prototype.
 
 ## Decision in one paragraph

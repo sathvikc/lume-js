@@ -1,5 +1,7 @@
 # Research-only reactive graph feasibility proof
 
+See the [decision proposal](../../README.md) and [additional controls](../../proof/README.md) for the stronger v2 comparison, browser results and release gates.
+
 **This is a candidate semantics experiment, not the v3 engine, a release, or a compatibility result.** The graph mock is deliberately tiny and not shipped, built into any package, or imported from application code. All files run explicitly, outside normal unit-test discovery.
 
 ## Reproduce the actual observations

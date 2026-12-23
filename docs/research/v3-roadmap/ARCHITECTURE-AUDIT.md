@@ -1,5 +1,7 @@
 # Lume.js v3 — architecture audit and decision candidates
 
+See the [decision proposal](README.md) and [additional controls](proof/README.md) for the stronger v2 comparison, browser results and release gates.
+
 **Research checkpoint; not yet a chosen implementation or release.** Base [d03d08b](https://github.com/sathvikc/lume-js/commit/d03d08b05336e83635b9eafefc8f39daddde182f), inspected December 23, 2026. Base package metadata is 2.7.0; this audit does not attest to publication. No code, package, version or deployment changes.
 
 ## Executive conclusion
