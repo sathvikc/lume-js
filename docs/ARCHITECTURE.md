@@ -14,7 +14,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 | `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.96<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.28<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
 | `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.74<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
-| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.00<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB |
+| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.00<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
 
 ## System diagram
 

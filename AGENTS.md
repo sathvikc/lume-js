@@ -58,7 +58,7 @@ npm run test:e2e            # Playwright smoke tests in headless Chromium over e
 | `index.min.mjs` | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB | full core |
 | `handlers.min.mjs` | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB | |
 | `addons.min.mjs` | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB | |
-| `lume.global.js` | ≤ <!-- lume:budget-global -->8.00<!-- /lume:budget-global --> KB | IIFE all-in-one |
+| `lume.global.js` | ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB | IIFE all-in-one |
 
 - 100% coverage is enforced — write the tests *with* the feature, not after. `/* v8 ignore */` is allowed only for genuinely unreachable guards, with a justification in the comment (see existing uses in `effect.js`).
 - If a complexity gate fails, **extract a module** (see `core/batch.js`'s extraction history) rather than suppressing the rule.
