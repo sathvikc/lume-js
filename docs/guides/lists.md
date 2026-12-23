@@ -158,6 +158,8 @@ const open = computed(() => store.todos.filter(t => !t.done));
 repeat('#open', open, 'value', { key: t => t.id, template: true });
 ```
 
+In TypeScript, name the item type, as in `repeat<Todo>('#open', open, 'value', { … })`. It can't be worked out from the key, so without it `t` is `unknown`.
+
 ## Stopping
 
 `repeat()` returns a function that unsubscribes, runs every row's cleanup and empties the list (keeping the `<template>`).
