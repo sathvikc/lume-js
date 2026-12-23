@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.6.2] - 2026-12-22
+
 ### Fixed
 
 - **Effects in two stores that keep writing each other no longer freeze the page:** the loop now stops after 100 passes and logs the usual error. ([#98](https://github.com/sathvikc/lume-js/pull/98))
