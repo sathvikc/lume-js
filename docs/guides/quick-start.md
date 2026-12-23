@@ -2,6 +2,8 @@
 
 This page builds a small page with a name field and a click counter, one step at a time.
 
+The steps import from `'lume-js'`, the npm name, which needs a bundler. To follow along in a plain HTML file, start from [the whole file](#the-whole-file) at the end: it's the same code with a CDN URL.
+
 ## 1. Write the HTML
 
 Mark each element that shows or edits a value with `data-bind` and the name of a key. It is an ordinary `data-*` attribute, so the HTML stays valid.
@@ -47,7 +49,7 @@ There is no special event syntax. Write to the store from any ordinary listener 
 
 ## 5. Open it
 
-Put the script in a `<script type="module">` tag (with the CDN URL from [Installation](installation.md), or through your bundler) and open the page. Typing in the field changes the heading; clicking the button counts up.
+Put the script in a `<script type="module">` tag, with the CDN URL in place of `'lume-js'` if you have no bundler, and open the page. ([Installation](installation.md) covers both.) Typing in the field changes the heading; clicking the button counts up.
 
 Updates are applied in a microtask after you write, so several writes in a row turn into one update. [How reactivity works](reactivity.md) explains the timing.
 

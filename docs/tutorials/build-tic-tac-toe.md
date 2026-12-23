@@ -27,14 +27,6 @@ Create `index.html`:
     .square.win { background: #ffe58a; }
     .moves .current button { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="game" id="game">
@@ -54,8 +46,8 @@ Create `index.html`:
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     // The code from the next steps goes here.
   </script>
@@ -63,7 +55,7 @@ Create `index.html`:
 </html>
 ```
 
-The `<template>` elements hold the markup for one square and one move. `repeat()` will copy them once for each item. Serve the file from a local web server (for example `npx serve`); browsers don't run module scripts from `file://`.
+The `<template>` elements hold the markup for one square and one move. `repeat()` will copy them once for each item. Open the file in your browser, or serve it from a local web server (for example `npx serve`). You need the server once you move the script into a file of its own, because browsers don't load module files from `file://`.
 
 ## 2. Finding a winner
 
@@ -225,14 +217,6 @@ Open the page and play. Clicking a move in the list jumps back to it, and playin
     .square.win { background: #ffe58a; }
     .moves .current button { font-weight: bold; }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "lume-js": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.mjs",
-        "lume-js/addons": "https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.mjs"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="game" id="game">
@@ -252,8 +236,8 @@ Open the page and play. Clicking a move in the list jumps back to it, and playin
   </div>
 
   <script type="module">
-    import { state, bindDom, effect } from 'lume-js';
-    import { repeat } from 'lume-js/addons';
+    import { state, bindDom, effect } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/index.min.mjs';
+    import { repeat } from 'https://cdn.jsdelivr.net/npm/lume-js@2/dist/addons.min.mjs';
 
     const LINES = [
       [0, 1, 2], [3, 4, 5], [6, 7, 8],
