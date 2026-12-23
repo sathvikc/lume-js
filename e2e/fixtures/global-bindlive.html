@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>bindLive() from lume.global.js</title>
+</head>
+<body>
+  <!-- The real built file, loaded with a classic script tag (npm run test:e2e builds it first). -->
+  <script src="/dist/lume.global.js"></script>
+  <main id="app">
+    <p>Count: <span id="count" data-bind="count"></span></p>
+  </main>
+  <button id="swap" type="button">Swap in a fragment</button>
+
+  <script>
+    const { state, bindLive } = Lume;
+    window.store = state({ count: 1, name: 'Ada' });
+    bindLive(document.getElementById('app'), window.store);
+
+    // Stands in for htmx or Turbo replacing part of the page with server HTML.
+    document.getElementById('swap').addEventListener('click', () => {
+      const fragment = document.createElement('section');
+      fragment.innerHTML = '<label>Name <input id="name" data-bind="name"></label><p id="greeting" data-bind="name"></p>';
+      document.getElementById('app').appendChild(fragment);
+    });
+    window.ready = true;
+  </script>
+</body>
+</html>
