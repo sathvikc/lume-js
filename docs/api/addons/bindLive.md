@@ -36,7 +36,7 @@ A function that stops watching and removes every binding.
 - **An element added later** is bound to the store's current values: a `<span data-bind="cartCount">` that arrives in new HTML shows the count straight away, and updates from then on. Two-way inputs work too.
 - **A removed element** has its bindings removed, so swapped-out HTML keeps no subscriptions and can be garbage collected.
 - **A moved element** stays bound. Moving a node inside `root` doesn't rebind it.
-- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key.
+- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key. The exception is a removed `data-on…` attribute: its listener [stays attached](../handlers/on.md#cleanup).
 
 Bindings are added and removed in a microtask after the DOM changes, before the browser paints. Code that runs synchronously right after an insertion, such as an `htmx:afterSwap` listener, sees the new elements before they are bound.
 
