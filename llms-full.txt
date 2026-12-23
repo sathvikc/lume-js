@@ -116,7 +116,7 @@ CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also 
 
 7. **Stores hold plain objects.** `state()` throws on non-objects, arrays, and frozen/sealed objects at the top level. `Map`/`Set` are not reactive (use arrays/objects). Class instances mostly work but private fields bypass the proxy. Functions stored on state stay plain (usable with the `on()` handler). Keys starting with `$` are reserved meta API (`$subscribe`, `$beforeFlush`); writes to `__proto__`/`constructor`/ `prototype` are blocked.
 
-8. **`data-*` attribute values are state keys, never expressions.** `data-bind="user.name"`, `data-show="count > 0"` — ❌ not supported. Derive a flat key in JS instead:
+8. **`data-*` attribute values are state keys or dotted paths, never expressions.** `data-bind="count"` and `data-bind="user.name"` work (rule 2 covers paths); `data-show="count > 0"` and `data-show="!loading"` don't ❌. Derive a key in JS instead:
    ```javascript
    effect(() => { store.hasItems = store.items.length > 0; });
    ```
@@ -797,7 +797,7 @@ const good = state({ user: state({ name: 'Ada' }) });
 good.user.name = 'Grace'; // notifies subscribers of name
 ```
 
-A binding such as `data-bind="user.name"` subscribes to every step of its path. Replacing `user` with another store, or assigning it later when it started as `null`, moves the binding to the new object.
+A binding such as `data-bind="user.name"` subscribes to every store along its path. Replacing `user` with another store, or assigning it later when it started as `null`, moves the binding to the new object. A path can also pass through a plain object or array, but the binding isn't told when something inside that one is replaced. The last key always has to be on a store. The [`bindDom()` reference](../api/core/bindDom.md#paths) has the details.
 
 Arrays work the same way. Assigning a new array to the key notifies; changing the array in place doesn't, because the key still holds the same array:
 
@@ -1287,6 +1287,8 @@ On a form control, `data-bind` works both ways: the control shows the store valu
 | `<textarea>`, `<select>` | `value` | `value`, a string |
 | Any other element | `textContent` | nothing (one way) |
 
+Each of these binds a single value. `<select multiple>` and `<input type="file">` don't work with `data-bind`; [Forms](forms.md#multiple-selects) shows what to do instead.
+
 Writes happen on the `input` event, which fires on every keystroke and on every change to a checkbox, radio button or select. `bindDom()` adds a single `input` listener to the root element rather than one per control.
 
 ## Text
@@ -1337,7 +1339,7 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 ## Paths
 
-`<input data-bind="user.email">` writes to whichever store `store.user` holds at the moment you type. Replace `store.user` with another store and both the displayed value and later writes move to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
+`<input data-bind="user.email">` writes to the store that `store.user` holds. Replace `store.user` with another store and, once that update has run, the field shows the new store's value and typing writes to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
 
 > Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
@@ -1687,6 +1689,16 @@ bindDom(root, form, { handlers: formHandlers });
 ```js
 select.addEventListener('change', () => {
   form.tags = [...select.selectedOptions].map(option => option.value);
+});
+```
+
+## File inputs
+
+Don't put `data-bind` on `<input type="file">`. A page isn't allowed to set a file input's value, so if the key already holds text, `bindDom()` throws an `InvalidStateError`. What it could read back is only a made-up path such as `C:\fakepath\photo.png`, not the file. Read `files` in a `change` listener instead:
+
+```js
+fileInput.addEventListener('change', () => {
+  form.photo = fileInput.files[0] ?? null;
 });
 ```
 
@@ -2248,7 +2260,7 @@ Sets the element from a store value. On form controls it also writes typed value
 | `<textarea>`, `<select>` | `value` | `value` |
 | Anything else | `textContent` | nothing |
 
-`null` and `undefined` show as empty. All form controls under `root` share one `input` listener on `root`. The [two-way binding guide](../../guides/two-way-binding.md) has examples.
+`null` and `undefined` show as empty. Each control binds one value, so [`<select multiple>`](../../guides/forms.md#multiple-selects) and [`<input type="file">`](../../guides/forms.md#file-inputs) aren't supported. All form controls under `root` share one `input` listener on `root`. The [two-way binding guide](../../guides/two-way-binding.md) has examples.
 
 ### Built-in attributes
 
@@ -2284,7 +2296,8 @@ store.user = state({ name: 'Ada', email: 'ada@example.com' });
 - The binding follows the path, not the objects that were there when it was made. Assigning a new store to `store.user`, after `null` or in place of another, moves the binding to it, and typing then writes to the new one.
 - While a step of the path is `null` or `undefined`, the element shows nothing and waits, without a warning. That's the usual state of data that's still loading.
 - A plain object or array along the path is stepped through once and not watched, so `list.0.name` works over an array of stores and `config.user.name` works through a plain `config`. Replacing such a plain step isn't noticed; replacing the reactive key above it is.
-- The last key has to be on a store. A key that doesn't exist, a primitive in the middle of the path, or a last key on a plain object logs a `[Lume.js]` warning.
+- The last key has to be on a store. The store doesn't need to have that key yet: the element stays empty until you assign it. There's no warning for this, so if an element stays empty, check the spelling.
+- A `[Lume.js]` warning is logged when an earlier step doesn't exist, when a step before the last key holds a primitive, or when the last key is on a plain object.
 
 ## Nested roots: data-bind-scope
 

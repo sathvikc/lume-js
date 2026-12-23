@@ -38,7 +38,7 @@ Sets the element from a store value. On form controls it also writes typed value
 | `<textarea>`, `<select>` | `value` | `value` |
 | Anything else | `textContent` | nothing |
 
-`null` and `undefined` show as empty. All form controls under `root` share one `input` listener on `root`. The [two-way binding guide](../../guides/two-way-binding.md) has examples.
+`null` and `undefined` show as empty. Each control binds one value, so [`<select multiple>`](../../guides/forms.md#multiple-selects) and [`<input type="file">`](../../guides/forms.md#file-inputs) aren't supported. All form controls under `root` share one `input` listener on `root`. The [two-way binding guide](../../guides/two-way-binding.md) has examples.
 
 ### Built-in attributes
 
@@ -74,7 +74,8 @@ store.user = state({ name: 'Ada', email: 'ada@example.com' });
 - The binding follows the path, not the objects that were there when it was made. Assigning a new store to `store.user`, after `null` or in place of another, moves the binding to it, and typing then writes to the new one.
 - While a step of the path is `null` or `undefined`, the element shows nothing and waits, without a warning. That's the usual state of data that's still loading.
 - A plain object or array along the path is stepped through once and not watched, so `list.0.name` works over an array of stores and `config.user.name` works through a plain `config`. Replacing such a plain step isn't noticed; replacing the reactive key above it is.
-- The last key has to be on a store. A key that doesn't exist, a primitive in the middle of the path, or a last key on a plain object logs a `[Lume.js]` warning.
+- The last key has to be on a store. The store doesn't need to have that key yet: the element stays empty until you assign it. There's no warning for this, so if an element stays empty, check the spelling.
+- A `[Lume.js]` warning is logged when an earlier step doesn't exist, when a step before the last key holds a primitive, or when the last key is on a plain object.
 
 ## Nested roots: data-bind-scope
 

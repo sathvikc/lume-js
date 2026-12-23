@@ -11,6 +11,8 @@ On a form control, `data-bind` works both ways: the control shows the store valu
 | `<textarea>`, `<select>` | `value` | `value`, a string |
 | Any other element | `textContent` | nothing (one way) |
 
+Each of these binds a single value. `<select multiple>` and `<input type="file">` don't work with `data-bind`; [Forms](forms.md#multiple-selects) shows what to do instead.
+
 Writes happen on the `input` event, which fires on every keystroke and on every change to a checkbox, radio button or select. `bindDom()` adds a single `input` listener to the root element rather than one per control.
 
 ## Text
@@ -61,7 +63,7 @@ With `state({ size: 'md' })`, Medium starts checked. Values come back as strings
 
 ## Paths
 
-`<input data-bind="user.email">` writes to whichever store `store.user` holds at the moment you type. Replace `store.user` with another store and both the displayed value and later writes move to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
+`<input data-bind="user.email">` writes to the store that `store.user` holds. Replace `store.user` with another store and, once that update has run, the field shows the new store's value and typing writes to it. While `store.user` is `null`, the field is empty and typing writes nowhere.
 
 > Added in 2.5.0. In 2.4.0 and earlier the path is resolved once, when `bindDom()` runs, so the field keeps writing to the store that was there then.
 
