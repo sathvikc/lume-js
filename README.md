@@ -99,7 +99,13 @@ Handlers add attributes beyond the built-in `data-bind`, `data-hidden`, `data-di
 ```js
 import { show, classToggle, on } from 'lume-js/handlers';
 
-bindDom(document.body, store, { handlers: [show, classToggle('active'), on('click')] });
+const page = state({
+  loggedIn: true,
+  selected: true,
+  save() { console.log('Saved'); },
+});
+
+bindDom(document.body, page, { handlers: [show, classToggle('active'), on('click')] });
 ```
 
 ```html

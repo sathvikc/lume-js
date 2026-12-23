@@ -42,7 +42,19 @@ effect(() => {
 });
 ```
 
-The page can then use `data-bind="fullName"` and `data-show="ready"` like any other key.
+The page can then use `fullName` and `ready` like any other key. `data-show` comes from the [`show`](../api/handlers/show.md) handler, so pass that to `bindDom()`:
+
+```html
+<p>Hello, <span data-bind="fullName"></span></p>
+<p data-show="ready">Everything is loaded.</p>
+```
+
+```js
+import { bindDom } from 'lume-js';
+import { show } from 'lume-js/handlers';
+
+bindDom(document.body, store, { handlers: [show] });
+```
 
 Don't write a key that the same effect reads, as in `store.count = store.count + 1`. Each write runs the effect again, and it stops only when Lume.js gives up after 100 passes and logs an error.
 
