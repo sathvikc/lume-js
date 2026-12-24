@@ -16,7 +16,7 @@ Exported by `lume-js` and `lume-js/state`.
 
 A `Proxy` with the same keys as `initial`. Reads inside an `effect()` are tracked, and writes notify subscribers. The store also has two methods:
 
-- `$subscribe(key, fn)` calls `fn` straight away with the current value of `key`, then again after each change. It returns a function that unsubscribes.
+- `$subscribe(key, fn)` calls `fn` straight away with the current value of `key`, then again after each change. It returns a function that unsubscribes. If that first call throws, so does `$subscribe`, and `fn` isn't kept.
 - `$beforeFlush(fn)` calls `fn` at the start of every update of this store, before any subscriber. Registering the same function twice has no effect. It returns a function that removes it. Addons such as `withPlugins()` use it.
 
 ```js

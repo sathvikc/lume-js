@@ -135,8 +135,14 @@ export function computed(fn) {
       };
       subscribers.push(callback);
 
-      // Call immediately with current value
-      if (isInitialized) callback(cachedValue);
+      // Call immediately with current value. If that throws, the caller gets
+      // no unsubscribe function, so don't keep the subscriber.
+      try {
+        if (isInitialized) callback(cachedValue);
+      } catch (error) {
+        unsubscribe();
+        throw error;
+      }
 
       return unsubscribe;
     },

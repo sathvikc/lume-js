@@ -398,8 +398,9 @@ export function state(obj) {
     // Over the cap: listener was not added, skip the immediate call too
     if (unsubscribe === noopUnsubscribe) return unsubscribe;
 
-    // Call immediately with current value (NOT batched)
-    fn(proxy[key]);
+    // Call immediately with current value (NOT batched). If that throws, the
+    // caller gets no unsubscribe function, so don't keep the subscriber.
+    try { fn(proxy[key]); } catch (err) { unsubscribe(); throw err; }
 
     return unsubscribe;
   };
