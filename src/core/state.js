@@ -55,6 +55,10 @@ const readers = new Set();
 // every store; Set.has() is false for symbol keys, so no type check needed.
 const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
+// Shared by every store without $beforeFlush hooks, so creating a store
+// allocates no Set. Never added to.
+const NO_HOOKS = new Set();
+
 // batch() lives in ./batch.js (which never imports this module — no cycle).
 // state.js participates through enqueueIfBatching in scheduleFlush below.
 
@@ -123,7 +127,7 @@ export function state(obj) {
   const listeners = Object.create(null);
   const pendingNotifications = new Map(); // Per-state pending changes
   const pendingEffects = new Set(); // Dedupe effects per state
-  const beforeFlushHooks = [];
+  let beforeFlushHooks = NO_HOOKS;
   let flushScheduled = false;
   let flushStart = 0; // pass count this store's next flush starts from
   // Live count of listeners across all keys ($subscribe callbacks and effect
@@ -136,16 +140,13 @@ export function state(obj) {
   // Named pieces shared by the per-state microtask flush and batch().
 
   function runBeforeFlushHooks() {
-    let i = 0;
-    while (i < beforeFlushHooks.length) {
-      const hook = beforeFlushHooks[i];
+    // A Set keeps its place when a hook removes itself mid-loop
+    for (const hook of beforeFlushHooks) {
       try {
         hook();
       } catch (err) {
         logError('[Lume.js state] Error in beforeFlush hook:', err);
       }
-      // A hook that removed itself shifted the next one into slot i
-      if (beforeFlushHooks[i] === hook) i++;
     }
   }
 
@@ -262,24 +263,24 @@ export function state(obj) {
    * error and a no-op unsubscribe.
    */
   function addListener(key, fn, kind) {
-    if (!listeners[key]) listeners[key] = [];
-    if (listeners[key].length >= MAX_SUBSCRIBERS) {
+    const subs = listeners[key] || (listeners[key] = []);
+    if (subs.length >= MAX_SUBSCRIBERS) {
       logError(
         `[Lume.js state] Subscriber limit (${MAX_SUBSCRIBERS}) reached for key "${String(key)}". ` +
         `${kind} ignored, so it won't update. Are subscriptions created in a loop without cleanup?`
       );
       return noopUnsubscribe;
     }
-    listeners[key].push(fn);
+    subs.push(fn);
     listenerCount++;
     // Single use: calling a handle again must not remove a second
     // registration of the same fn. While this handle is live, at least one
-    // copy of fn is still in the list (each handle removes exactly one).
+    // copy of fn is still in the list (each handle removes exactly one),
+    // so the list isn't empty and subs is still the one in listeners.
     let live = true;
     return () => {
       if (live) {
         live = false;
-        const subs = listeners[key];
         subs.splice(subs.indexOf(fn), 1);
         listenerCount--;
         if (subs.length === 0) delete listeners[key];
@@ -297,16 +298,12 @@ export function state(obj) {
 
   const proxy = new Proxy(obj, {
     get(target, key) {
-      // Skip effect tracking for internal meta methods (e.g. $subscribe).
-      // key[0] is undefined for a symbol key, so no type check is needed.
-      if (key[0] === '$') {
-        return target[key];
-      }
-
       const value = target[key];
 
-      // Notify active read observers (effects, devtools, etc.)
-      if (readers.size > 0) {
+      // Notify active read observers (effects, devtools, etc.), except for
+      // internal meta methods (e.g. $subscribe). key[0] is undefined for a
+      // symbol key, so no type check is needed.
+      if (readers.size > 0 && key[0] !== '$') {
         for (const reader of readers) {
           reader(proxy, key, registerEffect);
         }
@@ -336,7 +333,7 @@ export function state(obj) {
       // data layer read back by a rAF poll instead of subscribers). A later
       // $subscribe still delivers the current value immediately, and effects
       // subscribe before they can depend on a key, so no update is missed.
-      if (listenerCount === 0 && beforeFlushHooks.length === 0) return true;
+      if (listenerCount === 0 && beforeFlushHooks.size === 0) return true;
 
       // Batch notifications at the state level (per-state, not global)
       pendingNotifications.set(key, value);
@@ -365,15 +362,9 @@ export function state(obj) {
     if (typeof fn !== 'function') {
       throw new Error('$beforeFlush requires a function');
     }
-    if (beforeFlushHooks.indexOf(fn) === -1) {
-      beforeFlushHooks.push(fn);
-    }
-    return () => {
-      const idx = beforeFlushHooks.indexOf(fn);
-      if (idx !== -1) {
-        beforeFlushHooks.splice(idx, 1);
-      }
-    };
+    if (beforeFlushHooks === NO_HOOKS) beforeFlushHooks = new Set();
+    beforeFlushHooks.add(fn);
+    return () => { beforeFlushHooks.delete(fn); };
   };
 
   obj.$subscribe = (key, fn) => {
