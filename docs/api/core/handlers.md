@@ -65,32 +65,30 @@ bindDom(root, store, { handlers: [hiddenByStyle] });
 
 > Added in 2.8.0. Earlier versions never call `detach`.
 
-A handler that adds something to an element, such as an event listener, can have a `detach(el, owner)` method that removes it. [`bindLive()`](../addons/bindLive.md) calls it when a binding ends: the attribute is removed or changed, the element leaves the root, or you stop `bindLive()`. `bindDom()` never calls it.
+A handler that adds something to an element, such as an event listener, can have a `detach(el, owner)` method that removes it. [`bindLive()`](../addons/bindLive.md) calls it when a binding ends: the attribute is removed, the element leaves the root, or you stop `bindLive()`. When the attribute changes to another key, `apply` is called with the new value instead. `bindDom()` never calls `detach`.
 
 `owner` is an object that stands for one `bindLive()` call. `apply` gets the same one as its third argument. When an element moves from one live root to another, the new root's `apply` can run before the old root's `detach`, so remove only what was added for that `owner`:
 
 ```js
 const added = new WeakMap(); // element -> { listener, owner }
 
-function remove(el) {
-  const entry = added.get(el);
-  if (entry) el.removeEventListener('pointerenter', entry.listener);
-  added.delete(el);
-}
-
-const hover = {
-  attr: 'data-hover',
+const press = {
+  attr: 'data-press',
   apply(el, listener, owner) {
-    remove(el);
-    if (typeof listener !== 'function') return;
-    el.addEventListener('pointerenter', listener);
+    const old = added.get(el)?.listener;
+    if (listener !== old) {
+      if (old) el.removeEventListener('pointerdown', old);
+      if (listener) el.addEventListener('pointerdown', listener);
+    }
     added.set(el, { listener, owner });
   },
   detach(el, owner) {
-    if (added.get(el)?.owner === owner) remove(el);
+    if (added.get(el)?.owner === owner) this.apply(el, null);
   },
 };
 ```
+
+`apply` leaves a listener that hasn't changed in place. `bindLive()` can call it while an event is being handled, and a listener that is removed and added back at that moment misses the event.
 
 If `detach` throws, the error is logged and the other bindings are still removed. Handlers without `detach` are called with the element and the value only, as before.
 

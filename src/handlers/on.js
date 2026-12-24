@@ -32,35 +32,33 @@ import { logWarn } from '../utils/log.js';
 
 // element → Map<eventType, [listener, owner]> — tracks what we attached so a
 // re-assigned store key swaps the listener instead of stacking a second one.
-// owner is the bindLive() call that attached it (undefined for bindDom()).
+// listener is null when there is none; owner is the bindLive() call that
+// attached it (undefined for bindDom()).
 const attached = new WeakMap();
-
-function release(el, type) {
-  const byType = attached.get(el);
-  if (byType?.has(type)) {
-    el.removeEventListener(type, byType.get(type)[0]);
-    byType.delete(type);
-  }
-}
 
 export function on(...types) {
   return types.map(type => ({
     attr: `data-on${type}`,
     apply(el, val, owner) {
-      release(el, type);
+      const byType = attached.get(el) || new Map();
+      const prev = byType.get(type)?.[0];
+      let next = null;
 
-      if (typeof val === 'function') {
-        el.addEventListener(type, val);
-        if (!attached.has(el)) attached.set(el, new Map());
-        attached.get(el).set(type, [val, owner]);
-      } else if (val != null) {
-        logWarn(`[Lume.js] on('${type}'): bound value is not a function — listener detached`);
+      if (typeof val === 'function') next = val;
+      else if (val != null) logWarn(`[Lume.js] on('${type}'): bound value is not a function — listener detached`);
+
+      // The same listener stays in place and only changes owner: removed and
+      // added back during a click, it would miss that click.
+      if (next !== prev) {
+        if (prev) el.removeEventListener(type, prev);
+        if (next) el.addEventListener(type, next);
       }
+      attached.set(el, byType.set(type, [next, owner]));
     },
     // An element that moved to another live root may already carry that
     // root's listener, so only the owner that attached one can detach it.
     detach(el, owner) {
-      if (attached.get(el)?.get(type)?.[1] === owner) release(el, type);
+      if (attached.get(el)?.get(type)?.[1] === owner) this.apply(el);
     }
   }));
 }
