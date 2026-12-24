@@ -51,7 +51,7 @@ Optional footer: BREAKING CHANGE: ..., Closes #123
 
 Body rules:
 
-- Never hard-wrap the body at a fixed column — one paragraph or list item per line, however long (same rule as all repo prose; see CLAUDE.md).
+- Never hard-wrap the body at a fixed column — one paragraph or list item per line, however long (same rule as all repo prose; see AGENTS.md).
 - No AI model names or tool signatures in commit messages (see AGENTS.md) — commits are authored by the human who ships them.
 
 ### Types
