@@ -971,6 +971,23 @@ effect(() => {
 
 **Tradeoff:** Two ways to do one thing, but serves two distinct mental models (View vs Logic).
 
+### Why `untracked()` Is a Core Export (2026-12)
+
+**Decision:** Export `untracked(fn)` from `lume-js` and `lume-js/state`. It pauses every active read observer while `fn` runs. `withPlugins()` uses it to read a key's old value during a write.
+
+**Reasoning:**
+- A write through `withPlugins()` read the old value through the store, so an effect that only wrote a key came to depend on it. A later edit by the user re-ran the effect, which wrote over the edit. When plugins lived inside `state()`, that read was on the plain object and never tracked, so this was a regression.
+- Losing user edits is worth fixing in 2.x rather than waiting for 3.0. Code that relied on the extra run relied on a bug the docs told people to avoid.
+- An addon can't do this alone. The observers are private to `state.js`, and `addons.min.mjs` takes the core from `index.min.mjs`, so whatever it needs has to be exported there.
+- It is explicit and useful in application code, where the only other choice was to list every dependency by hand.
+
+**Alternatives considered:**
+- ❌ Clear the observers inside `withPlugins()` through an internal export → still a public name in the CDN files, but an undocumented one
+- ❌ A `$peek(key)` method on every store → one more method on each object, and it can't cover a function that reads several keys
+- ❌ Wait for 3.0 → known data loss until then
+
+**Tradeoff:** One more core export. The core stays inside its 3 KB budget because `state()` was simplified first. The `lume.global.js` budget goes from 8.5 to 8.75 KB; it had 6 bytes left, too few for almost any fix. Reads made by an `onSet` hook itself are still tracked, because the hook is the user's code.
+
 ### Why Explicit-Deps Effects Coalesce to One Run per Tick (v2.3)
 
 **Decision:** In explicit-deps mode, any number of tracked keys changing in the same tick — across any number of stores — produces exactly one re-run, scheduled on the next microtask.

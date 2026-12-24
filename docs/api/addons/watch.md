@@ -86,5 +86,5 @@ With the default `immediate: true`, the first call happens before `watch()` retu
 ---
 
 <!-- lume:nav -->
-**← Previous: [batch()](../core/batch.md)** | **Next: [computed()](computed.md) →**
+**← Previous: [untracked()](../core/untracked.md)** | **Next: [computed()](computed.md) →**
 <!-- /lume:nav -->

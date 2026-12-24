@@ -86,5 +86,5 @@ Several writes to one store in the same tick already cause a single update. Use 
 ---
 
 <!-- lume:nav -->
-**← Previous: [effect()](effect.md)** | **Next: [watch()](../addons/watch.md) →**
+**← Previous: [effect()](effect.md)** | **Next: [untracked()](untracked.md) →**
 <!-- /lume:nav -->

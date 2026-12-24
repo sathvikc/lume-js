@@ -70,7 +70,7 @@
 | `dist/index.min.mjs` (core) | X.XX KB | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `dist/addons.min.mjs` | X.XX KB | <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
 | `dist/handlers.min.mjs` | X.XX KB | <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `dist/lume.global.js` (CDN) | X.XX KB | <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
+| `dist/lume.global.js` (CDN) | X.XX KB | <!-- lume:budget-global -->8.75<!-- /lume:budget-global --> KB |
 
 ---
 

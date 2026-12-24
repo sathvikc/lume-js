@@ -32,6 +32,7 @@
  * @param {Array<object>} plugins - Array of plugin objects
  * @returns {Proxy} A new proxy wrapping the store with plugin behavior
  */
+import { untracked } from '../core/state.js';
 import { logError } from '../utils/log.js';
 
 export function withPlugins(store, plugins = []) {
@@ -117,7 +118,8 @@ export function withPlugins(store, plugins = []) {
     },
 
     set(target, key, value) {
-      const oldValue = target[key];
+      // Untracked: a write must not make the running effect depend on the key
+      const oldValue = untracked(() => target[key]);
       let newValue = value;
 
       // onSet chain

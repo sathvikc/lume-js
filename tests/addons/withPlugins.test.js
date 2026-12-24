@@ -1,7 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import { state } from 'src/core/state.js';
+import { effect } from 'src/core/effect.js';
 import { withPlugins } from 'src/addons/withPlugins.js';
 import { isReactive } from 'src/addons/index.js';
+
+const tick = () => Promise.resolve();
 
 describe('withPlugins', () => {
   describe('basic plugin functionality', () => {
@@ -402,6 +405,56 @@ describe('withPlugins', () => {
       };
       const store = withPlugins(state({ firstName: 'John', lastName: 'Doe' }), [computedPlugin]);
       expect(store.fullName).toBe('Computed Value');
+    });
+  });
+
+  describe('writes inside an effect', () => {
+    const plugin = { name: 'p', onSet: (_key, value) => value };
+
+    it('do not make the effect depend on the key it writes', async () => {
+      const store = state({ query: 'abc', draft: '' });
+      const wrapped = withPlugins(store, [plugin]);
+      let runs = 0;
+      const stop = effect(() => {
+        runs++;
+        wrapped.draft = store.query.toUpperCase();
+      });
+      await tick();
+      expect(runs).toBe(1);
+
+      wrapped.draft = 'my edit';
+      await tick();
+      expect(store.draft).toBe('my edit');
+      expect(runs).toBe(1);
+
+      store.query = 'x';
+      await tick();
+      expect(store.draft).toBe('X');
+      expect(runs).toBe(2);
+      stop();
+    });
+
+    it('stay untracked through two layers of plugins', async () => {
+      const store = state({ query: 'abc', draft: '' });
+      const wrapped = withPlugins(withPlugins(store, [plugin]), [plugin]);
+      const stop = effect(() => { wrapped.draft = store.query; });
+      wrapped.draft = 'my edit';
+      await tick();
+      expect(store.draft).toBe('my edit');
+      stop();
+    });
+
+    it('still give onSet the old value, and reads in the effect stay tracked', async () => {
+      const olds = [];
+      const wrapped = withPlugins(state({ a: 1, b: 0 }), [
+        { onSet(key, _value, old) { if (key === 'b') olds.push(old); } },
+      ]);
+      const stop = effect(() => { wrapped.b = wrapped.a * 2; });
+      wrapped.a = 5;
+      await tick();
+      expect(olds).toEqual([0, 2]);
+      expect(wrapped.b).toBe(10);
+      stop();
     });
   });
 

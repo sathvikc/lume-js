@@ -10,11 +10,11 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 
 | Entry | Contents | Size (gz) | Budget |
 |---|---|---|---|
-| `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
-| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
+| `lume-js/state` | `state`, `batch`, `untracked`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
+| `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.32<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.85<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
-| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.49<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
+| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.86<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.51<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.75<!-- /lume:budget-global --> KB |
 
 ## System diagram
 
@@ -57,6 +57,7 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 - The flush runs in a microtask, once per store. Each pass runs the `$beforeFlush` hooks, then `notifySubscribers`, then the queued effects (kept in a `Set`, so each runs once). `notifySubscribers` empties the map before it calls anyone, so a subscriber that writes back lands in the next pass instead of being lost or delivered twice. After 100 passes the flush stops and logs an error. A flush scheduled while another store's flush runs starts counting from that flush's pass (the module-level `chainIterations`), so a loop passed between stores through microtasks hits the same limit.
 - The get trap ignores `$`-prefixed keys. For every other key it tells the module-level `readers` set, which holds the active read observers. That is the whole auto-tracking hook.
 - `withReadObserver(onRead, fn)` runs `fn` with an observer registered. Several can be active at once, which nested effects and dev tools rely on.
+- `untracked(fn)` runs `fn` with every observer paused, then restores them. `withPlugins()` uses it to read a key's old value during a write.
 - `REACTIVE_BRAND = Symbol.for('lume.reactive')` (in `core/brand.js`, so addons can import it without the kernel) marks stores for `isReactive()`, including stores from another copy of the library. It is non-enumerable, so spreading a store doesn't copy it, and it is not a security boundary.
 - Each key takes at most 1000 subscribers. Past that, `$subscribe` logs an error and returns a function that does nothing, which turns a subscription leak into a visible error.
 - `$subscribe(key, fn)` calls `fn` straight away with the current value, then on each change.

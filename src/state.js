@@ -21,5 +21,5 @@
  *   import { state, bindDom, effect, batch } from "lume-js";
  */
 
-export { state, withReadObserver } from "./core/state.js";
+export { state, untracked, withReadObserver } from "./core/state.js";
 export { batch } from "./core/batch.js";

@@ -49,7 +49,7 @@ import { REACTIVE_BRAND } from './brand.js';
 // auto-tracking reactive libraries (Vue, MobX, Solid, etc.). Multiple copies
 // of the lume-js module (e.g. from different bundled chunks) each get their
 // own independent Set via ES module / CommonJS isolation.
-const readers = new Set();
+let readers = new Set();
 
 // Writes to these keys are dropped (prototype-pollution guard). One Set for
 // every store; Set.has() is false for symbol keys, so no type check needed.
@@ -87,6 +87,26 @@ export function withReadObserver(onRead, fn) {
     return fn();
   } finally {
     if (!nested) readers.delete(onRead);
+  }
+}
+
+/**
+ * Run a function with every read observer paused, so an effect or computed
+ * that calls it doesn't depend on what it reads.
+ *
+ * @param {function} fn - Synchronous function to run
+ * @returns {*} What fn returns
+ */
+export function untracked(fn) {
+  if (readers.size === 0) return fn(); // nothing to pause
+  // Swapped, not cleared: an observer may call this while the get trap is
+  // looping over the Set, and re-adding to it there would never end.
+  const paused = readers;
+  readers = new Set();
+  try {
+    return fn();
+  } finally {
+    readers = paused;
   }
 }
 

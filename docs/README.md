@@ -2,7 +2,7 @@
 
 Lume.js connects a JavaScript object to your HTML. You wrap an object with `state()`, mark elements with `data-*` attributes that name its keys, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and nothing needs compiling.
 
-> Version <!-- lume:version -->2.8.0<!-- /lume:version -->. The DOM-free core (`lume-js/state`) is <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB gzipped; with DOM binding (`lume-js`) it is <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB. <!-- lume:tests -->652<!-- /lume:tests --> tests, no runtime dependencies.
+> Version <!-- lume:version -->2.8.0<!-- /lume:version -->. The DOM-free core (`lume-js/state`) is <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped; with DOM binding (`lume-js`) it is <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB. <!-- lume:tests -->659<!-- /lume:tests --> tests, no runtime dependencies.
 
 ## When it fits
 
@@ -69,8 +69,8 @@ Optional extras live in two more entry points. `lume-js/addons` has `watch()` fo
 
 | Import | Exports |
 |--------|---------|
-| `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code, so it also runs outside the browser, in Node or a worker for example. |
+| `lume-js` | `state`, `bindDom`, `effect`, `batch`, `untracked`, `withReadObserver` |
+| `lume-js/state` | `state`, `batch`, `untracked`, `withReadObserver`. No DOM code, so it also runs outside the browser, in Node or a worker for example. |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
@@ -103,6 +103,7 @@ Optional extras live in two more entry points. `lume-js/addons` has `watch()` fo
 - [bindDom()](api/core/bindDom.md)
 - [effect()](api/core/effect.md)
 - [batch()](api/core/batch.md)
+- [untracked()](api/core/untracked.md)
 
 ### Addons API
 - [watch()](api/addons/watch.md)

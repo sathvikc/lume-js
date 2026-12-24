@@ -4,7 +4,7 @@ Instructions for every coding agent and human changing this repository. This is 
 
 ## What this is
 
-Lume.js is a reactive state library built on web standards: plain JavaScript `Proxy` state plus `data-*` attributes in valid HTML. No custom syntax, no build step, no virtual DOM, no runtime dependencies. The product is trust in a tiny core. The kernel (`lume-js/state`) is <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB gzipped and runs without a DOM, `lume-js` adds DOM binding for <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB, and everything else is opt-in through `lume-js/addons` and `lume-js/handlers`.
+Lume.js is a reactive state library built on web standards: plain JavaScript `Proxy` state plus `data-*` attributes in valid HTML. No custom syntax, no build step, no virtual DOM, no runtime dependencies. The product is trust in a tiny core. The kernel (`lume-js/state`) is <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped and runs without a DOM, `lume-js` adds DOM binding for <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB, and everything else is opt-in through `lume-js/addons` and `lume-js/handlers`.
 
 Before designing a change, read:
 
@@ -111,7 +111,7 @@ If a user could observe the difference, it needs a CHANGELOG entry, and a decisi
 | `index.min.mjs` | <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
 | `handlers.min.mjs` | <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
 | `addons.min.mjs` | <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
-| `lume.global.js` | <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
+| `lume.global.js` | <!-- lume:budget-global -->8.75<!-- /lume:budget-global --> KB |
 
 ## Writing
 

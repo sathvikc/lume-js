@@ -57,7 +57,7 @@ Each run is queued in the update of the store that changed. If two stores the ef
 
 ## Explicit dependencies
 
-Pass `deps` when the keys that should trigger the effect aren't the ones it reads, for example when it logs everything but should only run when one key changes:
+Pass `deps` when the keys that should trigger the effect aren't the ones it reads, for example when it logs everything but should only run when one key changes. To leave out just one or two reads, wrap them in [`untracked()`](untracked.md) instead.
 
 ```js
 effect(() => {
@@ -87,6 +87,7 @@ If it throws on a later run, the error is logged and the effect keeps its depend
 
 ## See also
 
+- [untracked()](untracked.md) to read a key without depending on it
 - [watch()](../addons/watch.md) for one key, with the previous value
 - [computed()](../addons/computed.md) for a derived value outside the store
 - [Choosing effect, computed or watch](../../guides/choosing-reactive-primitives.md)

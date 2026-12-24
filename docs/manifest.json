@@ -41,7 +41,8 @@
         {"path": "docs/api/core/state.md", "title": "state()", "description": "Create a store"},
         {"path": "docs/api/core/bindDom.md", "title": "bindDom()", "description": "Connect a store to the page"},
         {"path": "docs/api/core/effect.md", "title": "effect()", "description": "Run code when the keys it reads change"},
-        {"path": "docs/api/core/batch.md", "title": "batch()", "description": "Apply several writes as one update"}
+        {"path": "docs/api/core/batch.md", "title": "batch()", "description": "Apply several writes as one update"},
+        {"path": "docs/api/core/untracked.md", "title": "untracked()", "description": "Read a store without depending on it"}
       ]
     },
     {

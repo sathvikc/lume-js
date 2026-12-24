@@ -2,7 +2,7 @@
  * Lume.js Universal State Entry — TypeScript Definitions
  *
  * Source of truth for the DOM-free kernel: state(), batch(),
- * withReadObserver() and their types. This file must type-check WITHOUT
+ * untracked(), withReadObserver() and their types. This file must type-check WITHOUT
  * lib.dom — it is what `lume-js/state` consumers in Node, Deno, and
  * workers resolve (the full `lume-js` entry re-exports everything here
  * and adds the DOM-flavored API on top).
@@ -228,6 +228,25 @@ export function state<T extends object>(obj: T): ReactiveState<T>;
  * ```
  */
 export function batch<T>(fn: () => T): T;
+
+/**
+ * Run a function without tracking the store keys it reads.
+ *
+ * An `effect()` or `computed()` that calls it doesn't run again when those
+ * keys change. Only reads made before `fn` returns are covered.
+ *
+ * @param fn - Synchronous function to run
+ * @returns The return value of fn
+ *
+ * @example
+ * ```typescript
+ * effect(() => {
+ *   const user = untracked(() => session.user);
+ *   log(store.count, user); // runs again for count, not for user
+ * });
+ * ```
+ */
+export function untracked<T>(fn: () => T): T;
 
 /**
  * Run a function with a read observer active.

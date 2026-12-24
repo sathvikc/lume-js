@@ -1,19 +1,19 @@
 {
   "version": "2.8.0",
-  "tests": 652,
+  "tests": 659,
   "sizes": {
-    "state": "1.45",
-    "index": "2.99",
+    "state": "1.44",
+    "index": "2.98",
     "handlers": "1.32",
-    "addons": "5.85",
-    "global": "8.49"
+    "addons": "5.86",
+    "global": "8.51"
   },
   "budgets": {
     "state": "1.75",
     "index": "3.00",
     "handlers": "2.00",
     "addons": "6.00",
-    "global": "8.50"
+    "global": "8.75"
   },
   "browserFloor": {
     "chrome": "80+",

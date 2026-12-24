@@ -10,15 +10,15 @@
 <!-- /lume:badge-version -->
     &nbsp;
 <!-- lume:badge-tests -->
-    <a href="tests/"><img src="https://img.shields.io/badge/tests-652%20passing-brightgreen.svg" alt="652 tests"></a>
+    <a href="tests/"><img src="https://img.shields.io/badge/tests-659%20passing-brightgreen.svg" alt="659 tests"></a>
 <!-- /lume:badge-tests -->
     &nbsp;
 <!-- lume:badge-size-state -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.45KB-blue.svg" alt="universal core 1.45KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.44KB-blue.svg" alt="universal core 1.44KB"></a>
 <!-- /lume:badge-size-state -->
     &nbsp;
 <!-- lume:badge-size-index -->
-    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.99KB-blue.svg" alt="core + DOM 2.99KB"></a>
+    <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.98KB-blue.svg" alt="core + DOM 2.98KB"></a>
 <!-- /lume:badge-size-index -->
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
@@ -28,7 +28,7 @@
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB gzipped. With DOM binding, `lume-js` is <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB. Everything else is opt-in.
 
 ## Example
 
@@ -56,7 +56,7 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 
 | Import | Contains |
 |--------|----------|
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code. |
+| `lume-js/state` | `state`, `batch`, `untracked`, `withReadObserver`. No DOM code. |
 | `lume-js` | Everything in `lume-js/state`, plus `bindDom` and `effect`. |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
 | `lume-js/handlers` | Extra attributes: `show`, `classToggle`, `className`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, and the `htmlAttrs` preset. |
@@ -122,7 +122,7 @@ The [documentation site](https://sathvikc.github.io/lume-js/) is built from the 
 - [Quick start](docs/guides/quick-start.md)
 - [Core concepts](docs/guides/core-concepts.md)
 - [Build a todo app](docs/tutorials/build-todo-app.md)
-- [API: state()](docs/api/core/state.md), [bindDom()](docs/api/core/bindDom.md), [effect()](docs/api/core/effect.md), [batch()](docs/api/core/batch.md)
+- [API: state()](docs/api/core/state.md), [bindDom()](docs/api/core/bindDom.md), [effect()](docs/api/core/effect.md), [batch()](docs/api/core/batch.md), [untracked()](docs/api/core/untracked.md)
 - [Design decisions](docs/design/design-decisions.md)
 
 ## Using Lume.js with coding agents

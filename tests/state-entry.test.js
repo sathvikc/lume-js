@@ -5,12 +5,13 @@
  * Node to prove it.
  */
 import { describe, it, expect } from 'vitest';
-import { state, batch, withReadObserver } from 'src/state.js';
+import { state, batch, untracked, withReadObserver } from 'src/state.js';
 
 describe('lume-js/state universal entry', () => {
   it('exposes exactly the DOM-free kernel API', () => {
     expect(typeof state).toBe('function');
     expect(typeof batch).toBe('function');
+    expect(typeof untracked).toBe('function');
     expect(typeof withReadObserver).toBe('function');
   });
 
@@ -86,5 +87,57 @@ describe('lume-js/state universal entry', () => {
 
   it('there is no document in this environment (proves DOM-free)', () => {
     expect(typeof document).toBe('undefined');
+  });
+
+  it('untracked hides reads from every observer and returns the result', () => {
+    const store = state({ a: 1, b: 2, c: 3 });
+    const outer = [];
+    const inner = [];
+
+    withReadObserver((_proxy, key) => outer.push(key), () => {
+      void store.a;
+      withReadObserver((_proxy, key) => inner.push(key), () => {
+        expect(untracked(() => store.b)).toBe(2);
+        void store.c;
+      });
+    });
+
+    expect(outer).toEqual(['a', 'c']);
+    expect(inner).toEqual(['c']);
+  });
+
+  it('untracked resumes tracking when its function throws', () => {
+    const store = state({ a: 1 });
+    const reads = [];
+    withReadObserver((_proxy, key) => reads.push(key), () => {
+      expect(() => untracked(() => { throw new Error('x'); })).toThrow('x');
+      void store.a;
+    });
+    expect(reads).toEqual(['a']);
+  });
+
+  it('an observer started inside untracked still sees its own reads', () => {
+    const store = state({ a: 1 });
+    const outer = [];
+    const inner = [];
+    withReadObserver((_proxy, key) => outer.push(key), () => {
+      untracked(() => withReadObserver((_proxy, key) => inner.push(key), () => store.a));
+    });
+    expect(outer).toEqual([]);
+    expect(inner).toEqual(['a']);
+  });
+
+  it('an observer can read the store it observes through untracked', () => {
+    const store = state({ a: 1 });
+    const seen = [];
+    const total = withReadObserver(
+      (proxy, key) => {
+        if (seen.length > 5) throw new Error('observer loop');
+        seen.push(untracked(() => proxy[key]));
+      },
+      () => store.a
+    );
+    expect(total).toBe(1);
+    expect(seen).toEqual([1]);
   });
 });

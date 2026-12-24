@@ -29,8 +29,8 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | <!-- lume:size-index -->2.99<!-- /lume:size-index --> KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
-| `lume-js/state` | <!-- lume:size-state -->1.45<!-- /lume:size-state --> KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
+| `lume-js` | <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB | `state`, `effect`, `bindDom`, `batch`, `untracked`, `withReadObserver` | browsers |
+| `lume-js/state` | <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB | `state`, `batch`, `untracked`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
@@ -86,6 +86,8 @@ CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also 
      ui.message = 'Added!';
    });
    ```
+
+   Need a value in an effect without re-running when it changes? Read it with `untracked(() => store.key)`.
 
 7. **Stores hold plain objects.** `state()` throws on non-objects, arrays, and frozen/sealed objects at the top level. `Map`/`Set` are not reactive (use arrays/objects). Class instances mostly work but private fields bypass the proxy. Functions stored on state stay plain (usable with the `on()` handler). Keys starting with `$` are reserved meta API (`$subscribe`, `$beforeFlush`); writes to `__proto__`/`constructor`/ `prototype` are blocked.
 
@@ -223,7 +225,7 @@ group.add(watch(store, 'query', async (q) => {
 
 ## SSR / no-DOM environments
 
-Import `state`/`batch` from `lume-js/state` (<!-- lume:size-state -->1.45<!-- /lume:size-state --> KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
+Import `state`/`batch` from `lume-js/state` (<!-- lume:size-state -->1.44<!-- /lume:size-state --> KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
 
 ## Keeping agents up to date
 

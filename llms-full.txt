@@ -1,8 +1,8 @@
 # Lume.js
 
 > Minimal reactive state management using only standard JavaScript and HTML —
-> no custom syntax, no build step, no framework lock-in. 1.45 KB universal
-> core (state/batch), 2.99 KB with DOM binding (bindDom/effect). Reactivity
+> no custom syntax, no build step, no framework lock-in. 1.44 KB universal
+> core (state/batch), 2.98 KB with DOM binding (bindDom/effect). Reactivity
 > that follows web standards: stores are Proxies over plain objects, DOM
 > binding is declarative via valid data-* attributes, updates are
 > microtask-batched per store with an explicit batch() escape hatch for
@@ -56,8 +56,8 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | 2.99 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
-| `lume-js/state` | 1.45 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
+| `lume-js` | 2.98 KB | `state`, `effect`, `bindDom`, `batch`, `untracked`, `withReadObserver` | browsers |
+| `lume-js/state` | 1.44 KB | `state`, `batch`, `untracked`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
@@ -113,6 +113,8 @@ CDN (no build): `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs` (also 
      ui.message = 'Added!';
    });
    ```
+
+   Need a value in an effect without re-running when it changes? Read it with `untracked(() => store.key)`.
 
 7. **Stores hold plain objects.** `state()` throws on non-objects, arrays, and frozen/sealed objects at the top level. `Map`/`Set` are not reactive (use arrays/objects). Class instances mostly work but private fields bypass the proxy. Functions stored on state stay plain (usable with the `on()` handler). Keys starting with `$` are reserved meta API (`$subscribe`, `$beforeFlush`); writes to `__proto__`/`constructor`/ `prototype` are blocked.
 
@@ -250,7 +252,7 @@ group.add(watch(store, 'query', async (q) => {
 
 ## SSR / no-DOM environments
 
-Import `state`/`batch` from `lume-js/state` (1.45 KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
+Import `state`/`batch` from `lume-js/state` (1.44 KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
 
 ## Keeping agents up to date
 
@@ -272,11 +274,11 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.8.0-orange.svg" alt="v2.8.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-652%20passing-brightgreen.svg" alt="652 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-659%20passing-brightgreen.svg" alt="659 tests"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.45KB-blue.svg" alt="universal core 1.45KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.44KB-blue.svg" alt="universal core 1.44KB"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.99KB-blue.svg" alt="core + DOM 2.99KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.98KB-blue.svg" alt="core + DOM 2.98KB"></a>
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
 </div>
@@ -285,7 +287,7 @@ FILE: README.md
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is 1.45 KB gzipped. With DOM binding, `lume-js` is 2.99 KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is 1.44 KB gzipped. With DOM binding, `lume-js` is 2.98 KB. Everything else is opt-in.
 
 ## Example
 
@@ -313,7 +315,7 @@ Or load it from a CDN as above. For anything you ship, pin the version. `addons.
 
 | Import | Contains |
 |--------|----------|
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code. |
+| `lume-js/state` | `state`, `batch`, `untracked`, `withReadObserver`. No DOM code. |
 | `lume-js` | Everything in `lume-js/state`, plus `bindDom` and `effect`. |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `isReactive` and a few helpers. |
 | `lume-js/handlers` | Extra attributes: `show`, `classToggle`, `className`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, and the `htmlAttrs` preset. |
@@ -379,7 +381,7 @@ The [documentation site](https://sathvikc.github.io/lume-js/) is built from the 
 - [Quick start](docs/guides/quick-start.md)
 - [Core concepts](docs/guides/core-concepts.md)
 - [Build a todo app](docs/tutorials/build-todo-app.md)
-- [API: state()](docs/api/core/state.md), [bindDom()](docs/api/core/bindDom.md), [effect()](docs/api/core/effect.md), [batch()](docs/api/core/batch.md)
+- [API: state()](docs/api/core/state.md), [bindDom()](docs/api/core/bindDom.md), [effect()](docs/api/core/effect.md), [batch()](docs/api/core/batch.md), [untracked()](docs/api/core/untracked.md)
 - [Design decisions](docs/design/design-decisions.md)
 
 ## Using Lume.js with coding agents
@@ -489,8 +491,8 @@ The package is marked side-effect free, so a bundler drops whatever you don't im
 
 | Import | Exports |
 |--------|---------|
-| `lume-js` | `state`, `bindDom`, `effect`, `batch`, `withReadObserver` |
-| `lume-js/state` | `state`, `batch`, `withReadObserver`. No DOM code; see [Using the core outside the browser](universal-core.md). |
+| `lume-js` | `state`, `bindDom`, `effect`, `batch`, `untracked`, `withReadObserver` |
+| `lume-js/state` | `state`, `batch`, `untracked`, `withReadObserver`. No DOM code; see [Using the core outside the browser](universal-core.md). |
 | `lume-js/addons` | `watch`, `computed`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive`, `defaultFocusPreservation`, `defaultScrollPreservation` |
 | `lume-js/handlers` | `show`, `className`, `classToggle`, `stringAttr`, `boolAttr`, `ariaAttr`, `on`, `htmlAttrs`, `formHandlers`, `a11yHandlers` |
 
@@ -854,7 +856,7 @@ FILE: docs/guides/universal-core.md
 
 # Using the core outside the browser
 
-`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, 1.45 KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
+`state()`, `batch()`, `untracked()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those four, 1.44 KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
 
 ```js
 import { state, batch } from 'lume-js/state';
@@ -863,7 +865,7 @@ import { state, batch } from 'lume-js/state';
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.99 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.98 KB
 ```
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
@@ -968,8 +970,8 @@ Only reads made during the synchronous run of `fn` are reported.
 
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
-| `lume-js/state` (`dist/state.min.mjs`) | 1.45 KB | 1.75 KB |
-| `lume-js` (`dist/index.min.mjs`) | 2.99 KB | 3.00 KB |
+| `lume-js/state` (`dist/state.min.mjs`) | 1.44 KB | 1.75 KB |
+| `lume-js` (`dist/index.min.mjs`) | 2.98 KB | 3.00 KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
@@ -2474,7 +2476,7 @@ Each run is queued in the update of the store that changed. If two stores the ef
 
 ## Explicit dependencies
 
-Pass `deps` when the keys that should trigger the effect aren't the ones it reads, for example when it logs everything but should only run when one key changes:
+Pass `deps` when the keys that should trigger the effect aren't the ones it reads, for example when it logs everything but should only run when one key changes. To leave out just one or two reads, wrap them in [`untracked()`](untracked.md) instead.
 
 ```js
 effect(() => {
@@ -2504,6 +2506,7 @@ If it throws on a later run, the error is logged and the effect keeps its depend
 
 ## See also
 
+- [untracked()](untracked.md) to read a key without depending on it
 - [watch()](../addons/watch.md) for one key, with the previous value
 - [computed()](../addons/computed.md) for a derived value outside the store
 - [Choosing effect, computed or watch](../../guides/choosing-reactive-primitives.md)
@@ -2604,7 +2607,66 @@ Several writes to one store in the same tick already cause a single update. Use 
 
 ---
 
-**← Previous: [effect()](effect.md)** | **Next: [watch()](../addons/watch.md) →**
+**← Previous: [effect()](effect.md)** | **Next: [untracked()](untracked.md) →**
+
+
+========================================================================
+FILE: docs/api/core/untracked.md
+========================================================================
+
+# untracked()
+
+Runs a function without tracking what it reads, so the effect or computed that calls it doesn't run again when those keys change.
+
+```ts
+function untracked<T>(fn: () => T): T
+```
+
+Exported by `lume-js` and `lume-js/state`.
+
+## Parameters
+
+`fn`: a synchronous function that reads one or more stores.
+
+## Returns
+
+Whatever `fn` returns. If `fn` throws, the error is thrown on and tracking resumes.
+
+## Example
+
+An effect depends on every key it reads. Wrap a read in `untracked()` when you need the value but don't want the effect to run again for it:
+
+```js
+import { state, effect, untracked } from 'lume-js';
+
+const store = state({ message: 'Hi', user: 'Ada' });
+
+effect(() => {
+  const user = untracked(() => store.user);
+  console.log(`${user}: ${store.message}`);
+});
+// logs "Ada: Hi"
+
+store.user = 'Bob';      // nothing: user isn't tracked
+await Promise.resolve();
+store.message = 'Hello'; // logs "Bob: Hello"
+```
+
+## Things to know
+
+- It covers the reads made before `fn` returns. Reads after an `await` are never tracked anyway.
+- It only changes what reads do. Writes inside `fn` still update subscribers, bindings and other effects.
+- An `effect()` created inside `fn` tracks its own reads as usual.
+- If the effect should only follow a few fixed keys, an [explicit dependency list](effect.md#explicit-dependencies) is clearer.
+
+## See also
+
+- [effect()](effect.md)
+- [computed()](../addons/computed.md)
+
+---
+
+**← Previous: [batch()](batch.md)** | **Next: [watch()](../addons/watch.md) →**
 
 
 ========================================================================
@@ -2698,7 +2760,7 @@ With the default `immediate: true`, the first call happens before `watch()` retu
 
 ---
 
-**← Previous: [batch()](../core/batch.md)** | **Next: [computed()](computed.md) →**
+**← Previous: [untracked()](../core/untracked.md)** | **Next: [computed()](computed.md) →**
 
 
 ========================================================================
@@ -3584,23 +3646,21 @@ upper.name;                   // 'ADA'
 
 **`onGet` runs on every read.** Effects, `computed()` and your own code read often, so keep `onGet` cheap and free of side effects. Put side effects in `onNotify`.
 
-**Inside an effect, write through the original store.** A write through the wrapper reads the key's old value first, so an `effect()` that only writes a key also starts depending on it. When anything else changes that key later, the effect runs again and writes its own value back over the change. This is a known bug, to be fixed in 3.0.
+**Writing in an effect doesn't make it depend on the key.** This works the same as on the original store:
 
 ```js
 const store = state({ query: '', draft: '' });
 const log = { name: 'log', onSet: (key, value) => console.log(key, value) };
 const wrapped = withPlugins(store, [log]);
 
-// Overwrites edits: this effect re-runs whenever draft changes
-effect(() => { wrapped.draft = store.query.toUpperCase(); });
+effect(() => { wrapped.draft = store.query.toUpperCase(); }); // depends on query only
 
-// Keeps edits: the effect depends on query only
-effect(() => { store.draft = store.query.toUpperCase(); });
-
-wrapped.draft = 'my edit'; // stays 'my edit' with the second effect
+wrapped.draft = 'my edit'; // stays 'my edit' until query changes
 ```
 
-A write through the original store skips the plugins: `onSet` and `onNotify` don't run for it. `$subscribe` callbacks on the wrapper still get the new value, and later reads through the wrapper still go through `onGet`.
+In 2.x releases up to 2.8.0, the effect above also ran when `draft` changed and wrote over the edit. If you can't upgrade, write through the original store inside effects; that skips `onSet` and `onNotify`.
+
+Reads that an `onSet` hook makes itself are still tracked. Wrap them in [`untracked()`](../core/untracked.md) if a write in an effect shouldn't depend on them.
 
 ## Examples of plugins
 
@@ -6174,6 +6234,23 @@ effect(() => {
 
 **Tradeoff:** Two ways to do one thing, but serves two distinct mental models (View vs Logic).
 
+### Why `untracked()` Is a Core Export (2026-12)
+
+**Decision:** Export `untracked(fn)` from `lume-js` and `lume-js/state`. It pauses every active read observer while `fn` runs. `withPlugins()` uses it to read a key's old value during a write.
+
+**Reasoning:**
+- A write through `withPlugins()` read the old value through the store, so an effect that only wrote a key came to depend on it. A later edit by the user re-ran the effect, which wrote over the edit. When plugins lived inside `state()`, that read was on the plain object and never tracked, so this was a regression.
+- Losing user edits is worth fixing in 2.x rather than waiting for 3.0. Code that relied on the extra run relied on a bug the docs told people to avoid.
+- An addon can't do this alone. The observers are private to `state.js`, and `addons.min.mjs` takes the core from `index.min.mjs`, so whatever it needs has to be exported there.
+- It is explicit and useful in application code, where the only other choice was to list every dependency by hand.
+
+**Alternatives considered:**
+- ❌ Clear the observers inside `withPlugins()` through an internal export → still a public name in the CDN files, but an undocumented one
+- ❌ A `$peek(key)` method on every store → one more method on each object, and it can't cover a function that reads several keys
+- ❌ Wait for 3.0 → known data loss until then
+
+**Tradeoff:** One more core export. The core stays inside its 3 KB budget because `state()` was simplified first. The `lume.global.js` budget goes from 8.5 to 8.75 KB; it had 6 bytes left, too few for almost any fix. Reads made by an `onSet` hook itself are still tracked, because the hook is the user's code.
+
 ### Why Explicit-Deps Effects Coalesce to One Run per Tick (v2.3)
 
 **Decision:** In explicit-deps mode, any number of tracked keys changing in the same tick — across any number of stores — produces exactly one re-run, scheduled on the next microtask.
@@ -6448,6 +6525,7 @@ Core:
 - `bindDom()` accepts handlers, and has six built-in attributes: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`.
 - 2.5: `data-bind` paths follow a nested store when it's replaced, and `data-bind-scope` keeps an outer `bindDom()` out of a region.
 - `lume-js/state` is a DOM-free entry point with only the core.
+- `untracked(fn)` reads a store inside an effect without depending on it.
 - `withReadObserver()` lets you build your own tracking primitives.
 
 `lume-js/handlers`: `show`, `classToggle()`, `className`, `stringAttr()`, `boolAttr()`, `ariaAttr()`, `on()`, `htmlAttrs()`, `formHandlers` and `a11yHandlers`.
@@ -6477,7 +6555,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.8.0, tested by 652 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.8.0, tested by 659 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -6508,7 +6586,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.99 KB gzipped with DOM binding, 1.45 KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.98 KB gzipped with DOM binding, 1.44 KB without.
 
 ## How is it different from Vue's reactivity?
 

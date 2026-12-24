@@ -32,6 +32,7 @@ Core:
 - `bindDom()` accepts handlers, and has six built-in attributes: `data-hidden`, `data-disabled`, `data-checked`, `data-required`, `data-aria-expanded` and `data-aria-hidden`.
 - 2.5: `data-bind` paths follow a nested store when it's replaced, and `data-bind-scope` keeps an outer `bindDom()` out of a region.
 - `lume-js/state` is a DOM-free entry point with only the core.
+- `untracked(fn)` reads a store inside an effect without depending on it.
 - `withReadObserver()` lets you build your own tracking primitives.
 
 `lume-js/handlers`: `show`, `classToggle()`, `className`, `stringAttr()`, `boolAttr()`, `ariaAttr()`, `on()`, `htmlAttrs()`, `formHandlers` and `a11yHandlers`.

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **`untracked(fn)` reads a store without depending on it:** use it in an `effect()` or `computed()` that needs a value but shouldn't run again when that value changes.
+
+### Fixed
+
+- **Writing through `withPlugins()` inside an effect no longer loses later edits:** the effect doesn't depend on the key it writes, so it won't run again and overwrite what the user typed.
+  - Migration: if an effect relied on running again when a key it only writes changed, read that key in the effect.
+
 ## [2.8.0] - 2026-12-23
 
 ### Added

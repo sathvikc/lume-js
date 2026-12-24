@@ -5,7 +5,7 @@
  */
 
 // ── Kernel types & functions ─────────────────────────────────────────────
-// The DOM-free kernel (state, batch, withReadObserver and their types)
+// The DOM-free kernel (state, batch, untracked, withReadObserver and their types)
 // lives in ./state.d.ts — the source of truth for the `lume-js/state`
 // entry, which must type-check without lib.dom (Node/worker consumers).
 // This entry re-exports the kernel and adds the DOM-flavored API.
@@ -18,7 +18,7 @@ export type {
   ReactiveState,
 } from './state.js';
 
-export { state, batch, withReadObserver } from './state.js';
+export { state, batch, untracked, withReadObserver } from './state.js';
 
 import type { ReactiveState, Unsubscribe } from './state.js';
 

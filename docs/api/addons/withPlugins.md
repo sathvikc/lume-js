@@ -91,23 +91,21 @@ upper.name;                   // 'ADA'
 
 **`onGet` runs on every read.** Effects, `computed()` and your own code read often, so keep `onGet` cheap and free of side effects. Put side effects in `onNotify`.
 
-**Inside an effect, write through the original store.** A write through the wrapper reads the key's old value first, so an `effect()` that only writes a key also starts depending on it. When anything else changes that key later, the effect runs again and writes its own value back over the change. This is a known bug, to be fixed in 3.0.
+**Writing in an effect doesn't make it depend on the key.** This works the same as on the original store:
 
 ```js
 const store = state({ query: '', draft: '' });
 const log = { name: 'log', onSet: (key, value) => console.log(key, value) };
 const wrapped = withPlugins(store, [log]);
 
-// Overwrites edits: this effect re-runs whenever draft changes
-effect(() => { wrapped.draft = store.query.toUpperCase(); });
+effect(() => { wrapped.draft = store.query.toUpperCase(); }); // depends on query only
 
-// Keeps edits: the effect depends on query only
-effect(() => { store.draft = store.query.toUpperCase(); });
-
-wrapped.draft = 'my edit'; // stays 'my edit' with the second effect
+wrapped.draft = 'my edit'; // stays 'my edit' until query changes
 ```
 
-A write through the original store skips the plugins: `onSet` and `onNotify` don't run for it. `$subscribe` callbacks on the wrapper still get the new value, and later reads through the wrapper still go through `onGet`.
+In 2.x releases up to 2.8.0, the effect above also ran when `draft` changed and wrote over the edit. If you can't upgrade, write through the original store inside effects; that skips `onSet` and `onNotify`.
+
+Reads that an `onSet` hook makes itself are still tracked. Wrap them in [`untracked()`](../core/untracked.md) if a write in an effect shouldn't depend on them.
 
 ## Examples of plugins
 
