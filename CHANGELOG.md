@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **`bindLive()` detaches `on()` listeners with their attribute or element:** removing `data-onclick`, or moving the button out of the root, no longer leaves the old action running. ([#103](https://github.com/sathvikc/lume-js/pull/103))
 - **A click no longer goes missing under `bindLive()`** when another listener on the same element changes one of its binding attributes, such as `data-aria-expanded`, during that click. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+- **Calling a `computed()` unsubscribe function twice is harmless:** it no longer removes another subscription that uses the same callback.
 
 ### Documentation
 

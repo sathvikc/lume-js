@@ -124,20 +124,21 @@ export function computed(fn) {
         throw new Error('subscribe() requires a function');
       }
 
+      // Single use: calling it again must not remove a second registration of
+      // the same callback.
+      let live = true;
+      const unsubscribe = () => {
+        if (live) {
+          live = false;
+          subscribers.splice(subscribers.indexOf(callback), 1);
+        }
+      };
       subscribers.push(callback);
 
       // Call immediately with current value
-      if (isInitialized) {
-        callback(cachedValue);
-      }
+      if (isInitialized) callback(cachedValue);
 
-      // Return unsubscribe function
-      return () => {
-        const index = subscribers.indexOf(callback);
-        if (index > -1) {
-          subscribers.splice(index, 1);
-        }
-      };
+      return unsubscribe;
     },
 
     /**
