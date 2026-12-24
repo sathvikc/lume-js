@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Custom handlers can clean up after themselves:** `bindLive()` calls a handler's optional `detach(el, owner)` when a binding ends. Existing handlers work unchanged.
+
+### Changed
+
+- **Stopping `bindLive()` removes `on()` listeners:** elements that stay on the page no longer run them. `bindDom()` still leaves its listeners in place.
+  - Migration: if a button should keep working after you stop `bindLive()`, add its listener with `addEventListener()` instead of `data-onclick`.
+
+### Fixed
+
+- **`bindLive()` detaches `on()` listeners with their attribute or element:** removing `data-onclick`, or moving the button out of the root, no longer leaves the old action running.
+
 ### Documentation
 
 - **Installation guide says which CDN files work together:** mixing readable files such as `index.mjs` with `addons.min.mjs` makes `computed()` and `effect()` silently miss changes. ([#102](https://github.com/sathvikc/lume-js/pull/102))

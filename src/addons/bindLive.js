@@ -25,7 +25,8 @@
  * attributes). Bindings are added and removed in a microtask after the DOM
  * change, before the browser paints. An element moved within the root
  * keeps its bindings; an element whose binding attribute changes (as in a
- * morph swap) is rebound.
+ * morph swap) is rebound. A handler's optional detach() runs whenever a
+ * binding ends, so on() listeners don't outlive it.
  *
  * @security Same as bindDom(): binding attribute values are trusted as
  * state paths, and every element that later lands under the root is bound.
@@ -33,6 +34,7 @@
  */
 
 import { createBinder, inNestedScope, whenReady } from '../core/bindDom.js';
+import { logError } from '../utils/log.js';
 
 /**
  * Bind root's subtree to store now and as it changes.
@@ -52,13 +54,23 @@ export function bindLive(root, store, options = {}) {
   return whenReady(options.immediate, () => observe(root, store, options.handlers || []));
 }
 
-function observe(root, store, handlers) {
+function observe(root, store, userHandlers) {
+  const bound = new Map(); // element -> its cleanups; also this call's owner token
+  let cleanups; // of the element being bound
+  // A handler with detach() gets the owner token on every apply(), and its
+  // detach() joins the element's cleanups on the first. Others pass untouched.
+  const handlers = userHandlers.flat().map(h => h.detach ? {
+    attr: h.attr,
+    apply(el, val) {
+      if (!bound.has(el)) cleanups.push(() => detach(h, el, bound));
+      h.apply(el, val, bound);
+    }
+  } : h);
   const [selector, bind, stop] = createBinder(root, store, handlers);
-  const bound = new Map(); // element -> its cleanups
 
   const bindOne = el => {
     if (!bound.has(el) && !inNestedScope(el, root)) {
-      const cleanups = [];
+      cleanups = [];
       bind(el, cleanups);
       bound.set(el, cleanups);
     }
@@ -115,4 +127,12 @@ function observe(root, store, handlers) {
     bound.clear();
     stop();
   };
+}
+
+function detach(handler, el, owner) {
+  try {
+    handler.detach(el, owner);
+  } catch (err) {
+    logError(`[Lume.js] ${handler.attr}: detach error:`, err);
+  }
 }

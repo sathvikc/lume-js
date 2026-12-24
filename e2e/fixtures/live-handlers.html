@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live handler fixture</title>
+</head>
+<body>
+  <main>
+    <button id="btn" data-onclick="save" data-aria-expanded="open">Menu</button>
+  </main>
+
+  <script type="module">
+    import { state } from 'lume-js';
+    import { bindLive } from 'lume-js/addons';
+    import { on } from 'lume-js/handlers';
+
+    window.runs = { save: 0, other: 0 };
+    window.store = state({
+      open: false,
+      save() { window.runs.save++; window.store.open = !window.store.open; },
+      other() { window.runs.other++; },
+    });
+    window.stop = bindLive(document.querySelector('main'), window.store, { handlers: [on('click')] });
+    window.ready = true;
+  </script>
+</body>
+</html>

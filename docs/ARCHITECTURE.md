@@ -12,9 +12,9 @@ Most reactive libraries ask for a build step, a template syntax of their own, an
 |---|---|---|---|
 | `lume-js/state` | `state`, `batch`, `withReadObserver`, no DOM code | <!-- lume:size-state -->1.44<!-- /lume:size-state --> KB | ≤ <!-- lume:budget-state -->1.75<!-- /lume:budget-state --> KB |
 | `lume-js` | kernel + `bindDom`, `effect` | <!-- lume:size-index -->2.98<!-- /lume:size-index --> KB | ≤ <!-- lume:budget-index -->3.00<!-- /lume:budget-index --> KB |
-| `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.29<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
-| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.74<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
-| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.34<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
+| `lume-js/handlers` | optional attribute handlers | <!-- lume:size-handlers -->1.33<!-- /lume:size-handlers --> KB | ≤ <!-- lume:budget-handlers -->2.00<!-- /lume:budget-handlers --> KB |
+| `lume-js/addons` | optional helpers | <!-- lume:size-addons -->5.80<!-- /lume:size-addons --> KB | ≤ <!-- lume:budget-addons -->6.00<!-- /lume:budget-addons --> KB |
+| CDN `lume.global.js` | IIFE all-in-one | <!-- lume:size-global -->8.45<!-- /lume:size-global --> KB | ≤ <!-- lume:budget-global -->8.50<!-- /lume:budget-global --> KB |
 
 ## System diagram
 
@@ -84,14 +84,14 @@ Elements are still matched once, when `bindDom()` runs; there is no `MutationObs
 
 ### `handlers/`
 
-Each handler is a `{ attr, apply }` object or a function that returns one: `show` (`hidden = !value`), `className`, `classToggle(...names)`, `boolAttr(name)`, `ariaAttr(name)`, `stringAttr(name)` (sets or removes an attribute, and filters dangerous URLs), `on(...types)` (adds the function stored at the key as an event listener), the `htmlAttrs()` preset, and the `formHandlers` and `a11yHandlers` arrays. A new handler needs no change to the core.
+Each handler is a `{ attr, apply }` object, with an optional `detach` that `bindLive` calls when a binding ends, or a function that returns one: `show` (`hidden = !value`), `className`, `classToggle(...names)`, `boolAttr(name)`, `ariaAttr(name)`, `stringAttr(name)` (sets or removes an attribute, and filters dangerous URLs), `on(...types)` (adds the function stored at the key as an event listener), the `htmlAttrs()` preset, and the `formHandlers` and `a11yHandlers` arrays. A new handler needs no change to the core.
 
 ### `addons/`
 
 - `computed(fn)` is a read-only derived value with `.value` and `.subscribe()`, for code outside the store. Inside a store, an effect that writes a key does the same job.
 - `watch(store, key, fn, { immediate })` follows one key and passes the previous value.
 - `repeat(container, store, key, options)` renders a keyed list and reuses elements, either from `create` and `update` functions or from a `<template>`. Template rows are bound with the same `applyBindValue` as `bindDom()`, so the two can't drift apart.
-- `bindLive(root, store, options)` is `bindDom()` for HTML that changes: one `MutationObserver` on the root binds elements as they are added, cleans up removed ones and rebinds an element whose binding attribute changes. It binds through the same internal binder as `bindDom()` (`createBinder` in `core/bindDom.js`), one element at a time, so the two can't drift apart.
+- `bindLive(root, store, options)` is `bindDom()` for HTML that changes: one `MutationObserver` on the root binds elements as they are added, cleans up removed ones and rebinds an element whose binding attribute changes. It binds through the same internal binder as `bindDom()` (`createBinder` in `core/bindDom.js`), one element at a time, so the two can't drift apart. Handlers that have `detach` are wrapped so that `apply` also gets an owner object for this call; the core knows nothing about it.
 - `persist(store, storageKey, options)` restores keys from storage when called and saves them on change. It survives storage that throws `SecurityError`, as in some private modes and sandboxed frames.
 - `hydrateState(selector, validate)` reads starting state from a `<script type="application/json">` element with `JSON.parse`, so no code runs.
 - `createCleanupGroup()` collects cleanup functions and runs them together.
