@@ -40,7 +40,7 @@ export interface Handler {
   readonly attr: string;
   /** Apply the reactive value to the element. bindLive() passes owner to handlers that have detach(). */
   apply(el: HTMLElement, val: any, owner?: object): void;
-  /** Undo apply() when bindLive() drops the binding. owner is the value apply() got. */
+  /** Undo apply() when the binding ends under bindLive(). owner is the object apply() got. */
   detach?(el: HTMLElement, owner: object): void;
 }
 

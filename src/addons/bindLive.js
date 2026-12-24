@@ -55,14 +55,16 @@ export function bindLive(root, store, options = {}) {
 }
 
 function observe(root, store, userHandlers) {
-  const bound = new Map(); // element -> its cleanups; also this call's owner token
+  // element -> its cleanups: unsubscribe functions, plus each applied handler
+  // that has detach(). The map is also this call's owner token.
+  const bound = new Map();
   let cleanups; // of the element being bound
-  // A handler with detach() gets the owner token on every apply(), and its
-  // detach() joins the element's cleanups on the first. Others pass untouched.
+  // A handler with detach() gets the owner token on every apply(). Others
+  // pass untouched.
   const handlers = userHandlers.flat().map(h => h.detach ? {
     attr: h.attr,
     apply(el, val) {
-      if (!bound.has(el)) cleanups.push(() => detach(h, el, bound));
+      if (!bound.has(el)) cleanups.push(h);
       h.apply(el, val, bound);
     }
   } : h);
@@ -75,12 +77,16 @@ function observe(root, store, userHandlers) {
       bound.set(el, cleanups);
     }
   };
-  const unbind = el => {
-    const cleanups = bound.get(el);
-    if (cleanups) {
-      bound.delete(el);
-      cleanups.forEach(c => c());
-    }
+  // Detach last, and only what a rebind didn't apply again. This can run in
+  // the middle of a click (between two listeners of one element), where a
+  // listener that is removed and added back misses that click.
+  const unbind = (el, rebind) => {
+    const old = bound.get(el) || [];
+    bound.delete(el);
+    old.forEach(c => c.detach || c());
+    if (rebind) bindOne(el);
+    const now = bound.get(el) || [];
+    old.forEach(c => c.detach && !now.includes(c) && detach(c, el, bound));
   };
 
   const added = node => {
@@ -99,10 +105,7 @@ function observe(root, store, userHandlers) {
     }
   };
   const changed = el => {
-    if (el !== root && root.contains(el)) {
-      unbind(el);
-      if (el.matches(selector)) bindOne(el);
-    }
+    if (el !== root && root.contains(el)) unbind(el, el.matches(selector));
   };
 
   const observer = new MutationObserver(records => {
@@ -123,8 +126,7 @@ function observe(root, store, userHandlers) {
 
   return () => {
     observer.disconnect();
-    bound.forEach(cleanups => cleanups.forEach(c => c()));
-    bound.clear();
+    bound.forEach((_, el) => unbind(el));
     stop();
   };
 }

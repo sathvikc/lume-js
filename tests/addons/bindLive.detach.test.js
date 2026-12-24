@@ -105,6 +105,27 @@ describe('bindLive() and on() listeners', () => {
     expect(save).toHaveBeenCalledTimes(1);
   });
 
+  // A real click runs microtasks between listeners, jsdom's click() doesn't,
+  // so the missed click itself is tested in e2e/live-handlers.spec.js.
+  it('does not remove and add back a listener that still applies', async () => {
+    const button = page('<button data-onclick="save" data-hidden="x"></button>');
+    const save = vi.fn();
+    live(document.body, state({ save, same: save, x: false, y: false }));
+    const added = vi.spyOn(button, 'addEventListener');
+    const removed = vi.spyOn(button, 'removeEventListener');
+    button.dataset.hidden = 'y';
+    await tick();
+    button.dataset.onclick = 'same';
+    await tick();
+    expect(added).not.toHaveBeenCalled();
+    expect(removed).not.toHaveBeenCalled();
+    button.removeAttribute('data-hidden');
+    button.removeAttribute('data-onclick');
+    await tick();
+    button.click();
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it('leaves listeners the page added itself', async () => {
     const mine = vi.fn();
     const button = page('<button data-onclick="save"></button>');
