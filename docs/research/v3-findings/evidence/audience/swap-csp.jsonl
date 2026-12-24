@@ -1,0 +1,15 @@
+chromium 159.0.8154.112
+{"csp":"none","case":"lume bindLive + htmx2","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"none","case":"alpine, x-data outside region + htmx2","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"none","case":"alpine, x-data inside region + htmx2","after2clicks":"2","afterSwap":"0","afterThirdClick":"1","err":""}
+{"csp":"none","case":"alpine CSP build, outside region + htmx2","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"none","case":"petite-vue + htmx2","after2clicks":"2","afterSwap":"","afterThirdClick":"","err":""}
+{"csp":"none","case":"htmx4 + hx-live, data-count outside region","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"none","case":"htmx4 + hx-live + hx-csp safeEval","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"nonce, no unsafe-eval","case":"lume bindLive + htmx2","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"nonce, no unsafe-eval","case":"alpine, x-data outside region + htmx2","after2clicks":"","afterSwap":"","afterThirdClick":"","err":"Evaluating a string as JavaScript violates the following Content Security Policy"}
+{"csp":"nonce, no unsafe-eval","case":"alpine, x-data inside region + htmx2","after2clicks":"","afterSwap":"","afterThirdClick":"","err":"Evaluating a string as JavaScript violates the following Content Security Policy"}
+{"csp":"nonce, no unsafe-eval","case":"alpine CSP build, outside region + htmx2","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}
+{"csp":"nonce, no unsafe-eval","case":"petite-vue + htmx2","after2clicks":"","afterSwap":"","afterThirdClick":"","err":"Evaluating a string as JavaScript violates the following Content Security Policy"}
+{"csp":"nonce, no unsafe-eval","case":"htmx4 + hx-live, data-count outside region","after2clicks":"","afterSwap":"","afterThirdClick":"","err":"hx-live expression failed EvalError: Evaluating a string as JavaScript violates "}
+{"csp":"nonce, no unsafe-eval","case":"htmx4 + hx-live + hx-csp safeEval","after2clicks":"2","afterSwap":"2","afterThirdClick":"3","err":""}

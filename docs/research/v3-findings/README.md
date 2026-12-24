@@ -3,6 +3,7 @@
 Research notes from 2026-12-23, updated after 2.8.0 shipped the same day. This branch holds findings only and is not meant to be merged: code goes on its own branches cut from `main`. The notes review the `research/v3-roadmap` branch at b9b797c. The code on this branch is 2.8.0.
 
 - [Where each v2 problem came from, and what a fix could break](BUG-ORIGINS.md). Read this before touching any of them.
+- [Who v3 should be for](AUDIENCE.md): the comparison and recommendation. Waiting for the owner's choice.
 - [Evidence](evidence/): patches, test scripts and raw results.
 
 ## Where things stand
