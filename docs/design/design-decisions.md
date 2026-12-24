@@ -692,6 +692,28 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Handlers Can Have a `detach()` That Only `bindLive()` Calls (2026-12)
+
+**Decision:** A handler may have `detach(el, owner)`. `bindLive()` calls it whenever a binding ends: the attribute is removed, the element leaves the root, or `bindLive()` is stopped. `owner` is one opaque object per `bindLive()` call, and such a handler also gets it as the third argument of `apply()`. `on()` uses it to remove its listener. Handlers without `detach` are passed through untouched and still get two arguments. `bindDom()` never calls `detach`.
+
+**Reasoning:**
+- `bindLive()` promises that a binding ends with its attribute or element. For text and attributes, unsubscribing is enough. A listener is something left on the element, so removing `data-onclick` left the old action running.
+- When an element moves between two live roots, either root's observer can run first. Without an owner, the old root's late cleanup would remove the listener the new root had just attached. Comparing functions isn't enough, because both roots can hold the same one.
+- The wrapping lives in the addon, so the core is unchanged and `bindDom()` pages pay nothing.
+- `detach()` runs after the element is bound again, and only for handlers that no longer apply. `bindLive()` rebinds the whole element when any of its binding attributes changes, and the browser runs microtasks between two listeners of one element. So a page listener that changed, say, `data-aria-expanded` made `bindLive()` remove `on()`'s listener and add it back before its turn, and the browser skips listeners added during a dispatch: the click was lost. `on()` now keeps a listener that hasn't changed in place.
+- When `data-onclick` itself is removed or renamed during a click, that click runs neither function. This matches `removeEventListener()` and `addEventListener()` during a dispatch. Running the new function would be worse: one click on "Delete" could also confirm it.
+
+**Alternatives considered:**
+- ❌ `bindLive()` calls `apply(el, null)` when a binding ends → clears text, classes and attributes that should stay, and removes the new root's listener after a move.
+- ❌ Treat the return value of `apply()` as a cleanup → handlers written as arrow functions already return things by accident, sometimes a user's own function.
+- ❌ `on()` checks the attribute when the event fires → doesn't cover stopping `bindLive()` or leaving the root, and changes `bindDom()`.
+- ❌ `bindLive()` tracks which root owns an element → leaks when the new root doesn't have the handler.
+- ❌ `bindDom()` calls `detach()` too → changes documented behavior that pages may rely on, in a core entry with almost no room left under its limit.
+
+**Tradeoff:** Stopping `bindLive()` now removes `on()` listeners while undoing `bindDom()` doesn't, so the two differ and the docs have to say so. A handler that attaches things and can be used in several live roots has to compare `owner`. Costs about 0.09 KB gz in `addons.min.mjs`, 0.03 KB in `handlers.min.mjs` and 0.14 KB in `lume.global.js`.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?

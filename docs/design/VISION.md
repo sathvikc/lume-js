@@ -442,7 +442,7 @@ Babel/SWC plugin that analyzes reactive reads.
 
 | Library | Size (gzipped) | Build Required |
 |---------|----------------|----------------|
-| **Lume.js** | <!-- lume:size-state -->1.44<!-- /lume:size-state -->KB (state) / <!-- lume:size-index -->2.98<!-- /lume:size-index -->KB (with DOM) | No |
+| **Lume.js** | <!-- lume:size-state -->1.45<!-- /lume:size-state -->KB (state) / <!-- lume:size-index -->2.99<!-- /lume:size-index -->KB (with DOM) | No |
 | Alpine.js | ~15KB | No |
 | Preact | ~4KB | Yes |
 | Solid | ~7KB | Yes |
@@ -669,7 +669,7 @@ addon → external npm packages (unless peer dep)
 
 ### Current Versions
 
-- **v<!-- lume:version -->2.7.0<!-- /lume:version -->**: the latest release on npm (`latest` tag). The [changelog](../../CHANGELOG.md) lists what each release added.
+- **v<!-- lume:version -->2.8.0<!-- /lume:version -->**: the latest release on npm (`latest` tag). The [changelog](../../CHANGELOG.md) lists what each release added.
 - **v1.x**: legacy; see the [migration guide](../guides/migration.md)
 
 > Note (checked 2026-12-16): the npm `next` (2.0.0-alpha.2) and `beta` (2.0.0-beta.1) dist-tags are stale leftovers from the v2 pre-release cycle and should be removed or re-pointed.

@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-23
+
+### Added
+
+- **Custom handlers can clean up after themselves:** `bindLive()` calls a handler's optional `detach(el, owner)` when a binding ends. Existing handlers work unchanged. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+
+### Changed
+
+- **Stopping `bindLive()` removes `on()` listeners:** elements that stay on the page no longer run them. `bindDom()` still leaves its listeners in place. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+  - Migration: if a button should keep working after you stop `bindLive()`, add its listener with `addEventListener()` instead of `data-onclick`.
+
+### Fixed
+
+- **`bindLive()` detaches `on()` listeners with their attribute or element:** removing `data-onclick`, or moving the button out of the root, no longer leaves the old action running. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+- **A click no longer goes missing under `bindLive()`** when another listener on the same element changes one of its binding attributes, such as `data-aria-expanded`, during that click. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+- **Calling a `computed()` unsubscribe function twice is harmless:** it no longer removes another subscription that uses the same callback. ([#104](https://github.com/sathvikc/lume-js/pull/104))
+- **A subscriber that throws on its first, immediate call is no longer kept:** `$subscribe()` and `computed().subscribe()` still throw the error, but the callback doesn't run again on later changes. ([#104](https://github.com/sathvikc/lume-js/pull/104))
+
 ### Documentation
 
 - **Installation guide says which CDN files work together:** mixing readable files such as `index.mjs` with `addons.min.mjs` makes `computed()` and `effect()` silently miss changes. ([#102](https://github.com/sathvikc/lume-js/pull/102))

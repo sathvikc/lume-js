@@ -38,8 +38,10 @@ import type { ReactiveState, Unsubscribe } from './state.js';
 export interface Handler {
   /** Data attribute name (e.g., 'data-show', 'data-class-active') */
   readonly attr: string;
-  /** Apply the reactive value to the element */
-  apply(el: HTMLElement, val: any): void;
+  /** Apply the reactive value to the element. bindLive() passes owner to handlers that have detach(). */
+  apply(el: HTMLElement, val: any, owner?: object): void;
+  /** Undo apply() when the binding ends under bindLive(). owner is the object apply() got. */
+  detach?(el: HTMLElement, owner: object): void;
 }
 
 /**

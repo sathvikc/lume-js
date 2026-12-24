@@ -58,7 +58,13 @@ An injected `data-on*` attribute can only point at a function that is already in
 
 ## Cleanup
 
-The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
+With [`bindLive()`](../addons/bindLive.md), listeners are removed for you when the `data-on…` attribute is removed or changed, when the element leaves the root, and when you stop `bindLive()`.
+
+> Added in 2.8.0. In 2.7.0 and earlier, `bindLive()` leaves the listener on the element in all of these cases.
+
+If another listener on the same element removes or changes `data-on…` during a click, that click runs neither the old function nor the new one. The next click uses the new attribute.
+
+With `bindDom()`, listeners stay. The function it returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
 
 ```js
 import { batch } from 'lume-js';
@@ -69,8 +75,6 @@ batch(() => {
 });
 unbind();
 ```
-
-With [`bindLive()`](../addons/bindLive.md), removing a `data-on…` attribute from an element doesn't detach its listener either. Set the key to `null`, or remove the element.
 
 ## See also
 

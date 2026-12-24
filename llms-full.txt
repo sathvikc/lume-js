@@ -1,14 +1,14 @@
 # Lume.js
 
 > Minimal reactive state management using only standard JavaScript and HTML —
-> no custom syntax, no build step, no framework lock-in. 1.44 KB universal
-> core (state/batch), 2.98 KB with DOM binding (bindDom/effect). Reactivity
+> no custom syntax, no build step, no framework lock-in. 1.45 KB universal
+> core (state/batch), 2.99 KB with DOM binding (bindDom/effect). Reactivity
 > that follows web standards: stores are Proxies over plain objects, DOM
 > binding is declarative via valid data-* attributes, updates are
 > microtask-batched per store with an explicit batch() escape hatch for
 > cross-store writes.
 
-Version: 2.7.0. Install: `npm install lume-js` or import from
+Version: 2.8.0. Install: `npm install lume-js` or import from
 `https://cdn.jsdelivr.net/npm/lume-js/dist/index.min.mjs`.
 
 Key facts agents get wrong without reading the docs: arrays and nested
@@ -56,8 +56,8 @@ store.count++;                          // DOM + title update on next microtask
 
 | Import | Size (gz) | Gives you | Use in |
 |---|---|---|---|
-| `lume-js` | 2.98 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
-| `lume-js/state` | 1.44 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
+| `lume-js` | 2.99 KB | `state`, `effect`, `bindDom`, `batch`, `withReadObserver` | browsers |
+| `lume-js/state` | 1.45 KB | `state`, `batch`, `withReadObserver` (no DOM code) | Node, workers, CLI, SSR |
 | `lume-js/addons` | pay per import | `computed`, `watch`, `repeat`, `bindLive`, `persist`, `hydrateState`, `createCleanupGroup`, `withPlugins`, `createDebugPlugin`, `debug`, `isReactive` | optional patterns |
 | `lume-js/handlers` | pay per import | `show`, `classToggle`, `boolAttr`, `ariaAttr`, `stringAttr`, `className`, `on`, `htmlAttrs`, presets | extra `data-*` attributes |
 
@@ -250,7 +250,7 @@ group.add(watch(store, 'query', async (q) => {
 
 ## SSR / no-DOM environments
 
-Import `state`/`batch` from `lume-js/state` (1.44 KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
+Import `state`/`batch` from `lume-js/state` (1.45 KB, zero DOM references) in Node/workers/CLI. For server-rendered pages, inline initial state as `<script type="application/json">` and hydrate with `hydrateState()` (`lume-js/addons`), then call `bindDom` as usual.
 
 ## Keeping agents up to date
 
@@ -270,13 +270,13 @@ FILE: README.md
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
     &nbsp;
-<a href="package.json"><img src="https://img.shields.io/badge/version-2.7.0-orange.svg" alt="v2.7.0"></a>
+<a href="package.json"><img src="https://img.shields.io/badge/version-2.8.0-orange.svg" alt="v2.8.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-624%20passing-brightgreen.svg" alt="624 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-652%20passing-brightgreen.svg" alt="652 tests"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.44KB-blue.svg" alt="universal core 1.44KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.45KB-blue.svg" alt="universal core 1.45KB"></a>
     &nbsp;
-<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.98KB-blue.svg" alt="core + DOM 2.98KB"></a>
+<a href="scripts/check-size.js"><img src="https://img.shields.io/badge/core%20%2B%20DOM-2.99KB-blue.svg" alt="core + DOM 2.99KB"></a>
   </p>
   <p><a href="https://sathvikc.github.io/lume-js/">Documentation and examples</a></p>
 </div>
@@ -285,7 +285,7 @@ FILE: README.md
 
 Lume.js keeps a JavaScript object and your HTML in sync. You wrap an object with `state()`, point elements at its keys with `data-*` attributes, and call `bindDom()`. When a key changes, the elements that use it update. The HTML stays valid, there is no template language, and the library has no runtime dependencies.
 
-The DOM-free core, `lume-js/state`, is 1.44 KB gzipped. With DOM binding, `lume-js` is 2.98 KB. Everything else is opt-in.
+The DOM-free core, `lume-js/state`, is 1.45 KB gzipped. With DOM binding, `lume-js` is 2.99 KB. Everything else is opt-in.
 
 ## Example
 
@@ -420,7 +420,7 @@ Import it in a module script:
 A URL without a version gets the latest release. For anything you ship, pin the exact version so a new release can't change your page:
 
 ```js
-import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.7.0/dist/index.min.mjs';
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.8.0/dist/index.min.mjs';
 ```
 
 jsDelivr also accepts a major version, as in `lume-js@2`, which follows new 2.x releases without crossing into 3.0. The examples below use that form; swap in an exact version when you ship.
@@ -854,7 +854,7 @@ FILE: docs/guides/universal-core.md
 
 # Using the core outside the browser
 
-`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, 1.44 KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
+`state()`, `batch()` and `withReadObserver()` don't touch the DOM. The `lume-js/state` entry contains only those three, 1.45 KB gzipped, and runs in Node, workers and command-line tools as well as browsers. It uses only standard JavaScript, so other runtimes such as Deno and Bun should work too, but the test suite runs on Node only.
 
 ```js
 import { state, batch } from 'lume-js/state';
@@ -863,7 +863,7 @@ import { state, batch } from 'lume-js/state';
 In the browser, the main entry adds `bindDom()` and `effect()` to the same functions:
 
 ```js
-import { state, bindDom, effect, batch } from 'lume-js';   // 2.98 KB
+import { state, bindDom, effect, batch } from 'lume-js';   // 2.99 KB
 ```
 
 Both entries are built from the same modules, so with npm, or with the unminified `.mjs` files from a CDN, a store made with one works with the other. From a CDN, `state.min.mjs` and `index.min.mjs` are each a single file with its own copy of the core, so load one of them, not both: `index.min.mjs` already exports everything `state.min.mjs` does. See [Installation](installation.md).
@@ -968,8 +968,8 @@ Only reads made during the synchronous run of `fn` are reported.
 
 | Entry | Gzipped | Limit checked in CI |
 |-------|---------|---------------------|
-| `lume-js/state` (`dist/state.min.mjs`) | 1.44 KB | 1.75 KB |
-| `lume-js` (`dist/index.min.mjs`) | 2.98 KB | 3.00 KB |
+| `lume-js/state` (`dist/state.min.mjs`) | 1.45 KB | 1.75 KB |
+| `lume-js` (`dist/index.min.mjs`) | 2.99 KB | 3.00 KB |
 
 `scripts/check-size.js` fails the build when an entry goes over its limit.
 
@@ -2018,7 +2018,7 @@ Everything in Lume.js that subscribes to a store or adds a listener gives you a 
 | Call | Undo with | What it removes |
 |------|-----------|-----------------|
 | `bindDom(root, store)` | the returned function | Every binding under `root` and its `input` listener, but [not `on()` listeners](#listeners-from-on) |
-| `bindLive(root, store)` | the returned function | The same as `bindDom()`, and it stops watching for new elements |
+| `bindLive(root, store)` | the returned function | Every binding under `root`, its `input` listener and its `on()` listeners. It also stops watching for new elements |
 | `effect(fn)` | the returned function | The effect's subscriptions; it won't run again |
 | `store.$subscribe(key, fn)` | the returned function | That subscription |
 | `watch(store, key, fn)` | the returned function | That subscription |
@@ -2061,7 +2061,7 @@ group.dispose();
 
 ## Listeners from on()
 
-Listeners that the [`on()`](../api/handlers/on.md) handler attached stay on their elements after you undo the binding. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
+Undoing a `bindLive()` call also detaches the listeners that the [`on()`](../api/handlers/on.md) handler attached (since 2.8.0). Undoing a `bindDom()` call doesn't: they stay on their elements. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
 
 ```js
 const unbind = bindDom(root, store, { handlers: [on('click')] });
@@ -2179,7 +2179,7 @@ Exported by `lume-js` and `lume-js/state`.
 
 A `Proxy` with the same keys as `initial`. Reads inside an `effect()` are tracked, and writes notify subscribers. The store also has two methods:
 
-- `$subscribe(key, fn)` calls `fn` straight away with the current value of `key`, then again after each change. It returns a function that unsubscribes.
+- `$subscribe(key, fn)` calls `fn` straight away with the current value of `key`, then again after each change. It returns a function that unsubscribes. If that first call throws, so does `$subscribe`, and `fn` isn't kept.
 - `$beforeFlush(fn)` calls `fn` at the start of every update of this store, before any subscriber. Registering the same function twice has no effect. It returns a function that removes it. Addons such as `withPlugins()` use it.
 
 ```js
@@ -2728,7 +2728,7 @@ import { computed } from 'lume-js/addons';
 ## Returns
 
 - `value`: the last result, or `undefined` if `fn` threw.
-- `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes.
+- `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes. If that first call throws, so does `subscribe`, and `callback` isn't kept.
 - `dispose()`: stops tracking and removes all subscribers. Reading `value` after that throws.
 
 ## How it updates
@@ -3055,7 +3055,7 @@ The same as [`bindDom()`](../core/bindDom.md):
 
 ## Returns
 
-A function that stops watching and removes every binding.
+A function that stops watching and removes every binding. Since 2.8.0 it also detaches the listeners that the [`on()`](../handlers/on.md) handler attached, which `bindDom()` leaves in place.
 
 ## What it does
 
@@ -3064,7 +3064,7 @@ A function that stops watching and removes every binding.
 - **An element added later** is bound to the store's current values: a `<span data-bind="cartCount">` that arrives in new HTML shows the count straight away, and updates from then on. Two-way inputs work too.
 - **A removed element** has its bindings removed, so swapped-out HTML keeps no subscriptions and can be garbage collected.
 - **A moved element** stays bound. Moving a node inside `root` doesn't rebind it.
-- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key. The exception is a removed `data-on…` attribute: its listener [stays attached](../handlers/on.md#cleanup).
+- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key. Since 2.8.0 this includes [`on()`](../handlers/on.md) listeners: when `data-onclick` is removed or changed, the old listener is detached.
 
 Bindings are added and removed in a microtask after the DOM changes, before the browser paints. Code that runs synchronously right after an insertion, such as an `htmx:afterSwap` listener, sees the new elements before they are bound.
 
@@ -3741,12 +3741,14 @@ FILE: docs/api/core/handlers.md
 ```ts
 interface Handler {
   readonly attr: string;                   // e.g. 'data-tooltip'
-  apply(el: HTMLElement, value: any): void;
+  apply(el: HTMLElement, value: any, owner?: object): void;
+  detach?(el: HTMLElement, owner: object): void; // optional, since 2.8.0
 }
 ```
 
 - `attr`: the full attribute name, `data-` included.
 - `apply`: called with the element and the value at the path the attribute names, once when binding and again after each change.
+- `detach`: undoes `apply`. Most handlers don't need it. See [Undoing a handler](#undoing-a-handler).
 
 ```js
 const tooltip = {
@@ -3793,7 +3795,38 @@ bindDom(root, store, { handlers: [hiddenByStyle] });
 
 - Set text with `textContent`, never `innerHTML`, so store values can't become markup.
 - `apply` may run many times; make it set the state of the element rather than add to it.
-- Handlers have no cleanup step. If yours adds a listener, remove the previous one on the next call, as [`on()`](../handlers/on.md) does.
+- If yours adds a listener, remove the previous one on the next call, as [`on()`](../handlers/on.md) does, and give the handler a `detach`.
+
+## Undoing a handler
+
+> Added in 2.8.0. Earlier versions never call `detach`.
+
+A handler that adds something to an element, such as an event listener, can have a `detach(el, owner)` method that removes it. [`bindLive()`](../addons/bindLive.md) calls it when a binding ends: the attribute is removed, the element leaves the root, or you stop `bindLive()`. When the attribute changes to another key, `apply` is called with the new value instead. `bindDom()` never calls `detach`.
+
+`owner` is an object that stands for one `bindLive()` call. `apply` gets the same one as its third argument. When an element moves from one live root to another, the new root's `apply` can run before the old root's `detach`, so remove only what was added for that `owner`:
+
+```js
+const added = new WeakMap(); // element -> { listener, owner }
+
+const press = {
+  attr: 'data-press',
+  apply(el, listener, owner) {
+    const old = added.get(el)?.listener;
+    if (listener !== old) {
+      if (old) el.removeEventListener('pointerdown', old);
+      if (listener) el.addEventListener('pointerdown', listener);
+    }
+    added.set(el, { listener, owner });
+  },
+  detach(el, owner) {
+    if (added.get(el)?.owner === owner) this.apply(el, null);
+  },
+};
+```
+
+`apply` leaves a listener that hasn't changed in place. `bindLive()` can call it while an event is being handled, and a listener that is removed and added back at that moment misses the event.
+
+If `detach` throws, the error is logged and the other bindings are still removed. Handlers without `detach` are called with the element and the value only, as before.
 
 ## See also
 
@@ -4222,7 +4255,13 @@ An injected `data-on*` attribute can only point at a function that is already in
 
 ## Cleanup
 
-The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
+With [`bindLive()`](../addons/bindLive.md), listeners are removed for you when the `data-on…` attribute is removed or changed, when the element leaves the root, and when you stop `bindLive()`.
+
+> Added in 2.8.0. In 2.7.0 and earlier, `bindLive()` leaves the listener on the element in all of these cases.
+
+If another listener on the same element removes or changes `data-on…` during a click, that click runs neither the old function nor the new one. The next click uses the new attribute.
+
+With `bindDom()`, listeners stay. The function it returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
 
 ```js
 import { batch } from 'lume-js';
@@ -4233,8 +4272,6 @@ batch(() => {
 });
 unbind();
 ```
-
-With [`bindLive()`](../addons/bindLive.md), removing a `data-on…` attribute from an element doesn't detach its listener either. Set the key to `null`, or remove the element.
 
 ## See also
 
@@ -5858,6 +5895,28 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Handlers Can Have a `detach()` That Only `bindLive()` Calls (2026-12)
+
+**Decision:** A handler may have `detach(el, owner)`. `bindLive()` calls it whenever a binding ends: the attribute is removed, the element leaves the root, or `bindLive()` is stopped. `owner` is one opaque object per `bindLive()` call, and such a handler also gets it as the third argument of `apply()`. `on()` uses it to remove its listener. Handlers without `detach` are passed through untouched and still get two arguments. `bindDom()` never calls `detach`.
+
+**Reasoning:**
+- `bindLive()` promises that a binding ends with its attribute or element. For text and attributes, unsubscribing is enough. A listener is something left on the element, so removing `data-onclick` left the old action running.
+- When an element moves between two live roots, either root's observer can run first. Without an owner, the old root's late cleanup would remove the listener the new root had just attached. Comparing functions isn't enough, because both roots can hold the same one.
+- The wrapping lives in the addon, so the core is unchanged and `bindDom()` pages pay nothing.
+- `detach()` runs after the element is bound again, and only for handlers that no longer apply. `bindLive()` rebinds the whole element when any of its binding attributes changes, and the browser runs microtasks between two listeners of one element. So a page listener that changed, say, `data-aria-expanded` made `bindLive()` remove `on()`'s listener and add it back before its turn, and the browser skips listeners added during a dispatch: the click was lost. `on()` now keeps a listener that hasn't changed in place.
+- When `data-onclick` itself is removed or renamed during a click, that click runs neither function. This matches `removeEventListener()` and `addEventListener()` during a dispatch. Running the new function would be worse: one click on "Delete" could also confirm it.
+
+**Alternatives considered:**
+- ❌ `bindLive()` calls `apply(el, null)` when a binding ends → clears text, classes and attributes that should stay, and removes the new root's listener after a move.
+- ❌ Treat the return value of `apply()` as a cleanup → handlers written as arrow functions already return things by accident, sometimes a user's own function.
+- ❌ `on()` checks the attribute when the event fires → doesn't cover stopping `bindLive()` or leaving the root, and changes `bindDom()`.
+- ❌ `bindLive()` tracks which root owns an element → leaks when the new root doesn't have the handler.
+- ❌ `bindDom()` calls `detach()` too → changes documented behavior that pages may rely on, in a core entry with almost no room left under its limit.
+
+**Tradeoff:** Stopping `bindLive()` now removes `on()` listeners while undoing `bindDom()` doesn't, so the two differ and the docs have to say so. A handler that attaches things and can be used in several live roots has to compare `owner`. Costs about 0.09 KB gz in `addons.min.mjs`, 0.03 KB in `handlers.min.mjs` and 0.14 KB in `lume.global.js`.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?
@@ -6418,7 +6477,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.7.0, tested by 624 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.8.0, tested by 652 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 
@@ -6449,7 +6508,7 @@ See [Server rendering and hydration](ssr-hydration.md).
 
 ## How is it different from Alpine.js?
 
-Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.98 KB gzipped with DOM binding, 1.44 KB without.
+Both add behaviour to HTML that is already on the page. Alpine puts JavaScript expressions in its own `x-` attributes and evaluates them. Lume.js attributes are standard `data-*` attributes that only name a value in a store; all logic stays in your JavaScript files. Lume.js is also smaller: 2.99 KB gzipped with DOM binding, 1.45 KB without.
 
 ## How is it different from Vue's reactivity?
 

@@ -390,5 +390,38 @@ describe('computed', () => {
       expect(seen).toEqual([1, undefined, 3]);
       errSpy.mockRestore();
     });
+
+    it('each unsubscribe handle removes only its own registration, however often it is called', () => {
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const spy = vi.fn();
+      const first = total.subscribe(spy);
+      const second = total.subscribe(spy);
+      spy.mockClear();
+
+      first();
+      first(); // must not remove the second registration
+      batch(() => { s.n = 1; });
+      expect(spy.mock.calls).toEqual([[2]]);
+
+      second();
+      batch(() => { s.n = 2; });
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it('a subscriber that throws on its immediate call is not kept', () => {
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const added = vi.fn();
+      const failing = vi.fn(() => {
+        total.subscribe(added); // must survive: only the failing one goes
+        throw new Error('setup failed');
+      });
+
+      expect(() => total.subscribe(failing)).toThrow('setup failed');
+      batch(() => { s.n = 1; });
+      expect(failing).toHaveBeenCalledTimes(1);
+      expect(added.mock.calls).toEqual([[0], [2]]);
+    });
   });
 });

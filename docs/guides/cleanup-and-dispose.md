@@ -5,7 +5,7 @@ Everything in Lume.js that subscribes to a store or adds a listener gives you a 
 | Call | Undo with | What it removes |
 |------|-----------|-----------------|
 | `bindDom(root, store)` | the returned function | Every binding under `root` and its `input` listener, but [not `on()` listeners](#listeners-from-on) |
-| `bindLive(root, store)` | the returned function | The same as `bindDom()`, and it stops watching for new elements |
+| `bindLive(root, store)` | the returned function | Every binding under `root`, its `input` listener and its `on()` listeners. It also stops watching for new elements |
 | `effect(fn)` | the returned function | The effect's subscriptions; it won't run again |
 | `store.$subscribe(key, fn)` | the returned function | That subscription |
 | `watch(store, key, fn)` | the returned function | That subscription |
@@ -48,7 +48,7 @@ group.dispose();
 
 ## Listeners from on()
 
-Listeners that the [`on()`](../api/handlers/on.md) handler attached stay on their elements after you undo the binding. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
+Undoing a `bindLive()` call also detaches the listeners that the [`on()`](../api/handlers/on.md) handler attached (since 2.8.0). Undoing a `bindDom()` call doesn't: they stay on their elements. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
 
 ```js
 const unbind = bindDom(root, store, { handlers: [on('click')] });

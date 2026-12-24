@@ -1061,6 +1061,34 @@ describe('bindDom', () => {
       cleanup();
     });
 
+    it('stop() ends a binding whose handler threw while an object was replaced', async () => {
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const root = setupDOM('<p data-tip="user.name"></p>');
+      const seen = [];
+      const tip = {
+        attr: 'data-tip',
+        apply(el, val) {
+          seen.push(val);
+          if (val === 'bad') throw new Error('handler failed');
+        },
+      };
+      const store = state({ user: state({ name: 'a' }) });
+      const stop = bindDom(root, store, { handlers: [tip] });
+
+      const broken = state({ name: 'bad' });
+      store.user = broken;
+      await Promise.resolve();
+      store.user = state({ name: 'b' }); // the next replacement binds again
+      await Promise.resolve();
+      expect(seen).toEqual(['a', 'bad', 'b']);
+
+      stop();
+      broken.name = 'late';
+      await Promise.resolve();
+      expect(seen).toEqual(['a', 'bad', 'b']);
+      errSpy.mockRestore();
+    });
+
     it('writes typed input to the current object after replacement', async () => {
       const root = setupDOM(`<div><input data-bind="user.name" /></div>`);
       const oldUser = state({ name: 'Alex' });

@@ -21,7 +21,7 @@ import { computed } from 'lume-js/addons';
 ## Returns
 
 - `value`: the last result, or `undefined` if `fn` threw.
-- `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes.
+- `subscribe(callback)`: calls `callback` straight away with the current value, then each time the value changes. Returns a function that unsubscribes. If that first call throws, so does `subscribe`, and `callback` isn't kept.
 - `dispose()`: stops tracking and removes all subscribers. Reading `value` after that throws.
 
 ## How it updates
