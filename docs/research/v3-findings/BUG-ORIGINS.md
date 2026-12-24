@@ -9,7 +9,7 @@ Status: 1, 2 and the `bindLive()` part of 8 are fixed in 2.8.0. The rest are ope
 | 1 | Calling a computed's unsubscribe twice removes another subscription | 51d1091, 0.4.0 | No | Fixed in 2.8.0 |
 | 2 | A subscriber that throws on its first call stays subscribed | 74fffef, 0.1.0 for stores; 51d1091, 0.4.0 for computed | No sign of it | Fixed in 2.8.0 |
 | 3 | An effect that throws on its first run stays subscribed | c7f9a8e, 0.4.0; kept by c633af0, 2.4.0 | Yes since c633af0, and documented | Leave for a major |
-| 4 | Writing through `withPlugins()` inside an effect overwrites later edits | 592d4b6, 2.0.0-beta.2 | No, a regression | Documented as a 3.0 fix |
+| 4 | Writing through `withPlugins()` inside an effect overwrites later edits | 592d4b6, 2.0.0-beta.2 | No, a regression | Fixed on `feat/gifted-goldberg-chk32i`, not merged |
 | 5 | Wrapping the same object twice misroutes subscriptions | 74fffef, 0.1.0 | Re-wrapping is allowed on purpose, the misrouting is not | Decide the meaning first |
 | 6 | Text typed before startup is replaced by the store | 74fffef, 0.1.0 | Yes: "The store wins" | Not a bug, needs a design decision |
 | 7 | `bindLive()` ignores new server values | 3f93ca1, 2.6.0 | Yes, tested and documented | Not a bug, needs an opt-in feature |
@@ -66,6 +66,8 @@ Do not break:
 
 There is no untracked read today: nested read observers all see every read. A fix therefore needs a small addition to core, which has 12 bytes free in 2.8.0. The docs promise this fix for 3.0 and give a workaround: write through the original store.
 
+Fixed on `feat/gifted-goldberg-chk32i` (2026-12-24, not merged) by adding `untracked(fn)` to the core and reading the old value with it.
+
 ## 5. Wrapping the same object twice
 
 Code: `src/core/state.js:364` and `379`. `$beforeFlush` and `$subscribe` are stored on the caller's object, so a second `state(obj)` replaces the first store's methods. Subscriptions made through the first store before that keep working. Later ones go to the second store.
@@ -115,4 +117,4 @@ Fix: move the message outside the list and update it from `filteredTodos.subscri
 ## Working order
 
 1. Examples 9 and 10, separately. They don't touch the library.
-2. Problems 3 to 7 wait for a decision. None of them is a quick patch, and core has no room for one that adds code.
+2. Problems 3 and 5 to 7 wait for a decision. None of them is a quick patch, and core has no room for one that adds code.

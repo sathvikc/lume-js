@@ -11,7 +11,8 @@ Research notes from 2026-12-23, updated after 2.8.0 shipped the same day. This b
 ## Where things stand
 
 - 2.8.0 is released. It fixes problems 1 and 2 from [BUG-ORIGINS.md](BUG-ORIGINS.md), and the `bindLive()` part of problem 8.
-- Still open: problems 3 to 7, which need a decision, and the two example bugs, 9 and 10.
+- Problem 4 is fixed on `feat/gifted-goldberg-chk32i`, not merged.
+- Still open: problems 3, 5, 6 and 7, which need a decision, and the two example bugs, 9 and 10.
 - There is almost no room left. `lume.global.js` has 6 bytes free, `index.min.mjs` has 12, and `src/core/state.js` is at the minimum maintainability score of 50. Any core change has to simplify something first.
 - The graph prototype no longer fits the budgets on 2.8.0. See section 1.
 
@@ -86,8 +87,8 @@ Dropped on 2026-12-24. See [CONFLICT-DEMAND.md](CONFLICT-DEMAND.md).
 ## Next steps
 
 1. Don't start v3. Keep 2.x small and stable.
-2. If the owner agrees, make the small set in [BYTES.md](BYTES.md) its own change on 2.x, because 6 free bytes leaves no room for fixes.
-3. Decide problems 3 to 7.
+2. The size limits can go up for changes that add value (the owner's call, 2026-12-24), so the savings in [BYTES.md](BYTES.md) aren't needed.
+3. Merge the fix for problem 4, then decide problems 3, 5, 6 and 7.
 4. Keep the graph patch on file. If it is ever used, the slowdowns above have to come down first.
 
 Other open questions for the owner: what wrapping the same object twice should mean, and whether the store should still win over text typed before startup.
