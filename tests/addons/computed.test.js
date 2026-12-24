@@ -408,5 +408,20 @@ describe('computed', () => {
       batch(() => { s.n = 2; });
       expect(spy).toHaveBeenCalledTimes(1);
     });
+
+    it('a subscriber that throws on its immediate call is not kept', () => {
+      const s = state({ n: 0 });
+      const total = computed(() => 2 * s.n);
+      const added = vi.fn();
+      const failing = vi.fn(() => {
+        total.subscribe(added); // must survive: only the failing one goes
+        throw new Error('setup failed');
+      });
+
+      expect(() => total.subscribe(failing)).toThrow('setup failed');
+      batch(() => { s.n = 1; });
+      expect(failing).toHaveBeenCalledTimes(1);
+      expect(added.mock.calls).toEqual([[0], [2]]);
+    });
   });
 });

@@ -441,6 +441,37 @@ describe('state edge cases', () => {
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ['no write pending', () => {}],
+    ['a write pending', store => { store.x = 1; }],
+  ])('a subscriber that throws on its immediate call is not kept (%s)', async (_, before) => {
+    const store = state({ x: 0 });
+    const healthy = vi.fn();
+    store.$subscribe('x', healthy);
+    before(store);
+    const failing = vi.fn(() => { throw new Error('setup failed'); });
+
+    expect(() => store.$subscribe('x', failing)).toThrow('setup failed');
+    store.x = 2;
+    await Promise.resolve();
+    expect(failing).toHaveBeenCalledTimes(1);
+    expect(healthy).toHaveBeenLastCalledWith(2);
+  });
+
+  it('a subscriber that throws on a later call stays subscribed', async () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = state({ x: 0 });
+    const spy = vi.fn(v => { if (v === 1) throw new Error('once'); });
+    store.$subscribe('x', spy);
+
+    store.x = 1;
+    await Promise.resolve();
+    store.x = 2;
+    await Promise.resolve();
+    expect(spy.mock.calls).toEqual([[0], [1], [2]]);
+    errSpy.mockRestore();
+  });
+
   it('an effect subscription handle is also single-use', async () => {
     // Two effects reading the same key share nothing; stopping one twice
     // leaves the other running.
