@@ -8,17 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- **Custom handlers can clean up after themselves:** `bindLive()` calls a handler's optional `detach(el, owner)` when a binding ends. Existing handlers work unchanged.
+- **Custom handlers can clean up after themselves:** `bindLive()` calls a handler's optional `detach(el, owner)` when a binding ends. Existing handlers work unchanged. ([#103](https://github.com/sathvikc/lume-js/pull/103))
 
 ### Changed
 
-- **Stopping `bindLive()` removes `on()` listeners:** elements that stay on the page no longer run them. `bindDom()` still leaves its listeners in place.
+- **Stopping `bindLive()` removes `on()` listeners:** elements that stay on the page no longer run them. `bindDom()` still leaves its listeners in place. ([#103](https://github.com/sathvikc/lume-js/pull/103))
   - Migration: if a button should keep working after you stop `bindLive()`, add its listener with `addEventListener()` instead of `data-onclick`.
 
 ### Fixed
 
-- **`bindLive()` detaches `on()` listeners with their attribute or element:** removing `data-onclick`, or moving the button out of the root, no longer leaves the old action running.
-- **A click no longer goes missing under `bindLive()`** when another listener on the same element changes one of its binding attributes, such as `data-aria-expanded`, during that click.
+- **`bindLive()` detaches `on()` listeners with their attribute or element:** removing `data-onclick`, or moving the button out of the root, no longer leaves the old action running. ([#103](https://github.com/sathvikc/lume-js/pull/103))
+- **A click no longer goes missing under `bindLive()`** when another listener on the same element changes one of its binding attributes, such as `data-aria-expanded`, during that click. ([#103](https://github.com/sathvikc/lume-js/pull/103))
 
 ### Documentation
 
