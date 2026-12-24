@@ -87,6 +87,27 @@ Against:
 
 Checked: 45 GitHub stars, one issue from someone else, and 28,217 jsDelivr hits in the last year. 10,418 of those are for version 2.2.1, nearly all for the one-file `lume.global.js` and its source map. That could be one real site or a bot: UNKNOWN. If you know who it is, talk to them first.
 
+## Does lume-ssr change this?
+
+No. Checked against `evolution/standalone-ssr` at db2be5d (0.1.1, unpublished); its 158 tests pass. "Server-rendered apps" above means teams whose existing backend (Django, Rails, Laravel, Go) sends HTML, usually with htmx or Turbo. lume-ssr is a way to write that HTML in JavaScript, so it only reaches teams with a JavaScript server.
+
+- Checked: as an audience it is tiny. npm shows 53 downloads last month, for the old 1.0.0.
+- Checked: its niche is taken. Hono ships [JSX rendering with Suspense and streaming](https://hono.dev/docs/guides/jsx) and had 524,703,275 downloads last month, though many of those won't use the JSX part (guessed). `preact-render-to-string` had 65,792,401.
+- Checked: the branch is deliberately independent of Lume.js, and its own cart comparison concludes: "If the server can return trusted HTML, use it."
+- Checked: no example on the branch uses lume-js for live server updates or conflicts.
+- It is useful as a test bench: a small server we control, whose inventory form can be extended to two people editing one record.
+
+Running the two together (lume-js 2.8.0, `evidence/audience/ssr-pair.mjs`, Chromium 159, checked):
+
+| Case | Result |
+|---|---|
+| Default settings on both sides | The client finds no data: lume-ssr writes `__lume_state__`, lume-js reads `__LUME_DATA__` |
+| User types 3 before startup | Replaced by the server's first value, 1 |
+| Server sends new values, nobody has edited | The page keeps showing the old values |
+| User typed 3, server sends 5 and a new note | The page keeps 3 and the old note, with no warning |
+
+The last three are problems 6 and 7, which are documented behavior and wait for a decision. The third row matters most: the pair can't show a plain server update, so it has to be solved before conflict reporting means anything on Lume's own store.
+
 ## What would change this
 
 - Pick widgets if a team with a size budget says plain JS became unmanageable and Preact is too big.
