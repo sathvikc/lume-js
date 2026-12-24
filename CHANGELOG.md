@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-23
+
 ### Added
 
 - **Custom handlers can clean up after themselves:** `bindLive()` calls a handler's optional `detach(el, owner)` when a binding ends. Existing handlers work unchanged. ([#103](https://github.com/sathvikc/lume-js/pull/103))
