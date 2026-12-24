@@ -1,0 +1,38 @@
+diff --git a/src/addons/computed.js b/src/addons/computed.js
+index f9878a4..f9b313f 100644
+--- a/src/addons/computed.js
++++ b/src/addons/computed.js
+@@ -128,15 +128,15 @@ export function computed(fn) {
+ 
+       // Call immediately with current value
+       if (isInitialized) {
+-        callback(cachedValue);
++        try { callback(cachedValue); } catch (e) { subscribers.pop(); throw e; }
+       }
+ 
+       // Return unsubscribe function
++      let active = true;
+       return () => {
+-        const index = subscribers.indexOf(callback);
+-        if (index > -1) {
+-          subscribers.splice(index, 1);
+-        }
++        const index = active ? subscribers.indexOf(callback) : -1;
++        active = false;
++        if (index > -1) subscribers.splice(index, 1);
+       };
+     },
+ 
+diff --git a/src/core/state.js b/src/core/state.js
+index d999376..47639d9 100644
+--- a/src/core/state.js
++++ b/src/core/state.js
+@@ -399,7 +399,7 @@ export function state(obj) {
+     if (unsubscribe === noopUnsubscribe) return unsubscribe;
+ 
+     // Call immediately with current value (NOT batched)
+-    fn(proxy[key]);
++    try { fn(proxy[key]); } catch (e) { unsubscribe(); throw e; }
+ 
+     return unsubscribe;
+   };

@@ -1,0 +1,183 @@
+diff --git a/src/addons/computed.js b/src/addons/computed.js
+index f9878a4..d155ceb 100644
+--- a/src/addons/computed.js
++++ b/src/addons/computed.js
+@@ -20,6 +20,7 @@
+  */
+ 
+ import { effect } from '../core/effect.js';
++import { withReadObserver } from '../core/state.js';
+ import { logError } from '../utils/log.js';
+ 
+ /**
+@@ -62,19 +63,55 @@ export function computed(fn) {
+     throw new Error('computed() requires a function');
+   }
+ 
++  // store -> key -> value read. No subscription is held here. Every read of
++  // .value reads the leaves again, so an enclosing effect() or computed()
++  // tracks those leaves itself, and its stop() releases them.
++  let leaves = null;
+   let cachedValue;
+-  let isInitialized = false;
++  let isDisposed = false;
++  let stop = null;
+   const subscribers = [];
+ 
++  const onRead = (store, key, _register, value) => {
++    let byKey = leaves.get(store);
++    if (!byKey) leaves.set(store, byKey = new Map());
++    if (!byKey.has(key)) byKey.set(key, value);
++  };
++
++  const isFresh = () => {
++    if (!leaves) return false;
++    for (const [store, byKey] of leaves) {
++      for (const [key, value] of byKey) {
++        if (!Object.is(store[key], value)) return false;
++      }
++    }
++    return true;
++  };
++
++  const read = () => {
++    if (isDisposed) throw new Error('Computed value accessed before initialization');
++    if (!isFresh()) {
++      leaves = new Map();
++      try {
++        cachedValue = withReadObserver(onRead, fn);
++      } catch (error) {
++        // The value becomes undefined while the computation throws
++        cachedValue = undefined;
++        logError('[Lume.js computed] Error in computation:', error);
++      }
++    }
++    return cachedValue;
++  };
++
+   // Deliver to each subscriber on its own: one that throws is logged and
+-  // skipped, and one that unsubscribes (itself or a later one) mid-delivery
+-  // shifts the array without making its neighbour miss the value.
+-  const notify = () => {
++  // skipped, and one that unsubscribes mid-delivery shifts the array without
++  // making its neighbour miss the value.
++  const notify = (value) => {
+     let i = 0;
+     while (i < subscribers.length) {
+       const callback = subscribers[i];
+       try {
+-        callback(cachedValue);
++        callback(value);
+       } catch (error) {
+         logError('[Lume.js computed] Error in subscriber:', error);
+       }
+@@ -82,71 +119,48 @@ export function computed(fn) {
+     }
+   };
+ 
+-  // Use effect to automatically track dependencies
+-  // (A run already queued when dispose() stops the effect never happens:
+-  // effect() itself drops it.)
+-  const cleanupEffect = effect(() => {
+-    let newValue;
+-    try {
+-      newValue = fn();
+-    } catch (error) {
+-      // The value becomes undefined while the computation throws
+-      logError('[Lume.js computed] Error in computation:', error);
+-    }
++  // Live only while something is subscribed
++  const connect = () => {
++    let last = read();
++    stop = effect(() => {
++      const value = read();
++      if (!Object.is(value, last)) {
++        last = value;
++        notify(value);
++      }
++    });
++  };
+ 
+-    // Object.is() handles NaN and -0; the first run always sets the value
+-    if (!isInitialized || !Object.is(newValue, cachedValue)) {
+-      cachedValue = newValue;
+-      isInitialized = true;
+-      notify();
++  const release = () => {
++    if (stop && !subscribers.length) {
++      stop();
++      stop = null;
+     }
+-  });
++  };
+ 
+   return {
+-    /**
+-     * Get the current computed value
+-     */
+     get value() {
+-      if (!isInitialized) {
+-        throw new Error('Computed value accessed before initialization');
+-      }
+-      return cachedValue;
++      return read();
+     },
+ 
+-    /**
+-     * Subscribe to changes in computed value
+-     * 
+-     * @param {function} callback - Called when value changes
+-     * @returns {function} Unsubscribe function
+-     */
+     subscribe(callback) {
+       if (typeof callback !== 'function') {
+         throw new Error('subscribe() requires a function');
+       }
+-
+       subscribers.push(callback);
+-
+-      // Call immediately with current value
+-      if (isInitialized) {
+-        callback(cachedValue);
+-      }
+-
+-      // Return unsubscribe function
++      if (!stop) connect();
++      callback(read());
+       return () => {
+         const index = subscribers.indexOf(callback);
+-        if (index > -1) {
+-          subscribers.splice(index, 1);
+-        }
++        if (index > -1) subscribers.splice(index, 1);
++        release();
+       };
+     },
+ 
+-    /**
+-     * Clean up computed value and stop tracking
+-     */
+     dispose() {
+-      cleanupEffect();
+       subscribers.length = 0;
+-      isInitialized = false;
++      release();
++      isDisposed = true;
+     }
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/src/core/state.js b/src/core/state.js
+index d999376..1781ca3 100644
+--- a/src/core/state.js
++++ b/src/core/state.js
+@@ -308,7 +308,7 @@ export function state(obj) {
+       // Notify active read observers (effects, devtools, etc.)
+       if (readers.size > 0) {
+         for (const reader of readers) {
+-          reader(proxy, key, registerEffect);
++          reader(proxy, key, registerEffect, value);
+         }
+       }
+ 

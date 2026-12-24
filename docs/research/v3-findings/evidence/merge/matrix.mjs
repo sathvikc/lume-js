@@ -1,0 +1,16 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import{createRequire}from'node:module';
+const here=import.meta.dirname;const{chromium}=createRequire(path.join(here,'../h/x.js'))('playwright');
+const html=`<div id=root><form id=f><input name=t id=t value=a><textarea name=ta id=ta>a</textarea><input type=checkbox name=c id=c><input type=radio name=r id=r1 value=1 checked><input type=radio name=r id=r2 value=2><select name=s id=s><option value=1>1<option value=2>2</select><select multiple name=m id=m><option value=1 selected>1<option value=2>2</select><input type=color name=col id=col value="red"><input type=range name=rg id=rg min=0 max=10 value=99></form></div>`;
+const srv=http.createServer((q,r)=>{const p=q.url;if(p==='/merge.js'||p.startsWith('/lume/')){r.setHeader('content-type','text/javascript');return r.end(fs.readFileSync(p==='/merge.js'?here+p:path.join(here,'lume-src',p.slice(6))))}r.setHeader('content-type','text/html');r.end('<!doctype html><script type=importmap>{"imports":{"lume-js":"/lume/index.js","lume-js/addons":"/lume/addons/index.js"}}</script>'+html)});
+await new Promise(s=>srv.listen(0,s));const b=await chromium.launch();const u='http://localhost:'+srv.address().port+'/';
+let p=await b.newPage();await p.goto(u);
+const D=()=>({t:[t.value,t.defaultValue],ta:[ta.value,ta.defaultValue],c:[c.checked,c.defaultChecked],r:[r2.checked,r2.defaultChecked,r1.defaultChecked],s:[s.value,[...s.options].map(o=>o.defaultSelected)],m:[[...m.selectedOptions].map(o=>o.value),[...m.options].map(o=>o.defaultSelected)],col:[col.value,col.defaultValue],rg:[rg.value,rg.defaultValue]});
+console.log('initial  ',JSON.stringify(await p.evaluate(D)));
+await p.fill('#t','b');await p.fill('#ta','b');await p.check('#c');await p.check('#r2');await p.selectOption('#s','2');await p.selectOption('#m',['2']);console.log('user edit',JSON.stringify(await p.evaluate(D)));
+p=await b.newPage();await p.goto(u);
+console.log('lume bind',JSON.stringify(await p.evaluate(async()=>{const{state,bindDom}=await import('lume-js');t.dataset.bind='t';ta.dataset.bind='ta';c.dataset.bind='c';r1.dataset.bind=r2.dataset.bind='r';s.dataset.bind='s';window.store=state({t:'a',ta:'a',c:false,r:'1',s:'1'});bindDom(root,store,{immediate:true});store.t='prog';await 0;await 0;const o={progWrite:[t.value,t.defaultValue]};t.setAttribute('value','srv');ta.textContent='srv';c.setAttribute('checked','');s.options[1].setAttribute('selected','');r2.setAttribute('checked','');o.untouchedAfterServerAttr={t:t.value,ta:ta.value,c:c.checked,r2:r2.checked,s:s.value};return o})));
+for(const how of['replace','morph-attr']){p=await b.newPage();await p.goto(u);await p.evaluate(async()=>{const{mergeLive}=await import('/merge.js');window.ev=[];mergeLive(root);t.focus();for(const e of['compositionstart','compositionend'])document.addEventListener(e,()=>ev.push(e))});
+const cdp=await p.context().newCDPSession(p);await cdp.send('Input.imeSetComposition',{text:'\u306b\u307b',selectionStart:2,selectionEnd:2});
+await p.evaluate(h=>{if(h==='replace')root.innerHTML=root.innerHTML;else t.setAttribute('value','zz')},how);await p.waitForTimeout(50);await cdp.send('Input.insertText',{text:'\u65e5\u672c'});
+console.log('IME',how,JSON.stringify(await p.evaluate(()=>({v:t.value,focus:document.activeElement.id,ev}))))}
+await b.close();srv.close();

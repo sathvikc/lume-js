@@ -1,0 +1,1 @@
+import fs from 'node:fs';const r=JSON.parse(fs.readFileSync(process.argv[2]));for(const n in r){console.log('## '+n);for(const k in r[n])console.log(' '+k+': '+JSON.stringify(r[n][k]).replace(/"/g,''))}

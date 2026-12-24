@@ -1,0 +1,11 @@
+import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
+const root = pathToFileURL(resolve(process.argv[2]) + '/');
+const { state, effect } = await import(new URL('index.min.mjs', root)); const { computed } = await import(new URL('addons.min.mjs', root));
+const rows = Array.from({ length: 3000 }, () => state({ v: 1 })), ui = state({ other: 0 });
+const total = computed(() => { let t = 0; for (const r of rows) t += r.v; return t; }); total.value;
+gc(); const h = process.memoryUsage().heapUsed; let t = performance.now(); let runs = 0;
+const stops = Array.from({ length: 100 }, () => effect(() => { runs++; total.value; }));
+const mount = performance.now() - t; gc(); const mem = process.memoryUsage().heapUsed - h;
+runs = 0; t = performance.now(); for (let i = 0; i < 20; i++) { rows[i].v++; await null; await null; await null; } const upd = (performance.now() - t) / 20;
+t = performance.now(); const stop = effect(() => { for (let i = 0; i < 1000; i++) total.value; }); const loop = performance.now() - t;
+console.log(process.argv[2], `mount100=${mount.toFixed(1)}ms heap=${(mem / 1048576).toFixed(1)}MB update=${upd.toFixed(2)}ms runs=${runs} 1000readsInOneEffect=${loop.toFixed(1)}ms`);

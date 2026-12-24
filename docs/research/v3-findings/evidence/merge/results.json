@@ -1,0 +1,739 @@
+{
+ "lume bindLive + innerHTML": {
+  "focused": {
+   "draft": true,
+   "focus": false,
+   "caret": false,
+   "others": false,
+   "store": false
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "BODY@null",
+   "others": false,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": false
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": false,
+   "caret": "qty@4",
+   "store": "1000"
+  }
+ },
+ "lume bindLive + idiomorph": {
+  "focused": {
+   "draft": false,
+   "focus": true,
+   "caret": false,
+   "others": true,
+   "store": false
+  },
+  "focusedConflict": {
+   "qty": "7",
+   "caret": "qty@1",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": false,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": false,
+   "caret": "qty@4",
+   "store": "1000"
+  }
+ },
+ "htmx2+idiomorph default": {
+  "focused": {
+   "draft": false,
+   "focus": true,
+   "caret": false,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "7",
+   "caret": "qty@1",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": false,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "htmx2+idiomorph ignoreActiveValue": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": false,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "htmx2 hx-preserve on qty": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "htmx4 outerMorph": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "alpine morph (plain form)": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "alpine morph + x-model": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": false,
+   "ship": false,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": false,
+   "caret": "qty@4"
+  }
+ },
+ "datastar default": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "7",
+   "caret": "qty@1",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "datastar data-bind": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "7",
+   "caret": "qty@1",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "datastar ignore-morph on qty": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "datastar preserve-attr value on qty": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "turbo8 stream morph": {
+  "focused": {
+   "draft": false,
+   "focus": true,
+   "caret": false,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "7",
+   "caret": "qty@1",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": false,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "7",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "turbo8 permanent on qty": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": false,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@0",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": false,
+   "gift": false,
+   "ship": false,
+   "country": false
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ },
+ "morphlex preserveChanges": {
+  "focused": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "focusedConflict": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "blurredDraft": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "blurredConflict": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "controlsDraft": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "controlsUntouchedUpdate": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "saveThenServerChange": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "lateStartup": "ERR page.waitForFunction: Timeout 4000ms exceeded.",
+  "errors": [
+   "ready is not defined"
+  ]
+ },
+ "PROTO mergeLive + innerHTML": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true,
+   "store": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 1
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 1
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@5",
+   "store": "10500"
+  }
+ },
+ "PROTO mergeLive + idiomorph": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true,
+   "store": false
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 1
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 1
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": false,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@5",
+   "store": "10500"
+  }
+ },
+ "PROTO mergeLive + htmx4": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true,
+   "store": false
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 1
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 1
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": true,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@5",
+   "store": "10500"
+  }
+ }
+}

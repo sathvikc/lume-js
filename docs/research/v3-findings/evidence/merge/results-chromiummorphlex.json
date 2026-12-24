@@ -1,0 +1,44 @@
+{
+ "morphlex preserveChanges": {
+  "focused": {
+   "draft": true,
+   "focus": true,
+   "caret": true,
+   "others": true
+  },
+  "focusedConflict": {
+   "qty": "10500",
+   "caret": "qty@3",
+   "others": true,
+   "signalled": 0
+  },
+  "blurredDraft": {
+   "draft": true,
+   "others": true
+  },
+  "blurredConflict": {
+   "qty": "10500",
+   "signalled": 0
+  },
+  "controlsDraft": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "controlsUntouchedUpdate": {
+   "note": true,
+   "gift": true,
+   "ship": true,
+   "country": true
+  },
+  "saveThenServerChange": {
+   "applied": false,
+   "conf": 0
+  },
+  "lateStartup": {
+   "draft": true,
+   "caret": "qty@3"
+  }
+ }
+}
