@@ -272,7 +272,7 @@ FILE: README.md
     &nbsp;
 <a href="package.json"><img src="https://img.shields.io/badge/version-2.7.0-orange.svg" alt="v2.7.0"></a>
     &nbsp;
-<a href="tests/"><img src="https://img.shields.io/badge/tests-624%20passing-brightgreen.svg" alt="624 tests"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/tests-645%20passing-brightgreen.svg" alt="645 tests"></a>
     &nbsp;
 <a href="scripts/check-size.js"><img src="https://img.shields.io/badge/universal%20core-1.44KB-blue.svg" alt="universal core 1.44KB"></a>
     &nbsp;
@@ -2018,7 +2018,7 @@ Everything in Lume.js that subscribes to a store or adds a listener gives you a 
 | Call | Undo with | What it removes |
 |------|-----------|-----------------|
 | `bindDom(root, store)` | the returned function | Every binding under `root` and its `input` listener, but [not `on()` listeners](#listeners-from-on) |
-| `bindLive(root, store)` | the returned function | The same as `bindDom()`, and it stops watching for new elements |
+| `bindLive(root, store)` | the returned function | Every binding under `root`, its `input` listener and its `on()` listeners. It also stops watching for new elements |
 | `effect(fn)` | the returned function | The effect's subscriptions; it won't run again |
 | `store.$subscribe(key, fn)` | the returned function | That subscription |
 | `watch(store, key, fn)` | the returned function | That subscription |
@@ -2061,7 +2061,7 @@ group.dispose();
 
 ## Listeners from on()
 
-Listeners that the [`on()`](../api/handlers/on.md) handler attached stay on their elements after you undo the binding. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
+Undoing a `bindLive()` call also detaches the listeners that the [`on()`](../api/handlers/on.md) handler attached (since 2.8.0). Undoing a `bindDom()` call doesn't: they stay on their elements. If you remove those elements, the listeners go with them and there's nothing to do. If the elements stay on the page, set the listener keys to `null` first, inside `batch()` so the change is applied before you unbind:
 
 ```js
 const unbind = bindDom(root, store, { handlers: [on('click')] });
@@ -3055,7 +3055,7 @@ The same as [`bindDom()`](../core/bindDom.md):
 
 ## Returns
 
-A function that stops watching and removes every binding.
+A function that stops watching and removes every binding. Since 2.8.0 it also detaches the listeners that the [`on()`](../handlers/on.md) handler attached, which `bindDom()` leaves in place.
 
 ## What it does
 
@@ -3064,7 +3064,7 @@ A function that stops watching and removes every binding.
 - **An element added later** is bound to the store's current values: a `<span data-bind="cartCount">` that arrives in new HTML shows the count straight away, and updates from then on. Two-way inputs work too.
 - **A removed element** has its bindings removed, so swapped-out HTML keeps no subscriptions and can be garbage collected.
 - **A moved element** stays bound. Moving a node inside `root` doesn't rebind it.
-- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key. The exception is a removed `data-on…` attribute: its listener [stays attached](../handlers/on.md#cleanup).
+- **A changed binding attribute** rebinds that element. Morph swaps (Idiomorph, htmx 4 morphing, Turbo morphing) keep elements and change their attributes, so `data-bind="a"` becoming `data-bind="b"` follows the new key. Since 2.8.0 this includes [`on()`](../handlers/on.md) listeners: when `data-onclick` is removed or changed, the old listener is detached.
 
 Bindings are added and removed in a microtask after the DOM changes, before the browser paints. Code that runs synchronously right after an insertion, such as an `htmx:afterSwap` listener, sees the new elements before they are bound.
 
@@ -3741,12 +3741,14 @@ FILE: docs/api/core/handlers.md
 ```ts
 interface Handler {
   readonly attr: string;                   // e.g. 'data-tooltip'
-  apply(el: HTMLElement, value: any): void;
+  apply(el: HTMLElement, value: any, owner?: object): void;
+  detach?(el: HTMLElement, owner: object): void; // optional, since 2.8.0
 }
 ```
 
 - `attr`: the full attribute name, `data-` included.
 - `apply`: called with the element and the value at the path the attribute names, once when binding and again after each change.
+- `detach`: undoes `apply`. Most handlers don't need it. See [Undoing a handler](#undoing-a-handler).
 
 ```js
 const tooltip = {
@@ -3793,7 +3795,40 @@ bindDom(root, store, { handlers: [hiddenByStyle] });
 
 - Set text with `textContent`, never `innerHTML`, so store values can't become markup.
 - `apply` may run many times; make it set the state of the element rather than add to it.
-- Handlers have no cleanup step. If yours adds a listener, remove the previous one on the next call, as [`on()`](../handlers/on.md) does.
+- If yours adds a listener, remove the previous one on the next call, as [`on()`](../handlers/on.md) does, and give the handler a `detach`.
+
+## Undoing a handler
+
+> Added in 2.8.0. Earlier versions never call `detach`.
+
+A handler that adds something to an element, such as an event listener, can have a `detach(el, owner)` method that removes it. [`bindLive()`](../addons/bindLive.md) calls it when a binding ends: the attribute is removed or changed, the element leaves the root, or you stop `bindLive()`. `bindDom()` never calls it.
+
+`owner` is an object that stands for one `bindLive()` call. `apply` gets the same one as its third argument. When an element moves from one live root to another, the new root's `apply` can run before the old root's `detach`, so remove only what was added for that `owner`:
+
+```js
+const added = new WeakMap(); // element -> { listener, owner }
+
+function remove(el) {
+  const entry = added.get(el);
+  if (entry) el.removeEventListener('pointerenter', entry.listener);
+  added.delete(el);
+}
+
+const hover = {
+  attr: 'data-hover',
+  apply(el, listener, owner) {
+    remove(el);
+    if (typeof listener !== 'function') return;
+    el.addEventListener('pointerenter', listener);
+    added.set(el, { listener, owner });
+  },
+  detach(el, owner) {
+    if (added.get(el)?.owner === owner) remove(el);
+  },
+};
+```
+
+If `detach` throws, the error is logged and the other bindings are still removed. Handlers without `detach` are called with the element and the value only, as before.
 
 ## See also
 
@@ -4222,7 +4257,11 @@ An injected `data-on*` attribute can only point at a function that is already in
 
 ## Cleanup
 
-The function `bindDom()` returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
+With [`bindLive()`](../addons/bindLive.md), listeners are removed for you when the `data-on…` attribute is removed or changed, when the element leaves the root, and when you stop `bindLive()`.
+
+> Added in 2.8.0. In 2.7.0 and earlier, `bindLive()` leaves the listener on the element in all of these cases.
+
+With `bindDom()`, listeners stay. The function it returns stops `on()` from reacting to new values, but listeners already attached stay on their elements. They go away with the elements when you remove them from the page. To detach them while the elements stay, set every listener key to `null` and let that change be applied before unbinding, either with `batch()` or by waiting a microtask. For the example above:
 
 ```js
 import { batch } from 'lume-js';
@@ -4233,8 +4272,6 @@ batch(() => {
 });
 unbind();
 ```
-
-With [`bindLive()`](../addons/bindLive.md), removing a `data-on…` attribute from an element doesn't detach its listener either. Set the key to `null`, or remove the element.
 
 ## See also
 
@@ -5858,6 +5895,26 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Handlers Can Have a `detach()` That Only `bindLive()` Calls (2026-12)
+
+**Decision:** A handler may have `detach(el, owner)`. `bindLive()` calls it whenever a binding ends: the attribute is removed or changed, the element leaves the root, or `bindLive()` is stopped. `owner` is one opaque object per `bindLive()` call, and such a handler also gets it as the third argument of `apply()`. `on()` uses it to remove its listener. Handlers without `detach` are passed through untouched and still get two arguments. `bindDom()` never calls `detach`.
+
+**Reasoning:**
+- `bindLive()` promises that a binding ends with its attribute or element. For text and attributes, unsubscribing is enough. A listener is something left on the element, so removing `data-onclick` left the old action running.
+- When an element moves between two live roots, either root's observer can run first. Without an owner, the old root's late cleanup would remove the listener the new root had just attached. Comparing functions isn't enough, because both roots can hold the same one.
+- The wrapping lives in the addon, so the core is unchanged and `bindDom()` pages pay nothing.
+
+**Alternatives considered:**
+- ❌ `bindLive()` calls `apply(el, null)` when a binding ends → clears text, classes and attributes that should stay, and removes the new root's listener after a move.
+- ❌ Treat the return value of `apply()` as a cleanup → handlers written as arrow functions already return things by accident, sometimes a user's own function.
+- ❌ `on()` checks the attribute when the event fires → doesn't cover stopping `bindLive()` or leaving the root, and changes `bindDom()`.
+- ❌ `bindLive()` tracks which root owns an element → leaks when the new root doesn't have the handler.
+- ❌ `bindDom()` calls `detach()` too → changes documented behavior that pages may rely on, in a core entry with almost no room left under its limit.
+
+**Tradeoff:** Stopping `bindLive()` now removes `on()` listeners while undoing `bindDom()` doesn't, so the two differ and the docs have to say so. A handler that attaches things and can be used in several live roots has to compare `owner`. Costs about 0.07 KB gz in `addons.min.mjs`, 0.03 KB in `handlers.min.mjs` and 0.11 KB in `lume.global.js`.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?
@@ -6418,7 +6475,7 @@ FILE: docs/guides/faq.md
 
 ## Is it ready for production?
 
-Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.7.0, tested by 624 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
+Version 2 is the stable line, and the core functions (`state`, `bindDom`, `effect`, `batch`) keep their signatures within it. The current release is 2.7.0, tested by 645 tests with full coverage, and CI fails if a build goes over its size limit. 1.x is no longer maintained; see [Upgrading from 1.x](migration.md).
 
 ## Can I use it without a build step?
 

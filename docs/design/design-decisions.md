@@ -692,6 +692,26 @@ store.$subscribe('text', (value) => {
 
 ---
 
+### Why Handlers Can Have a `detach()` That Only `bindLive()` Calls (2026-12)
+
+**Decision:** A handler may have `detach(el, owner)`. `bindLive()` calls it whenever a binding ends: the attribute is removed or changed, the element leaves the root, or `bindLive()` is stopped. `owner` is one opaque object per `bindLive()` call, and such a handler also gets it as the third argument of `apply()`. `on()` uses it to remove its listener. Handlers without `detach` are passed through untouched and still get two arguments. `bindDom()` never calls `detach`.
+
+**Reasoning:**
+- `bindLive()` promises that a binding ends with its attribute or element. For text and attributes, unsubscribing is enough. A listener is something left on the element, so removing `data-onclick` left the old action running.
+- When an element moves between two live roots, either root's observer can run first. Without an owner, the old root's late cleanup would remove the listener the new root had just attached. Comparing functions isn't enough, because both roots can hold the same one.
+- The wrapping lives in the addon, so the core is unchanged and `bindDom()` pages pay nothing.
+
+**Alternatives considered:**
+- ❌ `bindLive()` calls `apply(el, null)` when a binding ends → clears text, classes and attributes that should stay, and removes the new root's listener after a move.
+- ❌ Treat the return value of `apply()` as a cleanup → handlers written as arrow functions already return things by accident, sometimes a user's own function.
+- ❌ `on()` checks the attribute when the event fires → doesn't cover stopping `bindLive()` or leaving the root, and changes `bindDom()`.
+- ❌ `bindLive()` tracks which root owns an element → leaks when the new root doesn't have the handler.
+- ❌ `bindDom()` calls `detach()` too → changes documented behavior that pages may rely on, in a core entry with almost no room left under its limit.
+
+**Tradeoff:** Stopping `bindLive()` now removes `on()` listeners while undoing `bindDom()` doesn't, so the two differ and the docs have to say so. A handler that attaches things and can be used in several live roots has to compare `owner`. Costs about 0.07 KB gz in `addons.min.mjs`, 0.03 KB in `handlers.min.mjs` and 0.11 KB in `lume.global.js`.
+
+---
+
 ## Performance Decisions
 
 ### Why No Virtual DOM?
