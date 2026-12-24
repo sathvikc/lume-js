@@ -1,0 +1,13 @@
+chromium 159.0.8154.112
+{"name":"turbo 8","focused":true,"listener":false,"values":["5","new","50"],"conflicts":[]}
+{"name":"turbo 8","focused":true,"listener":true,"values":["3","new","50"],"conflicts":[["qty","1","3","5"]]}
+{"name":"turbo 8","focused":false,"listener":false,"values":["5","new","50"],"conflicts":[]}
+{"name":"turbo 8","focused":false,"listener":true,"values":["3","new","50"],"conflicts":[["qty","1","3","5"]]}
+{"name":"htmx 4","focused":true,"listener":false,"values":["3","new","50"],"conflicts":[]}
+{"name":"htmx 4","focused":true,"listener":true,"values":["3","new","50"],"conflicts":[["qty","1","3","5"]]}
+{"name":"htmx 4","focused":false,"listener":false,"values":["5","new","50"],"conflicts":[]}
+{"name":"htmx 4","focused":false,"listener":true,"values":["3","new","50"],"conflicts":[["qty","1","3","5"]]}
+{"name":"turbo 8","case":"typed during request","listener":false,"values":["3","new","30"],"conflicts":[]}
+{"name":"turbo 8","case":"typed during request","listener":true,"values":["34","new","30"],"conflicts":[["qty","1","34","3"]]}
+{"name":"htmx 4","case":"typed during request","listener":false,"values":["3","new","30"],"conflicts":[]}
+{"name":"htmx 4","case":"typed during request","listener":true,"values":["34","new","30"],"conflicts":[["qty","1","34","3"]]}

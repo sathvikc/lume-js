@@ -1,0 +1,194 @@
+--- a/src/addons/persist.js
++++ b/src/addons/persist.js
+@@ -41,7 +41,7 @@
+     const data = JSON.parse(raw);
+     return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+   } catch {
+-    logWarn(`[Lume.js] persist(): could not read "${storageKey}" — starting fresh`);
++    logWarn(`[Lume.js] persist(): could not read "${storageKey}"`);
+     return null;
+   }
+ }
+@@ -97,7 +97,7 @@
+     : defaultStorage();
+ 
+   if (!storage || typeof storage.getItem !== 'function') {
+-    logWarn('[Lume.js] persist(): no storage available — persistence disabled');
++    logWarn('[Lume.js] persist(): no storage available');
+     return () => {};
+   }
+ 
+@@ -118,8 +118,7 @@
+     entrySet.add(storageKey);
+   } else {
+     logWarn(
+-      `[Lume.js] persist(): "${storageKey}" is already managed by another persist() on this storage — ` +
+-      'instances will overwrite each other\'s data. Use a distinct key per store.'
++      `[Lume.js] persist(): "${storageKey}" is already managed by another persist(). Use a distinct key per store.`
+     );
+   }
+ 
+@@ -155,7 +154,7 @@
+     try {
+       json = serializeKeys(store, watched);
+     } catch (err) {
+-      logWarn('[Lume.js] persist(): state not serializable — skipping save', err);
++      logWarn('[Lume.js] persist(): state not serializable', err);
+       return;
+     }
+     if (json === lastWritten) return;
+@@ -164,7 +163,7 @@
+       storage.setItem(storageKey, json);
+       lastWritten = json;
+     } catch (err) {
+-      logWarn('[Lume.js] persist(): could not write — storage full or unavailable?', err);
++      logWarn('[Lume.js] persist(): could not write', err);
+     }
+   };
+ 
+--- a/src/addons/repeat.js
++++ b/src/addons/repeat.js
+@@ -186,7 +186,7 @@
+     throw new Error('[Lume.js] repeat(): template not found or not a <template> element');
+   }
+   if (templateEl.content.children.length !== 1) {
+-    throw new Error('[Lume.js] repeat(): template must contain exactly one root element');
++    throw new Error('[Lume.js] repeat(): template needs exactly one root element');
+   }
+   return templateEl;
+ }
+@@ -385,7 +385,7 @@
+   if (templateRoot) containerEl.toggleAttribute('data-bind-scope', true);
+ 
+   if (templateRoot && typeof render === 'function') {
+-    logWarn('[Lume.js] repeat(): options.render is ignored when options.template is set — use create/update instead');
++    logWarn('[Lume.js] repeat(): options.render is ignored when options.template is set — use create/update');
+   }
+ 
+   if (!templateRoot && typeof render !== 'function' && typeof create !== 'function') {
+--- a/src/core/batch.js
++++ b/src/core/batch.js
+@@ -65,7 +65,7 @@
+     // and flush it on their next write via the normal microtask path.
+     batchedStates.clear();
+     logError(
+-      '[Lume.js state] Maximum batch flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
++      '[Lume.js state] Maximum batch flush iterations reached (100). Likely an effect changes state it depends on.'
+     );
+   }
+ }
+--- a/src/core/effect.js
++++ b/src/core/effect.js
+@@ -149,7 +149,7 @@
+     } else {
+       passes = 0;
+       logError(
+-        '[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
++        '[Lume.js effect] Maximum re-runs reached (100). Likely an effect changes state it depends on.'
+       );
+     }
+   }
+--- a/src/core/state.js
++++ b/src/core/state.js
+@@ -243,7 +243,7 @@
+       }
+ 
+       if (iterations >= MAX_FLUSH_ITERATIONS) {
+-        logError('[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.');
++        logError('[Lume.js state] Maximum flush iterations reached (100). Likely an effect changes state it depends on.');
+       }
+     });
+   }
+--- a/src/handlers/ariaAttr.js
++++ b/src/handlers/ariaAttr.js
+@@ -15,7 +15,7 @@
+   const fullName = name.startsWith('aria-') ? name : `aria-${name}`;
+   // ARIA attributes that hold text, an id or a number (aria-label,
+   // aria-valuenow, aria-current…) keep the value as it is, like stringAttr().
+-  if (ARIA_STRING_ATTRS.includes(fullName.slice(5))) return stringAttr(fullName);
++  if (ARIA_STRING_ATTRS.split(' ').includes(fullName.slice(5))) return stringAttr(fullName);
+   return {
+     attr: `data-${fullName}`,
+     apply(el, val) { el.setAttribute(fullName, val ? 'true' : 'false'); }
+--- a/src/handlers/ariaNames.js
++++ b/src/handlers/ariaNames.js
+@@ -2,13 +2,5 @@
+  * ARIA attributes that hold text, a token, an id or a number. ariaAttr() and
+  * htmlAttrs() write their value as it is instead of "true"/"false".
+  */
+-export const ARIA_STRING_ATTRS = [
+-  'current', 'live', 'relevant', 'haspopup',
+-  'sort', 'autocomplete', 'orientation',
+-  'label', 'describedby', 'labelledby', 'controls', 'owns',
+-  'activedescendant', 'errormessage', 'details', 'flowto',
+-  'valuenow', 'valuemin', 'valuemax', 'valuetext',
+-  'colcount', 'colindex', 'colspan', 'rowcount', 'rowindex', 'rowspan',
+-  'level', 'setsize', 'posinset', 'placeholder', 'roledescription',
+-  'keyshortcuts', 'braillelabel', 'brailleroledescription',
+-];
++export const ARIA_STRING_ATTRS =
++  'current live relevant haspopup sort autocomplete orientation label describedby labelledby controls owns activedescendant errormessage details flowto valuenow valuemin valuemax valuetext colcount colindex colspan rowcount rowindex rowspan level setsize posinset placeholder roledescription keyshortcuts braillelabel brailleroledescription';
+--- a/src/handlers/htmlAttrs.js
++++ b/src/handlers/htmlAttrs.js
+@@ -5,29 +5,16 @@
+ import { ARIA_STRING_ATTRS } from './ariaNames.js';
+ 
+ /** @see https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes#boolean_attributes */
+-const BOOL_ATTRS = [
+-  'readonly', 'open', 'novalidate', 'formnovalidate', 'multiple',
+-  'autofocus', 'autoplay', 'controls', 'loop', 'muted', 'defer',
+-  'async', 'reversed', 'selected', 'inert', 'allowfullscreen',
+-];
++const BOOL_ATTRS =
++  'readonly open novalidate formnovalidate multiple autofocus autoplay controls loop muted defer async reversed selected inert allowfullscreen';
+ 
+ /** @see https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes */
+-const STRING_ATTRS = [
+-  'href', 'src', 'alt', 'title', 'placeholder', 'action', 'method',
+-  'target', 'rel', 'type', 'name', 'role', 'lang', 'tabindex',
+-  'pattern', 'min', 'max', 'step', 'minlength', 'maxlength',
+-  'width', 'height', 'for', 'form', 'accept', 'autocomplete',
+-  'loading', 'decoding', 'inputmode', 'enterkeyhint', 'draggable',
+-  'contenteditable', 'spellcheck', 'translate', 'dir', 'id',
+-  'poster', 'preload', 'download', 'media', 'sizes', 'srcset',
+-  'colspan', 'rowspan', 'scope', 'headers', 'wrap', 'sandbox',
+-];
++const STRING_ATTRS =
++  'href src alt title placeholder action method target rel type name role lang tabindex pattern min max step minlength maxlength width height for form accept autocomplete loading decoding inputmode enterkeyhint draggable contenteditable spellcheck translate dir id poster preload download media sizes srcset colspan rowspan scope headers wrap sandbox';
+ 
+ /** ARIA boolean state attributes — coerced to "true"/"false" string. */
+-const ARIA_BOOL_ATTRS = [
+-  'pressed', 'selected', 'disabled', 'checked', 'invalid', 'required',
+-  'busy', 'modal', 'multiselectable', 'multiline', 'readonly', 'atomic',
+-];
++const ARIA_BOOL_ATTRS =
++  'pressed selected disabled checked invalid required busy modal multiselectable multiline readonly atomic';
+ 
+ 
+ /**
+@@ -39,9 +26,9 @@
+ export function htmlAttrs() {
+   return [
+     show,
+-    ...BOOL_ATTRS.map(name => boolAttr(name)),
+-    ...STRING_ATTRS.map(name => stringAttr(name)),
+-    ...ARIA_BOOL_ATTRS.map(name => ariaAttr(name)),
+-    ...ARIA_STRING_ATTRS.map(name => stringAttr(`aria-${name}`)),
++    ...BOOL_ATTRS.split(' ').map(name => boolAttr(name)),
++    ...STRING_ATTRS.split(' ').map(name => stringAttr(name)),
++    ...ARIA_BOOL_ATTRS.split(' ').map(name => ariaAttr(name)),
++    ...ARIA_STRING_ATTRS.split(' ').map(name => stringAttr(`aria-${name}`)),
+   ];
+ }
+--- a/scripts/terser-options.js
++++ b/scripts/terser-options.js
+@@ -13,7 +13,8 @@
+ export const terserOptions = {
+   ecma: 2020,
+   compress: {
+-    passes: 2,
++    passes: 5,
++    unsafe_arrows: true,
+     hoist_funs: true,
+     typeofs: false,
+ 

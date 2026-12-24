@@ -3,7 +3,9 @@
 Research notes from 2026-12-23, updated after 2.8.0 shipped the same day. This branch holds findings only and is not meant to be merged: code goes on its own branches cut from `main`. The notes review the `research/v3-roadmap` branch at b9b797c. The code on this branch is 2.8.0.
 
 - [Where each v2 problem came from, and what a fix could break](BUG-ORIGINS.md). Read this before touching any of them.
-- [Who v3 should be for](AUDIENCE.md): the comparison and recommendation. Waiting for the owner's choice.
+- [Who v3 should be for](AUDIENCE.md): the comparison and recommendation. The owner chose htmx and Turbo apps.
+- [Do people need edit conflicts reported?](CONFLICT-DEMAND.md): quotes for and against, and a no-go.
+- [Freeing room in lume.global.js](BYTES.md): measured options so the graph could fit.
 - [Evidence](evidence/): patches, test scripts and raw results.
 
 ## Where things stand
@@ -15,7 +17,7 @@ Research notes from 2026-12-23, updated after 2.8.0 shipped the same day. This b
 
 ## Answer so far
 
-No proven breakthrough for v3. There is a workable engine for it (a shared reactive graph) and one risky idea worth testing (telling the user when their edit conflicts with a server update). No direction has been chosen, and nothing here has user evidence behind it.
+No. Nothing found so far would make a developer switch to v3. The conflict idea, the last candidate, is a no-go: people want their draft kept, which swap libraries are already fixing, and conflicts between two people belong on the server. The reactive graph works and can be made to fit, but it is catch-up and not a reason to switch.
 
 ## 1. The reactive graph works in the real kernel, but needs room
 
@@ -79,13 +81,14 @@ Reasons for doubt:
 - Multi-selects are unsupported, and fields need stable names.
 - The estimate that it makes developers switch is 15 to 20 percent, and that is a guess.
 
-Drop it if about five htmx or Datastar users say last write wins is fine, or if htmx or Datastar ships a conflict event.
+Dropped on 2026-12-24. See [CONFLICT-DEMAND.md](CONFLICT-DEMAND.md).
 
 ## Next steps
 
-1. Choose who v3 is for. Nothing below can be ranked without that.
-2. Try the conflict idea as an opt-in 2.x addon and show it to real users.
-3. If v3 goes ahead, use the graph as its engine. First free about 140 bytes in the global build and get the slowdowns under 10%.
+1. Don't start v3. Keep 2.x small and stable.
+2. If the owner agrees, make the small set in [BYTES.md](BYTES.md) its own change on 2.x, because 6 free bytes leaves no room for fixes.
+3. Decide problems 3 to 7.
+4. Keep the graph patch on file. If it is ever used, the slowdowns above have to come down first.
 
 Other open questions for the owner: what wrapping the same object twice should mean, and whether the store should still win over text typed before startup.
 

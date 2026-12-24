@@ -1,5 +1,7 @@
 # Who should v3 be for?
 
+Update, 2026-12-24: the owner chose htmx and Turbo apps. The follow-up found no reason for them to switch; see [CONFLICT-DEMAND.md](CONFLICT-DEMAND.md).
+
 Step 1 of the v3 question, 2026-12-24. Every claim is marked **checked** (I read the source or ran it today), **recalled** or **guessed**. Search coverage: Hacker News, vendor docs, blogs, npm and jsDelivr. Reddit and the GitHub issue trackers were blocked from this environment, so complaints that live only there are missing.
 
 ## Recommendation
