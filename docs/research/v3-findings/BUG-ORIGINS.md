@@ -1,17 +1,19 @@
 # Where each v2 problem came from
 
-For every problem: the commit that introduced it, why that code exists, and what a fix must not break. Checked against `main` at d03d08b by running `evidence/v2/origin-probe.mjs` on older commits, not only by reading blame. Dates are commit dates; versions are the first tag containing the commit.
+For every problem: the commit that introduced it, why that code exists, and what a fix must not break. Checked against `main` at d03d08b by running `evidence/v2/origin-probe.mjs` on older commits, not only by reading blame. Dates are commit dates; versions are the first tag containing the commit. Line numbers refer to 2.7.0.
+
+Status: 1, 2 and the `bindLive()` part of 8 are fixed in 2.8.0. The rest are open.
 
 | # | Problem | Introduced | On purpose? | Verdict |
 |---|---|---|---|---|
-| 1 | Calling a computed's unsubscribe twice removes another subscription | 51d1091, 0.4.0 | No | Safe to fix in 2.x |
-| 2 | A subscriber that throws on its first call stays subscribed | 74fffef, 0.1.0 for stores; 51d1091, 0.4.0 for computed | No sign of it | Fixable in 2.x, with care |
+| 1 | Calling a computed's unsubscribe twice removes another subscription | 51d1091, 0.4.0 | No | Fixed in 2.8.0 |
+| 2 | A subscriber that throws on its first call stays subscribed | 74fffef, 0.1.0 for stores; 51d1091, 0.4.0 for computed | No sign of it | Fixed in 2.8.0 |
 | 3 | An effect that throws on its first run stays subscribed | c7f9a8e, 0.4.0; kept by c633af0, 2.4.0 | Yes since c633af0, and documented | Leave for a major |
 | 4 | Writing through `withPlugins()` inside an effect overwrites later edits | 592d4b6, 2.0.0-beta.2 | No, a regression | Documented as a 3.0 fix |
 | 5 | Wrapping the same object twice misroutes subscriptions | 74fffef, 0.1.0 | Re-wrapping is allowed on purpose, the misrouting is not | Decide the meaning first |
 | 6 | Text typed before startup is replaced by the store | 74fffef, 0.1.0 | Yes: "The store wins" | Not a bug, needs a design decision |
 | 7 | `bindLive()` ignores new server values | 3f93ca1, 2.6.0 | Yes, tested and documented | Not a bug, needs an opt-in feature |
-| 8 | `on()` listeners stay after the binding ends | 43a6703, 2.3.0; visible with 3f93ca1, 2.6.0 | Documented | `bindLive()` part already done on `feat/2.8.0` |
+| 8 | `on()` listeners stay after the binding ends | 43a6703, 2.3.0; visible with 3f93ca1, 2.6.0 | Documented | `bindLive()` part fixed in 2.8.0; `bindDom()` unchanged on purpose |
 | 9 | Form example keeps a stale username check | ecb2f05, 0.4.1 | No, a regression | Example only, safe to fix |
 | 10 | Todo example loses its empty message | ff11857, 0.5.0 | No | Example only, safe to fix |
 
@@ -23,7 +25,7 @@ History: the first version (7fa9559) kept subscribers in a `Set`, so the same fu
 
 Do not break: 9d478ce (2.6.1) made delivery survive a subscriber that unsubscribes mid-delivery. Its loop checks `subscribers[i] === callback`, so the array must keep holding the callbacks themselves. A flag per handle is enough; wrapping the callbacks is not needed.
 
-Tried: a flag per handle. 624 of 624 tests pass, addons +12 B, core unchanged.
+Fixed in 2.8.0 (b39bd3a) with a flag per handle.
 
 ## 2. A subscriber that throws on its first call
 
@@ -39,6 +41,8 @@ Do not break:
 - `bindDom` paths also use `$subscribe`, so a throwing first write now removes that binding. Test this case.
 
 Tried, together with fix 1: 624 of 624 tests pass. Core goes from 3,050 to 3,060 of 3,072 B, leaving 12 bytes. The computed half of the trial uses `subscribers.pop()`, which removes the wrong entry if the callback subscribes something else before throwing. Use the handle from fix 1 instead, and add a test for it. The patch is a trial, not a finished fix.
+
+Fixed in 2.8.0 (4862fee) that way. One trade was accepted: if a custom handler throws while an object in its path is being replaced, the binding stays idle until the next replacement. Before, it could recover on the next change, but it also kept running after `stop()`.
 
 ## 3. An effect that throws on its first run
 
@@ -60,7 +64,7 @@ Do not break:
 - 7619963 compares old and new values so `onNotify` is not queued when nothing changed.
 - 831795c shares the store's flush through `$beforeFlush`. A fix must not bring back a second microtask.
 
-There is no untracked read today: nested read observers all see every read. A fix therefore needs a small addition to core, which has 22 bytes free, or 12 after fix 2. The docs promise this fix for 3.0 and give a workaround: write through the original store.
+There is no untracked read today: nested read observers all see every read. A fix therefore needs a small addition to core, which has 12 bytes free in 2.8.0. The docs promise this fix for 3.0 and give a workaround: write through the original store.
 
 ## 5. Wrapping the same object twice
 
@@ -90,7 +94,7 @@ Accepting server values by default would break that. It needs an explicit choice
 
 43a6703 tracked listeners only so that a new function replaces the old one, and handlers had no way to clean up. `bindLive()` in 3f93ca1 made this visible, because bindings can now end while the element stays.
 
-`feat/2.8.0` already adds `detach()` for `bindLive()` (a9af413), plus a follow-up for clicks that change the binding (ba67b23). It leaves `bindDom()` unchanged on purpose. Do not fix this again from `main`; review that branch.
+2.8.0 adds `detach()` for `bindLive()` (98a1869), plus a follow-up for clicks that change the binding (319a9b3). It leaves `bindDom()` unchanged on purpose.
 
 ## 9. Form example, stale username check
 
@@ -110,7 +114,5 @@ Fix: move the message outside the list and update it from `filteredTodos.subscri
 
 ## Working order
 
-1. Fixes 1 and 2 together, since both change `computed.subscribe()`.
-2. Examples 9 and 10, separately.
-3. Merge or close `feat/2.8.0` before any change to `bindLive()` or `on()`.
-4. Problems 3 to 7 wait for a decision. None of them is a quick patch.
+1. Examples 9 and 10, separately. They don't touch the library.
+2. Problems 3 to 7 wait for a decision. None of them is a quick patch, and core has no room for one that adds code.

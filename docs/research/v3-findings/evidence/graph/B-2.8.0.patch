@@ -1,0 +1,854 @@
+diff --git a/src/addons/computed.js b/src/addons/computed.js
+index d240842..2585324 100644
+--- a/src/addons/computed.js
++++ b/src/addons/computed.js
+@@ -1,159 +1,90 @@
+-/**
+- * Lume-JS Computed Addon
+- * 
+- * Creates computed values that automatically update when dependencies change.
+- * Uses core effect() for automatic dependency tracking.
+- * 
+- * Usage:
+- *   import { computed } from "lume-js/addons";
+- *   
+- *   const doubled = computed(() => store.count * 2);
+- *   console.log(doubled.value); // Auto-updates when store.count changes
+- * 
+- * Features:
+- * - Automatic dependency tracking (no manual recompute)
+- * - Cached values (only recomputes when dependencies change)
+- * - Subscribe to changes
+- * - Cleanup with dispose()
+- * 
+- * @module addons/computed
+- */
+-
+-import { effect } from '../core/effect.js';
+-import { logError } from '../utils/log.js';
++import { track, epoch } from '../core/state.js';
++import { effect, createTracker } from '../core/effect.js';
+ 
+ /**
+- * Creates a computed value with automatic dependency tracking
+- * 
+- * The computation function runs immediately and tracks which state
+- * properties are accessed. When any dependency changes, the value
+- * is automatically recomputed.
+- *
+- * A computed should be pure. If it writes to a state key it depends on, it
+- * re-runs like any effect: a write that converges (clamping, normalizing)
+- * settles after one extra run, and one that never converges is stopped by
+- * the flush iteration cap with a logged error.
+- *
+- * @param {function} fn - Function that computes the value
+- * @returns {object} Object with .value property and methods
+- * 
+- * @example
+- * const store = state({ count: 5 });
+- * 
+- * const doubled = computed(() => store.count * 2);
+- * console.log(doubled.value); // 10
+- * 
+- * store.count = 10;
+- * // After microtask:
+- * console.log(doubled.value); // 20 (auto-updated)
+- * 
+- * @example
+- * // Subscribe to changes
+- * const unsub = doubled.subscribe(value => {
+- *   console.log('Doubled changed to:', value);
+- * });
+- * 
+- * @example
+- * // Cleanup
+- * doubled.dispose();
++ * Lazy derived value. Reading .value is synchronous and always current, and
++ * tracks inside effect() and other computeds. It subscribes to its inputs only
++ * while something observes it.
+  */
+ export function computed(fn) {
+   if (typeof fn !== 'function') {
+     throw new Error('computed() requires a function');
+   }
+ 
+-  let cachedValue;
+-  let isInitialized = false;
+-  const subscribers = [];
++  let value;
++  let failed = false;
++  let running = false;
++  let disposed = false;
++  let checked = -1; // epoch at which value was last known current
++  let told = -1; // epoch at which observers were last notified
++  const observers = new Set();
+ 
+-  // Deliver to each subscriber on its own: one that throws is logged and
+-  // skipped, and one that unsubscribes (itself or a later one) mid-delivery
+-  // shifts the array without making its neighbour miss the value.
++  // Push: tell observers something upstream moved. Each one pulls and
++  // compares before running. Once per epoch, so diamonds stay linear.
+   const notify = () => {
+-    let i = 0;
+-    while (i < subscribers.length) {
+-      const callback = subscribers[i];
++    if (told === epoch) return;
++    told = epoch;
++    // Bottom-up, so a deep chain never pulls recursively
++    refresh();
++    for (const run of Array.from(observers)) {
+       try {
+-        callback(cachedValue);
+-      } catch (error) {
+-        logError('[Lume.js computed] Error in subscriber:', error);
+-      }
+-      if (subscribers[i] === callback) i++;
++        if (observers.has(run)) run();
++      } catch { /* logged by effect() */ }
+     }
+   };
+ 
+-  // Use effect to automatically track dependencies
+-  // (A run already queued when dispose() stops the effect never happens:
+-  // effect() itself drops it.)
+-  const cleanupEffect = effect(() => {
+-    let newValue;
++  const tracker = createTracker(fn, notify);
++
++  function refresh() {
++    if (running) throw new Error('computed cycle');
++    if (checked === epoch) return;
++    const now = epoch;
++    running = true;
+     try {
+-      newValue = fn();
++      if (tracker.changed()) {
++        failed = false;
++        value = tracker.run();
++      }
+     } catch (error) {
+-      // The value becomes undefined while the computation throws
+-      logError('[Lume.js computed] Error in computation:', error);
++      failed = true;
++      value = error;
+     }
++    running = false;
++    checked = now;
++  }
+ 
+-    // Object.is() handles NaN and -0; the first run always sets the value
+-    if (!isInitialized || !Object.is(newValue, cachedValue)) {
+-      cachedValue = newValue;
+-      isInitialized = true;
+-      notify();
+-    }
+-  });
++  const register = (_key, run) => {
++    if (!observers.size) tracker.live(true);
++    observers.add(run);
++    return () => {
++      if (observers.delete(run) && !observers.size) tracker.live(false);
++    };
++  };
+ 
+-  return {
+-    /**
+-     * Get the current computed value
+-     */
++  const self = {
+     get value() {
+-      if (!isInitialized) {
+-        throw new Error('Computed value accessed before initialization');
+-      }
+-      return cachedValue;
++      if (disposed) throw new Error('Computed value accessed before initialization');
++      refresh();
++      track(self, 'value', register, value);
++      if (failed) throw value;
++      return value;
+     },
+ 
+-    /**
+-     * Subscribe to changes in computed value
+-     * 
+-     * @param {function} callback - Called when value changes
+-     * @returns {function} Unsubscribe function
+-     */
+     subscribe(callback) {
+       if (typeof callback !== 'function') {
+         throw new Error('subscribe() requires a function');
+       }
+-
+-      // Single use: calling it again must not remove a second registration of
+-      // the same callback.
+-      let live = true;
+-      const unsubscribe = () => {
+-        if (live) {
+-          live = false;
+-          subscribers.splice(subscribers.indexOf(callback), 1);
+-        }
+-      };
+-      subscribers.push(callback);
+-
+-      // Call immediately with current value. If that throws, the caller gets
+-      // no unsubscribe function, so don't keep the subscriber.
+-      try {
+-        if (isInitialized) callback(cachedValue);
+-      } catch (error) {
+-        unsubscribe();
+-        throw error;
+-      }
+-
+-      return unsubscribe;
++      return effect(() => callback(self.value), [[self, 'value']]);
+     },
+ 
+-    /**
+-     * Clean up computed value and stop tracking
+-     */
++    // Same shape as a store, so data-bind paths and watch() can follow it
++    $subscribe: (_key, callback) => self.subscribe(callback),
++
+     dispose() {
+-      cleanupEffect();
+-      subscribers.length = 0;
+-      isInitialized = false;
++      tracker.live(false);
++      observers.clear();
++      disposed = true;
+     }
+   };
+-}
+\ No newline at end of file
++  return self;
++}
+diff --git a/src/core/batch.js b/src/core/batch.js
+index 11737a8..5e4acd7 100644
+--- a/src/core/batch.js
++++ b/src/core/batch.js
+@@ -19,27 +19,30 @@ import { logError, logWarn } from '../utils/log.js';
+ export const MAX_FLUSH_ITERATIONS = 100;
+ 
+ let batchDepth = 0;
++let scheduled = false;
+ const batchedStates = new Set();
+ 
+ /**
+- * Called by state.js when a write is scheduled. Returns true if a batch is
+- * active and the state's flush step was captured (the caller must then
+- * skip its own microtask scheduling).
+- *
+- * Internal API between core modules — not exported from the package root.
+- *
+- * @param {function(): function[]} flushStep - runs one flush pass of the
+- *   state (beforeFlush hooks, then subscribers) and returns its queued effects
+- * @returns {boolean}
++ * The one queue of this module instance: a store with an observed change adds
++ * its flush step. Outside a batch or flush, one microtask drains the queue.
+  */
+-export function enqueueIfBatching(flushStep) {
+-  if (batchDepth === 0) return false;
++export function enqueueFlush(flushStep) {
+   batchedStates.add(flushStep);
+-  return true;
++  if (batchDepth === 0 && !scheduled) {
++    scheduled = true;
++    // A batch() that drained the queue first leaves this with nothing to do
++    queueMicrotask(() => {
++      scheduled = false;
++      flushBatchedStates();
++    });
++  }
+ }
+ 
++// Holds the depth, so writes made while draining join the next wave. Nothing
++// inside can throw: hooks, subscribers and effects are each contained.
+ function flushBatchedStates() {
+   let iterations = 0;
++  batchDepth++;
+   while (batchedStates.size > 0 && iterations < MAX_FLUSH_ITERATIONS) {
+     iterations++;
+     const wave = Array.from(batchedStates);
+@@ -59,13 +62,14 @@ function flushBatchedStates() {
+       catch (err) { logError('[Lume.js state] Error in effect:', err); }
+     }
+   }
++  batchDepth--;
+   if (iterations >= MAX_FLUSH_ITERATIONS) {
+     // Drop the runaway wave so a future, unrelated batch doesn't inherit
+     // it. Nothing is lost permanently: the states keep their queued work
+     // and flush it on their next write via the normal microtask path.
+     batchedStates.clear();
+     logError(
+-      '[Lume.js state] Maximum batch flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
++      '[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
+     );
+   }
+ }
+@@ -113,9 +117,8 @@ export function batch(fn) {
+   if (batchDepth > 0) return fn();
+ 
+   batchDepth++;
+-  let result;
+   try {
+-    result = fn();
++    const result = fn();
+     if (result && typeof result.then === 'function') {
+       logWarn(
+         '[Lume.js batch] batch() received an async function. Only writes before the first await are batched.'
+@@ -123,14 +126,7 @@ export function batch(fn) {
+     }
+     return result;
+   } finally {
+-    // Flush while depth is still held so cascading writes from
+-    // subscribers/effects keep collecting into batchedStates (deduped),
+-    // then release. Runs on success AND when fn throws (writes made
+-    // before the throw are committed, then the error propagates).
+-    try {
+-      flushBatchedStates();
+-    } finally {
+-      batchDepth--;
+-    }
++    batchDepth--;
++    flushBatchedStates();
+   }
+ }
+diff --git a/src/core/effect.js b/src/core/effect.js
+index 130119a..9dbf2ce 100644
+--- a/src/core/effect.js
++++ b/src/core/effect.js
+@@ -2,267 +2,156 @@ import { withReadObserver } from './state.js';
+ import { logError } from '../utils/log.js';
+ import { MAX_FLUSH_ITERATIONS } from './batch.js';
+ 
+-/**
+- * Lume-JS Effect
+- *
+- * Reactive effects with two modes:
+- * 1. Auto-tracking (default): Tracks dependencies automatically via withReadObserver
+- * 2. Explicit deps: You specify exactly what triggers re-runs
+- *
+- * Auto-tracking uses scope-based read observation — state.js has zero permanent
+- * dependency on this module. Read tracking is only active during the synchronous
+- * execution of an effect's body.
+- *
+- * Usage:
+- *   import { effect } from "lume-js";
+- *
+- *   // Auto-tracking mode (existing behavior)
+- *   effect(() => {
+- *     console.log('Count is:', store.count);
+- *     // Automatically re-runs when store.count changes
+- *   });
+- *
+- *   // Explicit deps mode (new - no magic)
+- *   effect(() => {
+- *     console.log('Count is:', store.count);
+- *   }, [[store, 'count']]);  // Only re-runs when store.count changes
+- *
+- * Features:
+- * - Automatic dependency collection via withReadObserver scope (default)
+- * - Subscriptions persist across runs: a re-run with the same reads makes
+- *   zero subscribe/unsubscribe calls and zero allocations; dependencies the
+- *   effect stopped reading are swept by run generation
+- * - Explicit dependencies for side-effects
+- * - Explicit-deps notifications are coalesced: one run per microtask,
+- *   no matter how many tracked keys (or stores) changed in the same tick
+- * - Returns cleanup function
+- * - Compatible with per-state batching
+- */
+-
+-// Module-scoped effect context (prevents third-party spoofing via globalThis)
+-let currentEffect = null;
+-
+-// withReadObserver is used below to scope read tracking to synchronous effect execution.
++// The tracker whose body is running: reads belong to it alone.
++let active = null;
++
++/** Run fn with reads attributed to owner (null: to nobody). */
++function runAs(owner, fn) {
++  const previous = active;
++  active = owner;
++  try {
++    return fn();
++  } finally {
++    active = previous;
++  }
++}
+ 
+ /**
+- * Auto-tracking effect runner with persistent subscriptions.
++ * Dependency registry shared by effect() and computed().
+  *
+- * Dependencies live in a per-effect registry (proxy -> key -> record) that
+- * survives across runs: a re-run whose reads match the previous run makes
+- * zero subscriptions, zero unsubscriptions, and zero allocations — it only
+- * stamps each record with the current run generation. Records not stamped
+- * by the latest completed run (a dependency the effect stopped reading)
+- * are swept afterwards. Runs that read nothing, and runs that throw, keep
+- * every subscription so the effect stays reactive.
++ * source -> key -> { value, gen, register, unsub }. Records survive across
++ * runs: a re-run with the same reads allocates nothing. Subscriptions exist
++ * only while the tracker is live.
+  *
+- * @param {function} fn - The effect body
+- * @returns {function} Disposer that unsubscribes everything
++ * run()      run fn, record what it read, drop what it stopped reading
++ * changed()  does any input differ from what the last run saw?
++ * live(on)   subscribe to / release every input
+  */
+-function autoTrackedEffect(fn) {
+-  const deps = new Map(); // proxy -> Map<key, { unsub, gen }>
+-  let totalDeps = 0;
+-  let runGen = 0;
++export function createTracker(fn, notify) {
++  const deps = new Map();
++  let total = 0;
+   let gen = 0;
+-  let seen = 0; // existing records re-read this run
+-  let added = 0; // new subscriptions made this run
+-  let isRunning = false;
+-  let rerun = false; // a run was requested while this one was in progress
+-  let passes = 0; // back-to-back re-runs so far
+-  let disposed = false;
+-  const context = {}; // identity: attributes reads to this effect, not a nested one
++  let reads = 0; // records read by the current run
++  let isLive = false;
+ 
+-  const onRead = (proxy, key, registerEffect) => {
+-    // Only the currently active effect (not a nested one) tracks the read,
+-    // and a stopped one never subscribes again, even to reads made later in
+-    // the run that stopped it.
+-    if (currentEffect !== context || disposed) return;
+-    let byKey = deps.get(proxy);
+-    if (!byKey) {
+-      byKey = new Map();
+-      deps.set(proxy, byKey);
+-    }
++  const onRead = (source, key, register, value) => {
++    if (active !== onRead) return;
++    let byKey = deps.get(source);
++    if (!byKey) deps.set(source, byKey = new Map());
+     const rec = byKey.get(key);
+-    if (rec) {
+-      if (rec.gen !== gen) {
+-        rec.gen = gen;
+-        seen++;
+-      }
+-      return;
++    if (!rec) {
++      byKey.set(key, { value, gen, register, unsub: isLive ? register(key, notify) : null });
++      total++;
++      reads++;
++    } else if (rec.gen !== gen) {
++      rec.gen = gen;
++      rec.value = value;
++      reads++;
+     }
+-    byKey.set(key, { unsub: registerEffect(key, run), gen });
+-    added++;
+-    totalDeps++;
+   };
++  const observed = () => withReadObserver(onRead, fn);
+ 
+-  function sweep() {
+-    for (const [proxy, byKey] of deps) {
+-      for (const [key, rec] of byKey) {
+-        if (rec.gen !== gen) {
+-          rec.unsub();
+-          byKey.delete(key);
+-          totalDeps--;
+-        }
+-      }
+-      if (byKey.size === 0) deps.delete(proxy);
+-    }
+-  }
+-
+-  // A run can be requested while one is in progress: a batch() opened
+-  // inside fn (or by a subscriber fn notifies, as computed() does) flushes
+-  // synchronously and queues this effect again. Dropping that request left
+-  // the effect stale, so finish the current run and then run again, with
+-  // the same 100-pass cap as a flush for an effect that never settles.
+-  function run() {
+-    // Also stops a run its stores queued before the effect was stopped
+-    if (disposed) return;
+-    if (isRunning) {
+-      rerun = true;
+-      return;
++  // First record for which test is true
++  const some = (test) => {
++    for (const [source, byKey] of deps) {
++      for (const [key, rec] of byKey) if (test(rec, key, source, byKey)) return true;
+     }
+-    rerun = false;
+-    gen = ++runGen;
+-    seen = 0;
+-    added = 0;
+-    // Save previous context to support nested effects/computed
+-    const previousEffect = currentEffect;
+-    currentEffect = context;
+-    isRunning = true;
++    return false;
++  };
++  const differs = (rec, key, source) => {
++    let value;
+     try {
+-      withReadObserver(onRead, fn);
++      value = source[key];
+     } catch (error) {
+-      // Keep every subscription (pre-existing and just-created) so the
+-      // effect stays reactive after a throwing run.
+-      logError('[Lume.js effect] Error in effect:', error);
+-      throw error;
+-    } finally {
+-      currentEffect = previousEffect;
+-      isRunning = false;
++      value = error; // a failed computed records its error as the value
+     }
+-    // Sweep dropped dependencies — unless nothing was read (early return:
+-    // keep the old subscriptions) or every pre-existing record was re-read
+-    // (the stable case: nothing to drop, skip the walk entirely).
+-    if (seen + added > 0 && seen < totalDeps - added) sweep();
+-    if (!rerun) {
+-      passes = 0;
+-    } else if (++passes < MAX_FLUSH_ITERATIONS) {
+-      run();
+-    } else {
+-      passes = 0;
+-      logError(
+-        '[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.'
+-      );
++    return !Object.is(value, rec.value);
++  };
++  const drop = (rec, key, source, byKey) => {
++    if (rec.gen !== gen) {
++      rec.unsub?.();
++      byKey.delete(key);
++      total--;
++      if (!byKey.size) deps.delete(source);
+     }
+-  }
+-
+-  run();
++  };
+ 
+-  return () => {
+-    // Also stops a run its stores already queued: the flush that delivers
+-    // it may still call run() after this.
+-    disposed = true;
+-    for (const byKey of deps.values()) {
+-      for (const rec of byKey.values()) rec.unsub();
++  return {
++    run() {
++      gen++;
++      reads = 0;
++      const result = runAs(onRead, observed);
++      // A run that read nothing keeps its subscriptions
++      if (reads && reads < total) some(drop);
++      return result;
++    },
++    changed: () => !gen || runAs(null, () => some(differs)),
++    live(on) {
++      isLive = on;
++      some((rec, key) => {
++        rec.unsub?.();
++        rec.unsub = on ? rec.register(key, notify) : null;
++      });
+     }
+-    deps.clear();
+-    totalDeps = 0;
+   };
+ }
+ 
+ /**
+- * Creates an effect that runs reactively
+- *
+- * @param {function} fn - Function to run reactively
+- * @param {Array<[object, string]>} [deps] - Optional explicit dependencies as [store, key] tuples
+- * @returns {function} Cleanup function to stop the effect
+- *
+- * @example
+- * // Auto-tracking (default)
+- * const store = state({ count: 0 });
+- * effect(() => {
+- *   document.title = `Count: ${store.count}`;
+- * });
+- * 
+- * @example
+- * // Explicit deps (no magic)
+- * effect(() => {
+- *   analytics.log(store.count);  // Won't track store.count automatically
+- * }, [[store, 'count']]);        // Explicit: only re-run on store.count
++ * Creates an effect that runs now and again whenever an input it read has a
++ * different value than it saw. With deps ([[store, key, ...], ...]) only those
++ * keys are inputs. Returns a function that stops it.
+  */
+ export function effect(fn, deps) {
+   if (typeof fn !== 'function') {
+     throw new Error('effect() requires a function');
+   }
++  const body = !Array.isArray(deps) ? fn : () => {
++    for (const dep of deps) {
++      if (dep?.[0]?.$subscribe) {
++        const [store, ...keys] = dep;
++        for (const key of keys) store[key];
++      }
++    }
++    runAs(null, fn);
++  };
+ 
+-  // AUTO-TRACKING MODE (default): persistent subscriptions, generation sweep
+-  if (!Array.isArray(deps)) {
+-    return autoTrackedEffect(fn);
+-  }
+-
+-  const cleanups = [];
++  let isRunning = false;
++  let rerun = false;
++  let disposed = false;
+ 
+-  /**
+-   * Execute the effect function. It never re-enters itself: every re-run is
+-   * scheduled on a microtask (below), so it can't start inside its own run.
+-   */
+-  const execute = () => {
++  function run() {
++    if (isRunning) {
++      rerun = true;
++      return;
++    }
++    isRunning = true;
++    let passes = 0;
+     try {
+-      fn();
++      do {
++        rerun = false;
++        if (disposed || !tracker.changed()) return;
++        tracker.run();
++      } while (rerun && ++passes < MAX_FLUSH_ITERATIONS);
++      if (rerun) logError('[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.');
+     } catch (error) {
+       logError('[Lume.js effect] Error in effect:', error);
+       throw error;
+-    }
+-  };
+-
+-  // EXPLICIT DEPS MODE: subscribe to the given [store, key1, key2, ...] tuples.
+-  // Coalesce notifications: when several tracked keys change in the same
+-  // flush (or several stores flush in the same tick), run the effect once
+-  // per microtask instead of once per changed key. This matches the
+-  // dedupe guarantee auto-tracking mode gets from the per-state effect queue.
+-  let scheduled = false;
+-  let disposed = false;
+-  cleanups.push(() => { disposed = true; });
+-
+-  const scheduleExecute = () => {
+-    if (scheduled) return;
+-    scheduled = true;
+-    queueMicrotask(() => {
+-      scheduled = false;
+-      if (disposed) return;
+-      // execute() logs and re-throws; swallow here so a throwing effect
+-      // doesn't become an uncaught error inside the microtask (same
+-      // containment the state flush loop provides for subscribers).
+-      try { execute(); } catch { /* already logged by execute() */ }
+-    });
+-  };
+-
+-  // Subscribe to each [store, key1, key2, ...] tuple explicitly
+-  for (const dep of deps) {
+-    if (Array.isArray(dep) && dep.length >= 2) {
+-      const [store, ...keys] = dep;
+-      if (store && typeof store.$subscribe === 'function') {
+-        // Subscribe to each key in this tuple
+-        for (const key of keys) {
+-          // $subscribe calls immediately, then on changes
+-          // We want: call execute immediately once, then on changes
+-          let isFirst = true;
+-          const unsub = store.$subscribe(key, () => {
+-            if (isFirst) {
+-              isFirst = false;
+-              return; // Skip first call, we'll run execute() below
+-            }
+-            scheduleExecute();
+-          });
+-          cleanups.push(unsub);
+-        }
+-      }
++    } finally {
++      isRunning = false;
+     }
+   }
+-  // Run immediately
+-  execute();
+ 
+-  // Return cleanup function
+-  return () => {
+-    // while/pop is faster than forEach
+-    while (cleanups.length) cleanups.pop()();
++  const tracker = createTracker(body, run);
++  const stop = () => {
++    disposed = true;
++    tracker.live(false);
+   };
+-}
+\ No newline at end of file
++  tracker.live(true);
++  try {
++    run();
++  } catch (error) {
++    stop(); // a failed setup leaves nothing attached
++    throw error;
++  }
++  return stop;
++}
+diff --git a/src/core/state.js b/src/core/state.js
+index 392870f..e80ed83 100644
+--- a/src/core/state.js
++++ b/src/core/state.js
+@@ -24,7 +24,7 @@
+  */
+ 
+ import { logError, logWarn } from '../utils/log.js';
+-import { enqueueIfBatching, MAX_FLUSH_ITERATIONS } from './batch.js';
++import { enqueueFlush } from './batch.js';
+ import { REACTIVE_BRAND } from './brand.js';
+ 
+ // Per-state batching – each state object maintains its own microtask flush.
+@@ -105,9 +105,14 @@ function deliver(subs, key, value) {
+   }
+ }
+ 
+-// Iteration count of the store flush running right now, carried into any
+-// flush it schedules (0 outside a flush).
+-let chainIterations = 0;
++// Advances on every changed write in this module instance. A computed that
++// was validated at the current epoch is fresh without looking at its inputs.
++export let epoch = 0;
++
++/** Report a read of source[key] to every active read observer. */
++export function track(source, key, register, value) {
++  for (const reader of readers) reader(source, key, register, value);
++}
+ 
+ export function state(obj) {
+   // Validate input
+@@ -124,8 +129,6 @@ export function state(obj) {
+   const pendingNotifications = new Map(); // Per-state pending changes
+   const pendingEffects = new Set(); // Dedupe effects per state
+   const beforeFlushHooks = [];
+-  let flushScheduled = false;
+-  let flushStart = 0; // pass count this store's next flush starts from
+   // Live count of listeners across all keys ($subscribe callbacks and effect
+   // subscriptions both register through addListener, which keeps this in
+   // sync). Lets the set trap skip the whole notify/flush pipeline for a
+@@ -189,65 +192,6 @@ export function state(obj) {
+     return effects;
+   }
+ 
+-  /**
+-   * Schedule a single microtask flush for this state object.
+-   *
+-   * Flush order per state:
+-   * 1) Notify subscribers for changed keys (key → subscribers)
+-   * 2) Run each queued effect exactly once (Set-based dedupe)
+-   * 3) Repeat up to 100 iterations to handle cascading updates,
+-   *    then log an error to prevent infinite loops. A flush that another
+-   *    store's flush scheduled starts from that flush's count, so a loop
+-   *    passed between stores hits the same cap.
+-   *
+-   * Notes:
+-   * - Batching is per state; effects that depend on multiple states
+-   *   may run once per state that changed (by design). Use batch() to
+-   *   group writes across states and run such effects once.
+-   * - Inside batch(), the microtask is skipped: the state enqueues
+-   *   itself for the synchronous flush at the end of the batch.
+-   */
+-  function scheduleFlush() {
+-    // Inside batch(): the batch captures this state's flush step and
+-    // flushes synchronously at the end — skip the microtask.
+-    if (enqueueIfBatching(flushStep) || flushScheduled) return;
+-
+-    flushScheduled = true;
+-    // A flush scheduled while another store's flush runs continues its
+-    // count: two stores whose effects keep writing each other would
+-    // otherwise pass the loop back and forth through microtasks forever,
+-    // each flush staying under the cap on its own. (A plain assignment, not
+-    // a const plus a new function: either one makes this a function created
+-    // on every write or on every store.)
+-    flushStart = chainIterations;
+-    queueMicrotask(() => {
+-      let iterations = flushStart;
+-
+-      try {
+-        while ((pendingNotifications.size > 0 || pendingEffects.size > 0) && iterations < MAX_FLUSH_ITERATIONS) {
+-          chainIterations = ++iterations;
+-          const effects = flushStep();
+-          for (let i = 0; i < effects.length; i++) {
+-            try {
+-              effects[i]();
+-            } catch (err) {
+-              logError('[Lume.js state] Error in effect:', err);
+-            }
+-          }
+-        }
+-      } finally {
+-        flushScheduled = false;
+-        // Microtask flushes never nest, so the next one starts from zero
+-        // unless this flush scheduled it.
+-        chainIterations = 0;
+-      }
+-
+-      if (iterations >= MAX_FLUSH_ITERATIONS) {
+-        logError('[Lume.js state] Maximum flush iterations reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.');
+-      }
+-    });
+-  }
+-
+   // Stamp the shared brand (non-enumerable: spreads/Object.assign copies
+   // of a store do not inherit the brand and won't masquerade as reactive).
+   Object.defineProperty(obj, REACTIVE_BRAND, { value: true });
+@@ -306,11 +250,7 @@ export function state(obj) {
+       const value = target[key];
+ 
+       // Notify active read observers (effects, devtools, etc.)
+-      if (readers.size > 0) {
+-        for (const reader of readers) {
+-          reader(proxy, key, registerEffect);
+-        }
+-      }
++      if (readers.size > 0) track(proxy, key, registerEffect, value);
+ 
+       return value;
+     },
+@@ -327,6 +267,7 @@ export function state(obj) {
+       if (Object.is(oldValue, value)) return true;
+ 
+       target[key] = value;
++      epoch++;
+ 
+       // No-subscriber fast path: with zero listeners and no beforeFlush
+       // hooks, nothing observes this write — populating the pending map,
+@@ -340,7 +281,7 @@ export function state(obj) {
+ 
+       // Batch notifications at the state level (per-state, not global)
+       pendingNotifications.set(key, value);
+-      scheduleFlush();
++      enqueueFlush(flushStep);
+ 
+       return true;
+     }
+diff --git a/src/index.js b/src/index.js
+index 609c6a6..6af63fa 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -12,7 +12,7 @@
+  *   import { state, bindDom, effect, batch } from "lume-js";
+  */
+ 
+-export { state, withReadObserver } from "./core/state.js";
++export { state, withReadObserver, track, epoch } from "./core/state.js";
+ export { batch } from "./core/batch.js";
+ export { bindDom } from "./core/bindDom.js";
+-export { effect } from "./core/effect.js";
++export { effect, createTracker } from "./core/effect.js";

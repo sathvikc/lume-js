@@ -1,19 +1,38 @@
 # v3 findings
 
-Research notes from 2026-12-23. This branch holds findings only and is not meant to be merged: fixes go on their own branches cut from `main`. It reviews the `research/v3-roadmap` branch at b9b797c against `main` at d03d08b (2.7.0).
+Research notes from 2026-12-23, updated after 2.8.0 shipped the same day. This branch holds findings only and is not meant to be merged: code goes on its own branches cut from `main`. The notes review the `research/v3-roadmap` branch at b9b797c. The code on this branch is 2.8.0.
 
 - [Where each v2 problem came from, and what a fix could break](BUG-ORIGINS.md). Read this before touching any of them.
 - [Evidence](evidence/): patches, test scripts and raw results.
+
+## Where things stand
+
+- 2.8.0 is released. It fixes problems 1 and 2 from [BUG-ORIGINS.md](BUG-ORIGINS.md), and the `bindLive()` part of problem 8.
+- Still open: problems 3 to 7, which need a decision, and the two example bugs, 9 and 10.
+- There is almost no room left. `lume.global.js` has 6 bytes free, `index.min.mjs` has 12, and `src/core/state.js` is at the minimum maintainability score of 50. Any core change has to simplify something first.
+- The graph prototype no longer fits the budgets on 2.8.0. See section 1.
 
 ## Answer so far
 
 No proven breakthrough for v3. There is a workable engine for it (a shared reactive graph) and one risky idea worth testing (telling the user when their edit conflicts with a server update). No direction has been chosen, and nothing here has user evidence behind it.
 
-## 1. The reactive graph fits the real kernel
+## 1. The reactive graph works in the real kernel, but needs room
 
-`evidence/graph/B.patch` makes `computed()` lazy, always fresh, tracked inside effects and other computeds, and updated once across stores. It applies to `src/` at b9b797c, whose `src/` equals d03d08b, and removes a net 236 lines.
+`evidence/graph/B.patch` makes `computed()` lazy, always fresh, tracked inside effects and other computeds, and updated once across stores. `B.patch` applies to 2.7.0 (`src/` at d03d08b). `B-2.8.0.patch` is the same change carried over to 2.8.0, where it removes a net 243 lines.
 
-| Check | Result |
+| On 2.8.0 | Size or result | Limit |
+|---|---|---|
+| Core + DOM, `index.min.mjs` | 3,073 B, 1 over | 3,072 B |
+| Global build | 8,843 B, 139 over | 8,704 B |
+| Addons | 6,047 B | 6,144 B |
+| State only | 1,411 B | 1,792 B |
+| Existing unit tests | the same 12 fail, now of 652 | |
+| New trace tests | 29 of 30 pass | |
+| Random graph tests | 0 stale values in 500 runs | |
+
+With this patch `state.js` scores 51.6 for maintainability, up from 50. The timings below were not repeated on 2.8.0.
+
+| On 2.7.0 | Result |
 |---|---|
 | Core + DOM, `index.min.mjs` | 3,069 of 3,072 B gzip (2.7.0: 3,050) |
 | Global build | 8,699 of 8,704 B (2.7.0: 8,537) |
@@ -63,16 +82,16 @@ Drop it if about five htmx or Datastar users say last write wins is fine, or if 
 
 ## Next steps
 
-1. Fix the small v2 defects from [BUG-ORIGINS.md](BUG-ORIGINS.md), one branch per fix.
+1. Choose who v3 is for. Nothing below can be ranked without that.
 2. Try the conflict idea as an opt-in 2.x addon and show it to real users.
-3. If v3 goes ahead, use the graph as its engine. Get the slowdowns under 10% and free some bytes first.
+3. If v3 goes ahead, use the graph as its engine. First free about 140 bytes in the global build and get the slowdowns under 10%.
 
-Open questions for the owner: which audience v3 is for, what wrapping the same object twice should mean, and whether the store should still win over text typed before startup.
+Other open questions for the owner: what wrapping the same object twice should mean, and whether the store should still win over text typed before startup.
 
 ## Running the evidence
 
 On Node 26 set `NODE_OPTIONS=--no-experimental-webstorage`, or the persist tests fail.
 
-- Graph: apply one patch, copy `trace.test.js` into `tests/`, run `npm run build`, then `node fuzz.mjs <dist> 500` and `node --expose-gc wide.mjs <dist>`.
+- Graph: apply `B-2.8.0.patch` to 2.8.0, or one of the other patches to d03d08b. Then copy `trace.test.js` into `tests/`, run `npm run build`, then `node fuzz.mjs <dist> 500` and `node --expose-gc wide.mjs <dist>`.
 - v2 probes: `node evidence/v2/origin-probe.mjs <checkout>` runs against any commit's `src/`. `v2-probes.mjs` and `v2-more.mjs` need an installed `lume-js`. The two `mock-*.mjs` files need `graph-mock.mjs` from `research/v3-roadmap` in a sibling `graph/` folder.
 - Merge harness: kept as a record. It needs Playwright, the peer libraries and a copy of `src/` as `lume-src/` beside it; the paths at the top of `run.mjs` show the layout. In `results.json` the prototype and Morphlex rows are outdated: use the `results-*PROTO.json` and `results-chromiummorphlex.json` files.
