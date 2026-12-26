@@ -1,0 +1,25 @@
+{
+  "auto": {
+    "observed": {
+      "calls": 200,
+      "reads": 201,
+      "items": [
+        "value"
+      ]
+    },
+    "logs": [
+      "[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on.",
+      "[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on."
+    ]
+  },
+  "watch": {
+    "observed": {
+      "calls": 2,
+      "reads": 3,
+      "items": [
+        "value"
+      ]
+    },
+    "logs": []
+  }
+}
