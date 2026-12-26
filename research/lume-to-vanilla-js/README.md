@@ -1,5 +1,7 @@
 # Lume.js to vanilla JavaScript
 
+**Final go/no-go:** [actual Docs search ownership preflight](SEARCH-OWNERSHIP-STOP.md) records a negative decision after measuring stronger ordinary bundles and the real route budget. Compiler research is parked; no further grammar or compiler implementation.
+
 **Adoption decision:** [the six-phase synthesis and bounded roadmap](ADOPTION-ROADMAP.md) rechecks the original app corpus and defines a real-source go/no-go gate before any production compiler or v3 commitment.
 
 **Sixth phase:** [source-preserving static declarative clicks](DECLARATIVE-STUDY.md) convert the original Docs counter script and markup with no app edits, under a narrow isolated classic-script contract.
