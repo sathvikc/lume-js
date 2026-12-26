@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { bundle, hash, size } from './assets.mjs';
+const root=resolve(process.argv[2] || 'missing-installed-package');
+const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
+assert.equal(pkg.name,'lume-js');assert.equal(pkg.version,'2.8.0');
+const app=readFileSync(new URL('./fixtures/repeat/app.js',import.meta.url),'utf8');
+const local=await bundle('repeat',app,'package-bundle',true);
+const packed=await bundle('repeat',app,'package-bundle',true,root);
+assert.equal(local,packed);
+console.log(JSON.stringify({version:pkg.version,minified: size(packed),sha256:hash(packed),exactPackageEntrypointMatch:true},null,2));

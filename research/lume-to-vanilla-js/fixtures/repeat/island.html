@@ -1,0 +1,21 @@
+<section id="island">
+  <h1>People</h1>
+  <button type="button" id="reverse">Reverse</button>
+  <button type="button" id="remove">Remove Beta</button>
+  <button type="button" id="append">Add Epsilon</button>
+  <button type="button" id="duplicate">Duplicate Epsilon</button>
+  <button type="button" id="update">Update Alpha</button>
+  <button type="button" id="reset">Reset</button>
+  <button type="button" id="swap">Double reverse in batch</button>
+  <button type="button" id="empty">Clear</button>
+  <ul id="people" aria-label="People">
+    <li>Loading people</li>
+    <template>
+      <li>
+        <span class="index" data-bind="$index" aria-hidden="true"></span>
+        <strong class="name" data-bind="name"></strong>
+        <label>Local note <input type="text" data-bind="name"></label>
+      </li>
+    </template>
+  </ul>
+</section>

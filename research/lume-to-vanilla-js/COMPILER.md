@@ -1,5 +1,7 @@
 # Strict static-island converter
 
+**Fourth phase:** a separate [keyed template repeat study](REPEAT-STUDY.md) tests a deliberately narrower list grammar without changing the original compiler contract.
+
 **Third phase:** [fixed computed state bridges](DERIVED-COMPILER.md) demonstrate a narrow derived-state family with native form bindings and a generated scheduler.
 
 **Second phase:** [fixed native form bindings](FORM-COMPILER.md) are now supported under a separate strict contract. The initial text-island boundary and measurements below remain the historical first-phase proof.

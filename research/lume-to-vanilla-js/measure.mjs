@@ -8,8 +8,9 @@ import { buildAssets, fixtures as priorFixtures, variants as priorVariants } fro
 
 const formMode = process.argv.includes('--form');
 const derivedMode = process.argv.includes('--derived');
-const fixtures = derivedMode ? ['derived'] : formMode ? ['form'] : priorFixtures;
-const variants = derivedMode || formMode ? ['package-bundle', 'source-bundle', 'compiled'] : priorVariants;
+const repeatMode = process.argv.includes('--repeat-study');
+const fixtures = repeatMode ? ['repeat'] : derivedMode ? ['derived'] : formMode ? ['form'] : priorFixtures;
+const variants = repeatMode || derivedMode || formMode ? ['package-bundle', 'source-bundle', 'compiled'] : priorVariants;
 
 const { assets, evidence: sizes } = await buildAssets(fixtures, variants);
 const responses = new Map();
@@ -28,7 +29,7 @@ for (const [path, asset] of [...responses]) {
 for (const fixture of fixtures) sizes[fixture].variants['source-control'] = sizes[fixture].variants['source-bundle'];
 const requests = [];
 const server = createServer((req, res) => {
-  const match = /^\/(summary|notice|form|derived)\/([^/]+)\/(identity|gzip|br)\/(index\.html|app\.js)$/.exec(req.url);
+  const match = /^\/(summary|notice|form|derived|repeat)\/([^/]+)\/(identity|gzip|br)\/(index\.html|app\.js)$/.exec(req.url);
   const asset = match && responses.get(`/${match[1]}/${match[2]}/${match[4]}`);
   if (!asset) return res.writeHead(404).end();
   const encoding = match[3];
@@ -85,6 +86,18 @@ async function sample(fixture, variant, encoding, round, stage = 'main') {
     }
     const before = await heap();
     const interaction = await page.evaluate(async name => {
+      if (name === 'repeat') {
+        const button = document.querySelector('#reverse');
+        const values = () => [...document.querySelectorAll('#people > li .name')].map(n=>n.textContent).join('|');
+        const start = performance.now();
+        for (let i = 0; i < 251; i++) { button.click(); await Promise.resolve(); }
+        const separateMs = performance.now() - start, separate = values();
+        const burstStart = performance.now();
+        for (let i = 0; i < 501; i++) button.click();
+        await Promise.resolve();
+        return { separateMs, burstMs: performance.now() - burstStart, separate, final: values(),
+          elements: document.querySelectorAll('#island *').length, textOnly: !document.querySelector('#people strong *') };
+      }
       if (name === 'derived') {
         const input = document.querySelector('#qty');
         const subtotal = document.querySelector('#subtotal');
@@ -137,8 +150,8 @@ async function sample(fixture, variant, encoding, round, stage = 'main') {
         elements: document.querySelectorAll('#island *').length,
         textOnly: !document.querySelector('#island p b, #island pending') };
     }, fixture);
-    assert.equal(interaction.separate, fixture === 'derived' ? '751' : fixture === 'form' ? 'Edit 249' : fixture === 'summary' ? '500' : '250');
-    assert.equal(interaction.final, fixture === 'derived' ? '2251' : fixture === 'form' ? '<Burst> & 499' : fixture === 'summary' ? '1500' : '750');
+    assert.equal(interaction.separate, fixture === 'repeat' ? '<Delta> & data|Gamma|Beta|Alpha' : fixture === 'derived' ? '751' : fixture === 'form' ? 'Edit 249' : fixture === 'summary' ? '500' : '250');
+    assert.equal(interaction.final, fixture === 'repeat' ? 'Alpha|Beta|Gamma|<Delta> & data' : fixture === 'derived' ? '2251' : fixture === 'form' ? '<Burst> & 499' : fixture === 'summary' ? '1500' : '750');
     if (fixture === 'form') assert.equal(interaction.mirror, interaction.final);
     if (fixture === 'derived') assert.equal(interaction.subtotal, '2250');
     assert.equal(interaction.textOnly, true);
@@ -171,7 +184,7 @@ try {
     }
   }
   console.log(JSON.stringify({ node: process.version, browser: browser.version(),
-    method: 'fresh no-store contexts, rotated within encoding/fixture/round, loopback; minified full HTML + one JS asset; ' + (derivedMode ? '250 separate quantity input+microtask operations then 500 quantity inputs in one burst, derived DAG' : formMode ? '250 separate delegated synthetic input+microtask operations then 500 input events in one burst' : '250 separate click+microtask operations then 500 clicks in one burst') + '; post-GC sampled renderer heap/DOM counters',
+    method: 'fresh no-store contexts, rotated within encoding/fixture/round, loopback; minified full HTML + one JS asset; ' + (repeatMode ? '251 separate reverse clicks+microtask then 501 reverse clicks in a burst' : derivedMode ? '250 separate quantity input+microtask operations then 500 quantity inputs in one burst, derived DAG' : formMode ? '250 separate delegated synthetic input+microtask operations then 500 input events in one burst' : '250 separate click+microtask operations then 500 clicks in one burst') + '; post-GC sampled renderer heap/DOM counters',
     trials }, null, 2));
 } finally {
   await browser.close();

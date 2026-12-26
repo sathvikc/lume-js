@@ -1,0 +1,10 @@
+{
+  "version": "2.8.0",
+  "minified": {
+    "raw": 10457,
+    "gzip": 4241,
+    "brotli": 3803
+  },
+  "sha256": "3689ae23d5b3be63e40c25c6d9d56c678613ad9f808a96fa822b126fe83739ef",
+  "exactPackageEntrypointMatch": true
+}

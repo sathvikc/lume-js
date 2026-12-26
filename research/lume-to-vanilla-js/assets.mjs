@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileIsland } from './compiler/compile.mjs';
+import { compileRepeatStudy } from './compiler/repeat-study.mjs';
 
 export const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
@@ -20,7 +21,7 @@ function totals(a, b) {
   return Object.fromEntries(Object.keys(a).map(key => [key, a[key] + b[key]]));
 }
 export function hash(text) { return createHash('sha256').update(text).digest('hex'); }
-export async function bundle(fixture, code, variant, minify) {
+export async function bundle(fixture, code, variant, minify, packageRoot) {
   const dir = resolve(here, 'fixtures', fixture);
   const result = await build({
     stdin: { contents: `import { mount } from 'virtual:mount';\nexport { mount };\nexport const dispose = mount(document.querySelector('#island'));`, resolveDir: dir },
@@ -35,6 +36,10 @@ export async function bundle(fixture, code, variant, minify) {
       'lume-js': resolve(repo, 'src/index.js'),
       'lume-js/handlers': resolve(repo, 'src/handlers/index.js'),
       'lume-js/addons': resolve(repo, 'src/addons/index.js')
+    } : packageRoot ? {
+      'lume-js': resolve(packageRoot, 'dist/index.mjs'),
+      'lume-js/handlers': resolve(packageRoot, 'dist/handlers.mjs'),
+      'lume-js/addons': resolve(packageRoot, 'dist/addons.mjs')
     } : {},
     bundle: true, minify, format: 'esm', target: 'es2020', write: false, metafile: true
   });
@@ -51,8 +56,9 @@ export async function buildAssets(selectedFixtures = fixtures, selectedVariants 
     const dir = resolve(here, 'fixtures', fixture);
     const html = readFileSync(resolve(dir, 'island.html'), 'utf8');
     const authored = readFileSync(resolve(dir, 'app.js'), 'utf8');
-    const compiled = compileIsland(authored, html);
-    assert.equal(compiled, compileIsland(authored, html));
+    const compiler = fixture === "repeat" ? compileRepeatStudy : compileIsland;
+    const compiled = compiler(authored, html);
+    assert.equal(compiled, compiler(authored, html));
     assert.doesNotMatch(compiled, /\bProxy\b|\$subscribe|\bimport\s/);
     const handwritten = selectedVariants.includes('handwritten') ? readFileSync(resolve(dir, 'manual.js'), 'utf8') : null;
     const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Static island</title></head><body>' +

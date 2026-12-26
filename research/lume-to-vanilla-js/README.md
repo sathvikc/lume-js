@@ -1,5 +1,7 @@
 # Lume.js to vanilla JavaScript
 
+**Fourth phase:** a separate [keyed template repeat study](REPEAT-STUDY.md) tests a deliberately narrower list grammar without changing the original compiler contract.
+
 **Third phase:** [fixed computed state bridges](DERIVED-COMPILER.md) demonstrate a narrow derived-state family with native form bindings and a generated scheduler.
 
 **Update:** a strict, working static-island compiler experiment now exists. See [the converter, full-slice comparisons and actual browser evidence](COMPILER.md). A subsequent [native form binding experiment](FORM-COMPILER.md) adds fixed text/search, number, checkbox, textarea and single-select controls with actual browser editing evidence and [named-property correction](FORM-NAMES.md). The earlier feasibility study below remains unchanged.
