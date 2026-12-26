@@ -41,51 +41,104 @@ function addHandlers(parsed) {
   return map;
 }
 
-function validateElement(el, fail) {
-  if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml' || el.localName.includes('-') ||
-      el.hasAttribute('is') || forbiddenTags.has(el.tagName)) fail(el, 'Dynamic, foreign or executable elements are unsupported.');
-  if (controlTags.has(el.tagName) || el.tagName === 'BUTTON') {
-    if (el.hasAttribute('form')) fail(el, 'External form association is unsupported.');
-    if (el.tagName === 'INPUT' && !inputTypes.has((el.getAttribute('type') ?? 'text').toLowerCase())) {
+// HTMLFormElement has named properties that can shadow inherited DOM
+// getters/methods. Inspect the parsed nodes through their native prototypes.
+function domAccess(window) {
+  const element = window.Element.prototype;
+  const getter = name => Object.getOwnPropertyDescriptor(element, name).get;
+  return {
+    tag: el => getter('tagName').call(el),
+    namespace: el => getter('namespaceURI').call(el),
+    local: el => getter('localName').call(el),
+    attributes: el => getter('attributes').call(el),
+    get: (el, name) => element.getAttribute.call(el, name),
+    has: (el, name) => element.hasAttribute.call(el, name),
+    id: el => element.getAttribute.call(el, 'id') ?? '',
+    all: (el, selector) => element.querySelectorAll.call(el, selector),
+    contains: (root, el) => window.Node.prototype.contains.call(root, el)
+  };
+}
+
+const rootOperations = ['querySelector', 'querySelectorAll', 'addEventListener', 'removeEventListener'];
+const namedControls = new Set(['BUTTON', 'FIELDSET', 'INPUT', 'OUTPUT', 'SELECT', 'TEXTAREA']);
+
+function usedFormOperations(form, root, active, handlers) {
+  const names = new Set(form === root ? rootOperations : []);
+  if (active.length) {
+    names.add('hasAttribute');
+    names.add('getAttribute');
+  }
+  for (const attr of active) {
+    const kind = handlers.get(attr).kind;
+    if (kind === 'aria' || kind === 'string') names.add('setAttribute');
+    if (kind === 'string') names.add('removeAttribute');
+    if (kind === 'class') names.add('classList');
+  }
+  return [...names];
+}
+
+function checkFormNames(forms, elements, api, fail) {
+  for (const form of forms) {
+    if (!form.operations.length) continue;
+    for (const el of elements) {
+      const tag = api.tag(el);
+      const associated = namedControls.has(tag) ? el.form === form.element
+        : tag === 'IMG' && api.contains(form.element, el);
+      if (!associated) continue;
+      for (const name of [api.id(el), api.get(el, 'name')]) {
+        if (form.operations.includes(name)) fail(el, `Form control name/id "${name}" shadows a DOM operation required by Lume.`);
+      }
+    }
+  }
+}
+
+function validateElement(el, fail, api) {
+  const tag = api.tag(el);
+  if (api.namespace(el) !== 'http://www.w3.org/1999/xhtml' || api.local(el).includes('-') ||
+      api.has(el, 'is') || forbiddenTags.has(tag)) fail(el, 'Dynamic, foreign or executable elements are unsupported.');
+  if (controlTags.has(tag) || tag === 'BUTTON') {
+    if (api.has(el, 'form')) fail(el, 'External form association is unsupported.');
+    if (tag === 'INPUT' && !inputTypes.has((api.get(el, 'type') ?? 'text').toLowerCase())) {
       fail(el, 'Only text/search, number and checkbox input types are compiled; omit type for the text default.');
     }
-    if (el.tagName === 'SELECT' && el.multiple) fail(el, 'Multiple select is unsupported.');
-    if (el.hasAttribute('list')) fail(el, 'Dynamic datalist association is unsupported.');
+    if (tag === 'SELECT' && el.multiple) fail(el, 'Multiple select is unsupported.');
+    if (api.has(el, 'list')) fail(el, 'Dynamic datalist association is unsupported.');
   }
-  if (el.tagName === 'OPTION' || el.tagName === 'OPTGROUP') {
-    if (el.tagName === 'OPTION' && el.children.length) fail(el, 'Select options must be static text.');
-    if ([...el.attributes].some(attr => /^data-(?:bind|hidden|disabled|checked|required|class-|aria-|show$)/.test(attr.name))) {
+  if (tag === 'OPTION' || tag === 'OPTGROUP') {
+    if (tag === 'OPTION' && el.children.length) fail(el, 'Select options must be static text.');
+    if ([...api.attributes(el)].some(attr => /^data-(?:bind|hidden|disabled|checked|required|class-|aria-|show$)/.test(attr.name))) {
       fail(el, 'Select options and groups cannot have reactive bindings.');
     }
   }
-  if (el.hasAttribute('data-bind-scope') || el.hasAttribute('contenteditable')) fail(el, 'Nested binding scopes and editable elements are unsupported.');
-  for (const attr of el.attributes) {
+  if (api.has(el, 'data-bind-scope') || api.has(el, 'contenteditable')) fail(el, 'Nested binding scopes and editable elements are unsupported.');
+  for (const attr of api.attributes(el)) {
     if (/^on/i.test(attr.name) || /^data-on/i.test(attr.name)) fail(el, 'Use explicit native named listeners, not inline or declarative event attributes.');
   }
 }
 
-function binding(el, attr, descriptor, parsed, fail) {
-  const key = el.getAttribute(attr);
+function binding(el, attr, descriptor, parsed, fail, api) {
+  const tag = api.tag(el);
+  const key = api.get(el, attr);
   if (!parsed.keys.has(key)) fail(el, `${attr} must name a declared flat state key, not "${key}".`);
-  const control = controlTags.has(el.tagName);
+  const control = controlTags.has(tag);
   if (descriptor.kind === 'text' && control) {
-    const kind = el.tagName === 'INPUT' ? (el.type === 'number' ? 'number' : el.type === 'checkbox' ? 'checkbox' : 'inputText')
-      : el.tagName === 'TEXTAREA' ? 'textarea' : 'select';
-    return { id: el.id, key, kind };
+    const kind = tag === 'INPUT' ? (el.type === 'number' ? 'number' : el.type === 'checkbox' ? 'checkbox' : 'inputText')
+      : tag === 'TEXTAREA' ? 'textarea' : 'select';
+    return { id: api.id(el), key, kind };
   }
-  if (descriptor.kind === 'text' && (!textTags.has(el.tagName) || el.children.length)) {
+  if (descriptor.kind === 'text' && (!textTags.has(tag) || el.children.length)) {
     fail(el, 'data-bind requires a leaf text element or supported native control, not a nested subtree.');
   }
-  if (descriptor.kind === 'bool' && descriptor.name === 'disabled' && el.tagName !== 'BUTTON' && !control) {
+  if (descriptor.kind === 'bool' && descriptor.name === 'disabled' && tag !== 'BUTTON' && !control) {
     fail(el, 'data-disabled is supported only on native buttons and supported controls.');
   }
   if (descriptor.kind === 'bool' && descriptor.name === 'required' && !control) {
     fail(el, 'data-required is supported only on native controls.');
   }
-  if (descriptor.kind === 'bool' && descriptor.name === 'checked' && !(el.tagName === 'INPUT' && el.type === 'checkbox')) {
+  if (descriptor.kind === 'bool' && descriptor.name === 'checked' && !(tag === 'INPUT' && el.type === 'checkbox')) {
     fail(el, 'data-checked is supported only on checkbox inputs.');
   }
-  return { id: el.id, key, ...descriptor };
+  return { id: api.id(el), key, ...descriptor };
 }
 
 // jsdom and current browsers can repair malformed/select-specific markup
@@ -113,12 +166,12 @@ function staticSelect(node, dom, html, fail) {
   if (html.slice(offset, loc.endTag.startOffset).trim()) fail(node, 'Select markup must contain only static options and optgroups.');
 }
 
-function controlPlan(el, root, fail) {
+function controlPlan(el, root, fail, api) {
   const form = el.form;
-  if (form && (!root.contains(form) || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(form.id))) {
+  if (form && (!api.contains(root, form) || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(api.id(form)))) {
     fail(el, 'Give the containing native form a unique simple ID inside the island.');
   }
-  const result = { id: el.id, type: el.type, form: form ? form.id : null };
+  const result = { id: api.id(el), type: el.type, form: form ? api.id(form) : null };
   if (el.tagName === 'SELECT') {
     const descendants = [...el.querySelectorAll('*')];
     result.options = descendants.map(n => [n.tagName, n.getAttribute('value'), n.getAttribute('label'),
@@ -134,6 +187,7 @@ export function planHtml(html, parsed, filename = 'island.html') {
     throw new Error(`${filename}${loc ? ':' + loc.startLine + ':' + loc.startCol : ''}: ${message}`);
   };
   try {
+    const api = domAccess(dom.window);
     const body = dom.window.document.body;
     const root = body.firstElementChild;
     if (dom.window.document.doctype || body.children.length !== 1 || !root || dom.window.document.head.children.length ||
@@ -143,29 +197,34 @@ export function planHtml(html, parsed, filename = 'island.html') {
     const bindings = [];
     const nodes = [];
     const controls = [];
+    const forms = [];
     const ids = new Set();
     const byId = new Map();
-    for (const el of [root, ...root.querySelectorAll('*')]) {
-      validateElement(el, fail);
-      if (el.tagName === 'SELECT') staticSelect(el, dom, html, fail);
-      if (el.id) {
-        if (ids.has(el.id)) fail(el, `Duplicate ID "${el.id}".`);
-        ids.add(el.id);
-        byId.set(el.id, el);
+    const elements = [root, ...api.all(root, '*')];
+    for (const el of elements) {
+      const tag = api.tag(el), id = api.id(el);
+      validateElement(el, fail, api);
+      if (tag === 'SELECT') staticSelect(el, dom, html, fail);
+      if (id) {
+        if (ids.has(id)) fail(el, `Duplicate ID "${id}".`);
+        ids.add(id);
+        byId.set(id, el);
       }
-      for (const attr of el.attributes) {
+      for (const attr of api.attributes(el)) {
         if (/^data-(?:bind-|class-|aria-|show$)/.test(attr.name) && !handlers.has(attr.name)) {
           fail(el, `Unregistered binding attribute "${attr.name}".`);
         }
       }
-      const active = attrs.filter(attr => el.hasAttribute(attr));
+      const active = attrs.filter(attr => api.has(el, attr));
+      if (tag === 'FORM') forms.push({ element: el, id, root: el === root, operations: usedFormOperations(el, root, active, handlers) });
       if (!active.length) continue;
-      if (el.tagName === 'OPTION' || el.tagName === 'OPTGROUP') fail(el, 'Select options and groups cannot have reactive bindings.');
-      if (el === root || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(el.id)) fail(el, 'Each binding target needs a unique simple ID below the root.');
-      nodes.push([el.id, el.tagName, ...active.map(attr => [attr, el.getAttribute(attr)])]);
-      if (controlTags.has(el.tagName)) controls.push(controlPlan(el, root, fail));
-      for (const attr of active) bindings.push(binding(el, attr, handlers.get(attr), parsed, fail));
+      if (tag === 'OPTION' || tag === 'OPTGROUP') fail(el, 'Select options and groups cannot have reactive bindings.');
+      if (el === root || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)) fail(el, 'Each binding target needs a unique simple ID below the root.');
+      nodes.push([id, tag, ...active.map(attr => [attr, api.get(el, attr)])]);
+      if (controlTags.has(tag)) controls.push(controlPlan(el, root, fail, api));
+      for (const attr of active) bindings.push(binding(el, attr, handlers.get(attr), parsed, fail, api));
     }
+    checkFormNames(forms, elements, api, fail);
     if (!bindings.length) fail(root, 'At least one supported binding is required.');
     for (const key of parsed.keys) {
       if (bindings.filter(b => b.key === key).length > 1000) fail(root, 'A state key exceeds the Lume subscriber limit.');
@@ -178,7 +237,7 @@ export function planHtml(html, parsed, filename = 'island.html') {
     }
     // The source's DOM mutations can never remove another binding/event target;
     // the only text operation is on a leaf.
-    return { rootTag: root.tagName, attrs, nodes, bindings, controls, eventIds: [...parsed.nodes.values()] };
+    return { rootTag: api.tag(root), attrs, nodes, bindings, controls, forms: forms.map(({element, ...form}) => form), eventIds: [...parsed.nodes.values()] };
   } finally {
     dom.window.close();
   }

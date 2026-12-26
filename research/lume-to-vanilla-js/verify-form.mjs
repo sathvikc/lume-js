@@ -286,7 +286,9 @@ async function guardCheck(page) {
       root => { root.querySelector('#query').setAttribute('form','elsewhere'); },
       root => { root.querySelector('#query').setAttribute('data-bind','nested.path'); },
       root => { root.append(root.querySelector('#query').cloneNode(true)); },
-      root => { root.querySelector('#notes').setAttribute('contenteditable','true'); }
+      root => { root.querySelector('#notes').setAttribute('contenteditable','true'); },
+      root => { root.querySelector('#query').setAttribute('name','querySelector'); },
+      root => { root.querySelector('#notes').setAttribute('name','removeEventListener'); }
     ]) {
       const clone = document.querySelector('#island').cloneNode(true);
       mutate(clone);
@@ -314,7 +316,7 @@ try {
     const trace = await exercise(page);
     if (variant === 'compiled') {
       const guard = await guardCheck(page);
-      assert.equal(guard.length, 8);
+      assert.equal(guard.length, 10);
       assert.ok(guard.every(c => c.unchanged));
       evidence.form.guard = guard;
     }

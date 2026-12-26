@@ -1,6 +1,6 @@
 # Lume.js to vanilla JavaScript
 
-**Update:** a strict, working static-island compiler experiment now exists. See [the converter, full-slice comparisons and actual browser evidence](COMPILER.md). A subsequent [native form binding experiment](FORM-COMPILER.md) adds fixed text/search, number, checkbox, textarea and single-select controls with actual browser editing evidence. The earlier feasibility study below remains unchanged.
+**Update:** a strict, working static-island compiler experiment now exists. See [the converter, full-slice comparisons and actual browser evidence](COMPILER.md). A subsequent [native form binding experiment](FORM-COMPILER.md) adds fixed text/search, number, checkbox, textarea and single-select controls with actual browser editing evidence and [named-property correction](FORM-NAMES.md). The earlier feasibility study below remains unchanged.
 
 **Decision:** worthwhile as an optional research track, not a replacement for Lume or a commitment for v3. Start with bundling. Try a compiler only if measured full applications justify it.
 
