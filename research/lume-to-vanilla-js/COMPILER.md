@@ -1,5 +1,7 @@
 # Strict static-island converter
 
+**Second phase:** [fixed native form bindings](FORM-COMPILER.md) are now supported under a separate strict contract. The initial text-island boundary and measurements below remain the historical first-phase proof.
+
 This is a working research converter, not a released compiler. It generates a plain JavaScript module from a small Lume.js module and its fixed HTML. It removes the Lume runtime, not all runtime work: each generated island still needs direct DOM operations, listeners and a small dirty-key scheduler.
 
 **Recommendation:** use a conventional bundle for a production app today. It has no separate browser dependency, supports the whole library and is independently useful for dogfooding. This converter shows a second option for a restricted island, but it does not compile After Bills, the other private app, or arbitrary Lume modules. Do not change Lume's runtime or v3 roadmap on the strength of two small slices.
@@ -47,14 +49,14 @@ export function mount(root) {
 </section>
 ```
 
-## Exact supported boundary
+## Exact supported boundary (first phase)
 
 - A single exported `mount(root)` in a plain JS module, one local const state with distinct, nonreserved primitive literal keys, one immediate bindDom, named click listeners attached to fixed native buttons, and an explicit symmetric disposer. Canonical named imports only. The root and its descendants are the application's trusted static HTML, exclusively owned during a mount. Call the disposer before reusing or discarding the root.
 - Flat literal state reads and fixed-key assignments, statement-position ++/--, simple primitive arithmetic/strict comparison/logical/unary expressions, ternaries, block if/else and one non-nested synchronous batch block at a time. The build rejects arbitrary calls, aliases, object/array/function values, dynamic or nested paths, mutation outside the grammar, async work and store escape. There is no proxy emulation.
 - Fixed unique simple IDs for bound elements and click targets. Leaf text uses textContent or the existing sole Text node; no HTML-string sink. Supported bindings: text on the designated leaf HTML tags, data-hidden, data-disabled on native buttons, built-in aria-expanded/hidden, show, classToggle with lowercase literal tokens, approved ariaAttr boolean names (expanded, hidden, pressed, selected, busy), and stringAttr/ariaAttr for title (stringAttr only), aria-label/current/describedby/controls. Null removes a string attribute; boolean ARIA states emit explicit true/false. URL, style, executable and other attribute handlers are intentionally unsupported.
 - Initial DOM operations follow document and registered-handler order. Writes use Object.is; pending keys keep first-change order and final values. Unbatched writes flush in one microtask, a changed synchronous batch also flushes previously pending writes immediately, and an unchanged batch leaves them scheduled. Cleanup retires pending output and removes the exact native listeners. Runtime mount checks the relevant binding shape and unique target identity before changing the DOM. This is a drift diagnostic, **not** a sanitizer, general DOM validator or promise about arbitrary external DOM mutations/reentrant scripts.
 
-The library's broader semantics remain unsupported: two-way inputs, declarative on(), dynamic bindings, bindLive, nested scopes, custom handlers, computed/watch/effect, cross-store batching, repeat/keyed focus, persistence, dynamic proxy access, asynchronous callbacks, and arbitrary module or function graphs. Some of these are difficult even with a real parser because their dependencies and identities depend on execution. The compiler rejects them instead of converting incorrectly. Native buttons in this proof keep keyboard behavior; this is not an accessibility certification or browser compatibility across Lume's entire floor.
+The first phase's broader semantics remained unsupported: two-way inputs (the fixed native subset is now covered in the second phase), declarative on(), dynamic bindings, bindLive, nested scopes, custom handlers, computed/watch/effect, cross-store batching, repeat/keyed focus, persistence, dynamic proxy access, asynchronous callbacks, and arbitrary module or function graphs. Some of these are difficult even with a real parser because their dependencies and identities depend on execution. The compiler rejects them instead of converting incorrectly. Native buttons in this proof keep keyboard behavior; this is not an accessibility certification or browser compatibility across Lume's entire floor.
 
 ### What this is based on
 

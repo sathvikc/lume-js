@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const read = name => JSON.parse(readFileSync(fileURLToPath(new URL('./evidence/' + name, import.meta.url)), 'utf8'));
-const correctness = read('correctness.json');
-const trials = ['measure-run1.json', 'measure-run2.json'].flatMap((name, run) => read(name).trials.map(t => ({ ...t, run })));
+const prefix = process.argv.includes('--form') ? 'form-' : '';
+const correctness = read(prefix + 'correctness.json');
+const trials = [prefix + 'measure-run1.json', prefix + 'measure-run2.json'].flatMap((name, run) => read(name).trials.map(t => ({ ...t, run })));
 const median = values => {
   const a = [...values].sort((x, y) => x - y);
   const i = Math.floor(a.length / 2);

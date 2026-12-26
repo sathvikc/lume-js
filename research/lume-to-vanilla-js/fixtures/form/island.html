@@ -1,0 +1,23 @@
+<form id="island" aria-label="Report filters" method="get" action="/submit">
+  <h2>Report filters</h2>
+  <label>Search <input id="query" name="q" type="search" data-bind="query" required autocomplete="off"></label>
+  <label>Mirror <input id="mirror" data-bind="query" readonly></label>
+  <output id="queryReadout" data-bind="query" aria-live="polite"></output>
+  <label>Amount <input id="amount" name="amount" type="number" step="any" min="0" data-bind="amount" data-required="requiredAmount"></label>
+  <output id="amountReadout" data-bind="amount"></output>
+  <label>Include archived <input id="archived" name="archived" type="checkbox" value="yes" data-bind="archived"></label>
+  <label>Archive mirror <input id="archivedMirror" type="checkbox" data-checked="archived" data-disabled="locked"></label>
+  <output id="archiveReadout" data-bind="archived"></output>
+  <label>Period <select id="period" name="period" data-bind="period" data-disabled="locked" required>
+    <option value="">Choose</option>
+    <option value="week">This week</option>
+    <optgroup label="Longer periods"><option value="month">This month</option><option value="year" disabled>This year</option></optgroup>
+  </select></label>
+  <output id="periodReadout" data-bind="period"></output>
+  <label>Notes <textarea id="notes" name="notes" data-bind="notes" data-required="requiredAmount" data-disabled="locked" rows="2"></textarea></label>
+  <output id="notesReadout" data-bind="notes"></output>
+  <button type="button" id="preset">Apply preset</button>
+  <button type="button" id="branch">Apply choice</button>
+  <button type="button" id="clear">Clear filters</button>
+  <button type="submit" id="submit">Run report</button>
+</form>

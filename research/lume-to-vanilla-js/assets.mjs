@@ -44,21 +44,21 @@ export async function bundle(fixture, code, variant, minify) {
   return result.outputFiles[0].text;
 }
 
-export async function buildAssets() {
+export async function buildAssets(selectedFixtures = fixtures, selectedVariants = variants) {
   const assets = new Map(), evidence = {};
-  for (const fixture of fixtures) {
+  for (const fixture of selectedFixtures) {
     const dir = resolve(here, 'fixtures', fixture);
     const html = readFileSync(resolve(dir, 'island.html'), 'utf8');
     const authored = readFileSync(resolve(dir, 'app.js'), 'utf8');
     const compiled = compileIsland(authored, html);
     assert.equal(compiled, compileIsland(authored, html));
     assert.doesNotMatch(compiled, /\bProxy\b|\$subscribe|\bimport\s/);
-    const handwritten = readFileSync(resolve(dir, 'manual.js'), 'utf8');
+    const handwritten = selectedVariants.includes('handwritten') ? readFileSync(resolve(dir, 'manual.js'), 'utf8') : null;
     const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Static island</title></head><body>' +
       html + '<script type="module" src="./app.js"></script></body></html>';
     const htmlSize = size(page);
     const result = { html: htmlSize, generatedModule: { ...size(compiled), sha256: hash(compiled) }, variants: {} };
-    for (const variant of variants) {
+    for (const variant of selectedVariants) {
       const code = variant === 'compiled' ? compiled : variant === 'handwritten' ? handwritten : authored;
       const unmin = await bundle(fixture, code, variant, false);
       const min = await bundle(fixture, code, variant, true);

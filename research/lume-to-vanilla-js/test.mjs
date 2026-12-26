@@ -77,7 +77,7 @@ for (const [name, input, diagnostic] of cases) {
 const htmlCases = [
   ['nested binding', html.replace('data-bind="n"', 'data-bind="n.label"'), /declared flat/],
   ['missing key', html.replace('data-bind="n"', 'data-bind="absent"'), /declared flat/],
-  ['two way', html.replace('<p id="value" data-bind="n">0</p>', '<input id="value" data-bind="n">'), /form or executable/],
+  ['file input', html.replace('<p id="value" data-bind="n">0</p>', '<input type="file" id="value" data-bind="n">'), /Only text\/search/],
   ['nested subtree', html.replace('>0</p>', '><b>0</b></p>'), /leaf text element/],
   ['nested scope', html.replace('<p id', '<p data-bind-scope id'), /Nested binding scopes/],
   ['contenteditable', html.replace('<p id', '<p contenteditable id'), /editable elements/],
@@ -93,7 +93,7 @@ const htmlCases = [
   ['missing event target', html.replace('id="go"', 'id="gone"'), /Event target/],
   ['submit button', html.replace('type="button"', 'type="submit"'), /Event target/],
   ['disabled div', html.replace('data-bind="n"', 'data-bind="n" data-disabled="n"'), /only on native buttons/],
-  ['checked state', html.replace('data-bind="n"', 'data-bind="n" data-checked="n"'), /not compiled/],
+  ['checked state', html.replace('data-bind="n"', 'data-bind="n" data-checked="n"'), /checkbox inputs/],
   ['root binding', html.replace('<section>', '<section id="root" data-bind="n">'), /below the root/],
   ['multiple roots', html + '<div></div>', /exactly one/],
   ['full document', '<!doctype html><html><body>' + html + '</body></html>', /exactly one/],

@@ -4,9 +4,13 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { gzipSync, brotliCompressSync, constants } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { buildAssets, fixtures, variants } from './assets.mjs';
+import { buildAssets, fixtures as priorFixtures, variants as priorVariants } from './assets.mjs';
 
-const { assets, evidence: sizes } = await buildAssets();
+const formMode = process.argv.includes('--form');
+const fixtures = formMode ? ['form'] : priorFixtures;
+const variants = formMode ? ['package-bundle', 'source-bundle', 'compiled'] : priorVariants;
+
+const { assets, evidence: sizes } = await buildAssets(fixtures, variants);
 const responses = new Map();
 for (const [path, asset] of assets) {
   const raw = Buffer.from(asset.content);
@@ -23,7 +27,7 @@ for (const [path, asset] of [...responses]) {
 for (const fixture of fixtures) sizes[fixture].variants['source-control'] = sizes[fixture].variants['source-bundle'];
 const requests = [];
 const server = createServer((req, res) => {
-  const match = /^\/(summary|notice)\/([^/]+)\/(identity|gzip|br)\/(index\.html|app\.js)$/.exec(req.url);
+  const match = /^\/(summary|notice|form)\/([^/]+)\/(identity|gzip|br)\/(index\.html|app\.js)$/.exec(req.url);
   const asset = match && responses.get(`/${match[1]}/${match[2]}/${match[4]}`);
   if (!asset) return res.writeHead(404).end();
   const encoding = match[3];
@@ -80,6 +84,25 @@ async function sample(fixture, variant, encoding, round, stage = 'main') {
     }
     const before = await heap();
     const interaction = await page.evaluate(async name => {
+      if (name === 'form') {
+        const input = document.querySelector('#query');
+        const mirror = document.querySelector('#mirror');
+        const readout = document.querySelector('#queryReadout');
+        function edit(value) {
+          input.value = value;
+          input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: value }));
+        }
+        const start = performance.now();
+        for (let i = 0; i < 250; i++) { edit('Edit ' + i); await Promise.resolve(); }
+        const separateMs = performance.now() - start;
+        const separate = readout.textContent;
+        const burstStart = performance.now();
+        for (let i = 0; i < 500; i++) edit('<Burst> & ' + i);
+        await Promise.resolve();
+        return { separateMs, burstMs: performance.now() - burstStart, separate, final: readout.textContent,
+          mirror: mirror.value, elements: document.querySelectorAll('#island *').length,
+          textOnly: readout.childElementCount === 0 };
+      }
       const primary = document.querySelector(name === 'summary' ? '#add' : '#retry');
       const count = document.querySelector(name === 'summary' ? '#count' : '#attempts');
       const start = performance.now();
@@ -94,8 +117,9 @@ async function sample(fixture, variant, encoding, round, stage = 'main') {
         elements: document.querySelectorAll('#island *').length,
         textOnly: !document.querySelector('#island p b, #island pending') };
     }, fixture);
-    assert.equal(interaction.separate, fixture === 'summary' ? '500' : '250');
-    assert.equal(interaction.final, fixture === 'summary' ? '1500' : '750');
+    assert.equal(interaction.separate, fixture === 'form' ? 'Edit 249' : fixture === 'summary' ? '500' : '250');
+    assert.equal(interaction.final, fixture === 'form' ? '<Burst> & 499' : fixture === 'summary' ? '1500' : '750');
+    if (fixture === 'form') assert.equal(interaction.mirror, interaction.final);
     assert.equal(interaction.textOnly, true);
     const after = await heap();
     assert.deepEqual(errors, []);
@@ -126,7 +150,7 @@ try {
     }
   }
   console.log(JSON.stringify({ node: process.version, browser: browser.version(),
-    method: 'fresh no-store contexts, rotated within encoding/fixture/round, loopback; minified full HTML + one JS asset; 250 separate click+microtask operations then 500 clicks in one burst; post-GC sampled renderer heap/DOM counters',
+    method: 'fresh no-store contexts, rotated within encoding/fixture/round, loopback; minified full HTML + one JS asset; ' + (formMode ? '250 separate delegated synthetic input+microtask operations then 500 input events in one burst' : '250 separate click+microtask operations then 500 clicks in one burst') + '; post-GC sampled renderer heap/DOM counters',
     trials }, null, 2));
 } finally {
   await browser.close();
