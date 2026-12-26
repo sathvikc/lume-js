@@ -1,5 +1,7 @@
 # Strict static-island converter
 
+**Fifth phase:** [actual application adoption](APP-ADOPTION.md) audits unchanged After Bills and Docs modules and measures one minimally adapted, real generated Docs counter route against strong ordinary bundles.
+
 **Fourth phase:** a separate [keyed template repeat study](REPEAT-STUDY.md) tests a deliberately narrower list grammar without changing the original compiler contract.
 
 **Third phase:** [fixed computed state bridges](DERIVED-COMPILER.md) demonstrate a narrow derived-state family with native form bindings and a generated scheduler.

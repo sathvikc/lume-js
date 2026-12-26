@@ -1,0 +1,54 @@
+{
+  "afterBills": {
+    "ref": "b76ed50385873d13ee2db8442505588aeb616de9",
+    "version": "0.62.3",
+    "vendoredLume": "2.7.0",
+    "authoredJsModules": 29,
+    "directLumeModules": 10,
+    "calls": {
+      "batch": 8,
+      "effect": 16,
+      "state": 6,
+      "persist": 1,
+      "watch": 11,
+      "createCleanupGroup": 8,
+      "bindDom": 5,
+      "on": 4,
+      "ariaAttr": 4,
+      "repeat": 22,
+      "stringAttr": 6,
+      "classToggle": 6
+    },
+    "modules": [
+      {"path":"src/js/state/screen.js","sha256":"54863914f09bb104e1fd8a0850f08c6ccba233ee756edcc7c00ae85cc1e0934e","imports":["batch","effect"],"calls":{"batch":8,"effect":9},"repeats":[],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:1:17: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/state/store.js","sha256":"fdc6a64470e69e178a88aeb6b736c4d220511a752d243dcfe07a4f478c745a5d","imports":["persist","state"],"calls":{"state":2,"persist":1},"repeats":[],"stateShape":[{"line":14,"kinds":["primitive literal"]},{"line":22,"kinds":["CallExpression","primitive literal","ParenthesizedExpression","ArrayLiteralExpression","TemplateExpression","PrefixUnaryExpression"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:2:10: Unsupported or repeated import \"persist\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:16: Expected , in fixed repeat grammar"}},
+      {"path":"src/js/ui/app-view.js","sha256":"4161d2edbe027b33a02a901be877bb280b97e8be0d75cdbbd2905aa5d8edfd47","imports":["effect","watch"],"calls":{"watch":1,"effect":2},"repeats":[],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:1:10: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/charts.js","sha256":"a6eb99c3c2d050a60b193a9b1ac2827883694d510f6a03110e0276e9f4ecc37e","imports":["ariaAttr","bindDom","createCleanupGroup","effect","on","repeat","state","watch"],"calls":{"state":2,"createCleanupGroup":3,"bindDom":2,"on":2,"ariaAttr":1,"effect":3,"watch":7,"repeat":8},"repeats":[{"line":313,"options":["key","element","create","update"]},{"line":358,"options":["key","element","create","update"]},{"line":468,"options":["key","element","create","update"]},{"line":675,"options":["key","element","create","update"]},{"line":695,"options":["key","element","create","update"]},{"line":711,"options":["key","element","create","update"]},{"line":725,"options":["key","element","create","update"]},{"line":755,"options":["key","element","create","update"]}],"stateShape":[{"line":154,"kinds":["primitive literal","ParenthesizedExpression","ArrayLiteralExpression"]},{"line":397,"kinds":["ArrayLiteralExpression","primitive literal"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:1:1: Use named imports from lume-js, supported lume-js/handlers, or computed from lume-js/addons only."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/editor.js","sha256":"190ec7845e7e794ff42ec3c3902ddc32c95f64a893a3288b4b235dca7c339afd","imports":["ariaAttr","bindDom","classToggle","createCleanupGroup","effect","on","repeat","state","stringAttr","watch"],"calls":{"stringAttr":3,"ariaAttr":1,"classToggle":2,"on":1,"state":1,"bindDom":2,"effect":1,"watch":1,"createCleanupGroup":1,"repeat":3},"repeats":[{"line":326,"options":["key","element","create","update"]},{"line":352,"options":["key","element","create","update"]},{"line":386,"options":["key","element","create","update"]}],"stateShape":[{"line":23,"kinds":["primitive literal","ArrayLiteralExpression","PrefixUnaryExpression"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:1:19: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/filters.js","sha256":"388d96a384009837187c78bf8827987d5142082895a5204f3624abee55f5aa25","imports":["createCleanupGroup","repeat"],"calls":{"repeat":2,"createCleanupGroup":1},"repeats":[{"line":45,"options":["key","element","create","update"]},{"line":85,"options":["key","element","create","update"]}],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:1:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/settings.js","sha256":"77b4c0da3ae2b95e210ba5e0a03e7629bd26249904185b294906d3f50878217f","imports":["createCleanupGroup","effect","repeat","watch"],"calls":{"createCleanupGroup":1,"effect":1,"watch":1,"repeat":1},"repeats":[{"line":245,"options":["key","element","create","update"]}],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:1:10: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/toast.js","sha256":"7ede6c86b3391843d23ec1e9945b919993b3314db89ec55dea518af706e59ce7","imports":["repeat"],"calls":{"repeat":1},"repeats":[{"line":54,"options":["key","create","update"]}],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:1:10: Unsupported or repeated import \"repeat\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}},
+      {"path":"src/js/ui/transactions.js","sha256":"cb8ce4b76e5d7daf059c6415b74dc37218d9c12f52bdd0917bd4a87e7aa3e93c","imports":["createCleanupGroup","repeat","state","watch"],"calls":{"state":1,"repeat":5,"createCleanupGroup":1,"watch":1},"repeats":[{"line":116,"options":["dynamic"]},{"line":215,"options":["key","element","create","update"]},{"line":241,"options":["key","element","create"]},{"line":256,"options":["dynamic"]},{"line":258,"options":["key","element","create"]}],"stateShape":[{"line":114,"kinds":["ArrayLiteralExpression"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:2:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:16: Expected , in fixed repeat grammar"}},
+      {"path":"src/js/ui/views.js","sha256":"ecca981dd88d3ef957ecac31099dbe0d302463d132b0187880d37daad5e15147","imports":["ariaAttr","bindDom","classToggle","createCleanupGroup","on","repeat","stringAttr"],"calls":{"stringAttr":3,"ariaAttr":2,"classToggle":4,"on":1,"bindDom":1,"createCleanupGroup":1,"repeat":2},"repeats":[{"line":151,"options":["dynamic"]},{"line":152,"options":["dynamic"]}],"stateShape":[],"ordinary":{"accepted":false,"diagnostic":"app.js:2:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:10: Expected state in fixed repeat grammar"}}
+    ]
+  },
+  "docs": {
+    "ref": "335ce4dffed6ae5f77e913afd5dbc119f276432b",
+    "version": "0.39.1",
+    "vendoredLume": "2.8.0",
+    "calls": {
+      "state": 3,
+      "bindDom": 3,
+      "on": 3,
+      "repeat": 1,
+      "stringAttr": 4,
+      "watch": 1,
+      "batch": 2
+    },
+    "modules": [
+      {"path":"site/counter.mjs (authored browser script, excluding exact vendored runtime)","sha256":"61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9","imports":[],"calls":{"state":1,"bindDom":1,"on":1},"repeats":[],"stateShape":[{"line":1,"kinds":["primitive literal","MethodDeclaration"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:1:1: Only imports may precede the exported mount function."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:1:1: Expected import in fixed repeat grammar"}},
+      {"path":"src/search-client.js","sha256":"f8252392ef62ce418369a53652dc4b4294ac6aa080ed35945bd2dd5a72258360","imports":[],"calls":{"state":1,"repeat":1,"bindDom":1,"on":1,"stringAttr":2,"watch":1,"batch":1},"repeats":[{"line":80,"options":["key","element","create","update","preserveScroll"]}],"stateShape":[{"line":73,"kinds":["PropertyAccessExpression","BinaryExpression","primitive literal","CallExpression","MethodDeclaration"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:2:1: Only imports may precede the exported mount function."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:2:1: Expected import in fixed repeat grammar"}},
+      {"path":"src/copy-code.js","sha256":"ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c","imports":[],"calls":{"batch":1,"state":1,"bindDom":1,"on":1,"stringAttr":2},"repeats":[],"stateShape":[{"line":27,"kinds":["primitive literal","PropertyAccessExpression","MethodDeclaration"]}],"ordinary":{"accepted":false,"diagnostic":"app.js:3:1: Expected export function mount(root) { ... }."},"repeatStudy":{"accepted":false,"diagnostic":"app.js:3:1: Expected import in fixed repeat grammar"}}
+    ]
+  }
+}
