@@ -1,5 +1,7 @@
 # Lume.js to vanilla JavaScript
 
+**Adoption decision:** [the six-phase synthesis and bounded roadmap](ADOPTION-ROADMAP.md) rechecks the original app corpus and defines a real-source go/no-go gate before any production compiler or v3 commitment.
+
 **Sixth phase:** [source-preserving static declarative clicks](DECLARATIVE-STUDY.md) convert the original Docs counter script and markup with no app edits, under a narrow isolated classic-script contract.
 
 **Fifth phase:** [actual application adoption](APP-ADOPTION.md) audits unchanged After Bills and Docs modules and measures one minimally adapted, real generated Docs counter route against strong ordinary bundles.

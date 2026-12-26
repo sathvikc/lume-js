@@ -1,0 +1,409 @@
+{
+  "researchRef": "56f5210b93045139750b5d9df9d1f9a8e238b993",
+  "publicInputs": {
+    "afterBills": {
+      "ref": "b76ed50385873d13ee2db8442505588aeb616de9",
+      "version": "0.62.3",
+      "vendoredLume": "2.7.0",
+      "authoredJsModules": 29,
+      "directLumeModules": 10
+    },
+    "docs": {
+      "ref": "335ce4dffed6ae5f77e913afd5dbc119f276432b",
+      "version": "0.39.1",
+      "vendoredLume": "2.8.0",
+      "auditedBrowserScripts": 3
+    }
+  },
+  "scope": "Original exact authored code and original paired markup; source-syntax acceptance only for After Bills, no whole-app or private corpus claim. Counter is exact browser-authored tail extracted after verified vendor runtime, not the full server configuration module.",
+  "count": {
+    "audited": 13,
+    "unchangedAccepted": 1,
+    "refusedAll": 12
+  },
+  "compilerLines": {
+    "syntax.mjs": 386,
+    "html.mjs": 246,
+    "compile.mjs": 248,
+    "repeat-study.mjs": 254,
+    "declarative-study.mjs": 156
+  },
+  "checks": [
+    {
+      "app": "afterBills",
+      "path": "src/js/state/screen.js",
+      "sourceSha256": "54863914f09bb104e1fd8a0850f08c6ccba233ee756edcc7c00ae85cc1e0934e",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:17: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/state/store.js",
+      "sourceSha256": "fdc6a64470e69e178a88aeb6b736c4d220511a752d243dcfe07a4f478c745a5d",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:2:10: Unsupported or repeated import \"persist\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:16: Expected , in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/app-view.js",
+      "sourceSha256": "4161d2edbe027b33a02a901be877bb280b97e8be0d75cdbbd2905aa5d8edfd47",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/charts.js",
+      "sourceSha256": "a6eb99c3c2d050a60b193a9b1ac2827883694d510f6a03110e0276e9f4ecc37e",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use named imports from lume-js, supported lume-js/handlers, or computed from lume-js/addons only."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/editor.js",
+      "sourceSha256": "190ec7845e7e794ff42ec3c3902ddc32c95f64a893a3288b4b235dca7c339afd",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:19: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/filters.js",
+      "sourceSha256": "388d96a384009837187c78bf8827987d5142082895a5204f3624abee55f5aa25",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/settings.js",
+      "sourceSha256": "77b4c0da3ae2b95e210ba5e0a03e7629bd26249904185b294906d3f50878217f",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/toast.js",
+      "sourceSha256": "7ede6c86b3391843d23ec1e9945b919993b3314db89ec55dea518af706e59ce7",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Unsupported or repeated import \"repeat\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/transactions.js",
+      "sourceSha256": "cb8ce4b76e5d7daf059c6415b74dc37218d9c12f52bdd0917bd4a87e7aa3e93c",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:2:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:16: Expected , in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "afterBills",
+      "path": "src/js/ui/views.js",
+      "sourceSha256": "ecca981dd88d3ef957ecac31099dbe0d302463d132b0187880d37daad5e15147",
+      "markupSha256": "f857e0ab34c84d041434f41aa6dd1bf116e1d25b084c74e843ea5473937f5dfa",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:2:10: Unsupported or repeated import \"createCleanupGroup\". Use canonical names; no other modules or addons."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:10: Expected state in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "docs",
+      "path": "site/counter.mjs (authored browser script, excluding exact vendored runtime)",
+      "sourceSha256": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+      "markupSha256": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Only imports may precede the exported mount function."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:1:1: Expected import in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": true,
+        "outputSha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+      }
+    },
+    {
+      "app": "docs",
+      "path": "src/search-client.js",
+      "sourceSha256": "f8252392ef62ce418369a53652dc4b4294ac6aa080ed35945bd2dd5a72258360",
+      "markupSha256": "37d141a5669bc15b1d530d28025ae08f447d86662c28bc40a2475b9440c14283",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:2:1: Only imports may precede the exported mount function."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:2:1: Expected import in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:2:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    },
+    {
+      "app": "docs",
+      "path": "src/copy-code.js",
+      "sourceSha256": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+      "markupSha256": "9eb7057d8e110b43fc57e6d3158f9738df04754b62c7ee7662f44dc3af1379e7",
+      "ordinary": {
+        "accepted": false,
+        "diagnostic": "app.js:3:1: Expected export function mount(root) { ... }."
+      },
+      "repeat": {
+        "accepted": false,
+        "diagnostic": "app.js:3:1: Expected import in fixed repeat grammar"
+      },
+      "declarative": {
+        "accepted": false,
+        "diagnostic": "app.js:3:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+      }
+    }
+  ],
+  "historical": [
+    {
+      "phase": 1,
+      "fixture": "summary",
+      "receipt": "evidence/correctness.json",
+      "scope": "synthetic full island HTML+JS",
+      "ordinaryVariant": "source-bundle",
+      "ordinary": {
+        "raw": 8667,
+        "gzip": 3671,
+        "brotli": 3203
+      },
+      "compiled": {
+        "raw": 5129,
+        "gzip": 1799,
+        "brotli": 1490
+      }
+    },
+    {
+      "phase": 1,
+      "fixture": "notice",
+      "receipt": "evidence/correctness.json",
+      "scope": "synthetic full island HTML+JS",
+      "ordinaryVariant": "source-bundle",
+      "ordinary": {
+        "raw": 9075,
+        "gzip": 3864,
+        "brotli": 3348
+      },
+      "compiled": {
+        "raw": 4568,
+        "gzip": 1672,
+        "brotli": 1367
+      }
+    },
+    {
+      "phase": 2,
+      "fixture": "form",
+      "receipt": "evidence/form-corrected-correctness.json",
+      "scope": "synthetic full island HTML+JS",
+      "ordinaryVariant": "package-bundle",
+      "ordinary": {
+        "raw": 8954,
+        "gzip": 3633,
+        "brotli": 3135
+      },
+      "compiled": {
+        "raw": 8535,
+        "gzip": 2710,
+        "brotli": 2253
+      }
+    },
+    {
+      "phase": 3,
+      "fixture": "derived",
+      "receipt": "evidence/derived-correctness.json",
+      "scope": "synthetic full island HTML+JS",
+      "ordinaryVariant": "source-bundle",
+      "ordinary": {
+        "raw": 12792,
+        "gzip": 4703,
+        "brotli": 4152
+      },
+      "compiled": {
+        "raw": 11690,
+        "gzip": 3235,
+        "brotli": 2741
+      }
+    },
+    {
+      "phase": 4,
+      "fixture": "repeat",
+      "receipt": "evidence/repeat-study-correctness.json",
+      "scope": "synthetic full island HTML+JS",
+      "ordinaryVariant": "source-bundle",
+      "ordinary": {
+        "raw": 11443,
+        "gzip": 4653,
+        "brotli": 4080
+      },
+      "compiled": {
+        "raw": 5645,
+        "gzip": 2086,
+        "brotli": 1713
+      }
+    },
+    {
+      "phase": 5,
+      "fixture": "real Docs counter (adapted)",
+      "receipt": "evidence/adoption-counter-correctness.json",
+      "scope": "full generated cold route HTML+2 CSS; inline script counted in HTML",
+      "ordinaryVariant": "adapted-bundle",
+      "ordinary": {
+        "raw": 25712,
+        "gzip": 9178,
+        "brotli": 7769
+      },
+      "compiled": {
+        "raw": 21120,
+        "gzip": 7399,
+        "brotli": 6141
+      },
+      "shipped": {
+        "raw": 46935,
+        "gzip": 15610,
+        "brotli": 13571
+      },
+      "warmHttpBodyBytes": 0,
+      "warmNavigations": 112
+    },
+    {
+      "phase": 6,
+      "fixture": "real Docs counter (unchanged authored tail and markup)",
+      "receipt": "evidence/declarative-docs-correctness.json",
+      "scope": "full generated cold route HTML+2 CSS; inline script counted in HTML",
+      "ordinaryVariant": "original-bundle",
+      "ordinary": {
+        "raw": 25855,
+        "gzip": 9304,
+        "brotli": 7898
+      },
+      "compiled": {
+        "raw": 22058,
+        "gzip": 7623,
+        "brotli": 6343
+      },
+      "shipped": {
+        "raw": 46935,
+        "gzip": 15610,
+        "brotli": 13571
+      },
+      "warmHttpBodyBytes": 0,
+      "warmNavigations": 88
+    }
+  ],
+  "validation": {
+    "priorInventoryExact": true,
+    "researchTests": 274,
+    "productionTests": 652,
+    "productionBrowserTests": 45,
+    "packageSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429"
+  }
+}
