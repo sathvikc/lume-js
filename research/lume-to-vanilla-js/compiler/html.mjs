@@ -122,6 +122,7 @@ function binding(el, attr, descriptor, parsed, fail, api) {
   if (!parsed.keys.has(key)) fail(el, `${attr} must name a declared flat state key, not "${key}".`);
   const control = controlTags.has(tag);
   if (descriptor.kind === 'text' && control) {
+    if (parsed.derivedTargets.has(key)) fail(el, 'A computed bridge key cannot have a two-way control binding.');
     const kind = tag === 'INPUT' ? (el.type === 'number' ? 'number' : el.type === 'checkbox' ? 'checkbox' : 'inputText')
       : tag === 'TEXTAREA' ? 'textarea' : 'select';
     return { id: api.id(el), key, kind };
@@ -227,7 +228,8 @@ export function planHtml(html, parsed, filename = 'island.html') {
     checkFormNames(forms, elements, api, fail);
     if (!bindings.length) fail(root, 'At least one supported binding is required.');
     for (const key of parsed.keys) {
-      if (bindings.filter(b => b.key === key).length > 1000) fail(root, 'A state key exceeds the Lume subscriber limit.');
+      const computed = [...parsed.computeds.values()].filter(c => c.deps.includes(key)).length;
+      if (bindings.filter(b => b.key === key).length + computed > 1000) fail(root, 'A state key exceeds the Lume subscriber limit.');
     }
     for (const id of parsed.nodes.values()) {
       const el = byId.get(id);

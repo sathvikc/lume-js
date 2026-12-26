@@ -1,5 +1,7 @@
 # Strict static-island converter
 
+**Third phase:** [fixed computed state bridges](DERIVED-COMPILER.md) demonstrate a narrow derived-state family with native form bindings and a generated scheduler.
+
 **Second phase:** [fixed native form bindings](FORM-COMPILER.md) are now supported under a separate strict contract. The initial text-island boundary and measurements below remain the historical first-phase proof.
 
 This is a working research converter, not a released compiler. It generates a plain JavaScript module from a small Lume.js module and its fixed HTML. It removes the Lume runtime, not all runtime work: each generated island still needs direct DOM operations, listeners and a small dirty-key scheduler.

@@ -33,7 +33,8 @@ export async function bundle(fixture, code, variant, minify) {
     }],
     alias: variant === 'source-bundle' ? {
       'lume-js': resolve(repo, 'src/index.js'),
-      'lume-js/handlers': resolve(repo, 'src/handlers/index.js')
+      'lume-js/handlers': resolve(repo, 'src/handlers/index.js'),
+      'lume-js/addons': resolve(repo, 'src/addons/index.js')
     } : {},
     bundle: true, minify, format: 'esm', target: 'es2020', write: false, metafile: true
   });

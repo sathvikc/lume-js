@@ -23,7 +23,7 @@ const replace = (a, b) => {
   return source.replace(a, b);
 };
 const cases = [
-  ['addon computed', replace("import { state", "import { computed } from 'lume-js/addons';\nimport { state"), /Unsupported|named imports/],
+  ['unused computed import', replace("import { state", "import { computed } from 'lume-js/addons';\nimport { state"), /requires a supported static computed bridge/],
   ['addon watch', replace("import { state", "import { watch } from 'lume-js/addons';\nimport { state"), /Unsupported|named imports/],
   ['effect', replace('bindDom, batch', 'bindDom, batch, effect'), /Unsupported/],
   ['repeat', replace("import { state", "import { repeat } from 'lume-js/addons';\nimport { state"), /Unsupported|named imports/],

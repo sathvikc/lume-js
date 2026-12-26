@@ -1,0 +1,8 @@
+{
+  "browser": "156.0.8078.4",
+  "evidence": [
+    {"name":"conditional dependencies","values":["2","2","11","11","12"],"logs":[],"refusal":"app.js:5:22: Conditional computed dependencies are unsupported; use a fixed primitive expression."},
+    {"name":"untracked direct computed.value","values":["5","5","5"],"logs":[],"refusal":"app.js:5:96: A computed.value read is not a reactive store dependency; chain through an earlier bridge key."},
+    {"name":"throwing computation and recovery","values":["5","","2"],"logs":["computed computation error: unavailable"],"refusal":"app.js:5:18: A computed block may only return one fixed primitive expression; no effects or throws."}
+  ]
+}

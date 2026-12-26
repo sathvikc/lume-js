@@ -1,0 +1,30 @@
+<form id="island" aria-label="Quote calculator">
+  <h2>Quote calculator</h2>
+  <label>Quantity <input id="qty" name="id" type="number" step="any" data-bind="qty"></label>
+  <label>Unit price <input id="unit" name="unit" type="number" step="any" data-bind="unit"></label>
+  <label>Discount <input id="discount" name="discount" type="number" step="any" data-bind="discount"></label>
+  <label>Divisor <input id="divisor" name="divisor" type="number" step="any" data-bind="divisor"></label>
+  <p>Quantity <output id="qtyText" data-bind="qty"></output></p>
+  <p>Subtotal <output id="subtotal" data-bind="subtotal"></output></p>
+  <p>Fee <output id="fee" data-bind="fee"></output></p>
+  <p>Payable <output id="payable" data-bind="payable" aria-live="polite"></output></p>
+  <p id="positive" data-show="positive">Amount due</p>
+  <p>Any quantity <output id="hasQty" data-bind="hasQty"></output></p>
+  <p>Ratio <output id="ratio" data-bind="ratio"></output></p>
+  <p>Memo <output id="mirror" data-bind="mirror"></output></p>
+  <p>Captured payable <output id="last" data-bind="last"></output></p>
+  <p>After batch <output id="after" data-bind="after"></output></p>
+  <p>Captured ratio inverse <output id="inverse" data-bind="inverse"></output></p>
+  <button id="step" type="button">Add quantity</button>
+  <button id="reverse" type="button">Discount then quantity</button>
+  <button id="batch" type="button">Apply batch</button>
+  <button id="capture" type="button">Capture cache</button>
+  <button id="restore" type="button">Return to same quantity</button>
+  <button id="same" type="button">Keep quantity</button>
+  <button id="zero" type="button">Zero quantity</button>
+  <button id="negative" type="button">Negative zero</button>
+  <button id="positiveZero" type="button">Positive zero</button>
+  <button id="captureRatio" type="button">Capture inverse</button>
+  <button id="memo" type="button">Set memo</button>
+  <button id="clearMemo" type="button">Clear memo</button>
+</form>
