@@ -1,0 +1,9 @@
+<section id="meter">
+  <h1>Meter</h1>
+  <p><output id="reading" data-bind="count" aria-live="polite">pending</output></p>
+  <p id="message" data-bind="message">pending</p>
+  <button id="first" type="button" data-onclick="increase"><span id="nested">More</span></button>
+  <button id="second" type="button" data-onclick="increase">Also more</button>
+  <button id="disabled" type="button" disabled data-onclick="increase">Disabled</button>
+  <button id="reset" type="button" data-onclick="reset">Reset</button>
+</section>

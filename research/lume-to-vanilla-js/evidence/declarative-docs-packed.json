@@ -1,0 +1,19 @@
+{
+  "version": "2.8.0",
+  "exactRenderedVariants": true,
+  "selectedOriginal": "source",
+  "originalAlternatives": {
+    "source": {
+      "raw": 6026,
+      "gzip": 2691,
+      "brotli": 2416,
+      "sha256": "cac87dc9da1119d531d7b8a6ab00c4ef67c3af33481eaa9809a36005741eea21"
+    },
+    "package": {
+      "raw": 7218,
+      "gzip": 3217,
+      "brotli": 2869,
+      "sha256": "267040e2eaa40fd140085875e348a61f912be41614f82d8a48d162e2a461e8b4"
+    }
+  }
+}

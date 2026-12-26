@@ -1,0 +1,53 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "sourceSha256": "b5ad6c48e4ac723ea546d775c1bf44cb973e913f820e576b6c40b6d805099fee",
+  "markupSha256": "d1ac2eebffbfba1fb3b18d844f79af8e7a41dc49969c09794a19f72935a685ef",
+  "generatedSha256": "86c229567ed345d78d7ee98ede756843f98b782652cb4142fe4bb00e95b857ad",
+  "trace": [
+    {"name":"ready","value":"2","message":"<ready> & data","childElements":0,"focus":"","events":[],"mutations":[{"type":"characterData","old":"pending","added":0,"removed":0},{"type":"characterData","old":"pending","added":0,"removed":0}]},
+    {"name":"trusted nested span","value":"3","message":"<low> & data","childElements":0,"focus":"first","events":[{"label":"capture","target":"nested","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"2"},{"label":"early","target":"nested","current":"first","receiver":"first","trusted":true,"prevented":false,"value":"2"},{"label":"late","target":"nested","current":"first","receiver":"first","trusted":true,"prevented":false,"value":"3"},{"label":"bubble","target":"nested","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"3"}],"mutations":[{"type":"characterData","old":"2","added":0,"removed":0},{"type":"characterData","old":"<ready> & data","added":0,"removed":0}]},
+    {"name":"trusted keyboard","value":"4","message":"<low> & data","childElements":0,"focus":"second","events":[{"label":"capture","target":"second","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"3"},{"label":"bubble","target":"second","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"4"}],"mutations":[{"type":"characterData","old":"3","added":0,"removed":0}]},
+    {"name":"same-turn before","value":"4","message":"<low> & data","childElements":0,"focus":"second","events":[{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"4"},{"label":"early","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"4"},{"label":"late","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"4"},{"label":"bubble","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"4"},{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"4"},{"label":"early","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"4"},{"label":"late","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"4"},{"label":"bubble","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"4"}],"mutations":[]},
+    {"name":"same-turn after","value":"6","message":"High","childElements":0,"focus":"second","events":[],"mutations":[{"type":"characterData","old":"4","added":0,"removed":0},{"type":"characterData","old":"<low> & data","added":0,"removed":0}]},
+    {"name":"disabled click suppressed","value":"6","message":"High","childElements":0,"focus":"second","events":[],"mutations":[]},
+    {"name":"disabled dispatchEvent still native","value":"7","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"disabled","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"6"},{"label":"bubble","target":"disabled","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"6"}],"mutations":[{"type":"characterData","old":"6","added":0,"removed":0}]},
+    {"name":"capture blocks target","value":"7","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"7"}],"mutations":[]},
+    {"name":"earlier listener blocks later","value":"7","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"7"},{"label":"early","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"7"}],"mutations":[]},
+    {"name":"preventDefault does not block listener","value":"8","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"7"},{"label":"early","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"7"},{"label":"late","target":"first","current":"first","receiver":"first","trusted":false,"prevented":true,"value":"7"},{"label":"bubble","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":true,"value":"7"}],"mutations":[{"type":"characterData","old":"7","added":0,"removed":0}]},
+    {"name":"static binding not rewired by attribute edit","value":"9","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"second","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"8"},{"label":"bubble","target":"second","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"8"}],"mutations":[{"type":"characterData","old":"8","added":0,"removed":0}]},
+    {"name":"new clone not automatically bound","value":"9","message":"High","childElements":0,"focus":"second","events":[{"label":"capture","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"9"},{"label":"bubble","target":"first","current":"meter","receiver":"meter","trusted":false,"prevented":false,"value":"9"}],"mutations":[]},
+    {"name":"detached original keeps listener","value":"10","message":"High","childElements":0,"focus":"second","events":[{"label":"early","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"9"},{"label":"late","target":"first","current":"first","receiver":"first","trusted":false,"prevented":false,"value":"9"}],"mutations":[{"type":"characterData","old":"9","added":0,"removed":0}]},
+    {"name":"dispatch results","dispatched":true,"blocked":false,"canceled":false},
+    {"name":"keyboard reset","value":"2","message":"<ready> & data","childElements":0,"focus":"reset","events":[{"label":"capture","target":"reset","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"10"},{"label":"bubble","target":"reset","current":"meter","receiver":"meter","trusted":true,"prevented":false,"value":"2"}],"mutations":[{"type":"characterData","old":"10","added":0,"removed":0},{"type":"characterData","old":"High","added":0,"removed":0}]}
+  ],
+  "traceSha256": "8d5c5b3476d8a4737d36ef4825102ee771f7b6b684fb809c25ffd2c25bfc08cb",
+  "sourceOnly": {
+    "trusted": "inner:inner:child:inner:true|outer:outer:child:outer:true",
+    "canceled": {
+      "result": false,
+      "text": "inner:inner:child:inner:false"
+    },
+    "lifecycle": [
+      {"name":"initial","value":"1","old":1,"next":null},
+      {"name":"method replacement","value":"11","old":11,"next":null},
+      {"name":"bindDom cleanup keeps listener","value":"11","old":21,"next":null},
+      {"name":"new bind replaces listener","value":"101","old":21,"next":101}
+    ],
+    "refusals": {
+      "nestedIntrospection": "app.js:2:3: Only ordinary synchronous zero-parameter methods; this, event introspection and async are not compiled.",
+      "explicitLifecycle": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...).",
+      "nestedMatches": "island.html: Each data-onclick must be a unique fixed <button type=\"button\"> below root, naming a declared static method."
+    }
+  },
+  "drift": [
+    {"kind":"changed key","value":"pending","error":"Declarative island event mapping mismatch"},
+    {"kind":"unexpected event","value":"pending","error":"Declarative island event attribute mismatch"},
+    {"kind":"duplicate target","value":"pending","error":"Declarative island event mapping mismatch"},
+    {"kind":"extra script","value":"pending","error":"Declarative island requires one isolated classic script"}
+  ],
+  "escapedText": [
+    {"variant":"escaped-source","text":"</script><!--<script> & text","childElements":0,"scripts":1},
+    {"variant":"escaped-compiled","text":"</script><!--<script> & text","childElements":0,"scripts":1}
+  ]
+}

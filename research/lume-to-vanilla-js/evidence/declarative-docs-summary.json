@@ -1,0 +1,843 @@
+{
+  "trials": 88,
+  "coldNavigations": 88,
+  "warmNavigations": 88,
+  "variants": {
+    "shipped": {
+      "sizes": {
+        "script": {
+          "raw": 23431,
+          "gzip": 8779,
+          "brotli": 7910
+        },
+        "scriptSha256": "bcacb1a52e927b260bbd6aa87c46b70729f1442f4cbc68cbbca6dc9be01ed792",
+        "page": {
+          "raw": 35740,
+          "gzip": 11822,
+          "brotli": 10364
+        },
+        "pageSha256": "9eb7057d8e110b43fc57e6d3158f9738df04754b62c7ee7662f44dc3af1379e7",
+        "coldTotal": {
+          "raw": 46935,
+          "gzip": 15610,
+          "brotli": 13571
+        }
+      },
+      "measurements": {
+        "identity": {
+          "n": 16,
+          "coldActualPayloadBytes": 46935,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 66.2,
+            "min": 36.4,
+            "max": 116.1
+          },
+          "warmLoadMs": {
+            "median": 34.85,
+            "min": 18.3,
+            "max": 59
+          },
+          "coldDclMs": {
+            "median": 21.15,
+            "min": 11.7,
+            "max": 36.9
+          },
+          "coldResponseMs": {
+            "median": 2.7,
+            "min": 1.7,
+            "max": 23.2
+          },
+          "separateMs": {
+            "median": 2.75,
+            "min": 1.7,
+            "max": 3.4
+          },
+          "burstMs": {
+            "median": 2.3,
+            "min": 1.2,
+            "max": 3.6
+          },
+          "heapBeforeKiB": {
+            "median": 1059.41,
+            "min": 1059.38,
+            "max": 1059.41
+          },
+          "heapAfterKiB": {
+            "median": 1149.25,
+            "min": 1147.01,
+            "max": 1149.25
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "gzip": {
+          "n": 4,
+          "coldActualPayloadBytes": 15610,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 49.3,
+            "min": 40.2,
+            "max": 65.6
+          },
+          "warmLoadMs": {
+            "median": 23.45,
+            "min": 16.8,
+            "max": 29.3
+          },
+          "coldDclMs": {
+            "median": 15.6,
+            "min": 13.3,
+            "max": 24.1
+          },
+          "coldResponseMs": {
+            "median": 2.55,
+            "min": 1.9,
+            "max": 3.3
+          },
+          "separateMs": {
+            "median": 2,
+            "min": 1.6,
+            "max": 3.7
+          },
+          "burstMs": {
+            "median": 1.6,
+            "min": 1.2,
+            "max": 4.9
+          },
+          "heapBeforeKiB": {
+            "median": 1059.41,
+            "min": 1059.41,
+            "max": 1059.41
+          },
+          "heapAfterKiB": {
+            "median": 1149.25,
+            "min": 1149.25,
+            "max": 1149.25
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "br": {
+          "n": 4,
+          "coldActualPayloadBytes": 13571,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 53.65,
+            "min": 49.8,
+            "max": 63.5
+          },
+          "warmLoadMs": {
+            "median": 32.6,
+            "min": 30.2,
+            "max": 33.4
+          },
+          "coldDclMs": {
+            "median": 19.75,
+            "min": 12.6,
+            "max": 27.6
+          },
+          "coldResponseMs": {
+            "median": 2.2,
+            "min": 1.9,
+            "max": 3.8
+          },
+          "separateMs": {
+            "median": 3.35,
+            "min": 2.5,
+            "max": 5.4
+          },
+          "burstMs": {
+            "median": 1.6,
+            "min": 1.5,
+            "max": 5.4
+          },
+          "heapBeforeKiB": {
+            "median": 1059.41,
+            "min": 1059.41,
+            "max": 1059.41
+          },
+          "heapAfterKiB": {
+            "median": 1149.25,
+            "min": 1149.25,
+            "max": 1149.25
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        }
+      }
+    },
+    "original-bundle": {
+      "sizes": {
+        "script": {
+          "raw": 6026,
+          "gzip": 2691,
+          "brotli": 2416
+        },
+        "scriptSha256": "cac87dc9da1119d531d7b8a6ab00c4ef67c3af33481eaa9809a36005741eea21",
+        "page": {
+          "raw": 14660,
+          "gzip": 5516,
+          "brotli": 4691
+        },
+        "pageSha256": "09a5817f4f5560731c4fd817e70b77a6edcf29cdaf03bfd9c6862c45601d3e6f",
+        "coldTotal": {
+          "raw": 25855,
+          "gzip": 9304,
+          "brotli": 7898
+        }
+      },
+      "measurements": {
+        "identity": {
+          "n": 16,
+          "coldActualPayloadBytes": 25855,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 64.7,
+            "min": 38.7,
+            "max": 94.9
+          },
+          "warmLoadMs": {
+            "median": 27.55,
+            "min": 18.8,
+            "max": 48.5
+          },
+          "coldDclMs": {
+            "median": 17.95,
+            "min": 11.8,
+            "max": 33
+          },
+          "coldResponseMs": {
+            "median": 2.45,
+            "min": 1.5,
+            "max": 9.8
+          },
+          "separateMs": {
+            "median": 2.65,
+            "min": 1.6,
+            "max": 8.2
+          },
+          "burstMs": {
+            "median": 2.7,
+            "min": 1.2,
+            "max": 4.9
+          },
+          "heapBeforeKiB": {
+            "median": 1043.98,
+            "min": 1043.98,
+            "max": 1043.98
+          },
+          "heapAfterKiB": {
+            "median": 1135.08,
+            "min": 1133.46,
+            "max": 1135.66
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "gzip": {
+          "n": 4,
+          "coldActualPayloadBytes": 9304,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 59.85,
+            "min": 36.2,
+            "max": 71.5
+          },
+          "warmLoadMs": {
+            "median": 29.25,
+            "min": 14.8,
+            "max": 39.4
+          },
+          "coldDclMs": {
+            "median": 18.05,
+            "min": 10.2,
+            "max": 25
+          },
+          "coldResponseMs": {
+            "median": 2.75,
+            "min": 1.6,
+            "max": 4.4
+          },
+          "separateMs": {
+            "median": 2.2,
+            "min": 1.6,
+            "max": 3.6
+          },
+          "burstMs": {
+            "median": 1.65,
+            "min": 1.3,
+            "max": 3.3
+          },
+          "heapBeforeKiB": {
+            "median": 1043.98,
+            "min": 1043.98,
+            "max": 1043.98
+          },
+          "heapAfterKiB": {
+            "median": 1135.08,
+            "min": 1135.08,
+            "max": 1135.08
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "br": {
+          "n": 4,
+          "coldActualPayloadBytes": 7898,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 51.55,
+            "min": 40.7,
+            "max": 117.4
+          },
+          "warmLoadMs": {
+            "median": 23.85,
+            "min": 13.5,
+            "max": 32.2
+          },
+          "coldDclMs": {
+            "median": 18.9,
+            "min": 12,
+            "max": 29.4
+          },
+          "coldResponseMs": {
+            "median": 2.5,
+            "min": 1.9,
+            "max": 3.7
+          },
+          "separateMs": {
+            "median": 2.5,
+            "min": 2.2,
+            "max": 3.4
+          },
+          "burstMs": {
+            "median": 3.4,
+            "min": 2,
+            "max": 5.1
+          },
+          "heapBeforeKiB": {
+            "median": 1043.98,
+            "min": 1043.98,
+            "max": 1043.98
+          },
+          "heapAfterKiB": {
+            "median": 1135.08,
+            "min": 1134.65,
+            "max": 1135.08
+          },
+          "nodesBefore": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "nodesAfter": {
+            "median": 260,
+            "min": 260,
+            "max": 260
+          },
+          "listenersBefore": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "listenersAfter": {
+            "median": 3,
+            "min": 3,
+            "max": 3
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        }
+      }
+    },
+    "compiled-original": {
+      "sizes": {
+        "script": {
+          "raw": 2659,
+          "gzip": 1071,
+          "brotli": 926
+        },
+        "scriptSha256": "840325d3209afd240f578ee8422524705526466751fe563711437d9d0d5108e0",
+        "page": {
+          "raw": 10863,
+          "gzip": 3835,
+          "brotli": 3136
+        },
+        "pageSha256": "29246202543eb8f99264bf260574002e32ddda2566e67427bc6e5bcf8c75c272",
+        "coldTotal": {
+          "raw": 22058,
+          "gzip": 7623,
+          "brotli": 6343
+        }
+      },
+      "measurements": {
+        "identity": {
+          "n": 16,
+          "coldActualPayloadBytes": 22058,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 54.45,
+            "min": 34.9,
+            "max": 158.6
+          },
+          "warmLoadMs": {
+            "median": 28.2,
+            "min": 13.9,
+            "max": 59.7
+          },
+          "coldDclMs": {
+            "median": 16,
+            "min": 10.5,
+            "max": 120.9
+          },
+          "coldResponseMs": {
+            "median": 2,
+            "min": 1.3,
+            "max": 105.6
+          },
+          "separateMs": {
+            "median": 2.35,
+            "min": 1.3,
+            "max": 6
+          },
+          "burstMs": {
+            "median": 2.7,
+            "min": 1.1,
+            "max": 9.1
+          },
+          "heapBeforeKiB": {
+            "median": 1037.31,
+            "min": 1037.31,
+            "max": 1037.31
+          },
+          "heapAfterKiB": {
+            "median": 1110.8,
+            "min": 1110.77,
+            "max": 1110.8
+          },
+          "nodesBefore": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "nodesAfter": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "listenersBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "listenersAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "gzip": {
+          "n": 4,
+          "coldActualPayloadBytes": 7623,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 56.5,
+            "min": 32.7,
+            "max": 65.8
+          },
+          "warmLoadMs": {
+            "median": 29.3,
+            "min": 14.9,
+            "max": 32.3
+          },
+          "coldDclMs": {
+            "median": 24.95,
+            "min": 11.3,
+            "max": 30.6
+          },
+          "coldResponseMs": {
+            "median": 2.9,
+            "min": 2,
+            "max": 4.5
+          },
+          "separateMs": {
+            "median": 1.5,
+            "min": 1.2,
+            "max": 2.3
+          },
+          "burstMs": {
+            "median": 2.05,
+            "min": 1.1,
+            "max": 4
+          },
+          "heapBeforeKiB": {
+            "median": 1037.31,
+            "min": 1037.31,
+            "max": 1037.31
+          },
+          "heapAfterKiB": {
+            "median": 1110.8,
+            "min": 1110.8,
+            "max": 1110.8
+          },
+          "nodesBefore": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "nodesAfter": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "listenersBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "listenersAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "br": {
+          "n": 4,
+          "coldActualPayloadBytes": 6343,
+          "warmActualPayloadBytes": 0,
+          "coldLoadMs": {
+            "median": 56.1,
+            "min": 45.2,
+            "max": 59.4
+          },
+          "warmLoadMs": {
+            "median": 30.7,
+            "min": 17.9,
+            "max": 38.7
+          },
+          "coldDclMs": {
+            "median": 17.15,
+            "min": 11.7,
+            "max": 20.4
+          },
+          "coldResponseMs": {
+            "median": 2.5,
+            "min": 1.8,
+            "max": 3.1
+          },
+          "separateMs": {
+            "median": 1.25,
+            "min": 1.2,
+            "max": 1.4
+          },
+          "burstMs": {
+            "median": 2.85,
+            "min": 1.5,
+            "max": 3.4
+          },
+          "heapBeforeKiB": {
+            "median": 1037.31,
+            "min": 1037.31,
+            "max": 1037.31
+          },
+          "heapAfterKiB": {
+            "median": 1110.8,
+            "min": 1110.8,
+            "max": 1110.8
+          },
+          "nodesBefore": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "nodesAfter": {
+            "median": 269,
+            "min": 269,
+            "max": 269
+          },
+          "listenersBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "listenersAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsBefore": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          },
+          "documentsAfter": {
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "shipped -> compiled-original": {
+      "coldLoadMs": {
+        "median": -7.05,
+        "min": -44.3,
+        "max": 102.7,
+        "belowZero": 11,
+        "n": 16
+      },
+      "warmLoadMs": {
+        "median": -4.55,
+        "min": -25.9,
+        "max": 23.8,
+        "belowZero": 9,
+        "n": 16
+      },
+      "separateMs": {
+        "median": -0.6,
+        "min": -1.6,
+        "max": 2.6,
+        "belowZero": 9,
+        "n": 16
+      },
+      "burstMs": {
+        "median": 0.45,
+        "min": -1.8,
+        "max": 7.3,
+        "belowZero": 4,
+        "n": 16
+      }
+    },
+    "original-bundle -> compiled-original": {
+      "coldLoadMs": {
+        "median": -5.15,
+        "min": -42.2,
+        "max": 93.4,
+        "belowZero": 10,
+        "n": 16
+      },
+      "warmLoadMs": {
+        "median": -1.35,
+        "min": -15.5,
+        "max": 33.4,
+        "belowZero": 9,
+        "n": 16
+      },
+      "separateMs": {
+        "median": -0.25,
+        "min": -6.1,
+        "max": 3.2,
+        "belowZero": 10,
+        "n": 16
+      },
+      "burstMs": {
+        "median": 0.05,
+        "min": -3.3,
+        "max": 6.5,
+        "belowZero": 7,
+        "n": 16
+      }
+    },
+    "original-bundle -> aa-control": {
+      "coldLoadMs": {
+        "median": -12.3,
+        "min": -30,
+        "max": 17.4,
+        "belowZero": 5,
+        "n": 8
+      },
+      "warmLoadMs": {
+        "median": -6.8,
+        "min": -47.3,
+        "max": 16.8,
+        "belowZero": 5,
+        "n": 8
+      },
+      "separateMs": {
+        "median": -2.15,
+        "min": -4.6,
+        "max": 3.1,
+        "belowZero": 6,
+        "n": 8
+      },
+      "burstMs": {
+        "median": -1.55,
+        "min": -3.1,
+        "max": 3.2,
+        "belowZero": 5,
+        "n": 8
+      }
+    }
+  }
+}

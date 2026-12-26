@@ -1,0 +1,143 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "docs": "335ce4dffed6ae5f77e913afd5dbc119f276432b",
+  "lume": "2.8.0",
+  "sourceHashes": {
+    "counter": "7a4d5ee26f28d2b2386a38b0813867179bbf067ceda502710adae6764af72c6b",
+    "runtime": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85",
+    "authored": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+    "markup": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+    "stylesheet": "2dfc8212822a262e2af31300a811d33c79ac4417cb3cb1f6bf0e5191f4f7880f"
+  },
+  "originalMarkupUnchanged": true,
+  "originalAuthoredSourceUnchanged": true,
+  "extraction": "Exact authored tail following the independently verified vendored global runtime; no source or served markup edits.",
+  "selectedOriginal": "source",
+  "originalAlternatives": {
+    "source": {
+      "raw": 6026,
+      "gzip": 2691,
+      "brotli": 2416,
+      "sha256": "cac87dc9da1119d531d7b8a6ab00c4ef67c3af33481eaa9809a36005741eea21"
+    },
+    "package": {
+      "raw": 7218,
+      "gzip": 3217,
+      "brotli": 2869,
+      "sha256": "267040e2eaa40fd140085875e348a61f912be41614f82d8a48d162e2a461e8b4"
+    }
+  },
+  "compiledModule": {
+    "raw": 4012,
+    "gzip": 1434,
+    "brotli": 1217,
+    "sha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+  },
+  "css": {
+    "/_lume/site.css": {
+      "raw": 7763,
+      "gzip": 2572,
+      "brotli": 2186,
+      "sha256": "847bbde8a09de423743558a6e1d0c093fa54cfb2eb5350ad046933c9f904a3ad"
+    },
+    "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css": {
+      "raw": 3432,
+      "gzip": 1216,
+      "brotli": 1021,
+      "sha256": "95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2"
+    }
+  },
+  "variants": {
+    "shipped": {
+      "script": {
+        "raw": 23431,
+        "gzip": 8779,
+        "brotli": 7910
+      },
+      "scriptSha256": "bcacb1a52e927b260bbd6aa87c46b70729f1442f4cbc68cbbca6dc9be01ed792",
+      "page": {
+        "raw": 35740,
+        "gzip": 11822,
+        "brotli": 10364
+      },
+      "pageSha256": "9eb7057d8e110b43fc57e6d3158f9738df04754b62c7ee7662f44dc3af1379e7",
+      "coldTotal": {
+        "raw": 46935,
+        "gzip": 15610,
+        "brotli": 13571
+      }
+    },
+    "original-bundle": {
+      "script": {
+        "raw": 6026,
+        "gzip": 2691,
+        "brotli": 2416
+      },
+      "scriptSha256": "cac87dc9da1119d531d7b8a6ab00c4ef67c3af33481eaa9809a36005741eea21",
+      "page": {
+        "raw": 14660,
+        "gzip": 5516,
+        "brotli": 4691
+      },
+      "pageSha256": "09a5817f4f5560731c4fd817e70b77a6edcf29cdaf03bfd9c6862c45601d3e6f",
+      "coldTotal": {
+        "raw": 25855,
+        "gzip": 9304,
+        "brotli": 7898
+      }
+    },
+    "compiled-original": {
+      "script": {
+        "raw": 2659,
+        "gzip": 1071,
+        "brotli": 926
+      },
+      "scriptSha256": "840325d3209afd240f578ee8422524705526466751fe563711437d9d0d5108e0",
+      "page": {
+        "raw": 10863,
+        "gzip": 3835,
+        "brotli": 3136
+      },
+      "pageSha256": "29246202543eb8f99264bf260574002e32ddda2566e67427bc6e5bcf8c75c272",
+      "coldTotal": {
+        "raw": 22058,
+        "gzip": 7623,
+        "brotli": 6343
+      }
+    }
+  },
+  "trace": [
+    {"name":"loaded","value":"0","initialLabel":"polite","elementCount":0,"focus":"","events":[],"mutations":[],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"pointer increment","value":"1","initialLabel":"polite","elementCount":0,"focus":"up","events":[{"target":"up","trusted":true,"seen":"1"}],"mutations":[{"type":"characterData","old":"0","added":0,"removed":0}],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"keyboard increment","value":"2","initialLabel":"polite","elementCount":0,"focus":"up","events":[{"target":"up","trusted":true,"seen":"2"}],"mutations":[{"type":"characterData","old":"1","added":0,"removed":0}],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"same-turn before flush","value":"2","initialLabel":"polite","elementCount":0,"focus":"up","events":[{"target":"up","trusted":false,"seen":"2"},{"target":"up","trusted":false,"seen":"2"}],"mutations":[],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"same-turn after flush","value":"4","initialLabel":"polite","elementCount":0,"focus":"up","events":[],"mutations":[{"type":"characterData","old":"2","added":0,"removed":0}],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"reset then increment before flush","value":"4","initialLabel":"polite","elementCount":0,"focus":"up","events":[{"target":"reset","trusted":false,"seen":"4"},{"target":"up","trusted":false,"seen":"4"}],"mutations":[],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"reset then increment after flush","value":"1","initialLabel":"polite","elementCount":0,"focus":"up","events":[],"mutations":[{"type":"characterData","old":"4","added":0,"removed":0}],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"keyboard reset","value":"0","initialLabel":"polite","elementCount":0,"focus":"reset","events":[{"target":"reset","trusted":true,"seen":"0"}],"mutations":[{"type":"characterData","old":"1","added":0,"removed":0}],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]},
+    {"name":"same reset","value":"0","initialLabel":"polite","elementCount":0,"focus":"reset","events":[{"target":"reset","trusted":true,"seen":"0"}],"mutations":[],"buttons":[["up","button","Add one","increment"],["reset","button","Reset","reset"]]}
+  ],
+  "traceSha256": "b93eefae29c3c117e3d498a62bccae699c987b9797164832ed1f4963e7fef72c",
+  "policies": [
+    {"variant":"shipped","parentBlocked":true,"fetchBlocked":true,"framePolicy":"default-src 'none'; script-src 'sha256-vKyxpS6SeyYLvWqofEa3BynxRC9MvGjLvKbcm+Ae15I='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"},
+    {"variant":"original-bundle","parentBlocked":true,"fetchBlocked":true,"framePolicy":"default-src 'none'; script-src 'sha256-ysh9ydoRGdUx17imqwDE72fDrzNIHqqYCaNgBXQe6iE='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"},
+    {"variant":"compiled-original","parentBlocked":true,"fetchBlocked":true,"framePolicy":"default-src 'none'; script-src 'sha256-hAMl0yCa/SQPV47oQiUkcFUmRmdR/lY3EUN9nQ1RCOA='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"}
+  ],
+  "noJS": [
+    {"variant":"shipped","value":"0","buttonVisible":true},
+    {"variant":"original-bundle","value":"0","buttonVisible":true},
+    {"variant":"compiled-original","value":"0","buttonVisible":true}
+  ],
+  "navigation": [
+    {"variant":"shipped","before":"0","after":"1"},
+    {"variant":"original-bundle","before":"0","after":"1"},
+    {"variant":"compiled-original","before":"0","after":"1"}
+  ],
+  "originalMountedMarkup": "<main><h1>Counter</h1><p><output id=\"value\" data-bind=\"count\" aria-live=\"polite\">0</output></p><div><button id=\"up\" type=\"button\" data-onclick=\"increment\">Add one</button> <button id=\"reset\" type=\"button\" data-onclick=\"reset\">Reset</button></div></main>",
+  "attachedNodes": [
+    {"variant":"shipped","parent":204,"frame":24},
+    {"variant":"original-bundle","parent":204,"frame":24},
+    {"variant":"compiled-original","parent":204,"frame":24}
+  ]
+}

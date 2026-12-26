@@ -1,5 +1,7 @@
 # Strict static-island converter
 
+**Sixth phase:** [source-preserving static declarative clicks](DECLARATIVE-STUDY.md) convert the original Docs counter script and markup with no app edits, under a narrow isolated classic-script contract.
+
 **Fifth phase:** [actual application adoption](APP-ADOPTION.md) audits unchanged After Bills and Docs modules and measures one minimally adapted, real generated Docs counter route against strong ordinary bundles.
 
 **Fourth phase:** a separate [keyed template repeat study](REPEAT-STUDY.md) tests a deliberately narrower list grammar without changing the original compiler contract.
