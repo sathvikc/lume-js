@@ -1,0 +1,250 @@
+{
+  "browser": "156.0.8078.4",
+  "cases": 33,
+  "trace": {
+    "initial": [
+      {
+        "type": "characterData",
+        "target": "value",
+        "attr": null,
+        "old": "Initial",
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "type": "attributes",
+        "target": "attrs",
+        "attr": "aria-hidden",
+        "old": null,
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "type": "attributes",
+        "target": "attrs",
+        "attr": "aria-busy",
+        "old": null,
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "type": "attributes",
+        "target": "attrs",
+        "attr": "aria-selected",
+        "old": null,
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "type": "attributes",
+        "target": "attrs",
+        "attr": "hidden",
+        "old": null,
+        "added": 0,
+        "removed": 0
+      }
+    ],
+    "out": [
+      {
+        "sync": "initial",
+        "after": "34",
+        "children": 0
+      },
+      {
+        "sync": "34",
+        "after": "-1",
+        "children": 0
+      },
+      {
+        "sync": "-1",
+        "after": "12",
+        "children": 0
+      },
+      {
+        "sync": "12",
+        "after": "1.5",
+        "children": 0
+      },
+      {
+        "sync": "1.5",
+        "after": "1",
+        "children": 0
+      },
+      {
+        "sync": "1",
+        "after": "true",
+        "children": 0
+      },
+      {
+        "sync": "true",
+        "after": "true",
+        "children": 0
+      },
+      {
+        "sync": "true",
+        "after": "false",
+        "children": 0
+      },
+      {
+        "sync": "false",
+        "after": "true",
+        "children": 0
+      },
+      {
+        "sync": "true",
+        "after": "false",
+        "children": 0
+      },
+      {
+        "sync": "false",
+        "after": "true",
+        "children": 0
+      },
+      {
+        "sync": "true",
+        "after": "4",
+        "children": 0
+      },
+      {
+        "sync": "4",
+        "after": "4",
+        "children": 0
+      },
+      {
+        "sync": "4",
+        "after": "3",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "3",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "true",
+        "children": 0
+      },
+      {
+        "sync": "true",
+        "after": "4",
+        "children": 0
+      },
+      {
+        "sync": "4",
+        "after": "-3",
+        "children": 0
+      },
+      {
+        "sync": "-3",
+        "after": "yes",
+        "children": 0
+      },
+      {
+        "sync": "yes",
+        "after": "yes",
+        "children": 0
+      },
+      {
+        "sync": "yes",
+        "after": "else",
+        "children": 0
+      },
+      {
+        "sync": "else",
+        "after": "5",
+        "children": 0
+      },
+      {
+        "sync": "5",
+        "after": "5",
+        "children": 0
+      },
+      {
+        "sync": "5",
+        "after": "3",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "3",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "",
+        "children": 0
+      },
+      {
+        "sync": "",
+        "after": "",
+        "children": 0
+      },
+      {
+        "sync": "",
+        "after": "NaN",
+        "children": 0
+      },
+      {
+        "sync": "NaN",
+        "after": "Infinity",
+        "children": 0
+      },
+      {
+        "sync": "Infinity",
+        "after": "<literal> & unicode 🥭",
+        "children": 0
+      },
+      {
+        "sync": "<literal> & unicode 🥭",
+        "after": "1016",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "3",
+        "children": 0
+      },
+      {
+        "sync": "3",
+        "after": "queued",
+        "children": 0
+      }
+    ],
+    "attrs": [
+      [
+        true,
+        "",
+        "false",
+        "false",
+        "false",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        false,
+        "one two",
+        "true",
+        "true",
+        "true",
+        "literal & <x>",
+        "literal & <x>",
+        "literal & <x>",
+        "literal & <x>"
+      ],
+      [
+        true,
+        "",
+        "false",
+        "false",
+        "false",
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Lume.js to vanilla JavaScript
 
+**Update:** a strict, working static-island compiler experiment now exists. See [the converter, full-slice comparisons and actual browser evidence](COMPILER.md). The earlier feasibility study below remains unchanged.
+
 **Decision:** worthwhile as an optional research track, not a replacement for Lume or a commitment for v3. Start with bundling. Try a compiler only if measured full applications justify it.
 
 This note tests the v2.8.0 source at `d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd`. It does not change the public API or runtime.

@@ -1,0 +1,123 @@
+import { transformSync } from 'esbuild';
+import { parseModule } from './syntax.mjs';
+import { planHtml } from './html.mjs';
+
+const q = JSON.stringify;
+const indent = (s, n = 2) => s.split('\n').map(line => ' '.repeat(n) + line).join('\n');
+
+function update(binding, refs) {
+  const node = refs.get(binding.id);
+  const val = `values[${q(binding.key)}]`;
+  switch (binding.kind) {
+    case 'text': return `writeText(${node}, ${val});`;
+    case 'bool': return `${node}[${q(binding.name)}] = Boolean(${val});`;
+    case 'show': return `${node}.hidden = !Boolean(${val});`;
+    case 'aria': return `${node}.setAttribute(${q(binding.name)}, ${val} ? 'true' : 'false');`;
+    case 'class': return `${node}.classList.toggle(${q(binding.name)}, Boolean(${val}));`;
+    case 'string': return `if (${val} == null) ${node}.removeAttribute(${q(binding.name)}); else ${node}.setAttribute(${q(binding.name)}, String(${val}));`;
+    default: throw Error('Internal unsupported binding');
+  }
+}
+
+function guard(plan, refs) {
+  // One mount-time assertion of the relevant static binding plan. It is not
+  // a sanitizer or a blanket assertion about externally modified DOM.
+  const selector = plan.attrs.map(a => `[${a}]`).join(',');
+  const expected = q(q(plan.nodes));
+  const out = [
+    `if (!(root instanceof HTMLElement) || root.tagName !== ${q(plan.rootTag)} || root.hasAttribute('contenteditable') || root.hasAttribute('is') || root.querySelector('[data-bind-scope],[contenteditable],[is]')) throw Error('Static island root mismatch');`,
+    `const matched = Array.from(root.querySelectorAll(${q(selector)}));`,
+    `const signature = matched.map(el => [el.id, el.tagName, ...${q(plan.attrs)}.filter(attr => el.hasAttribute(attr)).map(attr => [attr, el.getAttribute(attr)])]);`,
+    `if (JSON.stringify(signature) !== ${expected}) throw Error('Static island binding mismatch');`,
+    `function target(id) {\n  const nodes = root.querySelectorAll('#' + id);\n  if (nodes.length !== 1 || !(nodes[0] instanceof HTMLElement)) throw Error('Static island target mismatch: #' + id);\n  return nodes[0];\n}`
+  ];
+  for (const id of refs.keys()) {
+    const ref = refs.get(id);
+    const isButton = plan.eventIds.includes(id);
+    out.push(`const ${ref} = target(${q(id)});`);
+    if (isButton) out.push(`if (${ref}.tagName !== 'BUTTON' || ${ref}.getAttribute('type') !== 'button') throw Error('Static island event target mismatch');`);
+    if (plan.bindings.some(b => b.id === id && b.kind === 'text')) {
+      out.push(`if (${ref}.children.length || ${ref}.hasAttribute('contenteditable')) throw Error('Static island text target mismatch');`);
+    }
+  }
+  return out.join('\n');
+}
+
+function scheduler(parsed, plan, refs) {
+  const cases = [...parsed.keys].map(key => {
+    const body = plan.bindings.filter(b => b.key === key).map(b => update(b, refs));
+    return body.length ? `case ${q(key)}:\n${indent(body.join('\n'))}\n  break;` : '';
+  }).filter(Boolean).join('\n');
+  const textHelper = plan.bindings.some(b => b.kind === 'text') ? `function writeText(el, value) {
+  const text = value == null ? '' : value;
+  const child = el.firstChild;
+  if (text !== '' && child instanceof Text && !child.nextSibling) child.data = text;
+  else el.textContent = text;
+}
+` : '';
+  const batchVars = parsed.usesBatch ? 'let batching = false, touched = false;\n' : '';
+  const batchCheck = parsed.usesBatch ? '  if (batching) { touched = true; return; }\n' : '';
+  const batchFunction = parsed.usesBatch ? `
+function runBatch(fn) {
+  batching = true;
+  touched = false;
+  try { fn(); }
+  finally {
+    batching = false;
+    if (touched) flush();
+  }
+}` : '';
+  return `${textHelper}let active = true, queued = false;
+${batchVars}const pending = new Set();
+function flush() {
+  if (!active) return;
+  for (const key of pending) {
+    switch (key) {
+${indent(cases, 6)}
+    }
+  }
+  pending.clear();
+}
+function set(key, value) {
+  if (!active || Object.is(values[key], value)) return;
+  values[key] = value;
+  pending.add(key);
+${batchCheck}  if (!queued) {
+    queued = true;
+    queueMicrotask(() => {
+      try { flush(); }
+      finally { queued = false; }
+    });
+  }
+}${batchFunction}`;
+}
+
+/**
+ * Compile one whitelisted island. There is no fallback to partial rewriting.
+ * No source is evaluated; all emitted expressions are built from validated AST.
+ */
+export function compileIsland(source, html, { sourceName = 'app.js', htmlName = 'island.html' } = {}) {
+  const parsed = parseModule(source, sourceName);
+  // TS's recovery parser also constructs ASTs for non-JavaScript syntax.
+  // Validate the original module as JavaScript without evaluating it.
+  transformSync(source, { loader: 'js', format: 'esm', target: 'es2020', sourcefile: sourceName });
+  const plan = planHtml(html, parsed, htmlName);
+  const refs = new Map([...new Set([...plan.nodes.map(n => n[0]), ...plan.eventIds])].map((id, i) => [id, 'el' + i]));
+  const listeners = new Map([...parsed.listeners.keys()].map((name, i) => [name, 'listener' + i]));
+  const lines = [
+    guard(plan, refs),
+    `const values = { ${parsed.initial.map(([key, value]) => q(key) + ': ' + value).join(', ')} };`,
+    scheduler(parsed, plan, refs),
+    // Initial subscriptions run in DOM and registered-handler order.
+    ...plan.bindings.map(b => update(b, refs)),
+    ...[...parsed.listeners].map(([name, body]) => `const ${listeners.get(name)} = () => {\n${indent(body)}\n};`),
+    ...parsed.events.map(e => `${refs.get(e.id)}.addEventListener('click', ${listeners.get(e.listener)});`),
+    `return () => {
+  if (!active) return;
+  active = false;
+  pending.clear();
+${indent(parsed.events.map(e => `${refs.get(e.id)}.removeEventListener('click', ${listeners.get(e.listener)});`).join('\n'))}
+};`
+  ];
+  return `// Generated static island — ordinary JavaScript, no Lume runtime import.\nexport function mount(root) {\n${indent(lines.join('\n\n'))}\n}\n`;
+}

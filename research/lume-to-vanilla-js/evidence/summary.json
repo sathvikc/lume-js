@@ -1,0 +1,2389 @@
+{
+  "trials": 224,
+  "fixtures": {
+    "summary": {
+      "html": {
+        "raw": 871,
+        "gzip": 406,
+        "brotli": 279
+      },
+      "variants": {
+        "package-bundle": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 16943,
+                "gzip": 4978,
+                "brotli": 4377
+              },
+              "minified": {
+                "raw": 8514,
+                "gzip": 3548,
+                "brotli": 3186
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 17814,
+                "gzip": 5384,
+                "brotli": 4656
+              },
+              "minified": {
+                "raw": 9385,
+                "gzip": 3954,
+                "brotli": 3465
+              }
+            },
+            "minifiedSha256": "d8e5d6d01b76832b7ad54ed17d8d2aad4fc846f9e5bf7b8096decdffe96e9841"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 9385,
+              "loadMs": {
+                "median": 43.3,
+                "min": 26.7,
+                "max": 107.3
+              },
+              "dclMs": {
+                "median": 43.1,
+                "min": 26.1,
+                "max": 101
+              },
+              "responseMs": {
+                "median": 4.45,
+                "min": 1.6,
+                "max": 50.4
+              },
+              "separateMs": {
+                "median": 6.75,
+                "min": 3.9,
+                "max": 18.5
+              },
+              "burstMs": {
+                "median": 3.9,
+                "min": 1.7,
+                "max": 14.4
+              },
+              "heapBeforeKiB": {
+                "median": 720.14,
+                "min": 720.14,
+                "max": 720.14
+              },
+              "heapAfterKiB": {
+                "median": 883.73,
+                "min": 882.04,
+                "max": 883.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 3954,
+              "loadMs": {
+                "median": 37.2,
+                "min": 25.7,
+                "max": 42
+              },
+              "dclMs": {
+                "median": 36.9,
+                "min": 25.6,
+                "max": 41.7
+              },
+              "responseMs": {
+                "median": 6,
+                "min": 5.4,
+                "max": 7.4
+              },
+              "separateMs": {
+                "median": 5.85,
+                "min": 4,
+                "max": 9.9
+              },
+              "burstMs": {
+                "median": 3.35,
+                "min": 2.3,
+                "max": 5.3
+              },
+              "heapBeforeKiB": {
+                "median": 720.14,
+                "min": 720.14,
+                "max": 720.14
+              },
+              "heapAfterKiB": {
+                "median": 883.73,
+                "min": 883.73,
+                "max": 883.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 3465,
+              "loadMs": {
+                "median": 28.85,
+                "min": 23.1,
+                "max": 61.4
+              },
+              "dclMs": {
+                "median": 28.75,
+                "min": 23.1,
+                "max": 61.2
+              },
+              "responseMs": {
+                "median": 4.1,
+                "min": 2.2,
+                "max": 10.9
+              },
+              "separateMs": {
+                "median": 4,
+                "min": 3.2,
+                "max": 7.1
+              },
+              "burstMs": {
+                "median": 2.45,
+                "min": 1.9,
+                "max": 2.9
+              },
+              "heapBeforeKiB": {
+                "median": 720.14,
+                "min": 720.14,
+                "max": 720.14
+              },
+              "heapAfterKiB": {
+                "median": 882.43,
+                "min": 871.89,
+                "max": 883.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            }
+          }
+        },
+        "source-bundle": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 15904,
+                "gzip": 4616,
+                "brotli": 4061
+              },
+              "minified": {
+                "raw": 7796,
+                "gzip": 3265,
+                "brotli": 2924
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 16775,
+                "gzip": 5022,
+                "brotli": 4340
+              },
+              "minified": {
+                "raw": 8667,
+                "gzip": 3671,
+                "brotli": 3203
+              }
+            },
+            "minifiedSha256": "8933790ab81dc9ad87e5c5a0a572974b207855831668d5ede34622324d76916d"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 8667,
+              "loadMs": {
+                "median": 36.15,
+                "min": 22.6,
+                "max": 52.7
+              },
+              "dclMs": {
+                "median": 35.45,
+                "min": 22.6,
+                "max": 52.6
+              },
+              "responseMs": {
+                "median": 3.2,
+                "min": 1.8,
+                "max": 8.2
+              },
+              "separateMs": {
+                "median": 6.35,
+                "min": 3.6,
+                "max": 12.4
+              },
+              "burstMs": {
+                "median": 3.7,
+                "min": 1.7,
+                "max": 5.8
+              },
+              "heapBeforeKiB": {
+                "median": 718.14,
+                "min": 718.14,
+                "max": 718.14
+              },
+              "heapAfterKiB": {
+                "median": 881.73,
+                "min": 878.99,
+                "max": 881.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1536,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 3671,
+              "loadMs": {
+                "median": 37,
+                "min": 24.7,
+                "max": 66.6
+              },
+              "dclMs": {
+                "median": 36.85,
+                "min": 24.6,
+                "max": 66.1
+              },
+              "responseMs": {
+                "median": 4.15,
+                "min": 2,
+                "max": 6.2
+              },
+              "separateMs": {
+                "median": 7.45,
+                "min": 5.3,
+                "max": 11.1
+              },
+              "burstMs": {
+                "median": 2.6,
+                "min": 2.3,
+                "max": 5.6
+              },
+              "heapBeforeKiB": {
+                "median": 718.14,
+                "min": 718.14,
+                "max": 718.14
+              },
+              "heapAfterKiB": {
+                "median": 881.73,
+                "min": 881.73,
+                "max": 881.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 3203,
+              "loadMs": {
+                "median": 40.8,
+                "min": 26.4,
+                "max": 47.2
+              },
+              "dclMs": {
+                "median": 40.7,
+                "min": 26.3,
+                "max": 47.1
+              },
+              "responseMs": {
+                "median": 5.05,
+                "min": 2.8,
+                "max": 9.4
+              },
+              "separateMs": {
+                "median": 5.9,
+                "min": 3.8,
+                "max": 14
+              },
+              "burstMs": {
+                "median": 4.75,
+                "min": 1.9,
+                "max": 10.1
+              },
+              "heapBeforeKiB": {
+                "median": 718.14,
+                "min": 718.14,
+                "max": 718.14
+              },
+              "heapAfterKiB": {
+                "median": 881.73,
+                "min": 881.23,
+                "max": 881.73
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            }
+          }
+        },
+        "compiled": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 6656,
+                "gzip": 1758,
+                "brotli": 1488
+              },
+              "minified": {
+                "raw": 4258,
+                "gzip": 1393,
+                "brotli": 1211
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 7527,
+                "gzip": 2164,
+                "brotli": 1767
+              },
+              "minified": {
+                "raw": 5129,
+                "gzip": 1799,
+                "brotli": 1490
+              }
+            },
+            "minifiedSha256": "d1e0c2e1ebf208c7a89b1d06ebff68edc46eb4c33fac2cc0ca728e037b834f71"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 5129,
+              "loadMs": {
+                "median": 29.05,
+                "min": 19.1,
+                "max": 41.6
+              },
+              "dclMs": {
+                "median": 28.85,
+                "min": 19.1,
+                "max": 41.4
+              },
+              "responseMs": {
+                "median": 2.85,
+                "min": 1.4,
+                "max": 6.1
+              },
+              "separateMs": {
+                "median": 3.9,
+                "min": 2.5,
+                "max": 29.7
+              },
+              "burstMs": {
+                "median": 2.8,
+                "min": 1.6,
+                "max": 8.8
+              },
+              "heapBeforeKiB": {
+                "median": 690.52,
+                "min": 690.52,
+                "max": 690.52
+              },
+              "heapAfterKiB": {
+                "median": 840.95,
+                "min": 839.28,
+                "max": 840.95
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 1799,
+              "loadMs": {
+                "median": 29.45,
+                "min": 26.2,
+                "max": 53.2
+              },
+              "dclMs": {
+                "median": 29.3,
+                "min": 26.1,
+                "max": 53.1
+              },
+              "responseMs": {
+                "median": 3.85,
+                "min": 2.2,
+                "max": 6.6
+              },
+              "separateMs": {
+                "median": 3.55,
+                "min": 2.6,
+                "max": 7.8
+              },
+              "burstMs": {
+                "median": 2.1,
+                "min": 1.5,
+                "max": 2.8
+              },
+              "heapBeforeKiB": {
+                "median": 690.52,
+                "min": 690.52,
+                "max": 690.52
+              },
+              "heapAfterKiB": {
+                "median": 840.95,
+                "min": 826.82,
+                "max": 840.95
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 1490,
+              "loadMs": {
+                "median": 30.25,
+                "min": 27.7,
+                "max": 62.7
+              },
+              "dclMs": {
+                "median": 29.25,
+                "min": 27.5,
+                "max": 61
+              },
+              "responseMs": {
+                "median": 4.85,
+                "min": 3.4,
+                "max": 5.9
+              },
+              "separateMs": {
+                "median": 8.45,
+                "min": 2.9,
+                "max": 9.5
+              },
+              "burstMs": {
+                "median": 4.45,
+                "min": 2.5,
+                "max": 8.3
+              },
+              "heapBeforeKiB": {
+                "median": 690.52,
+                "min": 690.52,
+                "max": 690.52
+              },
+              "heapAfterKiB": {
+                "median": 840.95,
+                "min": 829.54,
+                "max": 840.95
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 3358,
+                "gzip": 1224,
+                "brotli": 1052
+              },
+              "minified": {
+                "raw": 1731,
+                "gzip": 892,
+                "brotli": 782
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 4229,
+                "gzip": 1630,
+                "brotli": 1331
+              },
+              "minified": {
+                "raw": 2602,
+                "gzip": 1298,
+                "brotli": 1061
+              }
+            },
+            "minifiedSha256": "d67619d05cae9d29bdb5ddec991a97faf14c6348b21818058421b0fe742f98f1"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 2602,
+              "loadMs": {
+                "median": 31.75,
+                "min": 15.8,
+                "max": 64.2
+              },
+              "dclMs": {
+                "median": 31.55,
+                "min": 15.4,
+                "max": 64
+              },
+              "responseMs": {
+                "median": 2.95,
+                "min": 1.6,
+                "max": 7.5
+              },
+              "separateMs": {
+                "median": 4.7,
+                "min": 2.6,
+                "max": 11.3
+              },
+              "burstMs": {
+                "median": 2.45,
+                "min": 1.7,
+                "max": 11
+              },
+              "heapBeforeKiB": {
+                "median": 686.62,
+                "min": 686.62,
+                "max": 686.62
+              },
+              "heapAfterKiB": {
+                "median": 826.29,
+                "min": 823.72,
+                "max": 826.29
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 1298,
+              "loadMs": {
+                "median": 34.8,
+                "min": 26.5,
+                "max": 45.4
+              },
+              "dclMs": {
+                "median": 34.7,
+                "min": 26.5,
+                "max": 45.3
+              },
+              "responseMs": {
+                "median": 3.8,
+                "min": 3.4,
+                "max": 5.7
+              },
+              "separateMs": {
+                "median": 3.9,
+                "min": 2.8,
+                "max": 5.8
+              },
+              "burstMs": {
+                "median": 1.95,
+                "min": 1.6,
+                "max": 5.1
+              },
+              "heapBeforeKiB": {
+                "median": 686.62,
+                "min": 686.62,
+                "max": 686.62
+              },
+              "heapAfterKiB": {
+                "median": 825.78,
+                "min": 820.05,
+                "max": 826.29
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 1061,
+              "loadMs": {
+                "median": 45.45,
+                "min": 22.4,
+                "max": 86.1
+              },
+              "dclMs": {
+                "median": 45.35,
+                "min": 22.1,
+                "max": 86
+              },
+              "responseMs": {
+                "median": 2.6,
+                "min": 2.1,
+                "max": 3.4
+              },
+              "separateMs": {
+                "median": 3.25,
+                "min": 2.5,
+                "max": 6
+              },
+              "burstMs": {
+                "median": 2.35,
+                "min": 1.6,
+                "max": 3.7
+              },
+              "heapBeforeKiB": {
+                "median": 686.62,
+                "min": 686.62,
+                "max": 686.62
+              },
+              "heapAfterKiB": {
+                "median": 825.78,
+                "min": 822.61,
+                "max": 826.29
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "nodesAfter": {
+                "median": 44,
+                "min": 44,
+                "max": 44
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 11,
+                "min": 11,
+                "max": 11
+              }
+            }
+          }
+        }
+      },
+      "paired": {
+        "main": {
+          "loadMs": {
+            "median": -8.9,
+            "min": -23.4,
+            "max": 9.8,
+            "belowZero": 11,
+            "n": 16
+          },
+          "separateMs": {
+            "median": -1.35,
+            "min": -8.7,
+            "max": 18.3,
+            "belowZero": 11,
+            "n": 16
+          },
+          "burstMs": {
+            "median": -0.3,
+            "min": -3.8,
+            "max": 5.4,
+            "belowZero": 11,
+            "n": 16
+          }
+        },
+        "aa": {
+          "loadMs": {
+            "median": 1.3,
+            "min": -15.6,
+            "max": 5,
+            "belowZero": 3,
+            "n": 8
+          },
+          "separateMs": {
+            "median": 0.55,
+            "min": -2.3,
+            "max": 6,
+            "belowZero": 3,
+            "n": 8
+          },
+          "burstMs": {
+            "median": -0.05,
+            "min": -3.3,
+            "max": 1.5,
+            "belowZero": 4,
+            "n": 8
+          }
+        }
+      },
+      "traceSteps": 20,
+      "mutationRecords": 75,
+      "traceSha256": "c5b3c4a3964889828aaedc39812f5c67bfe4c535093a129cebe24ab3dcb2e471"
+    },
+    "notice": {
+      "html": {
+        "raw": 737,
+        "gzip": 363,
+        "brotli": 236
+      },
+      "variants": {
+        "package-bundle": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 16957,
+                "gzip": 4987,
+                "brotli": 4389
+              },
+              "minified": {
+                "raw": 8481,
+                "gzip": 3539,
+                "brotli": 3154
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 17694,
+                "gzip": 5350,
+                "brotli": 4625
+              },
+              "minified": {
+                "raw": 9218,
+                "gzip": 3902,
+                "brotli": 3390
+              }
+            },
+            "minifiedSha256": "45d2b652d55ab03c7d64ba427c57beb0f2ec89f0a0e0f8403b135cbbcdcf3ed0"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 9218,
+              "loadMs": {
+                "median": 40.75,
+                "min": 22.6,
+                "max": 63.9
+              },
+              "dclMs": {
+                "median": 39.75,
+                "min": 22.6,
+                "max": 63.8
+              },
+              "responseMs": {
+                "median": 3.75,
+                "min": 2.2,
+                "max": 8.1
+              },
+              "separateMs": {
+                "median": 5,
+                "min": 2.2,
+                "max": 8.5
+              },
+              "burstMs": {
+                "median": 2.5,
+                "min": 1.2,
+                "max": 9.9
+              },
+              "heapBeforeKiB": {
+                "median": 711.82,
+                "min": 711.82,
+                "max": 711.82
+              },
+              "heapAfterKiB": {
+                "median": 746.19,
+                "min": 742.68,
+                "max": 746.19
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 3902,
+              "loadMs": {
+                "median": 40,
+                "min": 21,
+                "max": 67.4
+              },
+              "dclMs": {
+                "median": 39.8,
+                "min": 21,
+                "max": 67.3
+              },
+              "responseMs": {
+                "median": 5.8,
+                "min": 1.9,
+                "max": 20.1
+              },
+              "separateMs": {
+                "median": 3.7,
+                "min": 2.7,
+                "max": 7.8
+              },
+              "burstMs": {
+                "median": 2.65,
+                "min": 1.4,
+                "max": 4
+              },
+              "heapBeforeKiB": {
+                "median": 711.82,
+                "min": 711.82,
+                "max": 711.82
+              },
+              "heapAfterKiB": {
+                "median": 746.19,
+                "min": 744.4,
+                "max": 746.19
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 3390,
+              "loadMs": {
+                "median": 33.25,
+                "min": 31.3,
+                "max": 46.2
+              },
+              "dclMs": {
+                "median": 33.1,
+                "min": 31.3,
+                "max": 46.2
+              },
+              "responseMs": {
+                "median": 3.7,
+                "min": 2.2,
+                "max": 4.7
+              },
+              "separateMs": {
+                "median": 5.1,
+                "min": 2.4,
+                "max": 7.9
+              },
+              "burstMs": {
+                "median": 2.75,
+                "min": 1.2,
+                "max": 3.9
+              },
+              "heapBeforeKiB": {
+                "median": 711.82,
+                "min": 711.82,
+                "max": 711.82
+              },
+              "heapAfterKiB": {
+                "median": 746.19,
+                "min": 744.4,
+                "max": 746.19
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            }
+          }
+        },
+        "source-bundle": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 16797,
+                "gzip": 4939,
+                "brotli": 4329
+              },
+              "minified": {
+                "raw": 8338,
+                "gzip": 3501,
+                "brotli": 3112
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 17534,
+                "gzip": 5302,
+                "brotli": 4565
+              },
+              "minified": {
+                "raw": 9075,
+                "gzip": 3864,
+                "brotli": 3348
+              }
+            },
+            "minifiedSha256": "f660b4d1d1a8e376a6b96b5df1b8f6356fba618506cc85d2c1ed81bf8c958c75"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 9075,
+              "loadMs": {
+                "median": 35.55,
+                "min": 20,
+                "max": 67.3
+              },
+              "dclMs": {
+                "median": 35.5,
+                "min": 19.6,
+                "max": 67.1
+              },
+              "responseMs": {
+                "median": 2.95,
+                "min": 1.7,
+                "max": 6.3
+              },
+              "separateMs": {
+                "median": 6.95,
+                "min": 2.2,
+                "max": 10.9
+              },
+              "burstMs": {
+                "median": 4.35,
+                "min": 1.3,
+                "max": 10.2
+              },
+              "heapBeforeKiB": {
+                "median": 711.17,
+                "min": 711.13,
+                "max": 711.17
+              },
+              "heapAfterKiB": {
+                "median": 745.54,
+                "min": 743.71,
+                "max": 745.54
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 3864,
+              "loadMs": {
+                "median": 39.75,
+                "min": 31.6,
+                "max": 74.8
+              },
+              "dclMs": {
+                "median": 39.35,
+                "min": 31.6,
+                "max": 74.8
+              },
+              "responseMs": {
+                "median": 3.1,
+                "min": 2.9,
+                "max": 13.8
+              },
+              "separateMs": {
+                "median": 3.5,
+                "min": 2.7,
+                "max": 5
+              },
+              "burstMs": {
+                "median": 1.65,
+                "min": 1.4,
+                "max": 3.5
+              },
+              "heapBeforeKiB": {
+                "median": 711.17,
+                "min": 711.17,
+                "max": 711.17
+              },
+              "heapAfterKiB": {
+                "median": 745.54,
+                "min": 745.54,
+                "max": 745.54
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 3348,
+              "loadMs": {
+                "median": 38.3,
+                "min": 22.8,
+                "max": 52.3
+              },
+              "dclMs": {
+                "median": 38.2,
+                "min": 22.8,
+                "max": 52.2
+              },
+              "responseMs": {
+                "median": 3.75,
+                "min": 2.6,
+                "max": 12.2
+              },
+              "separateMs": {
+                "median": 4.1,
+                "min": 4,
+                "max": 5.4
+              },
+              "burstMs": {
+                "median": 2.65,
+                "min": 1.4,
+                "max": 4.6
+              },
+              "heapBeforeKiB": {
+                "median": 711.17,
+                "min": 711.17,
+                "max": 711.17
+              },
+              "heapAfterKiB": {
+                "median": 745.54,
+                "min": 743.2,
+                "max": 745.54
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "listenersAfter": {
+                "median": 6,
+                "min": 6,
+                "max": 6
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            }
+          }
+        },
+        "compiled": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 5986,
+                "gzip": 1654,
+                "brotli": 1409
+              },
+              "minified": {
+                "raw": 3831,
+                "gzip": 1309,
+                "brotli": 1131
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 6723,
+                "gzip": 2017,
+                "brotli": 1645
+              },
+              "minified": {
+                "raw": 4568,
+                "gzip": 1672,
+                "brotli": 1367
+              }
+            },
+            "minifiedSha256": "6d58ee5df7a69720e9f472df1c959d4c37279c58e305f41ea70ad68521ead358"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 4568,
+              "loadMs": {
+                "median": 37,
+                "min": 21.9,
+                "max": 46.8
+              },
+              "dclMs": {
+                "median": 36.85,
+                "min": 21.9,
+                "max": 46.7
+              },
+              "responseMs": {
+                "median": 2.8,
+                "min": 1.6,
+                "max": 8.1
+              },
+              "separateMs": {
+                "median": 3.6,
+                "min": 1.5,
+                "max": 7.6
+              },
+              "burstMs": {
+                "median": 2.4,
+                "min": 1,
+                "max": 7.8
+              },
+              "heapBeforeKiB": {
+                "median": 687.23,
+                "min": 687.19,
+                "max": 687.23
+              },
+              "heapAfterKiB": {
+                "median": 712.68,
+                "min": 710.82,
+                "max": 712.68
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 1672,
+              "loadMs": {
+                "median": 31.95,
+                "min": 24,
+                "max": 38.8
+              },
+              "dclMs": {
+                "median": 31.95,
+                "min": 24,
+                "max": 38.8
+              },
+              "responseMs": {
+                "median": 4.35,
+                "min": 2.4,
+                "max": 5.7
+              },
+              "separateMs": {
+                "median": 2.15,
+                "min": 1.5,
+                "max": 2.8
+              },
+              "burstMs": {
+                "median": 1.2,
+                "min": 1.1,
+                "max": 12.5
+              },
+              "heapBeforeKiB": {
+                "median": 687.23,
+                "min": 687.23,
+                "max": 687.23
+              },
+              "heapAfterKiB": {
+                "median": 712.68,
+                "min": 712.68,
+                "max": 712.68
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 1367,
+              "loadMs": {
+                "median": 34.55,
+                "min": 25.7,
+                "max": 36.8
+              },
+              "dclMs": {
+                "median": 34.2,
+                "min": 25.7,
+                "max": 36.7
+              },
+              "responseMs": {
+                "median": 6.55,
+                "min": 4.6,
+                "max": 8.6
+              },
+              "separateMs": {
+                "median": 2.95,
+                "min": 1.8,
+                "max": 14.3
+              },
+              "burstMs": {
+                "median": 1.35,
+                "min": 1.3,
+                "max": 19.4
+              },
+              "heapBeforeKiB": {
+                "median": 687.23,
+                "min": 687.23,
+                "max": 687.23
+              },
+              "heapAfterKiB": {
+                "median": 712.68,
+                "min": 710.82,
+                "max": 712.68
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "sizes": {
+            "js": {
+              "unminified": {
+                "raw": 3199,
+                "gzip": 1153,
+                "brotli": 989
+              },
+              "minified": {
+                "raw": 1716,
+                "gzip": 843,
+                "brotli": 736
+              }
+            },
+            "total": {
+              "unminified": {
+                "raw": 3936,
+                "gzip": 1516,
+                "brotli": 1225
+              },
+              "minified": {
+                "raw": 2453,
+                "gzip": 1206,
+                "brotli": 972
+              }
+            },
+            "minifiedSha256": "a39be35a437bf0014349907ac719e103de21d724c8d252dc8922b9d4fe04365f"
+          },
+          "measurements": {
+            "identity": {
+              "n": 16,
+              "actualPayloadBytes": 2453,
+              "loadMs": {
+                "median": 33.9,
+                "min": 21.5,
+                "max": 77.9
+              },
+              "dclMs": {
+                "median": 33.9,
+                "min": 21.5,
+                "max": 77.6
+              },
+              "responseMs": {
+                "median": 3.3,
+                "min": 1.7,
+                "max": 13.8
+              },
+              "separateMs": {
+                "median": 3.9,
+                "min": 1.8,
+                "max": 11.4
+              },
+              "burstMs": {
+                "median": 3.3,
+                "min": 1.1,
+                "max": 13.7
+              },
+              "heapBeforeKiB": {
+                "median": 685.27,
+                "min": 685.27,
+                "max": 685.27
+              },
+              "heapAfterKiB": {
+                "median": 709.16,
+                "min": 707.28,
+                "max": 709.16
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "gzip": {
+              "n": 4,
+              "actualPayloadBytes": 1206,
+              "loadMs": {
+                "median": 30.05,
+                "min": 18.2,
+                "max": 53.5
+              },
+              "dclMs": {
+                "median": 29.75,
+                "min": 18.2,
+                "max": 53.5
+              },
+              "responseMs": {
+                "median": 3.5,
+                "min": 2.5,
+                "max": 8.7
+              },
+              "separateMs": {
+                "median": 1.95,
+                "min": 1.7,
+                "max": 3.4
+              },
+              "burstMs": {
+                "median": 2.3,
+                "min": 1.5,
+                "max": 3.7
+              },
+              "heapBeforeKiB": {
+                "median": 685.27,
+                "min": 685.27,
+                "max": 685.27
+              },
+              "heapAfterKiB": {
+                "median": 709.16,
+                "min": 709.16,
+                "max": 709.16
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            },
+            "br": {
+              "n": 4,
+              "actualPayloadBytes": 972,
+              "loadMs": {
+                "median": 27.75,
+                "min": 25.3,
+                "max": 47.3
+              },
+              "dclMs": {
+                "median": 27.7,
+                "min": 24.7,
+                "max": 47.3
+              },
+              "responseMs": {
+                "median": 4.05,
+                "min": 2.1,
+                "max": 14.7
+              },
+              "separateMs": {
+                "median": 2.85,
+                "min": 1.7,
+                "max": 22
+              },
+              "burstMs": {
+                "median": 1.55,
+                "min": 1.1,
+                "max": 3.7
+              },
+              "heapBeforeKiB": {
+                "median": 685.27,
+                "min": 685.27,
+                "max": 685.27
+              },
+              "heapAfterKiB": {
+                "median": 709.16,
+                "min": 709.16,
+                "max": 709.16
+              },
+              "heapCapacityBeforeKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "heapCapacityAfterKiB": {
+                "median": 1792,
+                "min": 1792,
+                "max": 1792
+              },
+              "documentsBefore": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "documentsAfter": {
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "nodesBefore": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "nodesAfter": {
+                "median": 36,
+                "min": 36,
+                "max": 36
+              },
+              "listenersBefore": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "listenersAfter": {
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "islandElements": {
+                "median": 8,
+                "min": 8,
+                "max": 8
+              }
+            }
+          }
+        }
+      },
+      "paired": {
+        "main": {
+          "loadMs": {
+            "median": -1.75,
+            "min": -28.2,
+            "max": 20.9,
+            "belowZero": 9,
+            "n": 16
+          },
+          "separateMs": {
+            "median": -2.85,
+            "min": -7.3,
+            "max": 2.3,
+            "belowZero": 12,
+            "n": 16
+          },
+          "burstMs": {
+            "median": -1.45,
+            "min": -7.2,
+            "max": 2.2,
+            "belowZero": 12,
+            "n": 16
+          }
+        },
+        "aa": {
+          "loadMs": {
+            "median": 3.85,
+            "min": -57.4,
+            "max": 16.7,
+            "belowZero": 2,
+            "n": 8
+          },
+          "separateMs": {
+            "median": 0.2,
+            "min": -2.7,
+            "max": 89.6,
+            "belowZero": 4,
+            "n": 8
+          },
+          "burstMs": {
+            "median": 0,
+            "min": -3.1,
+            "max": 2.7,
+            "belowZero": 4,
+            "n": 8
+          }
+        }
+      },
+      "traceSteps": 23,
+      "mutationRecords": 44,
+      "traceSha256": "32acff16e1bd4b5c26a5e159ecdf0467cb7d65dd43b02d9a6f90b15a8db0b5ee"
+    }
+  }
+}
