@@ -1,0 +1,4818 @@
+{
+  "revision": "b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027",
+  "browser": "156.0.8078.4",
+  "receiptSha256": "758caccee08d453a0eea00a3e2fe0754a012e3b1e813379d86b195f9131e55c3",
+  "firstReceiptSha256": "82fcdf8c9a6ce6a277a741900445e972523b80fcbd480b0529a9224751e3ec5c",
+  "preliminaryReceiptSha256": "fca967eba3def393a82bd1dee2792556b6ca2a70019a411fbd9c071cd93ecb69",
+  "replayFirst": {
+    "contexts": 64,
+    "allSemanticTracesIdentical": true,
+    "unchangedBaselineAndAssetSets": 48,
+    "correctedCopyCombinedBaselines": 16,
+    "parallelAssetOrderDifferences": 1
+  },
+  "replayPreliminary": {
+    "contexts": 80,
+    "allSemanticTracesIdentical": true,
+    "unchangedBaselineAndAssetSets": 64,
+    "correctedCopyCombinedBaselines": 16,
+    "parallelAssetOrderDifferences": 1
+  },
+  "actualContexts": 80,
+  "rankQueries": 688,
+  "shared": {
+    "ordinary": {
+      "raw": 12820,
+      "gzip6": 5289,
+      "brotli4": 5408,
+      "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+    },
+    "specialized": {
+      "raw": 10496,
+      "gzip6": 4401,
+      "brotli4": 4479,
+      "sha256": "516eda141e79758d2c2a8adc2a79a2fa391b7867d701e35736822f9ef3b33668"
+    },
+    "excludedRepeatSource": "c28ddc0a2b8c17f82075746daba4bf088254ae9995c0ee211b3a44640dc7d948"
+  },
+  "ordinaryCopy": {
+    "selected": "direct",
+    "direct": {
+      "raw": 8651,
+      "gzip6": 3701,
+      "brotli4": 3770
+    },
+    "package": {
+      "raw": 9369,
+      "gzip6": 4001,
+      "brotli4": 4066
+    },
+    "sha256": "074b71ae595a41b39b75e865d31b43835895f29623c3d1418b46aaabb4feea66"
+  },
+  "contracts": [
+    {
+      "site": "dist-perm-root-title-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+      "htmlSha256": "105057771c4660b911734f9fdc6d9c55e5740e17ac190932c20a51ded813f2d0",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6922,
+        "brotli4": 7088
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7229,
+        "brotli4": 7404
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6016,
+        "brotli4": 6138
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "8e55832b61fbc539028036b825e5e8101591beb100d7fab26feeb04eb59f5f1f"
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+      "htmlSha256": "105057771c4660b911734f9fdc6d9c55e5740e17ac190932c20a51ded813f2d0",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6922,
+        "brotli4": 7088
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7229,
+        "brotli4": 7404
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6016,
+        "brotli4": 6138
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "8e55832b61fbc539028036b825e5e8101591beb100d7fab26feeb04eb59f5f1f"
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6018,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "78816d81961f9e2ad2e22509f3adbc5c63fa2d45a455ed8eaff27715c2b76c72"
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6018,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "78816d81961f9e2ad2e22509f3adbc5c63fa2d45a455ed8eaff27715c2b76c72"
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c",
+      "htmlSha256": "b08bc7daf7f14ac6103c167d715eedb92a325fd4ccaf0ab3e9865a11895c7769",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6017,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "dc1654ba5db7caa2369010d39ba061650a2258943a3793f0f2543245c6f3c709"
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c",
+      "htmlSha256": "b08bc7daf7f14ac6103c167d715eedb92a325fd4ccaf0ab3e9865a11895c7769",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6017,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "dc1654ba5db7caa2369010d39ba061650a2258943a3793f0f2543245c6f3c709"
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+      "htmlSha256": "929107a2579efb41be0f92f03c0155e90798275d8e75eee1576e1dfd2be06758",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16934,
+        "gzip6": 7082,
+        "brotli4": 7259
+      },
+      "package": {
+        "raw": 17669,
+        "gzip6": 7390,
+        "brotli4": 7575
+      },
+      "specialized": {
+        "raw": 14610,
+        "gzip6": 6170,
+        "brotli4": 6302
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "87ba6aa62cf06a62e426270dab093acc6afaf56d05c446e074f9638e9d7cf514"
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+      "htmlSha256": "929107a2579efb41be0f92f03c0155e90798275d8e75eee1576e1dfd2be06758",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16934,
+        "gzip6": 7082,
+        "brotli4": 7259
+      },
+      "package": {
+        "raw": 17669,
+        "gzip6": 7390,
+        "brotli4": 7575
+      },
+      "specialized": {
+        "raw": 14610,
+        "gzip6": 6170,
+        "brotli4": 6302
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "87ba6aa62cf06a62e426270dab093acc6afaf56d05c446e074f9638e9d7cf514"
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+      "htmlSha256": "49a61a9a11528252b5a28fea278c50bc3d94b6754b3d023c8b63e98abd597553",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6922,
+        "brotli4": 7088
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7229,
+        "brotli4": 7404
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6016,
+        "brotli4": 6138
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "8e55832b61fbc539028036b825e5e8101591beb100d7fab26feeb04eb59f5f1f"
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+      "htmlSha256": "49a61a9a11528252b5a28fea278c50bc3d94b6754b3d023c8b63e98abd597553",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6922,
+        "brotli4": 7088
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7229,
+        "brotli4": 7404
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6016,
+        "brotli4": 6138
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "8e55832b61fbc539028036b825e5e8101591beb100d7fab26feeb04eb59f5f1f"
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "1e4111976c2d92bd5c535800e7eaa0cb7fb76c96a2a9762eaace292eea1d2d20",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6018,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "78816d81961f9e2ad2e22509f3adbc5c63fa2d45a455ed8eaff27715c2b76c72"
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "1e4111976c2d92bd5c535800e7eaa0cb7fb76c96a2a9762eaace292eea1d2d20",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6018,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "78816d81961f9e2ad2e22509f3adbc5c63fa2d45a455ed8eaff27715c2b76c72"
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c",
+      "htmlSha256": "f6d45f351859eb4d1b3183029210716d57c6a82605706eb3dece84a8689f2867",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6017,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "dc1654ba5db7caa2369010d39ba061650a2258943a3793f0f2543245c6f3c709"
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c",
+      "htmlSha256": "f6d45f351859eb4d1b3183029210716d57c6a82605706eb3dece84a8689f2867",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16622,
+        "gzip6": 6924,
+        "brotli4": 7089
+      },
+      "package": {
+        "raw": 17357,
+        "gzip6": 7230,
+        "brotli4": 7406
+      },
+      "specialized": {
+        "raw": 14298,
+        "gzip6": 6017,
+        "brotli4": 6140
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "dc1654ba5db7caa2369010d39ba061650a2258943a3793f0f2543245c6f3c709"
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+      "htmlSha256": "700aaa1ab15544fef22cccc8312e3f23c6b1ca723b77b8e2810f932b6e168e78",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16934,
+        "gzip6": 7082,
+        "brotli4": 7259
+      },
+      "package": {
+        "raw": 17669,
+        "gzip6": 7390,
+        "brotli4": 7575
+      },
+      "specialized": {
+        "raw": 14610,
+        "gzip6": 6170,
+        "brotli4": 6302
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "87ba6aa62cf06a62e426270dab093acc6afaf56d05c446e074f9638e9d7cf514"
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "id",
+      "hidden": "hidden",
+      "container": "search-results",
+      "arrayKey": "items",
+      "initialRows": 164,
+      "sourceSha256": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+      "htmlSha256": "700aaa1ab15544fef22cccc8312e3f23c6b1ca723b77b8e2810f932b6e168e78",
+      "baseline": "direct",
+      "direct": {
+        "raw": 16934,
+        "gzip6": 7082,
+        "brotli4": 7259
+      },
+      "package": {
+        "raw": 17669,
+        "gzip6": 7390,
+        "brotli4": 7575
+      },
+      "specialized": {
+        "raw": 14610,
+        "gzip6": 6170,
+        "brotli4": 6302
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "87ba6aa62cf06a62e426270dab093acc6afaf56d05c446e074f9638e9d7cf514"
+    }
+  ],
+  "permutationInvariant": [
+    {
+      "site": "dist-perm-root-title-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "ad8f97780972723241c1c7be5412fe58a01aaa5a28eb6e49ddc723ebc690a2c9"
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "ad8f97780972723241c1c7be5412fe58a01aaa5a28eb6e49ddc723ebc690a2c9"
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "ad8f97780972723241c1c7be5412fe58a01aaa5a28eb6e49ddc723ebc690a2c9"
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "ad8f97780972723241c1c7be5412fe58a01aaa5a28eb6e49ddc723ebc690a2c9"
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "rows": 164,
+      "queries": 43,
+      "traceSha256": "cf27faf047fd17dc144bfeebf35590eb08fe64660d0d4ec5506b37e1202f91b3"
+    }
+  ],
+  "negative": [
+    {
+      "name": "custom focus",
+      "reason": "search.js:135: Require closed adoption options and scroll preservation disabled"
+    },
+    {
+      "name": "scroll active",
+      "reason": "search.js:135: Require closed adoption options and scroll preservation disabled"
+    },
+    {
+      "name": "template option",
+      "reason": "search.js:135: Require closed adoption options and scroll preservation disabled"
+    },
+    {
+      "name": "nonempty create",
+      "reason": "search.js:140: Require empty create callback (no create/cleanup effects)"
+    },
+    {
+      "name": "computed key",
+      "reason": "search.js:136: Only direct own item key"
+    },
+    {
+      "name": "dynamic factory",
+      "reason": "search.js:139: Require existing row cursor factory"
+    },
+    {
+      "name": "cursor escaped",
+      "reason": "search.js:134: Adoption cursor escapes"
+    },
+    {
+      "name": "extra row update",
+      "reason": "search.js:141: Require one update assignment"
+    },
+    {
+      "name": "unknown child topology",
+      "reason": "search.js:135: Unproved child-node topology"
+    },
+    {
+      "name": "duplicate container",
+      "reason": "search.js:135: Missing or duplicate container IDs"
+    }
+  ],
+  "holdout": {
+    "contract": {
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "code",
+      "hidden": "off",
+      "container": "board",
+      "arrayKey": "parts",
+      "initialRows": 3,
+      "sourceSha256": "5347e5a158de4b05f76ea5fa95eb6f54556da2dcdc998f2cc013cef56d7c78a7",
+      "htmlSha256": "7a6f122eb4393a587d66e131a71159db209dd1d3a6ecbcf8dc95bb91b2ae3238"
+    },
+    "positive": {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "focus": "third",
+      "hidden": true,
+      "cursor": 3
+    },
+    "negatives": [
+      {
+        "name": "duplicate",
+        "error": "Closed permutation unknown or duplicate key"
+      },
+      {
+        "name": "new key",
+        "error": "Closed permutation unknown or duplicate key"
+      },
+      {
+        "name": "missing",
+        "error": "Closed permutation changed cardinality or DOM ownership"
+      },
+      {
+        "name": "flag type",
+        "error": "Closed permutation wants own primitive key and boolean flag"
+      },
+      {
+        "name": "getter",
+        "error": "Closed permutation wants own primitive key and boolean flag"
+      }
+    ],
+    "unsubscribed": true,
+    "remaining": 0
+  },
+  "nativeCopyGraphs": [
+    {
+      "site": "dist-perm-root-title-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "copyRoutes": [
+        "examples/index.html",
+        "guide/install/index.html",
+        "guide/migration/index.html",
+        "guide/navigation/index.html",
+        "guide/preview/index.html",
+        "guide/theme/index.html",
+        "guide/versions/index.html",
+        "guide/writing/index.html",
+        "index.html",
+        "reference/api/index.html",
+        "reference/cli/index.html",
+        "reference/index.html"
+      ],
+      "copyGeneratedSha": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "sharedVendorRemoved": true,
+      "searchRetainsRuntime": true,
+      "counterInlineRetainsRuntime": true
+    }
+  ],
+  "budget": [
+    {
+      "site": "dist-perm-root-title-0",
+      "bestOrdinary": 21185,
+      "bestSpecialized": 20279,
+      "savedGzip": 906,
+      "searchStepOrdinary": 14658,
+      "searchStepSpecialized": 13752,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "bestOrdinary": 25211,
+      "bestSpecialized": 24323,
+      "savedGzip": 888,
+      "searchStepOrdinary": 6017,
+      "searchStepSpecialized": 6017,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "bestOrdinary": 46128,
+      "bestSpecialized": 45222,
+      "savedGzip": 906,
+      "searchStepOrdinary": 39601,
+      "searchStepSpecialized": 38695,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "bestOrdinary": 50155,
+      "bestSpecialized": 49267,
+      "savedGzip": 888,
+      "searchStepOrdinary": 30961,
+      "searchStepSpecialized": 30961,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "bestOrdinary": 46139,
+      "bestSpecialized": 45232,
+      "savedGzip": 907,
+      "searchStepOrdinary": 39612,
+      "searchStepSpecialized": 38705,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "bestOrdinary": 50164,
+      "bestSpecialized": 49276,
+      "savedGzip": 888,
+      "searchStepOrdinary": 30970,
+      "searchStepSpecialized": 30970,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "bestOrdinary": 46632,
+      "bestSpecialized": 45720,
+      "savedGzip": 912,
+      "searchStepOrdinary": 40017,
+      "searchStepSpecialized": 39105,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "bestOrdinary": 50745,
+      "bestSpecialized": 49857,
+      "savedGzip": 888,
+      "searchStepOrdinary": 31374,
+      "searchStepSpecialized": 31374,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "bestOrdinary": 21223,
+      "bestSpecialized": 20317,
+      "savedGzip": 906,
+      "searchStepOrdinary": 14692,
+      "searchStepSpecialized": 13786,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "bestOrdinary": 25253,
+      "bestSpecialized": 24365,
+      "savedGzip": 888,
+      "searchStepOrdinary": 6050,
+      "searchStepSpecialized": 6050,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "bestOrdinary": 46190,
+      "bestSpecialized": 45284,
+      "savedGzip": 906,
+      "searchStepOrdinary": 39659,
+      "searchStepSpecialized": 38753,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "bestOrdinary": 50221,
+      "bestSpecialized": 49333,
+      "savedGzip": 888,
+      "searchStepOrdinary": 31018,
+      "searchStepSpecialized": 31018,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "bestOrdinary": 46199,
+      "bestSpecialized": 45292,
+      "savedGzip": 907,
+      "searchStepOrdinary": 39668,
+      "searchStepSpecialized": 38761,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "bestOrdinary": 50230,
+      "bestSpecialized": 49342,
+      "savedGzip": 888,
+      "searchStepOrdinary": 31027,
+      "searchStepSpecialized": 31027,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "bestOrdinary": 46682,
+      "bestSpecialized": 45770,
+      "savedGzip": 912,
+      "searchStepOrdinary": 40063,
+      "searchStepSpecialized": 39151,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "bestOrdinary": 50802,
+      "bestSpecialized": 49914,
+      "savedGzip": 888,
+      "searchStepOrdinary": 31421,
+      "searchStepSpecialized": 31421,
+      "coldSearchGate": null
+    }
+  ],
+  "mixedBudget": [
+    {
+      "site": "dist-perm-root-title-1",
+      "bestOrdinary": 25211,
+      "nativeCopyOrdinarySearch": 25320,
+      "nativeCopySpecializedSearch": 24414,
+      "savedGzip": 797,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "bestOrdinary": 50155,
+      "nativeCopyOrdinarySearch": 50263,
+      "nativeCopySpecializedSearch": 49357,
+      "savedGzip": 798,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "bestOrdinary": 50164,
+      "nativeCopyOrdinarySearch": 50274,
+      "nativeCopySpecializedSearch": 49367,
+      "savedGzip": 797,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "bestOrdinary": 50745,
+      "nativeCopyOrdinarySearch": 50857,
+      "nativeCopySpecializedSearch": 49945,
+      "savedGzip": 800,
+      "coldCopyOrdinary": 10362,
+      "coldCopySpecialized": 8059,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "bestOrdinary": 25253,
+      "nativeCopyOrdinarySearch": 25364,
+      "nativeCopySpecializedSearch": 24458,
+      "savedGzip": 795,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "bestOrdinary": 50221,
+      "nativeCopyOrdinarySearch": 50331,
+      "nativeCopySpecializedSearch": 49425,
+      "savedGzip": 796,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "bestOrdinary": 50230,
+      "nativeCopyOrdinarySearch": 50340,
+      "nativeCopySpecializedSearch": 49433,
+      "savedGzip": 797,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "bestOrdinary": 50802,
+      "nativeCopyOrdinarySearch": 50912,
+      "nativeCopySpecializedSearch": 50000,
+      "savedGzip": 802,
+      "coldCopyOrdinary": 10367,
+      "coldCopySpecialized": 8064,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    }
+  ],
+  "actualJourneys": [
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 21667,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 15140,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 20779,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 14252,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 21185,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 14658,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 20279,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 13752,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 25211,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12667,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 6017,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 24323,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11779,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 6017,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 27623,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 10824,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 26717,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 9918,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 25320,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 10824,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 24414,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 9918,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "03719c755c9fb0452a99f768d26ec5be4f1241042370e4eb0ff7aa5ccae96376",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46611,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40084,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45723,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39196,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46128,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39601,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45222,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 38695,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50155,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12667,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 30961,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49267,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11779,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 30961,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52566,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35767,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 51660,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34861,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50263,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35767,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 49357,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34861,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46620,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40093,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45732,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39205,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46139,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39612,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45232,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 38705,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50164,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12667,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 30970,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49276,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11779,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 30970,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52577,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35778,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 51670,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10272,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34871,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50274,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35778,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 49367,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7969,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34871,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6527,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "3e082c3c6e6ef5aa9d3bec7d2275a9ebd202a8752f3ef7eeb8e238de40c50cad",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 47112,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40497,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46224,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39609,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46632,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40017,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45720,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39105,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50745,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12756,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31374,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49857,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11868,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31374,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 53160,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10362,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 36183,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52248,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10362,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35271,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50857,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 8059,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 36183,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 49945,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 8059,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35271,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6615,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "f514abad7859b3afec407feeb7a99756fb77ae8b78c77dabadc1391182596289",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 21704,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 15173,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 20816,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 14285,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 21223,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 14692,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 20317,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 13786,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 25253,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12672,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 6050,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 24365,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11784,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 6050,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 27667,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 10858,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 26761,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 9952,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 25364,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 10858,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 24458,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 9952,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "5c5fe53d74733dbd2260c1f6592f8f4783e14978f555720fd000317840ce81b1",
+        "visible": 54,
+        "focus": 110,
+        "mutations": 112,
+        "moves": 1,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46672,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40141,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45784,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39253,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46190,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39659,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45284,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 38753,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50221,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12672,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31018,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49333,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11784,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31018,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52634,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35825,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 51728,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34919,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50331,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35825,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 49425,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34919,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46681,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40150,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45793,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39262,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46199,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39668,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45292,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 38761,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50230,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12672,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31027,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49342,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11784,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31027,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52643,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35834,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 51736,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10278,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34927,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50340,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35834,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 49433,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 7975,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 34927,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6531,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "b61251ba40479992545a2818d7904c31400e12bbd90942be6c596ff640395ea3",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 47163,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40544,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46275,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39656,
+          "assets": 5
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 46682,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 40063,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 45770,
+      "steps": [
+        {
+          "route": "_search/",
+          "gzip": 39151,
+          "assets": 4
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "shared-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 50802,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 12762,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31421,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "shared-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 49914,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 11874,
+          "assets": 6
+        },
+        {
+          "route": "_search/",
+          "gzip": 31421,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "combined-ordinary",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 53215,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10367,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 36229,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "combined-specialized",
+      "copyStandalone": false,
+      "retainsLume": true,
+      "gzip": 52303,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 10367,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35317,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "native-copy-combined-ordinary",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50912,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 8064,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 36229,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "native-copy-combined-specialized",
+      "copyStandalone": true,
+      "retainsLume": true,
+      "gzip": 50000,
+      "steps": [
+        {
+          "route": "guide/install/",
+          "gzip": 8064,
+          "assets": 5
+        },
+        {
+          "route": "_search/",
+          "gzip": 35317,
+          "assets": 2
+        },
+        {
+          "route": "follow result / back",
+          "gzip": 6619,
+          "assets": 1
+        },
+        {
+          "route": "_search/ revisit",
+          "gzip": 0,
+          "assets": 0
+        }
+      ],
+      "focusedReorder": {
+        "label": "focused reorder",
+        "hash": "61c9426d71cc92ee205ab660b13d06897b786d4dec4d9bb478c360494590a6be",
+        "visible": 55,
+        "focus": 110,
+        "mutations": 219,
+        "moves": 55,
+        "movedFocus": true
+      },
+      "persisted": [
+        false
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "round": 0,
+      "role": "combined-ordinary",
+      "samples": [
+        {
+          "mutate": 1.7000000001862645,
+          "frameProxy": 19
+        },
+        {
+          "mutate": 1.6000000005587935,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1.400000000372529,
+          "frameProxy": 33.60000000055879
+        },
+        {
+          "mutate": 1.2999999998137355,
+          "frameProxy": 32.89999999944121
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.59999999962747
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 33.10000000055879
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 37.5
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 29.299999999813735
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 1.199999999254942,
+          "frameProxy": 33.39999999944121
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 34.60000000055879
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 35.09999999962747
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 30.200000000186265
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 36
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1284488,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1740588,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 794704,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 0,
+      "role": "combined-specialized",
+      "samples": [
+        {
+          "mutate": 1.3999999994412065,
+          "frameProxy": 5.8999999994412065
+        },
+        {
+          "mutate": 2,
+          "frameProxy": 29.700000000186265
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.10000000055879
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 35.39999999944121
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 31.299999999813735
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 34.80000000074506
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 31.799999999813735
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 36.200000000186265
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 30.5
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 34.09999999962747
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 32.60000000055879
+        },
+        {
+          "mutate": 1.199999999254942,
+          "frameProxy": 34
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 32.69999999925494
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.40000000037253
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1592380,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 1250488,
+          "backingStorageSize": 15111
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1745516,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 793160,
+          "backingStorageSize": 15086
+        }
+      }
+    },
+    {
+      "round": 0,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 1.5,
+          "frameProxy": 17.700000000186265
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 36.90000000037253
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 29.899999999441206
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.700000000186265
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 33
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1.7999999998137355,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 35.299999999813735
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 31.399999999441206
+        },
+        {
+          "mutate": 0.8000000007450581,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 33.59999999962747
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 33.10000000055879
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 33.299999999813735
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596800,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1415792,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1740512,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 796008,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 1.599999999627471,
+          "frameProxy": 12.799999999813735
+        },
+        {
+          "mutate": 1.400000000372529,
+          "frameProxy": 32.700000000186265
+        },
+        {
+          "mutate": 2.099999999627471,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.09999999962747
+        },
+        {
+          "mutate": 10.900000000372529,
+          "frameProxy": 58.30000000074506
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 38.5
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 23.699999999254942
+        },
+        {
+          "mutate": 1.1000000005587935,
+          "frameProxy": 29.700000000186265
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.39999999944121
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 35.200000000186265
+        },
+        {
+          "mutate": 1.1000000005587935,
+          "frameProxy": 31.40000000037253
+        },
+        {
+          "mutate": 0.7000000001862645,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.5
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1252208,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1738620,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 795208,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "combined-specialized",
+      "samples": [
+        {
+          "mutate": 1.2999999998137355,
+          "frameProxy": 5.2000000001862645
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 29.200000000186265
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.09999999962747
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.60000000055879
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 33.09999999962747
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 35.89999999944121
+        },
+        {
+          "mutate": 1.1000000005587935,
+          "frameProxy": 30.800000000745058
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 0.8999999994412065,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 0.8000000007450581,
+          "frameProxy": 33.30000000074506
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.39999999944121
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 0.900000000372529,
+          "frameProxy": 33.5
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1592380,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1249264,
+          "backingStorageSize": 15111
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1745512,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 792224,
+          "backingStorageSize": 15086
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "combined-ordinary",
+      "samples": [
+        {
+          "mutate": 1.2999999998137355,
+          "frameProxy": 24.299999999813735
+        },
+        {
+          "mutate": 1.2999999998137355,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 35.09999999962747
+        },
+        {
+          "mutate": 1.400000000372529,
+          "frameProxy": 31.5
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.09999999962747
+        },
+        {
+          "mutate": 1.2000000001862645,
+          "frameProxy": 33.700000000186265
+        },
+        {
+          "mutate": 1.2999999998137355,
+          "frameProxy": 32.90000000037253
+        },
+        {
+          "mutate": 0.7999999998137355,
+          "frameProxy": 33.40000000037253
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 0.6999999992549419,
+          "frameProxy": 33.39999999944121
+        },
+        {
+          "mutate": 0.7000000001862645,
+          "frameProxy": 39.299999999813735
+        },
+        {
+          "mutate": 0.7000000001862645,
+          "frameProxy": 27.300000000745058
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 37.09999999962747
+        },
+        {
+          "mutate": 1.099999999627471,
+          "frameProxy": 29.700000000186265
+        },
+        {
+          "mutate": 0.7000000001862645,
+          "frameProxy": 33.59999999962747
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596800,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1610440,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1738544,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 796832,
+          "backingStorageSize": 17410
+        }
+      }
+    }
+  ]
+}
