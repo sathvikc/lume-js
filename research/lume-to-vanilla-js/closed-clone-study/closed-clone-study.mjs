@@ -32,6 +32,21 @@ function parse(source,name){
   const symbol=n=>ts.isShorthandPropertyAssignment(n.parent)&&n.parent.name===n ? checker.getShorthandAssignmentValueSymbol(n.parent) : checker.getSymbolAtLocation(n);
   const nodes=[];walk(f,n=>nodes.push(n));
   for(const n of nodes){
+    // The identifier pass below detects Lume and globalThis.Lume, but
+    // bracket notation must also refuse alternate access to that global.
+    // Dynamic indexing of a directly named global object is unproved.
+    if(ts.isElementAccessExpression(n)&&(
+      (str(n.argumentExpression,'Lume')||ts.isNoSubstitutionTemplateLiteral(n.argumentExpression)&&n.argumentExpression.text==='Lume')||
+      ts.isIdentifier(n.expression)&&['window','globalThis','self'].includes(n.expression.text)))
+      fail(n,'Unproved alternate global runtime access');
+    if(ts.isIdentifier(n)&&['window','globalThis','self'].includes(n.text)&&!symbol(n)&&
+      !(ts.isPropertyAccessExpression(n.parent)&&n.parent.expression===n))
+      fail(n,'Global object escape is outside the proof');
+    if(ts.isPropertyAccessExpression(n)&&['defaultView','globalThis','__proto__','constructor','prototype'].includes(n.name.text))
+      fail(n,'Reflective or ambient access is outside the proof');
+    if(ts.isPropertyAccessExpression(n)&&ts.isIdentifier(n.expression)&&['window','globalThis','self'].includes(n.expression.text)&&
+      ['window','self','top','parent','opener','frames'].includes(n.name.text))
+      fail(n,'Global object alias is outside the proof');
     if(ts.isWithStatement(n)||ts.isImportDeclaration(n)||ts.isExportDeclaration(n)||
       (ts.isIdentifier(n)&&['eval','Function','__lumeClosedOwner','__lumeClosedBind'].includes(n.text)))
       fail(n,'Unsupported dynamic code/import/generated identifier');
@@ -126,6 +141,51 @@ function parse(source,name){
     }
     writes.push({assignment,key:p.name.text});
   }
+  // Element keys must provably be primitive before use; an object key
+  // can run arbitrary user code during ToPropertyKey (including another
+  // owner's event/batch). Merely checking the identifier syntax is unsafe.
+  // Follow only literals, local let/const literal assignments, or every
+  // direct invocation of a private const-arrow parameter. Any other use
+  // or write of the key binding refuses this narrow experiment.
+  const literalKey=n=>(ts.isStringLiteral(n)||ts.isNumericLiteral(n))&&!reserved.has(n.text);
+  function verifyKey(value,visiting=new Set()){
+    if(literalKey(value))return true;
+    if(!ts.isIdentifier(value))return false;
+    const sym=symbol(value),decl=sym?.valueDeclaration;
+    if(!decl||visiting.has(decl))return false;
+    const seen=new Set(visiting).add(decl);
+    const refs=nodes.filter(n=>ts.isIdentifier(n)&&symbol(n)===sym);
+    const legalRead=ref=>{
+      const parent=ref.parent;
+      if(ts.isElementAccessExpression(parent)&&parent.argumentExpression===ref&&!parent.questionDotToken)return true;
+      if(!ts.isCallExpression(parent)||!parent.arguments.includes(ref)||!ts.isIdentifier(parent.expression))return false;
+      const fn=symbol(parent.expression)?.valueDeclaration;
+      return !!fn&&constDecl(fn)&&ts.isArrowFunction(fn.initializer)&&
+        fn.initializer.parameters.length===parent.arguments.length;
+    };
+    if(ts.isVariableDeclaration(decl)&&ts.isIdentifier(decl.name)&&decl.initializer&&
+      ts.isVariableDeclarationList(decl.parent)&&!!(decl.parent.flags&(ts.NodeFlags.Let|ts.NodeFlags.Const))&&
+      ts.isVariableStatement(decl.parent.parent)&&decl.parent.declarations.length===1&&literalKey(decl.initializer)){
+      return refs.every(ref=>{
+        if(ref===decl.name||legalRead(ref))return true;
+        const a=ref.parent;
+        return ts.isBinaryExpression(a)&&a.left===ref&&a.operatorToken.kind===ts.SyntaxKind.EqualsToken&&
+          ts.isExpressionStatement(a.parent)&&literalKey(a.right);
+      });
+    }
+    if(ts.isParameter(decl)&&ts.isIdentifier(decl.name)&&!decl.initializer&&!decl.dotDotDotToken&&
+      ts.isArrowFunction(decl.parent)&&constDecl(decl.parent.parent)&&refs.every(ref=>ref===decl.name||legalRead(ref))){
+      const fn=decl.parent.parent,idx=decl.parent.parameters.indexOf(decl);
+      const callers=nodes.filter(n=>ts.isIdentifier(n)&&symbol(n)===symbol(fn.name)&&n!==fn.name);
+      return callers.length>0&&callers.every(ref=>{
+        const c=ref.parent;
+        return ts.isCallExpression(c)&&c.expression===ref&&!c.questionDotToken&&
+          c.arguments.length===decl.parent.parameters.length&&
+          verifyKey(c.arguments[idx],seen);
+      });
+    }
+    return false;
+  }
   const batches=nodes.filter(n=>lumeCall(n,'batch'));
   for(const c of batches){
     const fn=c.arguments[0];
@@ -140,7 +200,7 @@ function parse(source,name){
       const verifyData=(value)=>{
         if(ts.isStringLiteral(value)||ts.isNumericLiteral(value)||[ts.SyntaxKind.NullKeyword,ts.SyntaxKind.TrueKeyword,ts.SyntaxKind.FalseKeyword].includes(value.kind))return true;
         if(ts.isPropertyAccessExpression(value)&&!value.questionDotToken&&!reserved.has(value.name.text))return verifyData(value.expression);
-        if(ts.isElementAccessExpression(value)&&!value.questionDotToken&&(ts.isIdentifier(value.argumentExpression)||ts.isStringLiteral(value.argumentExpression)))return verifyData(value.expression);
+        if(ts.isElementAccessExpression(value)&&!value.questionDotToken)return verifyKey(value.argumentExpression)&&verifyData(value.expression);
         if(!ts.isIdentifier(value))return false;
         const declaration=symbol(value)?.valueDeclaration;
         if(!declaration||!constDecl(declaration)||checked.has(declaration))return false;

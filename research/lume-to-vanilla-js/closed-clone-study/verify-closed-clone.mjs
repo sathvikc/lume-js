@@ -21,6 +21,7 @@ const banner='/*! Lume.js 2.8.0 | MIT License */\n';
 const min=x=>esbuild.transformSync(x,{minify:true,target:'es2020',legalComments:'none'}).code;
 const orig=source;
 const scope=compileClosedClone(orig,read(root+'/dist-copy-root/guide/install/index.html').toString());
+assert(!/\b(?:Lume|Proxy|import)\b/.test(min(scope.code)),'Explicit runtime/import/Proxy in emitted real source');
 const hold=compileClosedClone(orig,read(root+'/dist-copy-sub/reference/cli/index.html').toString());
 assert.equal(scope.code,hold.code);
 const shared=read(root+'/dist-copy-root/_lume/lume.global.js');
@@ -47,6 +48,11 @@ const controls=[
  ['direct store read',orig.replace("store.status='';","console.log(store.status);store.status='';")],
  ['async batch',orig.replace('Lume.batch(()=>','Lume.batch(async()=>')],
  ['external handler',orig.replace("Lume.stringAttr('dir')","Lume.stringAttr('href')")],
+ ['review: static global bracket batch',orig.replace('Lume.batch(()=>',"window['Lume'].batch(()=>")],
+ ['review: computed global bracket batch',orig.replace('Lume.batch(()=>',"window['Lu'+'me'].batch(()=>")],
+ ['review: global object alias',orig.replace('const labels=','const ambient=window;const labels=').replace('Lume.batch(()=>',"ambient['Lu'+'me'].batch(()=>")],
+ ['review: document ambient alias',orig.replace('Lume.batch(()=>',"document.defaultView['Lu'+'me'].batch(()=>")],
+
 ];
 for(const [name,input] of controls){assert.notEqual(input,orig);let message;try{compileClosedClone(input,read(root+'/dist-copy-root/guide/install/index.html').toString())}catch(e){message=e.message}assert(message,name);r.negative.push({name,message});}
 // Independent authored mini pattern: renamed owner/template/selector + text
@@ -60,6 +66,39 @@ Lume.bindDom(clone,record,{immediate:true,handlers:[Lume.on('click'),Lume.string
 slot.append(clone);
 }})();`;
 const holdHtml='<template class="stamp"><div><button type="button" data-onclick="act" data-bind="caption" data-title="tip"></button></div></template><div class="slot"></div><div class="slot"></div>';
+// Independent review counterexample: ToPropertyKey in a batch can
+// synchronously enter a second owner. Lume's global batch defers that
+// owner's DOM write; the previous per-owner helper flushed it too soon.
+const nestedKeySrc=`(()=>{if(typeof Lume==='undefined'||!document.body)return;
+const labels=JSON.parse('{"value":"done"}');let inNested=false;
+const template=document.querySelector('template.stamp');
+for(const slot of document.querySelectorAll('.slot')){
+const clone=template.content.firstElementChild.cloneNode(true);
+const record=Lume.state({caption:'ready',tip:'start',act(){
+ const key={toString(){if(!inNested){inNested=true;document.querySelectorAll('.slot button')[1].click();window.seen=document.querySelectorAll('.slot button')[1].textContent;inNested=false;}return 'value';}};
+ Lume.batch(()=>{record.caption=labels[key];record.tip='finish';});
+}});
+Lume.bindDom(clone,record,{immediate:true,handlers:[Lume.on('click'),Lume.stringAttr('title')]});slot.append(clone);
+}})();`;
+for(const [name,input] of [
+  ['review: object key synchronous reentry',nestedKeySrc],
+  ['review: private key with unknown reassignment',nestedKeySrc.replace("const key={toString(){if(!inNested){inNested=true;document.querySelectorAll('.slot button')[1].click();window.seen=document.querySelectorAll('.slot button')[1].textContent;inNested=false;}return 'value';}};","let key='value';key=window.dynamicKey;")],
+  ['review: key with reserved literal',nestedKeySrc.replace("const key={toString(){if(!inNested){inNested=true;document.querySelectorAll('.slot button')[1].click();window.seen=document.querySelectorAll('.slot button')[1].textContent;inNested=false;}return 'value';}};","const key='constructor';")],
+  ...[
+    "let key='value';key+='x';",
+    "let key='value';[key]=[window.dynamicKey];",
+    "let key=1;key++;",
+    "let key='value';for(key of ['value']){}",
+    "let key='value';const leak=()=>{key=window.dynamicKey};",
+    "const key=window.dynamicKey;",
+  ].map((key,i)=>['review: key binding mutation/unknown '+i,(()=>{const input=nestedKeySrc.replace(/const key=\{toString.*?return 'value';\}\};/,key);assert.notEqual(input,nestedKeySrc);return input})()]),
+]){assert.notEqual(input,holdSrc);let message;try{compileClosedClone(input,holdHtml)}catch(e){message=e.message}assert(message,name);r.negative.push({name,message});}
+const hiddenRuntimeSrc=holdSrc.replace('Lume.batch(()=>',"window['Lume'].batch(()=>");
+for(const [name,input] of [
+ ['review: exact bracket runtime clone',hiddenRuntimeSrc],
+ ['review: template literal bracket',holdSrc.replace('Lume.batch(()=>','window[`Lume`].batch(()=>')],
+ ['review: arbitrary receiver bracket',holdSrc.replace('Lume.batch(()=>',"window.someAlias['Lume'].batch(()=>")],
+]){assert.notEqual(input,holdSrc);let message;try{compileClosedClone(input,holdHtml)}catch(e){message=e.message}assert(message,name);r.negative.push({name,message});}
 const synthetic=compileClosedClone(holdSrc,holdHtml);
 r.holdout={sourceSha:hash(holdSrc),plan:synthetic.plan};
 let role='original',mount='root',locale='',encoding='identity',traffic=[];
@@ -71,7 +110,11 @@ const server=createServer((req,res)=>{
   if(!rel||rel.endsWith('/'))rel+='index.html';
   if(!rel||rel.includes('..')){res.writeHead(404).end();return;}
   let buffer;
-  if(rel==='holdout.html'){buffer=Buffer.from('<!doctype html><meta charset="utf-8">'+holdHtml+'<script defer src="holdout.js"></script>');}
+  if(rel==='hidden-runtime.html'){buffer=Buffer.from('<!doctype html><meta charset="utf-8">'+holdHtml+'<script defer src="hidden-runtime.js"></script>');}
+  else if(rel==='hidden-runtime.js'){buffer=Buffer.from(shared.toString()+';\n'+hiddenRuntimeSrc);}
+  else if(rel==='nested-key.html'){buffer=Buffer.from('<!doctype html><meta charset="utf-8">'+holdHtml+'<script defer src="nested-key.js"></script>');}
+  else if(rel==='nested-key.js'){buffer=Buffer.from(shared.toString()+';\n'+nestedKeySrc);}
+  else if(rel==='holdout.html'){buffer=Buffer.from('<!doctype html><meta charset="utf-8">'+holdHtml+'<script defer src="holdout.js"></script>');}
   else if(rel==='holdout.js'){
     buffer=role==='generated'?Buffer.from(synthetic.code):Buffer.from(shared.toString()+';\n'+holdSrc);
   }else{
@@ -176,6 +219,19 @@ try{
       const p=await ctx.newPage();await p.goto(url('holdout.html'));const btn=p.locator('.slot button');assert.deepEqual(await btn.allTextContents(),['ready','ready']);await btn.first().click();assert.deepEqual(await btn.allTextContents(),['done','ready']);assert.equal(await btn.first().getAttribute('title'),'finish');assert.equal(await btn.last().getAttribute('title'),'start');r.holdout[role]='pass';
     }finally{await ctx.close()}
   }
+  // Reproduce the independent witness on original pinned real browser
+  // runtime. Refusal above is intentional; no corrected code is emitted.
+  {const ctx=await browser.newContext();try{
+    const p=await ctx.newPage();await p.goto(url('nested-key.html'));
+    const btn=p.locator('.slot button');await btn.first().click();
+    assert.equal(await p.evaluate(()=>window.seen),'ready');
+    assert.deepEqual(await btn.allTextContents(),['done','done']);
+    r.peerWitness={originalObserved:'ready',previousGeneratedObserved:'done',final:['done','done'],corrected:'refused before emission'};
+    await p.goto(url('hidden-runtime.html'));await p.locator('.slot button').first().click();
+    assert.deepEqual(await p.locator('.slot button').allTextContents(),['done','ready']);
+    r.peerRuntimeWitness={original:['done','ready'],previousGenerated:'TypeError and left initial text',corrected:'refused before emission'};
+
+  }finally{await ctx.close()}}
   for(mount of ['root','sub'])for(encoding of ['identity','gzip','br'])for(role of ['shared','bundle','generated']){
     const ctx=await contextMock();const p=await ctx.newPage();const steps=[];
     try{

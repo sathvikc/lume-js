@@ -135,6 +135,70 @@
     {
       "name": "external handler",
       "message": "browser.js:41:104: Only immutable click and inert string attributes"
+    },
+    {
+      "name": "review: static global bracket batch",
+      "message": "browser.js:25:13: Unproved alternate global runtime access"
+    },
+    {
+      "name": "review: computed global bracket batch",
+      "message": "browser.js:25:13: Unproved alternate global runtime access"
+    },
+    {
+      "name": "review: global object alias",
+      "message": "browser.js:5:19: Global object escape is outside the proof"
+    },
+    {
+      "name": "review: document ambient alias",
+      "message": "browser.js:25:13: Reflective or ambient access is outside the proof"
+    },
+    {
+      "name": "review: object key synchronous reentry",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: private key with unknown reassignment",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key with reserved literal",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 0",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 1",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 2",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 3",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 4",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: key binding mutation/unknown 5",
+      "message": "browser.js:8:18: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "review: exact bracket runtime clone",
+      "message": "browser.js:5:60: Unproved alternate global runtime access"
+    },
+    {
+      "name": "review: template literal bracket",
+      "message": "browser.js:5:60: Unproved alternate global runtime access"
+    },
+    {
+      "name": "review: arbitrary receiver bracket",
+      "message": "browser.js:5:60: Unproved alternate global runtime access"
     }
   ],
   "parity": [
@@ -1905,68 +1969,68 @@
       "variant": "shared",
       "samples": [
         {
-          "mutation": 0.5999999999767169,
-          "paintProxy": 27.300000000046566
-        },
-        {
-          "mutation": 0.40000000002328306,
-          "paintProxy": 26.099999999976717
-        },
-        {
-          "mutation": 57.90000000002328,
-          "paintProxy": 99.69999999995343
-        },
-        {
           "mutation": 0.5,
-          "paintProxy": 26.599999999976717
+          "paintProxy": 25.100000000093132
         },
         {
-          "mutation": 0.6000000000931323,
-          "paintProxy": 29
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 26.800000000046566
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.5999999998603
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 27.5
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.399999999906868
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 28.4000000001397
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.199999999953434
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.5999999998603
+          "mutation": 1,
+          "paintProxy": 28.800000000046566
         },
         {
           "mutation": 0.30000000004656613,
-          "paintProxy": 24.5
-        },
-        {
-          "mutation": 0.7999999998137355,
-          "paintProxy": 25
+          "paintProxy": 28
         },
         {
           "mutation": 0.5,
-          "paintProxy": 27.199999999953434
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.4000000001397
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.300000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.5
         },
         {
           "mutation": 0.4000000001396984,
-          "paintProxy": 24.9000000001397
+          "paintProxy": 29.300000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 30.0999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29.4000000001397
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.8000000000465661,
+          "paintProxy": 20.899999999906868
         }
       ],
       "before": {
@@ -1981,8 +2045,8 @@
       },
       "heap": {
         "usedSize": 827028,
-        "totalSize": 1835008,
-        "embedderHeapUsedSize": 741832,
+        "totalSize": 2097152,
+        "embedderHeapUsedSize": 1076384,
         "backingStorageSize": 14712
       }
     },
@@ -1992,55 +2056,59 @@
       "samples": [
         {
           "mutation": 0.6000000000931323,
-          "paintProxy": 27.4000000001397
-        },
-        {
-          "mutation": 0.8999999999068677,
-          "paintProxy": 29
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 28.800000000046566
-        },
-        {
-          "mutation": 1.3000000000465661,
-          "paintProxy": 29
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.399999999906868
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 29
+          "paintProxy": 34.4000000001397
         },
         {
           "mutation": 0.5,
-          "paintProxy": 26.300000000046566
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.699999999953434
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 25.100000000093132
-        },
-        {
-          "mutation": 0.6000000000931323,
-          "paintProxy": 22.200000000186265
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 24.800000000046566
-        },
-        {
-          "mutation": 0.5999999998603016,
           "paintProxy": 25
         },
         {
-          "mutation": 4.800000000046566,
-          "paintProxy": 26.600000000093132
+          "mutation": 2.3999999999068677,
+          "paintProxy": 21.0999999998603
+        },
+        {
+          "mutation": 2.7000000001862645,
+          "paintProxy": 29.700000000186265
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 27.699999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.300000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 30.300000000046566
+        },
+        {
+          "mutation": 0.5999999998603016,
+          "paintProxy": 28.299999999813735
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.5999999998603
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 31.199999999953434
+        },
+        {
+          "mutation": 0.5999999998603016,
+          "paintProxy": 27.799999999813735
         },
         {
           "mutation": 0.7999999998137355,
@@ -2048,11 +2116,7 @@
         },
         {
           "mutation": 0.5,
-          "paintProxy": 28.899999999906868
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 29.100000000093132
+          "paintProxy": 27.399999999906868
         }
       ],
       "before": {
@@ -2068,7 +2132,7 @@
       "heap": {
         "usedSize": 820076,
         "totalSize": 1835008,
-        "embedderHeapUsedSize": 1051120,
+        "embedderHeapUsedSize": 738128,
         "backingStorageSize": 8940
       }
     },
@@ -2077,68 +2141,68 @@
       "variant": "generated",
       "samples": [
         {
-          "mutation": 0.2999999998137355,
-          "paintProxy": 26.199999999953434
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 29
-        },
-        {
           "mutation": 0.39999999990686774,
           "paintProxy": 27.399999999906868
         },
         {
-          "mutation": 0.9000000001396984,
-          "paintProxy": 26.100000000093132
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 35.699999999953434
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 28.5
-        },
-        {
           "mutation": 0.4000000001396984,
-          "paintProxy": 25.5
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 28.800000000046566
+          "paintProxy": 27.9000000001397
         },
         {
           "mutation": 0.5,
-          "paintProxy": 27.600000000093132
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 28.300000000046566
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 28.300000000046566
+          "paintProxy": 28.5999999998603
         },
         {
           "mutation": 0.6000000000931323,
-          "paintProxy": 27.700000000186265
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 27.799999999813735
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.899999999906868
+          "paintProxy": 29.199999999953434
         },
         {
           "mutation": 0.4000000001396984,
-          "paintProxy": 29.600000000093132
+          "paintProxy": 25
         },
         {
-          "mutation": 0.2999999998137355,
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.199999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.0999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.9000000001397
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.9000000001397
+        },
+        {
+          "mutation": 0.30000000004656613,
           "paintProxy": 29.5
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 35.800000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 12.300000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 27.9000000001397
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.100000000093132
+        },
+        {
+          "mutation": 0.19999999995343387,
+          "paintProxy": 27.699999999953434
         }
       ],
       "before": {
@@ -2153,8 +2217,8 @@
       },
       "heap": {
         "usedSize": 752772,
-        "totalSize": 1835008,
-        "embedderHeapUsedSize": 1009656,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 721944,
         "backingStorageSize": 3430
       }
     },
@@ -2163,68 +2227,68 @@
       "variant": "shared-aa",
       "samples": [
         {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 52.60000000009313
-        },
-        {
-          "mutation": 1.3999999999068677,
-          "paintProxy": 24.800000000046566
-        },
-        {
           "mutation": 0.5,
-          "paintProxy": 28.5999999998603
+          "paintProxy": 26.0999999998603
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.9000000001397
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 30
+          "paintProxy": 29.199999999953434
         },
         {
-          "mutation": 0.5,
-          "paintProxy": 27.899999999906868
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 29.699999999953434
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 30
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 29.899999999906868
-        },
-        {
-          "mutation": 0.2999999998137355,
-          "paintProxy": 28.399999999906868
+          "mutation": 2.1000000000931323,
+          "paintProxy": 29
         },
         {
           "mutation": 0.4000000001396984,
-          "paintProxy": 29.4000000001397
+          "paintProxy": 21.700000000186265
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 25.199999999953434
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 30.5
+          "paintProxy": 30
         },
         {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.699999999953434
+          "mutation": 0.6999999999534339,
+          "paintProxy": 28.699999999953434
         },
         {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 30.699999999953434
+          "mutation": 0.5,
+          "paintProxy": 29
         },
         {
-          "mutation": 0.20000000018626451,
-          "paintProxy": 29.700000000186265
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.600000000093132
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 24.300000000046566
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.4000000001397
+        },
+        {
+          "mutation": 0.19999999995343387,
+          "paintProxy": 29.600000000093132
         },
         {
           "mutation": 0.30000000004656613,
-          "paintProxy": 29.699999999953434
+          "paintProxy": 28.899999999906868
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.5
         },
         {
           "mutation": 0.30000000004656613,
-          "paintProxy": 30.199999999953434
+          "paintProxy": 28.699999999953434
         }
       ],
       "before": {
@@ -2240,7 +2304,7 @@
       "heap": {
         "usedSize": 827028,
         "totalSize": 1835008,
-        "embedderHeapUsedSize": 741832,
+        "embedderHeapUsedSize": 1056840,
         "backingStorageSize": 14712
       }
     },
@@ -2249,68 +2313,68 @@
       "variant": "shared-aa",
       "samples": [
         {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 27.600000000093132
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.100000000093132
         },
         {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 21.600000000093132
+          "mutation": 2.5999999998603016,
+          "paintProxy": 6
         },
         {
-          "mutation": 0.5,
-          "paintProxy": 29
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.699999999953434
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 30
+          "mutation": 0.5999999998603016,
+          "paintProxy": 26.699999999953434
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 29.899999999906868
-        },
-        {
-          "mutation": 0.2999999998137355,
-          "paintProxy": 30
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 29.699999999953434
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 30.0999999998603
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.800000000046566
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 30
-        },
-        {
-          "mutation": 1.5,
-          "paintProxy": 18.800000000046566
+          "paintProxy": 29.199999999953434
         },
         {
           "mutation": 0.6000000000931323,
-          "paintProxy": 27.700000000186265
-        },
-        {
-          "mutation": 0.2999999998137355,
           "paintProxy": 29
         },
         {
-          "mutation": 0.2999999998137355,
-          "paintProxy": 25.299999999813735
+          "mutation": 0.5,
+          "paintProxy": 30.899999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 27.399999999906868
+        },
+        {
+          "mutation": 1.6999999999534339,
+          "paintProxy": 29.100000000093132
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 27.800000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.200000000186265
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.800000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.600000000093132
         },
         {
           "mutation": 0.5,
-          "paintProxy": 19.199999999953434
+          "paintProxy": 25.600000000093132
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.800000000046566
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 24.699999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29
         }
       ],
       "before": {
@@ -2326,7 +2390,7 @@
       "heap": {
         "usedSize": 827028,
         "totalSize": 1835008,
-        "embedderHeapUsedSize": 1014320,
+        "embedderHeapUsedSize": 1030080,
         "backingStorageSize": 14712
       }
     },
@@ -2335,28 +2399,8 @@
       "variant": "generated",
       "samples": [
         {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 25.5
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.199999999953434
-        },
-        {
-          "mutation": 0.2999999998137355,
-          "paintProxy": 20.299999999813735
-        },
-        {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 26.699999999953434
-        },
-        {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 19.799999999813735
-        },
-        {
-          "mutation": 0.7999999998137355,
-          "paintProxy": 19.399999999906868
+          "mutation": 0.5,
+          "paintProxy": 28.200000000186265
         },
         {
           "mutation": 0.39999999990686774,
@@ -2364,39 +2408,59 @@
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 24.299999999813735
+          "paintProxy": 28.800000000046566
         },
         {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 30.5
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 26
+          "mutation": 0.4000000001396984,
+          "paintProxy": 27.9000000001397
         },
         {
           "mutation": 0.5,
-          "paintProxy": 23.0999999998603
+          "paintProxy": 28.899999999906868
         },
         {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 25.600000000093132
+          "mutation": 0.5,
+          "paintProxy": 29.800000000046566
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 26.399999999906868
+          "paintProxy": 23.699999999953434
         },
         {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 26.5
+          "mutation": 0.2999999998137355,
+          "paintProxy": 31.5999999998603
         },
         {
-          "mutation": 0.5,
-          "paintProxy": 29
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.399999999906868
         },
         {
           "mutation": 0.30000000004656613,
-          "paintProxy": 28.600000000093132
+          "paintProxy": 29.5
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 27.100000000093132
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 38.5
+        },
+        {
+          "mutation": 1,
+          "paintProxy": 27.699999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.5
+        },
+        {
+          "mutation": 0.19999999995343387,
+          "paintProxy": 29.5
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 30.100000000093132
         }
       ],
       "before": {
@@ -2411,8 +2475,8 @@
       },
       "heap": {
         "usedSize": 752772,
-        "totalSize": 1835008,
-        "embedderHeapUsedSize": 1264248,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 1013952,
         "backingStorageSize": 3430
       }
     },
@@ -2421,68 +2485,68 @@
       "variant": "bundle",
       "samples": [
         {
-          "mutation": 1,
-          "paintProxy": 17.4000000001397
+          "mutation": 0.5,
+          "paintProxy": 26.5
         },
         {
           "mutation": 0.5,
-          "paintProxy": 29.200000000186265
+          "paintProxy": 26.5
         },
         {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 19.299999999813735
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 27.899999999906868
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 28.5
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.5
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 28.200000000186265
-        },
-        {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 23.600000000093132
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 23.199999999953434
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 29.300000000046566
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 27.699999999953434
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 27.199999999953434
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 28.899999999906868
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 29.800000000046566
+          "mutation": 0.2999999998137355,
+          "paintProxy": 29.5999999998603
         },
         {
           "mutation": 0.4000000001396984,
-          "paintProxy": 29.300000000046566
+          "paintProxy": 30.300000000046566
         },
         {
-          "mutation": 0.8000000000465661,
-          "paintProxy": 25.100000000093132
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.399999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 26.800000000046566
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 30.5
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.399999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.199999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.0999999998603
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29.700000000186265
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 28.100000000093132
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.300000000046566
         }
       ],
       "before": {
@@ -2497,8 +2561,8 @@
       },
       "heap": {
         "usedSize": 820076,
-        "totalSize": 1835008,
-        "embedderHeapUsedSize": 1225672,
+        "totalSize": 2097152,
+        "embedderHeapUsedSize": 963616,
         "backingStorageSize": 8940
       }
     },
@@ -2507,68 +2571,68 @@
       "variant": "shared",
       "samples": [
         {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 26.699999999953434
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 28.200000000186265
-        },
-        {
           "mutation": 0.4000000001396984,
-          "paintProxy": 28.600000000093132
-        },
-        {
-          "mutation": 0.6999999999534339,
-          "paintProxy": 30.399999999906868
-        },
-        {
-          "mutation": 0.6000000000931323,
-          "paintProxy": 29.700000000186265
+          "paintProxy": 26.300000000046566
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 29.0999999998603
-        },
-        {
-          "mutation": 0.30000000004656613,
-          "paintProxy": 64.9000000001397
-        },
-        {
-          "mutation": 0.8999999999068677,
-          "paintProxy": 11.299999999813735
-        },
-        {
-          "mutation": 0.4000000001396984,
-          "paintProxy": 25.9000000001397
-        },
-        {
-          "mutation": 0.5,
-          "paintProxy": 24.300000000046566
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 22.199999999953434
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 22.899999999906868
-        },
-        {
-          "mutation": 0.39999999990686774,
-          "paintProxy": 26.399999999906868
-        },
-        {
-          "mutation": 0.2999999998137355,
           "paintProxy": 27.299999999813735
         },
         {
-          "mutation": 1.3000000000465661,
-          "paintProxy": 29.100000000093132
+          "mutation": 1.7999999998137355,
+          "paintProxy": 4.199999999953434
+        },
+        {
+          "mutation": 2,
+          "paintProxy": 27.300000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 26.899999999906868
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 26
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 30.600000000093132
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 28.800000000046566
         },
         {
           "mutation": 0.39999999990686774,
-          "paintProxy": 19.899999999906868
+          "paintProxy": 26.5999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 22.800000000046566
+        },
+        {
+          "mutation": 0.19999999995343387,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 21.800000000046566
+        },
+        {
+          "mutation": 0.7999999998137355,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.5
         }
       ],
       "before": {
@@ -2583,8 +2647,8 @@
       },
       "heap": {
         "usedSize": 827028,
-        "totalSize": 1835008,
-        "embedderHeapUsedSize": 1016936,
+        "totalSize": 1310720,
+        "embedderHeapUsedSize": 1074792,
         "backingStorageSize": 14712
       }
     }
@@ -2639,6 +2703,23 @@
     },
     "shared": "pass",
     "generated": "pass"
+  },
+  "peerWitness": {
+    "originalObserved": "ready",
+    "previousGeneratedObserved": "done",
+    "final": [
+      "done",
+      "done"
+    ],
+    "corrected": "refused before emission"
+  },
+  "peerRuntimeWitness": {
+    "original": [
+      "done",
+      "ready"
+    ],
+    "previousGenerated": "TypeError and left initial text",
+    "corrected": "refused before emission"
   },
   "copyOnly": [
     {

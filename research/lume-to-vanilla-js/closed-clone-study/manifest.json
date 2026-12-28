@@ -13,11 +13,11 @@
     "typescript": "5.9.3"
   },
   "hashes": {
-    "tools/closed-clone-study.mjs": "89c6ba2b3032323f7bea1114a5046dc05b78633d4b28e580790178d218df9ae8",
+    "tools/closed-clone-study.mjs": "47ce0e3d15cde7eed3b737da937db17aef508bab8d0aa6693b867ed7a214e900",
     "tools/prepare-closed-clone.mjs": "c07b48772ebe4622eb51e4fb66d2dab87e7df75c31d8ea241e852dc2e106fd9c",
-    "tools/verify-closed-clone.mjs": "a76cfef90413a76cc55211afbc65e7454b3c2fc0ac32b74aaff36377b0db4798",
+    "tools/verify-closed-clone.mjs": "05fc371ed693cc2300bc0b41f585b835043d8f718c4a2b1c5c63608e3230e728",
     "tools/generated-copy.js": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2",
-    "tools/receipt.json": "d84d9107da2442c871fc3b67e8afcf04d5af5dca34894571d43a88ab3ed9f8c5",
+    "tools/receipt.json": "6666adf3a20ea0d375af299b97d5ed739bb905b9a670279e1b835d5afd72c639",
     "docs-exact/src/copy-code.js": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
     "docs-exact/dist-copy-root/guide/install/index.html": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
     "docs-exact/dist-copy-sub/reference/cli/index.html": "0d2e737575ada2caeb5de50005a5e6b17894938ccf977f6e61d48ee889cf822b",
@@ -29,5 +29,14 @@
     "coverage": "100% all metrics",
     "productionBrowser": 45
   },
-  "decision": "private clone proof only; misses mixed journey gate; no production or default compiler adoption"
+  "decision": "private clone proof only; misses mixed journey gate; no production or default compiler adoption",
+  "independentReview": {
+    "firstCheckpoint": "d47ea95aa56cbd70efe6a1649909e21e0f68b44b",
+    "findings": [
+      "object ToPropertyKey reentry during batch",
+      "hidden bracket global runtime access"
+    ],
+    "corrected": "strict primitive-key and ambient runtime refusal; 26 negative controls; original real output identical",
+    "reviewStatus": "corrected candidate; independent re-review pending"
+  }
 }
