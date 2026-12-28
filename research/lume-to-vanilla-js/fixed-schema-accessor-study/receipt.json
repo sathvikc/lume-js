@@ -1,0 +1,3819 @@
+{
+  "revision": "1a5ca8d024fe32b2098083c2f29260f34a2a287f",
+  "node": "v24.24.0",
+  "graph": {
+    "scope": "Closed local module graph, declared trusted runtime slot and static original binding markup. No arbitrary JS/host escape or reflection proof.",
+    "entry": "app.js",
+    "owner": "store.js",
+    "files": [
+      {
+        "file": "app.js",
+        "sha256": "16c7613e30a150d12427e1fab12ff3d036a0546c18dc1abae4505cbf01ba2030"
+      },
+      {
+        "file": "store.js",
+        "sha256": "d82a313178f4a0e6890f4a1087b974a5ee2444d0b65c799fe3a32b28e52ce4f1"
+      },
+      {
+        "file": "filters.js",
+        "sha256": "f42545441f3d089096783132fa0fc5425d54db363ac70fbfca41d012e8338ccb"
+      },
+      {
+        "file": "helpers.js",
+        "sha256": "0d5fb17a51b04557af64382afb8b4629f1fd86978902e040130a8a8f102329f4"
+      },
+      {
+        "file": "components/sessionList.js",
+        "sha256": "d14792ac829978cda6fe7563c67ff1df88fd601cb61335a5010c112a72243fdb"
+      },
+      {
+        "file": "formatters.js",
+        "sha256": "c125f2cb752c673167f60d166998b9284a2e8006142e13420dd40c7dc92174b1"
+      },
+      {
+        "file": "components/dashboard.js",
+        "sha256": "844ad008d4c7528ebcdc900ecb96801b913fa42cee853774bf0c5f76e9c3e71e"
+      },
+      {
+        "file": "components/modelCard.js",
+        "sha256": "d09f1777cd00ec933bc3b7ed61ae10c0b2d47319723dafda8629e954cd2c992f"
+      },
+      {
+        "file": "components/table.js",
+        "sha256": "dd7bb36aa77a198ddb7f2ce4c78213373404352f2692ed98ade7237c65e2aa29"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "sha256": "4a6097bccd21d0b5e942e82f3d162e9816bbe40f019ec9dac18c766891375f6e"
+      },
+      {
+        "file": "components/timeline.js",
+        "sha256": "ddf89a19a80a0187a87c10469c2767344631b2cc2fe28b2cc95974ed00b6c105"
+      },
+      {
+        "file": "components/tabs.js",
+        "sha256": "de0202bfe7e031e344c2204a0675dd7f43c5c7c94b5d828ed2227cc4cb29ccf3"
+      },
+      {
+        "file": "events.js",
+        "sha256": "71a528f876104cf298335380eea748aea04a397976d40e369c5e9873ca176896"
+      },
+      {
+        "file": "rpc-client.js",
+        "sha256": "c8cf8c762489bca3c749201ba93c0e2006f5ea20a09b1b5792bbe7a48c940d9a"
+      }
+    ],
+    "edges": [
+      [
+        "app.js",
+        "store.js"
+      ],
+      [
+        "app.js",
+        "filters.js"
+      ],
+      [
+        "filters.js",
+        "store.js"
+      ],
+      [
+        "filters.js",
+        "helpers.js"
+      ],
+      [
+        "app.js",
+        "components/sessionList.js"
+      ],
+      [
+        "components/sessionList.js",
+        "store.js"
+      ],
+      [
+        "components/sessionList.js",
+        "helpers.js"
+      ],
+      [
+        "components/sessionList.js",
+        "formatters.js"
+      ],
+      [
+        "app.js",
+        "components/dashboard.js"
+      ],
+      [
+        "components/dashboard.js",
+        "store.js"
+      ],
+      [
+        "components/dashboard.js",
+        "helpers.js"
+      ],
+      [
+        "components/dashboard.js",
+        "formatters.js"
+      ],
+      [
+        "components/dashboard.js",
+        "filters.js"
+      ],
+      [
+        "components/dashboard.js",
+        "components/modelCard.js"
+      ],
+      [
+        "components/modelCard.js",
+        "helpers.js"
+      ],
+      [
+        "components/modelCard.js",
+        "formatters.js"
+      ],
+      [
+        "components/dashboard.js",
+        "components/table.js"
+      ],
+      [
+        "components/table.js",
+        "helpers.js"
+      ],
+      [
+        "app.js",
+        "components/sessionDetail.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "store.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "helpers.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "formatters.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "components/modelCard.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "components/timeline.js"
+      ],
+      [
+        "components/timeline.js",
+        "store.js"
+      ],
+      [
+        "components/timeline.js",
+        "helpers.js"
+      ],
+      [
+        "components/timeline.js",
+        "formatters.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "filters.js"
+      ],
+      [
+        "components/sessionDetail.js",
+        "components/tabs.js"
+      ],
+      [
+        "components/tabs.js",
+        "store.js"
+      ],
+      [
+        "components/tabs.js",
+        "helpers.js"
+      ],
+      [
+        "components/tabs.js",
+        "formatters.js"
+      ],
+      [
+        "components/tabs.js",
+        "components/table.js"
+      ],
+      [
+        "app.js",
+        "components/tabs.js"
+      ],
+      [
+        "app.js",
+        "events.js"
+      ],
+      [
+        "events.js",
+        "store.js"
+      ],
+      [
+        "events.js",
+        "filters.js"
+      ],
+      [
+        "events.js",
+        "components/tabs.js"
+      ],
+      [
+        "events.js",
+        "components/sessionDetail.js"
+      ],
+      [
+        "events.js",
+        "helpers.js"
+      ],
+      [
+        "app.js",
+        "rpc-client.js"
+      ]
+    ],
+    "fields": [
+      "sessions",
+      "sessionDetail",
+      "turns",
+      "llmCalls",
+      "toolCalls",
+      "userMessages",
+      "toolLeaderboard",
+      "modelSwitches",
+      "agentResponses",
+      "conversation",
+      "dashboardData",
+      "filterSearch",
+      "filterWorkspace",
+      "filterDateFrom",
+      "filterDateTo",
+      "timePreset",
+      "timeOffset",
+      "selectedSessionId",
+      "sessionCount",
+      "activeTab",
+      "timelineExpanded",
+      "estimatedOptIn",
+      "cardCalls",
+      "cardInput",
+      "cardOutput",
+      "cardCached",
+      "cardCacheHit",
+      "cardCost",
+      "cardAic"
+    ],
+    "refs": [
+      {
+        "file": "app.js",
+        "line": 38,
+        "key": "selectedSessionId",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 54,
+        "key": "turns",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 55,
+        "key": "llmCalls",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 56,
+        "key": "toolCalls",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 57,
+        "key": "userMessages",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 58,
+        "key": "modelSwitches",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 59,
+        "key": "toolLeaderboard",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 62,
+        "key": "agentResponses",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 63,
+        "key": "agentResponses",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 65,
+        "key": "conversation",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 66,
+        "key": "conversation",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 67,
+        "key": "sessionDetail",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 81,
+        "key": "sessionCount",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 88,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 98,
+        "key": "toolLeaderboard",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 99,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 103,
+        "key": "modelSwitches",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 104,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 108,
+        "key": "llmCalls",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 109,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 113,
+        "key": "conversation",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 114,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 142,
+        "key": "selectedSessionId",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 157,
+        "key": "estimatedOptIn",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 172,
+        "key": "selectedSessionId",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 209,
+        "key": "selectedSessionId",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 229,
+        "key": "sessions",
+        "kind": "nested method"
+      },
+      {
+        "file": "app.js",
+        "line": 230,
+        "key": "sessions",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 244,
+        "key": "estimatedOptIn",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 249,
+        "key": "sessions",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 265,
+        "key": "estimatedOptIn",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 292,
+        "key": "sessions",
+        "kind": "root write"
+      },
+      {
+        "file": "app.js",
+        "line": 293,
+        "key": "sessions",
+        "kind": "read"
+      },
+      {
+        "file": "app.js",
+        "line": 303,
+        "key": "dashboardData",
+        "kind": "root write"
+      },
+      {
+        "file": "filters.js",
+        "line": 65,
+        "key": "filterSearch",
+        "kind": "nested method"
+      },
+      {
+        "file": "filters.js",
+        "line": 66,
+        "key": "filterWorkspace",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 68,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 70,
+        "key": "filterDateFrom",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 70,
+        "key": "filterDateFrom",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 71,
+        "key": "filterDateTo",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 71,
+        "key": "filterDateTo",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 74,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 74,
+        "key": "timeOffset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 76,
+        "key": "sessions",
+        "kind": "nested method"
+      },
+      {
+        "file": "filters.js",
+        "line": 111,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 111,
+        "key": "sessions",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 112,
+        "key": "sessions",
+        "kind": "nested method"
+      },
+      {
+        "file": "filters.js",
+        "line": 114,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 114,
+        "key": "timeOffset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 117,
+        "key": "timeOffset",
+        "kind": "root write"
+      },
+      {
+        "file": "filters.js",
+        "line": 118,
+        "key": "timeOffset",
+        "kind": "root write"
+      },
+      {
+        "file": "filters.js",
+        "line": 127,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 128,
+        "key": "filterDateFrom",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 128,
+        "key": "filterDateTo",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 129,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 132,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 132,
+        "key": "timeOffset",
+        "kind": "read"
+      },
+      {
+        "file": "filters.js",
+        "line": 147,
+        "key": "toolCalls",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionList.js",
+        "line": 25,
+        "key": "sessions",
+        "kind": "nested method"
+      },
+      {
+        "file": "components/sessionList.js",
+        "line": 37,
+        "key": "selectedSessionId",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionList.js",
+        "line": 39,
+        "key": "selectedSessionId",
+        "kind": "read"
+      },
+      {
+        "file": "components/dashboard.js",
+        "line": 20,
+        "key": "dashboardData",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 18,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 41,
+        "key": "llmCalls",
+        "kind": "nested method"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 66,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 67,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 98,
+        "key": "cardCalls",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 99,
+        "key": "cardInput",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 100,
+        "key": "cardOutput",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 103,
+        "key": "cardCached",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 104,
+        "key": "cardCost",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 105,
+        "key": "cardAic",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 108,
+        "key": "cardCacheHit",
+        "kind": "root write"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 130,
+        "key": "llmCalls",
+        "kind": "nested method"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 137,
+        "key": "timelineExpanded",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 154,
+        "key": "llmCalls",
+        "kind": "read"
+      },
+      {
+        "file": "components/sessionDetail.js",
+        "line": 179,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 61,
+        "key": "agentResponses",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 100,
+        "key": "turns",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 124,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 124,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 127,
+        "key": "timelineExpanded",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 145,
+        "key": "timelineExpanded",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 160,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 209,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/timeline.js",
+        "line": 210,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 16,
+        "key": "sessionDetail",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 45,
+        "key": "toolLeaderboard",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 70,
+        "key": "modelSwitches",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 104,
+        "key": "llmCalls",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 168,
+        "key": "llmCalls",
+        "kind": "nested method"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 171,
+        "key": "llmCalls",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 304,
+        "key": "llmCalls",
+        "kind": "read"
+      },
+      {
+        "file": "components/tabs.js",
+        "line": 393,
+        "key": "conversation",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 72,
+        "key": "estimatedOptIn",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 101,
+        "key": "selectedSessionId",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 126,
+        "key": "timePreset",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 127,
+        "key": "timeOffset",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 128,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 135,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 136,
+        "key": "timeOffset",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 141,
+        "key": "timePreset",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 142,
+        "key": "timeOffset",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 148,
+        "key": "timePreset",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 155,
+        "key": "activeTab",
+        "kind": "root write"
+      },
+      {
+        "file": "events.js",
+        "line": 161,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 163,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 164,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 165,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 166,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 167,
+        "key": "activeTab",
+        "kind": "read"
+      },
+      {
+        "file": "events.js",
+        "line": 174,
+        "key": "timelineExpanded",
+        "kind": "root write"
+      }
+    ],
+    "bindings": [
+      {
+        "tag": "INPUT",
+        "key": "filterSearch",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "SELECT",
+        "key": "filterWorkspace",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "INPUT",
+        "key": "filterDateFrom",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "INPUT",
+        "key": "filterDateTo",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "SPAN",
+        "key": "sessionCount",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "sessionCount",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardCalls",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardInput",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardCached",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardOutput",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardCacheHit",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardCost",
+        "kind": "data-bind"
+      },
+      {
+        "tag": "DIV",
+        "key": "cardAic",
+        "kind": "data-bind"
+      }
+    ],
+    "initCalls": 1,
+    "bindCalls": 1,
+    "effects": 6,
+    "htmlSha256": "7636cb538b3356542c97766682b554438d13b779a21d696456efb858b6f986c9",
+    "counts": {
+      "root write": 36,
+      "read": 68,
+      "nested method": 8
+    }
+  },
+  "runtimeSha": {
+    "direct": "539d1feeabcf239608e3496e3af23c5a86ae11c8a1037ec1daf3a1ae20f92435",
+    "registry": "baa1e11b95300847c5433ab84bd6e9df2ef66467d3e9976e7a25b74d5b78dbef",
+    "generated": "eb20ffa93a97df4521dbb41464f48525bd47af78755bbc2df4a0ca322f3169ff",
+    "fixed": "11154b6508229b5d2834c0cfb8a302588d22542e1662e169c6c17a95c97b06cb"
+  },
+  "sizes": {
+    "registry": {
+      "raw": 5574,
+      "gzip6": 2279,
+      "brotli4": 2259
+    },
+    "direct": {
+      "raw": 5575,
+      "gzip6": 2387,
+      "brotli4": 2378
+    },
+    "generated": {
+      "raw": 5995,
+      "gzip6": 2539,
+      "brotli4": 2557
+    }
+  },
+  "negative": [
+    {
+      "name": "unknown key",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "unknown read",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "dynamic key",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "descriptor",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "prototype",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "enumeration",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "owner alias",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "shorthand escape",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "unknown consumer",
+      "error": "app.js:323: Owner escape, unknown/dynamic field or reflection"
+    },
+    {
+      "name": "delete field",
+      "error": "app.js:323: Delete or direct owner method receiver outside proof"
+    },
+    {
+      "name": "direct method receiver",
+      "error": "app.js:323: Delete or direct owner method receiver outside proof"
+    },
+    {
+      "name": "nested write",
+      "error": "app.js:323: Nested write outside fixed-schema proof"
+    },
+    {
+      "name": "initializer return",
+      "error": "app.js:21: Initializer must be called once at entry; returned owner not consumed"
+    },
+    {
+      "name": "multiple initializations",
+      "error": "Unexpected owner lifecycle"
+    },
+    {
+      "name": "dynamic module",
+      "error": "Require single declared external runtime import"
+    },
+    {
+      "name": "nonliteral initializer",
+      "error": "store.js:32: Unknown initial value/alias"
+    },
+    {
+      "name": "accessor initializer",
+      "error": "store.js:32: Require unique static own data fields"
+    },
+    {
+      "name": "reserved initializer",
+      "error": "store.js:32: Require unique static own data fields"
+    },
+    {
+      "name": "unknown markup",
+      "error": "Unknown/dynamic markup key missing"
+    },
+    {
+      "name": "nested markup",
+      "error": "Unknown/dynamic markup key sessions.0"
+    },
+    {
+      "name": "extra script",
+      "error": "Unknown script/entry graph"
+    }
+  ],
+  "unit": {
+    "registry": {
+      "calls": [
+        1,
+        4,
+        8
+      ],
+      "effects": [
+        1,
+        4,
+        2,
+        9
+      ],
+      "hooks": [
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush"
+      ],
+      "zeros": [
+        "0",
+        "-0",
+        "NaN"
+      ],
+      "shallowIdentity": true
+    },
+    "direct": {
+      "calls": [
+        1,
+        4,
+        8
+      ],
+      "effects": [
+        1,
+        4,
+        2,
+        9
+      ],
+      "hooks": [
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush"
+      ],
+      "zeros": [
+        "0",
+        "-0",
+        "NaN"
+      ],
+      "shallowIdentity": true
+    },
+    "generated": {
+      "calls": [
+        1,
+        4,
+        8
+      ],
+      "effects": [
+        1,
+        4,
+        2,
+        9
+      ],
+      "hooks": [
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush",
+        "flush"
+      ],
+      "zeros": [
+        "0",
+        "-0",
+        "NaN"
+      ],
+      "shallowIdentity": true
+    }
+  },
+  "browser": "156.0.8078.4",
+  "parity": [
+    {
+      "role": "registry",
+      "case": "full",
+      "steps": [
+        {
+          "label": "initial",
+          "hash": "c997b34ed7a3d02697128e073ebeb3a2a35cfcbb559667f0be68da652f8a0132",
+          "entries": 12,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "search",
+          "hash": "c93bf55ba50491e032c614463985b15126a3add6a49e2cecd8a294a0bee8cdd1",
+          "entries": 6,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "workspace",
+          "hash": "7f1d5e1ced95ef21d15f7bd01eaebca5bf40242cc63f1cdbb93293600f800222",
+          "entries": 2,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "today",
+          "hash": "042f2a417634fb40fdc0e0417a92850872f66767e6e6d1fcb1ebfe171128af58",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "Today"
+        },
+        {
+          "label": "previous day",
+          "hash": "0cdab8aa832388df0a854fa85efd74647e02ddf1b05ba236fdeae35692b4c6dd",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "nav-prev"
+        },
+        {
+          "label": "select keyboard",
+          "hash": "33cf31ee977bfd0723ea3027c67e0c5d495640b2a8c6821e9ff54d22da8b399d",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": ""
+        },
+        {
+          "label": "expand timeline",
+          "hash": "95cd6c411c98d2bd3391ddc56a0681aad743ae2c72c3e7342851e0b8a81b7112",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": "expand-all"
+        },
+        {
+          "label": "tab tools",
+          "hash": "f969180dae65dff153733a0d167a9389a7077174d14ff2d1c84b273f64328c6a",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "tools"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab models",
+          "hash": "6f5cbc927a683f95fd16989f3b06c9915addc189d5eda48373a90a4606b2bbb9",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "models"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab switches",
+          "hash": "1a76ff74b18b73c33a09d0606fcaf67881bcc905c07bfa59e4ab088f60c6d0f4",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "switches"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab cache",
+          "hash": "8e2b3262aedb7acd8261317d286b2f26d5b78fd1db10e5e13b99df9300d68d75",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "cache"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab retries",
+          "hash": "1c7867fbed819029024031781d19b5925745776eb3e61b1d24af34a820f80138",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "retries"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab conversation",
+          "hash": "68baa07713711b40f5e7fb39eaff6c8e5713e4f1bfab3524ae32abb9f37e2606",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "expand conversation",
+          "hash": "201627fb44647dde508ea00de8e7466323a97737bd32483b8fb2bd1cfe6500b3",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "convo-expand btn btn-secondary btn-sm"
+        },
+        {
+          "label": "back dashboard",
+          "hash": "b2435975de4743de6b46732026a185ae72249013f78bb0f22da647c3974f6032",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 9,
+          "focus": "bc-dashboard"
+        },
+        {
+          "label": "async pending",
+          "hash": "7433ab244f127b195ed72856512e437057d3a0334b355b845d953b2c23aef651",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 12,
+          "focus": ""
+        },
+        {
+          "label": "async completed",
+          "hash": "27ecd7c0c11650a17b0057353cabe2cdc95854d4dbce3bade143a0d4135ec2e2",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 14,
+          "focus": ""
+        },
+        {
+          "label": "sync notification",
+          "hash": "222508666f8544a9bc4212c1de778da7d11c3b25cbc8d2b2d149aec6850b3a7a",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 17,
+          "focus": ""
+        },
+        {
+          "label": "failed async detail",
+          "hash": "a09331fb3099b6ab4a2616e191403a4815f406fb5da451eba36176b116ccf00d",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 20,
+          "focus": ""
+        },
+        {
+          "label": "recover detail",
+          "hash": "8db2d5f76b02a65816b77d72cd98ae70965b78bb983171b069365c336a3297c8",
+          "entries": 12,
+          "detail": "Billing synthetic 3",
+          "active": [
+            "conversation"
+          ],
+          "calls": 25,
+          "focus": ""
+        }
+      ],
+      "errors": [
+        "expected synthetic RPC error"
+      ],
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5574,
+          "gzip6": 2279,
+          "brotli4": 2259
+        }
+      ],
+      "startup": {
+        "afterSettled": 276.3000000002794,
+        "load": 178.20000000018626,
+        "domContentLoaded": 178
+      }
+    },
+    {
+      "role": "registry",
+      "case": "estimated",
+      "steps": [
+        {
+          "label": "estimated notice",
+          "hash": "bea86596d07b8af43a2411f0b5e7241a22bf65352683a45aa90ffe1cb685772f",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "opt in",
+          "hash": "b4c8fed9c26bcfaf7b1bb9f25871c252f2ac3dc5b3c48825741ab7b3e1c494bd",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 4,
+          "focus": ""
+        },
+        {
+          "label": "return setup",
+          "hash": "71348d3ddebaa1e2f0a1a525a4f0d1894e843c3da6e96ddca2c4c05536396d6b",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 6,
+          "focus": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "role": "direct",
+      "case": "full",
+      "steps": [
+        {
+          "label": "initial",
+          "hash": "c997b34ed7a3d02697128e073ebeb3a2a35cfcbb559667f0be68da652f8a0132",
+          "entries": 12,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "search",
+          "hash": "c93bf55ba50491e032c614463985b15126a3add6a49e2cecd8a294a0bee8cdd1",
+          "entries": 6,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "workspace",
+          "hash": "7f1d5e1ced95ef21d15f7bd01eaebca5bf40242cc63f1cdbb93293600f800222",
+          "entries": 2,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "today",
+          "hash": "042f2a417634fb40fdc0e0417a92850872f66767e6e6d1fcb1ebfe171128af58",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "Today"
+        },
+        {
+          "label": "previous day",
+          "hash": "0cdab8aa832388df0a854fa85efd74647e02ddf1b05ba236fdeae35692b4c6dd",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "nav-prev"
+        },
+        {
+          "label": "select keyboard",
+          "hash": "33cf31ee977bfd0723ea3027c67e0c5d495640b2a8c6821e9ff54d22da8b399d",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": ""
+        },
+        {
+          "label": "expand timeline",
+          "hash": "95cd6c411c98d2bd3391ddc56a0681aad743ae2c72c3e7342851e0b8a81b7112",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": "expand-all"
+        },
+        {
+          "label": "tab tools",
+          "hash": "f969180dae65dff153733a0d167a9389a7077174d14ff2d1c84b273f64328c6a",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "tools"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab models",
+          "hash": "6f5cbc927a683f95fd16989f3b06c9915addc189d5eda48373a90a4606b2bbb9",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "models"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab switches",
+          "hash": "1a76ff74b18b73c33a09d0606fcaf67881bcc905c07bfa59e4ab088f60c6d0f4",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "switches"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab cache",
+          "hash": "8e2b3262aedb7acd8261317d286b2f26d5b78fd1db10e5e13b99df9300d68d75",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "cache"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab retries",
+          "hash": "1c7867fbed819029024031781d19b5925745776eb3e61b1d24af34a820f80138",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "retries"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab conversation",
+          "hash": "68baa07713711b40f5e7fb39eaff6c8e5713e4f1bfab3524ae32abb9f37e2606",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "expand conversation",
+          "hash": "201627fb44647dde508ea00de8e7466323a97737bd32483b8fb2bd1cfe6500b3",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "convo-expand btn btn-secondary btn-sm"
+        },
+        {
+          "label": "back dashboard",
+          "hash": "b2435975de4743de6b46732026a185ae72249013f78bb0f22da647c3974f6032",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 9,
+          "focus": "bc-dashboard"
+        },
+        {
+          "label": "async pending",
+          "hash": "7433ab244f127b195ed72856512e437057d3a0334b355b845d953b2c23aef651",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 12,
+          "focus": ""
+        },
+        {
+          "label": "async completed",
+          "hash": "27ecd7c0c11650a17b0057353cabe2cdc95854d4dbce3bade143a0d4135ec2e2",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 14,
+          "focus": ""
+        },
+        {
+          "label": "sync notification",
+          "hash": "222508666f8544a9bc4212c1de778da7d11c3b25cbc8d2b2d149aec6850b3a7a",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 17,
+          "focus": ""
+        },
+        {
+          "label": "failed async detail",
+          "hash": "a09331fb3099b6ab4a2616e191403a4815f406fb5da451eba36176b116ccf00d",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 20,
+          "focus": ""
+        },
+        {
+          "label": "recover detail",
+          "hash": "8db2d5f76b02a65816b77d72cd98ae70965b78bb983171b069365c336a3297c8",
+          "entries": 12,
+          "detail": "Billing synthetic 3",
+          "active": [
+            "conversation"
+          ],
+          "calls": 25,
+          "focus": ""
+        }
+      ],
+      "errors": [
+        "expected synthetic RPC error"
+      ],
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5575,
+          "gzip6": 2387,
+          "brotli4": 2378
+        }
+      ],
+      "startup": {
+        "afterSettled": 225,
+        "load": 151.20000000018626,
+        "domContentLoaded": 151.10000000009313
+      }
+    },
+    {
+      "role": "direct",
+      "case": "estimated",
+      "steps": [
+        {
+          "label": "estimated notice",
+          "hash": "bea86596d07b8af43a2411f0b5e7241a22bf65352683a45aa90ffe1cb685772f",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "opt in",
+          "hash": "b4c8fed9c26bcfaf7b1bb9f25871c252f2ac3dc5b3c48825741ab7b3e1c494bd",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 4,
+          "focus": ""
+        },
+        {
+          "label": "return setup",
+          "hash": "71348d3ddebaa1e2f0a1a525a4f0d1894e843c3da6e96ddca2c4c05536396d6b",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 6,
+          "focus": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "role": "generated",
+      "case": "full",
+      "steps": [
+        {
+          "label": "initial",
+          "hash": "c997b34ed7a3d02697128e073ebeb3a2a35cfcbb559667f0be68da652f8a0132",
+          "entries": 12,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "search",
+          "hash": "c93bf55ba50491e032c614463985b15126a3add6a49e2cecd8a294a0bee8cdd1",
+          "entries": 6,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "workspace",
+          "hash": "7f1d5e1ced95ef21d15f7bd01eaebca5bf40242cc63f1cdbb93293600f800222",
+          "entries": 2,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "filter-search"
+        },
+        {
+          "label": "today",
+          "hash": "042f2a417634fb40fdc0e0417a92850872f66767e6e6d1fcb1ebfe171128af58",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "Today"
+        },
+        {
+          "label": "previous day",
+          "hash": "0cdab8aa832388df0a854fa85efd74647e02ddf1b05ba236fdeae35692b4c6dd",
+          "entries": 1,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": "nav-prev"
+        },
+        {
+          "label": "select keyboard",
+          "hash": "33cf31ee977bfd0723ea3027c67e0c5d495640b2a8c6821e9ff54d22da8b399d",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": ""
+        },
+        {
+          "label": "expand timeline",
+          "hash": "95cd6c411c98d2bd3391ddc56a0681aad743ae2c72c3e7342851e0b8a81b7112",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "timeline"
+          ],
+          "calls": 8,
+          "focus": "expand-all"
+        },
+        {
+          "label": "tab tools",
+          "hash": "f969180dae65dff153733a0d167a9389a7077174d14ff2d1c84b273f64328c6a",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "tools"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab models",
+          "hash": "6f5cbc927a683f95fd16989f3b06c9915addc189d5eda48373a90a4606b2bbb9",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "models"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab switches",
+          "hash": "1a76ff74b18b73c33a09d0606fcaf67881bcc905c07bfa59e4ab088f60c6d0f4",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "switches"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab cache",
+          "hash": "8e2b3262aedb7acd8261317d286b2f26d5b78fd1db10e5e13b99df9300d68d75",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "cache"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab retries",
+          "hash": "1c7867fbed819029024031781d19b5925745776eb3e61b1d24af34a820f80138",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "retries"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "tab conversation",
+          "hash": "68baa07713711b40f5e7fb39eaff6c8e5713e4f1bfab3524ae32abb9f37e2606",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "tab-btn active"
+        },
+        {
+          "label": "expand conversation",
+          "hash": "201627fb44647dde508ea00de8e7466323a97737bd32483b8fb2bd1cfe6500b3",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 8,
+          "focus": "convo-expand btn btn-secondary btn-sm"
+        },
+        {
+          "label": "back dashboard",
+          "hash": "b2435975de4743de6b46732026a185ae72249013f78bb0f22da647c3974f6032",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 9,
+          "focus": "bc-dashboard"
+        },
+        {
+          "label": "async pending",
+          "hash": "7433ab244f127b195ed72856512e437057d3a0334b355b845d953b2c23aef651",
+          "entries": 12,
+          "detail": "Search synthetic 0",
+          "active": [
+            "conversation"
+          ],
+          "calls": 12,
+          "focus": ""
+        },
+        {
+          "label": "async completed",
+          "hash": "27ecd7c0c11650a17b0057353cabe2cdc95854d4dbce3bade143a0d4135ec2e2",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 14,
+          "focus": ""
+        },
+        {
+          "label": "sync notification",
+          "hash": "222508666f8544a9bc4212c1de778da7d11c3b25cbc8d2b2d149aec6850b3a7a",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 17,
+          "focus": ""
+        },
+        {
+          "label": "failed async detail",
+          "hash": "a09331fb3099b6ab4a2616e191403a4815f406fb5da451eba36176b116ccf00d",
+          "entries": 12,
+          "detail": "Search synthetic 2",
+          "active": [
+            "conversation"
+          ],
+          "calls": 20,
+          "focus": ""
+        },
+        {
+          "label": "recover detail",
+          "hash": "8db2d5f76b02a65816b77d72cd98ae70965b78bb983171b069365c336a3297c8",
+          "entries": 12,
+          "detail": "Billing synthetic 3",
+          "active": [
+            "conversation"
+          ],
+          "calls": 25,
+          "focus": ""
+        }
+      ],
+      "errors": [
+        "expected synthetic RPC error"
+      ],
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5995,
+          "gzip6": 2539,
+          "brotli4": 2557
+        }
+      ],
+      "startup": {
+        "afterSettled": 136.5,
+        "load": 75.3000000002794,
+        "domContentLoaded": 75.20000000018626
+      }
+    },
+    {
+      "role": "generated",
+      "case": "estimated",
+      "steps": [
+        {
+          "label": "estimated notice",
+          "hash": "bea86596d07b8af43a2411f0b5e7241a22bf65352683a45aa90ffe1cb685772f",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 3,
+          "focus": ""
+        },
+        {
+          "label": "opt in",
+          "hash": "b4c8fed9c26bcfaf7b1bb9f25871c252f2ac3dc5b3c48825741ab7b3e1c494bd",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 4,
+          "focus": ""
+        },
+        {
+          "label": "return setup",
+          "hash": "71348d3ddebaa1e2f0a1a525a4f0d1894e843c3da6e96ddca2c4c05536396d6b",
+          "entries": 4,
+          "detail": "",
+          "active": [
+            "timeline"
+          ],
+          "calls": 6,
+          "focus": ""
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "timing": [
+    {
+      "round": 0,
+      "role": "direct",
+      "samples": [
+        {
+          "mutate": 11.800000000279397,
+          "frameProxy": 21.100000000093132
+        },
+        {
+          "mutate": 18.700000000186265,
+          "frameProxy": 45.60000000009313
+        },
+        {
+          "mutate": 10.399999999906868,
+          "frameProxy": 33.10000000009313
+        },
+        {
+          "mutate": 16.5,
+          "frameProxy": 33.59999999962747
+        },
+        {
+          "mutate": 9.700000000186265,
+          "frameProxy": 33.10000000009313
+        },
+        {
+          "mutate": 21.5,
+          "frameProxy": 50.10000000009313
+        },
+        {
+          "mutate": 15.799999999813735,
+          "frameProxy": 34.39999999990687
+        },
+        {
+          "mutate": 18.300000000279397,
+          "frameProxy": 52.700000000186265
+        },
+        {
+          "mutate": 13.600000000093132,
+          "frameProxy": 30
+        },
+        {
+          "mutate": 22.799999999813735,
+          "frameProxy": 53.799999999813735
+        },
+        {
+          "mutate": 15.300000000279397,
+          "frameProxy": 29
+        },
+        {
+          "mutate": 28.399999999906868,
+          "frameProxy": 67.70000000018626
+        },
+        {
+          "mutate": 14.399999999906868,
+          "frameProxy": 34.799999999813735
+        },
+        {
+          "mutate": 23.700000000186265,
+          "frameProxy": 54
+        },
+        {
+          "mutate": 14.200000000186265,
+          "frameProxy": 29.600000000093132
+        },
+        {
+          "mutate": 21.699999999720603,
+          "frameProxy": 47.1999999997206
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2311232,
+          "totalSize": 3158016,
+          "embedderHeapUsedSize": 4175920,
+          "backingStorageSize": 121590
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3042080,
+          "totalSize": 3751936,
+          "embedderHeapUsedSize": 4442376,
+          "backingStorageSize": 121590
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5575,
+          "gzip6": 2387,
+          "brotli4": 2378
+        }
+      ],
+      "startup": {
+        "afterSettled": 235.20000000018626,
+        "load": 61.10000000009313,
+        "domContentLoaded": 61.10000000009313
+      }
+    },
+    {
+      "round": 0,
+      "role": "generated",
+      "samples": [
+        {
+          "mutate": 11.200000000186265,
+          "frameProxy": 27.800000000279397
+        },
+        {
+          "mutate": 19.59999999962747,
+          "frameProxy": 46.1999999997206
+        },
+        {
+          "mutate": 21.600000000093132,
+          "frameProxy": 49.8000000002794
+        },
+        {
+          "mutate": 26.59999999962747,
+          "frameProxy": 51.09999999962747
+        },
+        {
+          "mutate": 17.40000000037253,
+          "frameProxy": 34.700000000186265
+        },
+        {
+          "mutate": 19,
+          "frameProxy": 46.700000000186265
+        },
+        {
+          "mutate": 12.699999999720603,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 18.5,
+          "frameProxy": 50.10000000009313
+        },
+        {
+          "mutate": 15.299999999813735,
+          "frameProxy": 50.09999999962747
+        },
+        {
+          "mutate": 26.200000000186265,
+          "frameProxy": 54.200000000186265
+        },
+        {
+          "mutate": 11.5,
+          "frameProxy": 28.899999999906868
+        },
+        {
+          "mutate": 19.200000000186265,
+          "frameProxy": 53.89999999990687
+        },
+        {
+          "mutate": 13.700000000186265,
+          "frameProxy": 29.40000000037253
+        },
+        {
+          "mutate": 23.899999999906868,
+          "frameProxy": 49.89999999990687
+        },
+        {
+          "mutate": 15.100000000093132,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 15.5,
+          "frameProxy": 52.299999999813735
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2317568,
+          "totalSize": 3420160,
+          "embedderHeapUsedSize": 4176112,
+          "backingStorageSize": 122010
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3041564,
+          "totalSize": 4014080,
+          "embedderHeapUsedSize": 4445280,
+          "backingStorageSize": 122023
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5995,
+          "gzip6": 2539,
+          "brotli4": 2557
+        }
+      ],
+      "startup": {
+        "afterSettled": 280.20000000018626,
+        "load": 92.70000000018626,
+        "domContentLoaded": 92.60000000009313
+      }
+    },
+    {
+      "round": 0,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 15.399999999906868,
+          "frameProxy": 42.299999999813735
+        },
+        {
+          "mutate": 37,
+          "frameProxy": 62.700000000186265
+        },
+        {
+          "mutate": 27.399999999906868,
+          "frameProxy": 46.10000000009313
+        },
+        {
+          "mutate": 27.09999999962747,
+          "frameProxy": 65.5
+        },
+        {
+          "mutate": 19.100000000093132,
+          "frameProxy": 32.60000000009313
+        },
+        {
+          "mutate": 40,
+          "frameProxy": 83.10000000009313
+        },
+        {
+          "mutate": 11.399999999906868,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 47.200000000186265,
+          "frameProxy": 100.10000000009313
+        },
+        {
+          "mutate": 18.300000000279397,
+          "frameProxy": 50.10000000009313
+        },
+        {
+          "mutate": 54.200000000186265,
+          "frameProxy": 107.60000000009313
+        },
+        {
+          "mutate": 15.5,
+          "frameProxy": 42.299999999813735
+        },
+        {
+          "mutate": 17.899999999906868,
+          "frameProxy": 49.89999999990687
+        },
+        {
+          "mutate": 10.600000000093132,
+          "frameProxy": 34
+        },
+        {
+          "mutate": 36.8000000002794,
+          "frameProxy": 70.20000000018626
+        },
+        {
+          "mutate": 18.200000000186265,
+          "frameProxy": 50.700000000186265
+        },
+        {
+          "mutate": 63.8000000002794,
+          "frameProxy": 116.8000000002794
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2311168,
+          "totalSize": 3158016,
+          "embedderHeapUsedSize": 4176616,
+          "backingStorageSize": 121590
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3048120,
+          "totalSize": 4276224,
+          "embedderHeapUsedSize": 4440792,
+          "backingStorageSize": 121603
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5575,
+          "gzip6": 2387,
+          "brotli4": 2378
+        }
+      ],
+      "startup": {
+        "afterSettled": 571.7000000001863,
+        "load": 228.5,
+        "domContentLoaded": 228.5
+      }
+    },
+    {
+      "round": 1,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 12.899999999906868,
+          "frameProxy": 23.299999999813735
+        },
+        {
+          "mutate": 55.200000000186265,
+          "frameProxy": 137.20000000018626
+        },
+        {
+          "mutate": 57.5,
+          "frameProxy": 264.1999999997206
+        },
+        {
+          "mutate": 27.300000000279397,
+          "frameProxy": 62.39999999990687
+        },
+        {
+          "mutate": 17.600000000093132,
+          "frameProxy": 37.200000000186265
+        },
+        {
+          "mutate": 26.5,
+          "frameProxy": 62.799999999813735
+        },
+        {
+          "mutate": 21.600000000093132,
+          "frameProxy": 49.90000000037253
+        },
+        {
+          "mutate": 23.5,
+          "frameProxy": 53.39999999990687
+        },
+        {
+          "mutate": 15.699999999720603,
+          "frameProxy": 46.799999999813735
+        },
+        {
+          "mutate": 23.600000000093132,
+          "frameProxy": 50.39999999990687
+        },
+        {
+          "mutate": 14.600000000093132,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 22.5,
+          "frameProxy": 49.3000000002794
+        },
+        {
+          "mutate": 14.299999999813735,
+          "frameProxy": 34.799999999813735
+        },
+        {
+          "mutate": 23.5,
+          "frameProxy": 65.39999999990687
+        },
+        {
+          "mutate": 14.5,
+          "frameProxy": 33.10000000009313
+        },
+        {
+          "mutate": 23,
+          "frameProxy": 51.700000000186265
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2311232,
+          "totalSize": 3420160,
+          "embedderHeapUsedSize": 4175920,
+          "backingStorageSize": 121590
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3022668,
+          "totalSize": 3751936,
+          "embedderHeapUsedSize": 4318376,
+          "backingStorageSize": 121590
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5575,
+          "gzip6": 2387,
+          "brotli4": 2378
+        }
+      ],
+      "startup": {
+        "afterSettled": 210,
+        "load": 64.60000000009313,
+        "domContentLoaded": 64.5
+      }
+    },
+    {
+      "round": 1,
+      "role": "generated",
+      "samples": [
+        {
+          "mutate": 28.899999999906868,
+          "frameProxy": 43.39999999990687
+        },
+        {
+          "mutate": 26.800000000279397,
+          "frameProxy": 52.8000000002794
+        },
+        {
+          "mutate": 21.59999999962747,
+          "frameProxy": 49.799999999813735
+        },
+        {
+          "mutate": 29.200000000186265,
+          "frameProxy": 50
+        },
+        {
+          "mutate": 13.200000000186265,
+          "frameProxy": 55.799999999813735
+        },
+        {
+          "mutate": 86.90000000037253,
+          "frameProxy": 247.5
+        },
+        {
+          "mutate": 20.800000000279397,
+          "frameProxy": 46.60000000009313
+        },
+        {
+          "mutate": 21.899999999906868,
+          "frameProxy": 50.10000000009313
+        },
+        {
+          "mutate": 14.200000000186265,
+          "frameProxy": 35.299999999813735
+        },
+        {
+          "mutate": 21.5,
+          "frameProxy": 49.5
+        },
+        {
+          "mutate": 16.5,
+          "frameProxy": 35.700000000186265
+        },
+        {
+          "mutate": 17.200000000186265,
+          "frameProxy": 46.10000000009313
+        },
+        {
+          "mutate": 11.699999999720603,
+          "frameProxy": 33.299999999813735
+        },
+        {
+          "mutate": 23.600000000093132,
+          "frameProxy": 51.60000000009313
+        },
+        {
+          "mutate": 15.5,
+          "frameProxy": 34.200000000186265
+        },
+        {
+          "mutate": 25.699999999720603,
+          "frameProxy": 64.39999999990687
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2317568,
+          "totalSize": 3158016,
+          "embedderHeapUsedSize": 4175664,
+          "backingStorageSize": 122010
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3040708,
+          "totalSize": 3751936,
+          "embedderHeapUsedSize": 4451512,
+          "backingStorageSize": 122010
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5995,
+          "gzip6": 2539,
+          "brotli4": 2557
+        }
+      ],
+      "startup": {
+        "afterSettled": 255.59999999962747,
+        "load": 99.89999999990687,
+        "domContentLoaded": 99.79999999981374
+      }
+    },
+    {
+      "round": 1,
+      "role": "direct",
+      "samples": [
+        {
+          "mutate": 13.399999999906868,
+          "frameProxy": 28
+        },
+        {
+          "mutate": 26.5,
+          "frameProxy": 59
+        },
+        {
+          "mutate": 14.200000000186265,
+          "frameProxy": 30.700000000186265
+        },
+        {
+          "mutate": 25.600000000093132,
+          "frameProxy": 52.5
+        },
+        {
+          "mutate": 14.600000000093132,
+          "frameProxy": 30.299999999813735
+        },
+        {
+          "mutate": 26.5,
+          "frameProxy": 51.60000000009313
+        },
+        {
+          "mutate": 18.299999999813735,
+          "frameProxy": 48.39999999990687
+        },
+        {
+          "mutate": 24.700000000186265,
+          "frameProxy": 66.60000000009313
+        },
+        {
+          "mutate": 12.799999999813735,
+          "frameProxy": 33.200000000186265
+        },
+        {
+          "mutate": 18.299999999813735,
+          "frameProxy": 51
+        },
+        {
+          "mutate": 17,
+          "frameProxy": 49.1999999997206
+        },
+        {
+          "mutate": 18.5,
+          "frameProxy": 50.10000000009313
+        },
+        {
+          "mutate": 16.399999999906868,
+          "frameProxy": 41.10000000009313
+        },
+        {
+          "mutate": 203.6999999997206,
+          "frameProxy": 375.6999999997206
+        },
+        {
+          "mutate": 15.200000000186265,
+          "frameProxy": 39.5
+        },
+        {
+          "mutate": 19.600000000093132,
+          "frameProxy": 43.40000000037253
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 849
+        },
+        "heap": {
+          "usedSize": 2311276,
+          "totalSize": 3158016,
+          "embedderHeapUsedSize": 4175920,
+          "backingStorageSize": 121590
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 9071,
+          "jsEventListeners": 862
+        },
+        "heap": {
+          "usedSize": 3034280,
+          "totalSize": 4014080,
+          "embedderHeapUsedSize": 4438824,
+          "backingStorageSize": 121590
+        }
+      },
+      "startTraffic": [
+        {
+          "route": "/",
+          "bytes": 25546,
+          "gzip6": 5342,
+          "brotli4": 5351
+        },
+        {
+          "route": "/styles.css",
+          "bytes": 32251,
+          "gzip6": 6403,
+          "brotli4": 6833
+        },
+        {
+          "route": "/icon.png",
+          "bytes": 11104,
+          "gzip6": 10691,
+          "brotli4": 10934
+        },
+        {
+          "route": "/app.js",
+          "bytes": 11985,
+          "gzip6": 3724,
+          "brotli4": 3794
+        },
+        {
+          "route": "/store.js",
+          "bytes": 3699,
+          "gzip6": 1444,
+          "brotli4": 1455
+        },
+        {
+          "route": "/filters.js",
+          "bytes": 10829,
+          "gzip6": 2926,
+          "brotli4": 2962
+        },
+        {
+          "route": "/events.js",
+          "bytes": 9685,
+          "gzip6": 2785,
+          "brotli4": 2783
+        },
+        {
+          "route": "/components/sessionList.js",
+          "bytes": 4990,
+          "gzip6": 1825,
+          "brotli4": 1795
+        },
+        {
+          "route": "/rpc-client.js",
+          "bytes": 3090,
+          "gzip6": 1139,
+          "brotli4": 1145
+        },
+        {
+          "route": "/components/dashboard.js",
+          "bytes": 8442,
+          "gzip6": 2554,
+          "brotli4": 2619
+        },
+        {
+          "route": "/formatters.js",
+          "bytes": 3384,
+          "gzip6": 1096,
+          "brotli4": 1110
+        },
+        {
+          "route": "/helpers.js",
+          "bytes": 3406,
+          "gzip6": 1461,
+          "brotli4": 1422
+        },
+        {
+          "route": "/components/sessionDetail.js",
+          "bytes": 9758,
+          "gzip6": 3095,
+          "brotli4": 3146
+        },
+        {
+          "route": "/components/tabs.js",
+          "bytes": 19437,
+          "gzip6": 5865,
+          "brotli4": 5964
+        },
+        {
+          "route": "/components/modelCard.js",
+          "bytes": 4463,
+          "gzip6": 1541,
+          "brotli4": 1599
+        },
+        {
+          "route": "/components/table.js",
+          "bytes": 2075,
+          "gzip6": 805,
+          "brotli4": 815
+        },
+        {
+          "route": "/components/timeline.js",
+          "bytes": 18730,
+          "gzip6": 5021,
+          "brotli4": 5128
+        },
+        {
+          "route": "/runtime.mjs",
+          "bytes": 5575,
+          "gzip6": 2387,
+          "brotli4": 2378
+        }
+      ],
+      "startup": {
+        "afterSettled": 228.5,
+        "load": 76.6999999997206,
+        "domContentLoaded": 76.59999999962747
+      }
+    }
+  ],
+  "traffic": [],
+  "guard": [
+    "unknown write",
+    "unknown subscribe",
+    "delete",
+    "define descriptor",
+    "new prototype",
+    "reserved initial",
+    "symbol",
+    "nonordinary descriptor",
+    "getter"
+  ],
+  "descriptorDifference": {
+    "baseline": "data",
+    "candidate": "function",
+    "lackOfReadTrap": "unknown property reads must be refused statically"
+  },
+  "bindLifecycle": [
+    {
+      "role": "registry",
+      "observed": {
+        "snapshots": [
+          [
+            "one",
+            "one",
+            false,
+            "one"
+          ],
+          [
+            "two",
+            "two",
+            false,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "unbound",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "three",
+            "three",
+            true,
+            "three"
+          ],
+          [
+            "four",
+            "four",
+            true,
+            "four"
+          ]
+        ],
+        "values": [
+          2,
+          5,
+          0
+        ],
+        "removed": true
+      }
+    },
+    {
+      "role": "direct",
+      "observed": {
+        "snapshots": [
+          [
+            "one",
+            "one",
+            false,
+            "one"
+          ],
+          [
+            "two",
+            "two",
+            false,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "unbound",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "three",
+            "three",
+            true,
+            "three"
+          ],
+          [
+            "four",
+            "four",
+            true,
+            "four"
+          ]
+        ],
+        "values": [
+          2,
+          5,
+          0
+        ],
+        "removed": true
+      }
+    },
+    {
+      "role": "generated",
+      "observed": {
+        "snapshots": [
+          [
+            "one",
+            "one",
+            false,
+            "one"
+          ],
+          [
+            "two",
+            "two",
+            false,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "two"
+          ],
+          [
+            "two",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "unbound",
+            "two",
+            true,
+            "three"
+          ],
+          [
+            "three",
+            "three",
+            true,
+            "three"
+          ],
+          [
+            "four",
+            "four",
+            true,
+            "four"
+          ]
+        ],
+        "values": [
+          2,
+          5,
+          0
+        ],
+        "removed": true
+      }
+    }
+  ],
+  "screenshots": {
+    "directSha256": "d38bcfe3fa869cbf54b154725502bf64b7f8240925a56c7d0d75ceef3dd7b416",
+    "generatedSha256": "d38bcfe3fa869cbf54b154725502bf64b7f8240925a56c7d0d75ceef3dd7b416",
+    "identical": true,
+    "note": "After all semantic checks; synthetic data only"
+  }
+}
