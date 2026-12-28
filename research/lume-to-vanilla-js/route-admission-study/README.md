@@ -32,7 +32,7 @@ For example, the real copy-enabled Quick start page originally loads:
 
 When the entire site's runtime dependency is proved unnecessary, only the latter script remains, with the same message data and generated native code. No application-source changes, silent fallback, or later-loaded Lume script. With search enabled, the study reports refusal for strict output and retains the ordinary connected search/copy runtime; isolated counter-only and deliberately mixed probes are clearly labeled as partial, not vanilla.
 
-This adapter deliberately uses the pinned actual Docs build, two known compiler rules and trusted frozen static source/HTML. The source/asset allowlist and unknown-edge refusal are evidence for that scope, not a general JavaScript dependency verifier, arbitrary plugin support, dynamic app compiler or security sandbox.
+This adapter deliberately uses the pinned actual Docs build, two known compiler rules and trusted frozen static source/HTML. Independent review reproduced the frozen evidence and found synthetic false admissions outside this inventory: active SVG, .htm documents and obfuscated JavaScript URLs containing control whitespace. None occur in the inspected frozen graph. The orphan-executable and ambient-edge claim is therefore only about the known exact artifact. A production gate must use a closed MIME, URL normalization and active-content/file inventory policy, not just extension checks and literal URL matching. These gaps are not repaired or admitted here. The source/asset allowlist and unknown-edge refusal are evidence for that scope, not a general JavaScript dependency verifier, arbitrary plugin support, dynamic app compiler or security sandbox.
 
 ## Results: compare the best ordinary path
 
