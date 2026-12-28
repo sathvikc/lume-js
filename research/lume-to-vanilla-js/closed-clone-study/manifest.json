@@ -1,0 +1,33 @@
+{
+  "studyBase": "68146ef75847374cd0fe30564c9bb2ad79b350ca",
+  "docs": "b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027",
+  "version": "0.44.9",
+  "runtime": "2.8.0",
+  "browser": "156.0.8078.4",
+  "chromeArchiveSha256": "c3e50596aef52c58f8fda3c6b3411c33d34c88b177b3ed1c2243359fd3b8ba20",
+  "node": "v24.24.0",
+  "tools": {
+    "esbuild": "0.27.0",
+    "jsdom": "25.0.1",
+    "lume-js": "2.8.0",
+    "typescript": "5.9.3"
+  },
+  "hashes": {
+    "tools/closed-clone-study.mjs": "89c6ba2b3032323f7bea1114a5046dc05b78633d4b28e580790178d218df9ae8",
+    "tools/prepare-closed-clone.mjs": "c07b48772ebe4622eb51e4fb66d2dab87e7df75c31d8ea241e852dc2e106fd9c",
+    "tools/verify-closed-clone.mjs": "a76cfef90413a76cc55211afbc65e7454b3c2fc0ac32b74aaff36377b0db4798",
+    "tools/generated-copy.js": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2",
+    "tools/receipt.json": "d84d9107da2442c871fc3b67e8afcf04d5af5dca34894571d43a88ab3ed9f8c5",
+    "docs-exact/src/copy-code.js": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+    "docs-exact/dist-copy-root/guide/install/index.html": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
+    "docs-exact/dist-copy-sub/reference/cli/index.html": "0d2e737575ada2caeb5de50005a5e6b17894938ccf977f6e61d48ee889cf822b",
+    "docs-exact/dist-copy-root/_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+  },
+  "originalResearch": {
+    "unit": 274,
+    "productionUnit": 652,
+    "coverage": "100% all metrics",
+    "productionBrowser": 45
+  },
+  "decision": "private clone proof only; misses mixed journey gate; no production or default compiler adoption"
+}

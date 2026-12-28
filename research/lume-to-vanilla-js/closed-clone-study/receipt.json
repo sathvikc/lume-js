@@ -1,0 +1,3781 @@
+{
+  "revision": "b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027",
+  "sourceSha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+  "browser": "156.0.8078.4",
+  "plan": {
+    "signature": "<div class=\"lume-copy-controls\"><button type=\"button\" data-bind=\"buttonText\" data-lang=\"buttonLang\" data-dir=\"buttonDir\" data-onclick=\"copy\"></button><span role=\"status\" aria-atomic=\"true\" data-bind=\"status\" data-lang=\"statusLang\" data-dir=\"statusDir\"></span></div>",
+    "ops": [
+      {
+        "element": 0,
+        "key": "buttonText",
+        "kind": "text"
+      },
+      {
+        "element": 0,
+        "key": "copy",
+        "kind": "event",
+        "name": "click"
+      },
+      {
+        "element": 0,
+        "key": "buttonLang",
+        "kind": "attr",
+        "name": "lang"
+      },
+      {
+        "element": 0,
+        "key": "buttonDir",
+        "kind": "attr",
+        "name": "dir"
+      },
+      {
+        "element": 1,
+        "key": "status",
+        "kind": "text"
+      },
+      {
+        "element": 1,
+        "key": "statusLang",
+        "kind": "attr",
+        "name": "lang"
+      },
+      {
+        "element": 1,
+        "key": "statusDir",
+        "kind": "attr",
+        "name": "dir"
+      }
+    ],
+    "mutable": [
+      "status",
+      "statusLang",
+      "statusDir"
+    ],
+    "immutable": [
+      "buttonText",
+      "buttonLang",
+      "buttonDir",
+      "copy"
+    ]
+  },
+  "sizes": {
+    "original": {
+      "identity": 2637,
+      "gzip": 1093,
+      "br": 1101
+    },
+    "shared": {
+      "identity": 1561,
+      "gzip": 790,
+      "br": 787
+    },
+    "bundle": {
+      "identity": 8652,
+      "gzip": 3703,
+      "br": 3767
+    },
+    "generated": {
+      "identity": 3280,
+      "gzip": 1398,
+      "br": 1391
+    },
+    "packageBundle": {
+      "identity": 9370,
+      "gzip": 4002,
+      "br": 4076
+    },
+    "separateSource": {
+      "identity": 7141,
+      "gzip": 3096,
+      "br": 3134
+    },
+    "sharedRuntime": {
+      "identity": 12820,
+      "gzip": 5289,
+      "br": 5408
+    }
+  },
+  "negative": [
+    {
+      "name": "shorthand escape",
+      "message": "browser.js:42:25: Owner escaped or dynamic/method access"
+    },
+    {
+      "name": "alias escape",
+      "message": "browser.js:42:24: Owner escaped or dynamic/method access"
+    },
+    {
+      "name": "dynamic key",
+      "message": "browser.js:33:17: Owner escaped or dynamic/method access"
+    },
+    {
+      "name": "method reassigned",
+      "message": "browser.js:33:17: Owner escaped or dynamic/method access"
+    },
+    {
+      "name": "unknown effect",
+      "message": "browser.js:42:42: Unrecognized Lume reference"
+    },
+    {
+      "name": "shorthand JSON alias",
+      "message": "browser.js:25:29: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "external JSON alias",
+      "message": "browser.js:25:29: Batch RHS must derive from private JSON data or literals"
+    },
+    {
+      "name": "direct store read",
+      "message": "browser.js:33:29: Only explicit simple field writes in this study"
+    },
+    {
+      "name": "async batch",
+      "message": "browser.js:25:13: Only synchronous batches of owned writes"
+    },
+    {
+      "name": "external handler",
+      "message": "browser.js:41:104: Only immutable click and inert string attributes"
+    }
+  ],
+  "parity": [
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "shared",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "shared",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "shared",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "shared",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "bundle",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "generated",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "generated",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "generated",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 320,
+      "role": "generated",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "shared",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "bundle",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "generated",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "root",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "shared",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "shared",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "shared",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "shared",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "bundle",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "bundle",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "generated",
+      "route": "guide/install/",
+      "snapshots": 8,
+      "controlCount": 5,
+      "writeCount": 6,
+      "hash": "115c160bf05fec159f42b48c9b15b0edef692ba5ac895c834bf2f8ed6d8608d2"
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "generated",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "generated",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 320,
+      "role": "generated",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "shared",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "shared",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "bundle",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "bundle",
+      "fallback": "off",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "generated",
+      "route": "reference/cli/",
+      "snapshots": 8,
+      "controlCount": 4,
+      "writeCount": 6,
+      "hash": "a2e08fe27d42fc9c38e4676875981bc440b81a2b85ff216229badb7ffa6749b9"
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "clipboard",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "visibility",
+      "controls": 0
+    },
+    {
+      "mount": "sub",
+      "width": 1280,
+      "role": "generated",
+      "fallback": "off",
+      "controls": 0
+    }
+  ],
+  "transfer": [
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 33126,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6702
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1561
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21183,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21183
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 105064,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 96680
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9133,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9133
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 168506
+    },
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 27346,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6651
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 8652
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21132,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21132
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 117884,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 96680
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9082,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9082
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 175444
+    },
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 21974,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6651
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3280
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21132,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21132
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 117884,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 96680
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9082,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9082
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 170072
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12667,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2392
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 790
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7172,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7172
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 32020,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28856
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3231,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3231
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55090
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10274,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2375
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3703
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7156,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7156
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37309,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28856
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3214,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3214
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 57953
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7969,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2375
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1398
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7156,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7156
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37309,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28856
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3214,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3214
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55648
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12672,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2354
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 787
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7220,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7220
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 32159,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28950
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3205,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3205
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55256
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10231,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2341
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3767
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7206,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7206
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37567,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28950
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3192,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3192
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 58196
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7855,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2341
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1391
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7206,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7206
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37567,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28950
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3192,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3192
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55820
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 33456,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 7032
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1561
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21573,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21573
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 106754,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 98370
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9453,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9453
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 171236
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 27666,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6971
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 8652
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21512,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21512
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 119574,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 98370
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9392,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9392
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 178144
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 22294,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6971
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3280
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21512,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21512
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 119574,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 98370
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 8384
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9392,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9392
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 172772
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12672,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2397
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 790
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7188,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7188
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 32077,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28913
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3244,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3244
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55181
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10280,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2381
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3703
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7168,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7168
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37366,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28913
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 58038
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7975,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2381
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1398
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7168,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7168
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37366,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28913
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3164
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55733
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12681,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2363
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 787
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7262,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7262
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 32198,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28989
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55365
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10242,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2352
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3767
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7248,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7248
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37606,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28989
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3206,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3206
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 58302
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7866,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2352
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1391
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7248,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7248
+            }
+          ]
+        },
+        {
+          "route": "_search/",
+          "bytes": 37606,
+          "assets": [
+            {
+              "path": "_search/index.html",
+              "bytes": 28989
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/search-body.js",
+              "bytes": 3209
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3206,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3206
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 55926
+    }
+  ],
+  "timing": [
+    {
+      "round": 0,
+      "variant": "shared",
+      "samples": [
+        {
+          "mutation": 0.5999999999767169,
+          "paintProxy": 27.300000000046566
+        },
+        {
+          "mutation": 0.40000000002328306,
+          "paintProxy": 26.099999999976717
+        },
+        {
+          "mutation": 57.90000000002328,
+          "paintProxy": 99.69999999995343
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 26.599999999976717
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 26.800000000046566
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.5999999998603
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 27.5
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.399999999906868
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 28.4000000001397
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.199999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.5999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 24.5
+        },
+        {
+          "mutation": 0.7999999998137355,
+          "paintProxy": 25
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 27.199999999953434
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 24.9000000001397
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 332,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 324,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 827028,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 741832,
+        "backingStorageSize": 14712
+      }
+    },
+    {
+      "round": 0,
+      "variant": "bundle",
+      "samples": [
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 27.4000000001397
+        },
+        {
+          "mutation": 0.8999999999068677,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 28.800000000046566
+        },
+        {
+          "mutation": 1.3000000000465661,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.399999999906868
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 26.300000000046566
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.699999999953434
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 25.100000000093132
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 22.200000000186265
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 24.800000000046566
+        },
+        {
+          "mutation": 0.5999999998603016,
+          "paintProxy": 25
+        },
+        {
+          "mutation": 4.800000000046566,
+          "paintProxy": 26.600000000093132
+        },
+        {
+          "mutation": 0.7999999998137355,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.899999999906868
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.100000000093132
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 331,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 323,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 820076,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1051120,
+        "backingStorageSize": 8940
+      }
+    },
+    {
+      "round": 0,
+      "variant": "generated",
+      "samples": [
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 26.199999999953434
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 27.399999999906868
+        },
+        {
+          "mutation": 0.9000000001396984,
+          "paintProxy": 26.100000000093132
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 35.699999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 25.5
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.800000000046566
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 27.600000000093132
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.300000000046566
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.300000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 27.700000000186265
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 27.799999999813735
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.899999999906868
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29.600000000093132
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 29.5
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 331,
+        "jsEventListeners": 32
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 323,
+        "jsEventListeners": 5
+      },
+      "heap": {
+        "usedSize": 752772,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1009656,
+        "backingStorageSize": 3430
+      }
+    },
+    {
+      "round": 0,
+      "variant": "shared-aa",
+      "samples": [
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 52.60000000009313
+        },
+        {
+          "mutation": 1.3999999999068677,
+          "paintProxy": 24.800000000046566
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.5999999998603
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 27.899999999906868
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.899999999906868
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 28.399999999906868
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29.4000000001397
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30.5
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 30.699999999953434
+        },
+        {
+          "mutation": 0.20000000018626451,
+          "paintProxy": 29.700000000186265
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 30.199999999953434
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 332,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 324,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 827028,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 741832,
+        "backingStorageSize": 14712
+      }
+    },
+    {
+      "round": 1,
+      "variant": "shared-aa",
+      "samples": [
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 27.600000000093132
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 21.600000000093132
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.899999999906868
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 30.0999999998603
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 30
+        },
+        {
+          "mutation": 1.5,
+          "paintProxy": 18.800000000046566
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 27.700000000186265
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 25.299999999813735
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 19.199999999953434
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 332,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 324,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 827028,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1014320,
+        "backingStorageSize": 14712
+      }
+    },
+    {
+      "round": 1,
+      "variant": "generated",
+      "samples": [
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 25.5
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.199999999953434
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 20.299999999813735
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 26.699999999953434
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 19.799999999813735
+        },
+        {
+          "mutation": 0.7999999998137355,
+          "paintProxy": 19.399999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.0999999998603
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 24.299999999813735
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 30.5
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 26
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 23.0999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 25.600000000093132
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 26.399999999906868
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 26.5
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.600000000093132
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 331,
+        "jsEventListeners": 32
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 323,
+        "jsEventListeners": 5
+      },
+      "heap": {
+        "usedSize": 752772,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1264248,
+        "backingStorageSize": 3430
+      }
+    },
+    {
+      "round": 1,
+      "variant": "bundle",
+      "samples": [
+        {
+          "mutation": 1,
+          "paintProxy": 17.4000000001397
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 29.200000000186265
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 19.299999999813735
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 27.899999999906868
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.5
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 28.200000000186265
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 23.600000000093132
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 23.199999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 29.300000000046566
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 27.699999999953434
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 27.199999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 28.899999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.800000000046566
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 29.300000000046566
+        },
+        {
+          "mutation": 0.8000000000465661,
+          "paintProxy": 25.100000000093132
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 331,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 323,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 820076,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1225672,
+        "backingStorageSize": 8940
+      }
+    },
+    {
+      "round": 1,
+      "variant": "shared",
+      "samples": [
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 26.699999999953434
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 28.200000000186265
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 28.600000000093132
+        },
+        {
+          "mutation": 0.6999999999534339,
+          "paintProxy": 30.399999999906868
+        },
+        {
+          "mutation": 0.6000000000931323,
+          "paintProxy": 29.700000000186265
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 29.0999999998603
+        },
+        {
+          "mutation": 0.30000000004656613,
+          "paintProxy": 64.9000000001397
+        },
+        {
+          "mutation": 0.8999999999068677,
+          "paintProxy": 11.299999999813735
+        },
+        {
+          "mutation": 0.4000000001396984,
+          "paintProxy": 25.9000000001397
+        },
+        {
+          "mutation": 0.5,
+          "paintProxy": 24.300000000046566
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 22.199999999953434
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 22.899999999906868
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 26.399999999906868
+        },
+        {
+          "mutation": 0.2999999998137355,
+          "paintProxy": 27.299999999813735
+        },
+        {
+          "mutation": 1.3000000000465661,
+          "paintProxy": 29.100000000093132
+        },
+        {
+          "mutation": 0.39999999990686774,
+          "paintProxy": 19.899999999906868
+        }
+      ],
+      "before": {
+        "documents": 2,
+        "nodes": 332,
+        "jsEventListeners": 37
+      },
+      "after": {
+        "documents": 2,
+        "nodes": 324,
+        "jsEventListeners": 10
+      },
+      "heap": {
+        "usedSize": 827028,
+        "totalSize": 1835008,
+        "embedderHeapUsedSize": 1016936,
+        "backingStorageSize": 14712
+      }
+    }
+  ],
+  "native": [
+    {
+      "role": "shared",
+      "match": true,
+      "bytes": 43
+    },
+    {
+      "role": "bundle",
+      "match": true,
+      "bytes": 43
+    },
+    {
+      "role": "generated",
+      "match": true,
+      "bytes": 43
+    }
+  ],
+  "holdout": {
+    "sourceSha": "520e7e78084199654807662c113d7d4f54ddee578119da21cc6970bb5d55b090",
+    "plan": {
+      "signature": "<div><button type=\"button\" data-onclick=\"act\" data-bind=\"caption\" data-title=\"tip\"></button></div>",
+      "ops": [
+        {
+          "element": 0,
+          "key": "caption",
+          "kind": "text"
+        },
+        {
+          "element": 0,
+          "key": "act",
+          "kind": "event",
+          "name": "click"
+        },
+        {
+          "element": 0,
+          "key": "tip",
+          "kind": "attr",
+          "name": "title"
+        }
+      ],
+      "mutable": [
+        "caption",
+        "tip"
+      ],
+      "immutable": [
+        "act"
+      ]
+    },
+    "shared": "pass",
+    "generated": "pass"
+  },
+  "copyOnly": [
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 33126,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6702
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1561
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21183,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21183
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9133,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9133
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 63442
+    },
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 27346,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6651
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 8652
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21132,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21132
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9082,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9082
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 57560
+    },
+    {
+      "mount": "root",
+      "encoding": "identity",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 21974,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6651
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3280
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21132,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21132
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9082,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9082
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 52188
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12667,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2392
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 790
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7172,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7172
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3231,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3231
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 23070
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10274,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2375
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3703
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7156,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7156
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3214,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3214
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 20644
+    },
+    {
+      "mount": "root",
+      "encoding": "gzip",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7969,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2375
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1398
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7156,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7156
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3214,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3214
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 18339
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12672,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2354
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 787
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7220,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7220
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3205,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3205
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 23097
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10231,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2341
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3767
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7206,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7206
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3192,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3192
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 20629
+    },
+    {
+      "mount": "root",
+      "encoding": "br",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7855,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2341
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1391
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7206,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7206
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3192,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3192
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 18253
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 33456,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 7032
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 12820
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1561
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21573,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21573
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9453,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9453
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 64482
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 27666,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6971
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 8652
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21512,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21512
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9392,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9392
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 58570
+    },
+    {
+      "mount": "sub",
+      "encoding": "identity",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 22294,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 6971
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 7863
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 748
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 3432
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3280
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 21512,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 21512
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 9392,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 9392
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 53198
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12672,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2397
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5289
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 790
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7188,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7188
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3244,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3244
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 23104
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10280,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2381
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3703
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7168,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7168
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 20672
+    },
+    {
+      "mount": "sub",
+      "encoding": "gzip",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7975,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2381
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2618
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 362
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1216
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1398
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7168,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7168
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 18367
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "shared",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 12681,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2363
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/lume.global.js",
+              "bytes": 5408
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 787
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7262,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7262
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3224,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3224
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 23167
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "bundle",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 10242,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2352
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 3767
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7248,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7248
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3206,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3206
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 20696
+    },
+    {
+      "mount": "sub",
+      "encoding": "br",
+      "role": "generated",
+      "steps": [
+        {
+          "route": "guide/install/",
+          "bytes": 7866,
+          "assets": [
+            {
+              "path": "guide/install/index.html",
+              "bytes": 2352
+            },
+            {
+              "path": "_lume/site.css",
+              "bytes": 2611
+            },
+            {
+              "path": "_lume/copy-code.css",
+              "bytes": 326
+            },
+            {
+              "path": "_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+              "bytes": 1186
+            },
+            {
+              "path": "_lume/copy-code.js",
+              "bytes": 1391
+            }
+          ]
+        },
+        {
+          "route": "guide/writing/",
+          "bytes": 7248,
+          "assets": [
+            {
+              "path": "guide/writing/index.html",
+              "bytes": 7248
+            }
+          ]
+        },
+        {
+          "route": "reference/cli/",
+          "bytes": 3206,
+          "assets": [
+            {
+              "path": "reference/cli/index.html",
+              "bytes": 3206
+            }
+          ]
+        },
+        {
+          "route": "guide/install/",
+          "bytes": 0,
+          "assets": []
+        }
+      ],
+      "total": 18320
+    }
+  ],
+  "localized": [
+    {
+      "mount": "root",
+      "role": "shared",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    },
+    {
+      "mount": "root",
+      "role": "bundle",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    },
+    {
+      "mount": "root",
+      "role": "generated",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    },
+    {
+      "mount": "sub",
+      "role": "shared",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    },
+    {
+      "mount": "sub",
+      "role": "bundle",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    },
+    {
+      "mount": "sub",
+      "role": "generated",
+      "rtlLabel": "نسخ <script>",
+      "copied": "en/ltr",
+      "failed": "ar/rtl",
+      "textEscaped": true
+    }
+  ]
+}

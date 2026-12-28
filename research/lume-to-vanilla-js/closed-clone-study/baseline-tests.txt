@@ -1,0 +1,23 @@
+Unchanged Lume branch 68146ef75847374cd0fe30564c9bb2ad79b350ca
+npm run validate: exit 0, 652 tests, 100% statements/branches/functions/lines, size, lint, typecheck, docs checks passed (observed terminal output).
+
+Existing research test output tail:
+✔ deterministic plain ESM output with no unused batch machinery (45.900351ms)
+✔ CLI accepts separate new output, rejects unsupported input and will not overwrite (3111.292687ms)
+ℹ tests 274
+ℹ suites 0
+ℹ pass 274
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6799.384369
+
+Production browser test output tail:
+  ✓  43 [chromium] › e2e/console-errors.spec.js:15:3 › examples/template-list/index.html loads without console errors (687ms)
+  ✓  44 [chromium] › e2e/console-errors.spec.js:15:3 › examples/tic-tac-toe/index.html loads without console errors (926ms)
+  ✓  45 [chromium] › e2e/console-errors.spec.js:15:3 › examples/todo/index.html loads without console errors (613ms)
+
+  45 passed (13.3s)
+
+Git status after tests in Lume checkout: 
