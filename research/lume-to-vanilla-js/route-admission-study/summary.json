@@ -1,0 +1,2427 @@
+{
+  "revision": "b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027",
+  "browser": "156.0.8078.4",
+  "receiptSha256": "09251068c02efbc0201f65f175d40ae0171b81d1ba9635a04dfce969e7102ea0",
+  "firstReceiptSha256": "50e0bbaa807b08279c379adbc823a647e62db5e4559c4e8d86702c323e331f96",
+  "replay": {
+    "observedJourneys": 108,
+    "identicalTotals": true,
+    "identicalSemanticHashes": true,
+    "identicalAssetSets": true,
+    "parallelRequestOrderDifferences": 3
+  },
+  "graphs": [
+    {
+      "site": "dist-plan-root-off-0",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 0,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": true,
+      "strictReason": "Every executable region accepted by pinned compiler rules",
+      "decision": "strict executable graph admitted; no Lume runtime loads or implementation",
+      "variants": {
+        "original": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 230627
+        },
+        "ordinary-shared": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 222678
+        },
+        "ordinary-split": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 222678
+        },
+        "strict-generated": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": false,
+          "raw": 218799
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 12,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": true,
+      "strictReason": "Every executable region accepted by pinned compiler rules",
+      "decision": "strict executable graph admitted; no Lume runtime loads or implementation",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 258661
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 249636
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 243295
+        },
+        "strict-generated": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": false,
+          "raw": 234044
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-title-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 274665
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 262744
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 262083
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 258865
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-title-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 288814
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 275817
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 281635
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 271938
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 273045
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 350463
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 338543
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 337882
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 334664
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 364612
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 351616
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 357434
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 347737
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 348844
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-words-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 350485
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 338566
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 337905
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 334687
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-words-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 364634
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 351639
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 357457
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 347760
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 348867
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-root-legacy",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 12,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 2,
+      "strictEligible": false,
+      "strictReason": "Unproved inline/ambient script",
+      "decision": "strict-refused; no candidate output",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 263996
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 0,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": true,
+      "strictReason": "Every executable region accepted by pinned compiler rules",
+      "decision": "strict executable graph admitted; no Lume runtime loads or implementation",
+      "variants": {
+        "original": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 235617
+        },
+        "ordinary-shared": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 227668
+        },
+        "ordinary-split": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 227668
+        },
+        "strict-generated": {
+          "files": 27,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": false,
+          "raw": 223789
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 12,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": true,
+      "strictReason": "Every executable region accepted by pinned compiler rules",
+      "decision": "strict executable graph admitted; no Lume runtime loads or implementation",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 264011
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 254986
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 248525
+        },
+        "strict-generated": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": false,
+          "raw": 239274
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-title-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 281525
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 269604
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 268933
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 265725
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-title-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 296034
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 283037
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 288725
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 279158
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 280145
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 357323
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 345403
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 344732
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 341524
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 371832
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 358836
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 364524
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 354957
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 355944
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-words-0",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 0,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 357345
+        },
+        "ordinary-shared": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 345426
+        },
+        "ordinary-split": {
+          "files": 30,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 344755
+        },
+        "partial-counter": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 341547
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-words-1",
+      "readingPages": 17,
+      "htmlRoutes": 19,
+      "copyRoutes": 12,
+      "searchRoutes": 1,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 0,
+      "strictEligible": false,
+      "strictReason": "Actual search owner is uncompiled; its shared runtime is required",
+      "decision": "strict-refused; partial outputs visibly retained runtime",
+      "variants": {
+        "original": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 371854
+        },
+        "ordinary-shared": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 358859
+        },
+        "ordinary-split": {
+          "files": 32,
+          "activeSharedRuntimeAsset": false,
+          "retainsLumeImplementation": true,
+          "raw": 364547
+        },
+        "partial-counter": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 354980
+        },
+        "mixed-copy-study": {
+          "files": 33,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 355967
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    },
+    {
+      "site": "dist-plan-sub-legacy",
+      "readingPages": 17,
+      "htmlRoutes": 18,
+      "copyRoutes": 12,
+      "searchRoutes": 0,
+      "counterFrames": 1,
+      "unknownAmbientScripts": 2,
+      "strictEligible": false,
+      "strictReason": "Unproved inline/ambient script",
+      "decision": "strict-refused; no candidate output",
+      "variants": {
+        "original": {
+          "files": 31,
+          "activeSharedRuntimeAsset": true,
+          "retainsLumeImplementation": true,
+          "raw": 269706
+        }
+      },
+      "downloadedSource": [
+        {
+          "path": "_downloads/site/counter.mjs/source.txt",
+          "sha256": "46fed6e33f7970e05729338b2eaba391d1a711951e6d52134979eee6cb85186b",
+          "bytes": 1136
+        },
+        {
+          "path": "_downloads/site/sample-config.mjs/source.txt",
+          "sha256": "ff2ffce4e8c4a776ca154ea8865eac8c7e91410599d9f57f92aec4ac0cb3e75d",
+          "bytes": 112
+        },
+        {
+          "path": "_downloads/vendor/lume-js/LICENSE/source.txt",
+          "sha256": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065
+        },
+        {
+          "path": "_downloads/vendor/lume-js/lume.global.js/source.txt",
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820
+        }
+      ]
+    }
+  ],
+  "strictMeasuredGate": [
+    {
+      "item": "dist-plan-root-off-0",
+      "primary": "counter",
+      "bestCold": 9385,
+      "generatedCold": 7659,
+      "savedGzip": 1726,
+      "pass": true,
+      "journeys": [
+        {
+          "journey": "reading",
+          "bestOrdinary": 15797,
+          "generated": 15797,
+          "noGrowth": true
+        },
+        {
+          "journey": "counter",
+          "bestOrdinary": 11499,
+          "generated": 9773,
+          "noGrowth": true
+        }
+      ]
+    },
+    {
+      "item": "dist-plan-root-off-1",
+      "primary": "reading",
+      "bestCold": 10262,
+      "generatedCold": 7957,
+      "savedGzip": 2305,
+      "pass": true,
+      "journeys": [
+        {
+          "journey": "reading",
+          "bestOrdinary": 20610,
+          "generated": 18305,
+          "noGrowth": true
+        },
+        {
+          "journey": "counter",
+          "bestOrdinary": 15813,
+          "generated": 11782,
+          "noGrowth": true
+        }
+      ]
+    },
+    {
+      "item": "dist-plan-sub-off-0",
+      "primary": "counter",
+      "bestCold": 9390,
+      "generatedCold": 7667,
+      "savedGzip": 1723,
+      "pass": true,
+      "journeys": [
+        {
+          "journey": "reading",
+          "bestOrdinary": 15818,
+          "generated": 15818,
+          "noGrowth": true
+        },
+        {
+          "journey": "counter",
+          "bestOrdinary": 11507,
+          "generated": 9784,
+          "noGrowth": true
+        }
+      ]
+    },
+    {
+      "item": "dist-plan-sub-off-1",
+      "primary": "reading",
+      "bestCold": 10268,
+      "generatedCold": 7963,
+      "savedGzip": 2305,
+      "pass": true,
+      "journeys": [
+        {
+          "journey": "reading",
+          "bestOrdinary": 20635,
+          "generated": 18330,
+          "noGrowth": true
+        },
+        {
+          "journey": "counter",
+          "bestOrdinary": 15824,
+          "generated": 11796,
+          "noGrowth": true
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unknown inline runtime",
+      "diagnostic": "Unproved inline/ambient script"
+    },
+    {
+      "name": "unknown external script",
+      "diagnostic": "External or unknown executable URL https://example.invalid/runtime.js"
+    },
+    {
+      "name": "unknown inline event",
+      "diagnostic": "Unproved executable attribute in /guide/install/"
+    },
+    {
+      "name": "unknown modulepreload",
+      "diagnostic": "Unproved ambient/navigation edge in /guide/install/"
+    },
+    {
+      "name": "unknown template",
+      "diagnostic": "Unproved inert template in /guide/install/"
+    },
+    {
+      "name": "changed copy source",
+      "diagnostic": "Unknown executable source _lume/copy-code.js"
+    },
+    {
+      "name": "missing vendor source",
+      "diagnostic": "Missing executable asset _lume/lume.global.js"
+    },
+    {
+      "name": "unknown orphan executable",
+      "diagnostic": "Unknown/orphan executable file hidden.mjs"
+    },
+    {
+      "name": "extra route HTML",
+      "diagnostic": "Unexpected served HTML route"
+    },
+    {
+      "name": "changed copy data",
+      "diagnostic": "Missing copy message data"
+    },
+    {
+      "name": "changed copy template",
+      "diagnostic": "Unproved copy template signature"
+    },
+    {
+      "name": "changed frame CSP/markup",
+      "diagnostic": "Unknown frame or CSP contract"
+    }
+  ],
+  "legacy": [
+    {
+      "mount": "root",
+      "hashRecovery": true,
+      "queryRecovery": true,
+      "originalOnly": true
+    },
+    {
+      "mount": "sub",
+      "hashRecovery": true,
+      "queryRecovery": true,
+      "originalOnly": true
+    }
+  ],
+  "noJs": {
+    "readingSelectable": true,
+    "counterInitial": true
+  },
+  "artifacts": {
+    "counter": {
+      "original": {
+        "raw": 13012,
+        "gzip6": 5378,
+        "brotli4": 5497
+      },
+      "sourceSha256": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+      "generated": {
+        "raw": 2659,
+        "gzip6": 1071,
+        "brotli4": 1058
+      },
+      "generatedSha256": "840325d3209afd240f578ee8422524705526466751fe563711437d9d0d5108e0",
+      "ordinary": {
+        "selected": "direct",
+        "direct": {
+          "raw": 6108,
+          "gzip6": 2746,
+          "brotli4": 2780
+        },
+        "package": {
+          "raw": 7300,
+          "gzip6": 3270,
+          "brotli4": 3301
+        }
+      }
+    },
+    "copy": {
+      "generated": {
+        "raw": 3280,
+        "gzip6": 1398,
+        "brotli4": 1391
+      },
+      "generatedSha256": "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71",
+      "readableSha256": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2",
+      "ordinary": {
+        "selected": "direct",
+        "direct": {
+          "raw": 8652,
+          "gzip6": 3703,
+          "brotli4": 3767
+        },
+        "package": {
+          "raw": 9370,
+          "gzip6": 4002,
+          "brotli4": 4076
+        }
+      }
+    },
+    "search": {
+      "search.js": {
+        "selected": "direct",
+        "direct": {
+          "raw": 16623,
+          "gzip6": 6923,
+          "brotli4": 7102
+        },
+        "package": {
+          "raw": 17358,
+          "gzip6": 7230,
+          "brotli4": 7396
+        }
+      },
+      "search-body.js": {
+        "selected": "direct",
+        "direct": {
+          "raw": 16623,
+          "gzip6": 6925,
+          "brotli4": 7103
+        },
+        "package": {
+          "raw": 17358,
+          "gzip6": 7231,
+          "brotli4": 7396
+        }
+      },
+      "search-body-words.js": {
+        "selected": "direct",
+        "direct": {
+          "raw": 16623,
+          "gzip6": 6925,
+          "brotli4": 7103
+        },
+        "package": {
+          "raw": 17358,
+          "gzip6": 7231,
+          "brotli4": 7396
+        }
+      }
+    }
+  },
+  "journeys": [
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 5948,
+      "totalGzip": 15797,
+      "totalRaw": 45472,
+      "totalBr4": 15692,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9385,
+      "totalGzip": 11499,
+      "totalRaw": 31745,
+      "totalBr4": 11393,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 5948,
+      "totalGzip": 15797,
+      "totalRaw": 45472,
+      "totalBr4": 15692,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9385,
+      "totalGzip": 11499,
+      "totalRaw": 31745,
+      "totalBr4": 11393,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "strict-generated",
+      "journey": "reading",
+      "coldGzip": 5948,
+      "totalGzip": 15797,
+      "totalRaw": 45472,
+      "totalBr4": 15692,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-0",
+      "role": "strict-generated",
+      "journey": "counter",
+      "coldGzip": 7659,
+      "totalGzip": 9773,
+      "totalRaw": 27866,
+      "totalBr4": 9642,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 12654,
+      "totalGzip": 23035,
+      "totalRaw": 63292,
+      "totalBr4": 23064,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9385,
+      "totalGzip": 18205,
+      "totalRaw": 47771,
+      "totalBr4": 18198,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 10262,
+      "totalGzip": 20610,
+      "totalRaw": 57410,
+      "totalBr4": 20590,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9385,
+      "totalGzip": 15813,
+      "totalRaw": 41991,
+      "totalBr4": 15752,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "strict-generated",
+      "journey": "reading",
+      "coldGzip": 7957,
+      "totalGzip": 18305,
+      "totalRaw": 52038,
+      "totalBr4": 18214,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-off-1",
+      "role": "strict-generated",
+      "journey": "counter",
+      "coldGzip": 7659,
+      "totalGzip": 11782,
+      "totalRaw": 32740,
+      "totalBr4": 11625,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 20230,
+      "totalRaw": 63450,
+      "totalBr4": 20034,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 19749,
+      "totalRaw": 62789,
+      "totalBr4": 19620,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 20230,
+      "totalRaw": 63450,
+      "totalBr4": 20034,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 21915,
+      "totalRaw": 67553,
+      "totalBr4": 21723,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10274,
+      "totalGzip": 24313,
+      "totalRaw": 73881,
+      "totalBr4": 24263,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 21915,
+      "totalRaw": 67553,
+      "totalBr4": 21723,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-title-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7969,
+      "totalGzip": 22489,
+      "totalRaw": 69170,
+      "totalBr4": 22301,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 5960,
+      "totalGzip": 15834,
+      "totalRaw": 45622,
+      "totalBr4": 15733,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 45174,
+      "totalRaw": 139249,
+      "totalBr4": 45249,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-shared",
+      "journey": "searchFirst",
+      "coldGzip": 40084,
+      "totalGzip": 42210,
+      "totalRaw": 131013,
+      "totalBr4": 42338,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9394,
+      "totalGzip": 11520,
+      "totalRaw": 31845,
+      "totalBr4": 11400,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 5960,
+      "totalGzip": 15834,
+      "totalRaw": 45622,
+      "totalBr4": 15733,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 44692,
+      "totalRaw": 138588,
+      "totalBr4": 44789,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-split",
+      "journey": "searchFirst",
+      "coldGzip": 39602,
+      "totalGzip": 41728,
+      "totalRaw": 130352,
+      "totalBr4": 41878,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9394,
+      "totalGzip": 11520,
+      "totalRaw": 31845,
+      "totalBr4": 11400,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "partial-counter",
+      "journey": "reading",
+      "coldGzip": 5960,
+      "totalGzip": 15834,
+      "totalRaw": 45622,
+      "totalBr4": 15733,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 45174,
+      "totalRaw": 139249,
+      "totalBr4": 45249,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "partial-counter",
+      "journey": "searchFirst",
+      "coldGzip": 40084,
+      "totalGzip": 42210,
+      "totalRaw": 131013,
+      "totalBr4": 42338,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-0",
+      "role": "partial-counter",
+      "journey": "counter",
+      "coldGzip": 7669,
+      "totalGzip": 9795,
+      "totalRaw": 27966,
+      "totalBr4": 9661,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 12667,
+      "totalGzip": 23070,
+      "totalRaw": 63442,
+      "totalBr4": 23097,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 46859,
+      "totalRaw": 143352,
+      "totalBr4": 46938,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-shared",
+      "journey": "searchFirst",
+      "coldGzip": 40084,
+      "totalGzip": 43628,
+      "totalRaw": 134219,
+      "totalBr4": 43733,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9394,
+      "totalGzip": 18227,
+      "totalRaw": 47871,
+      "totalBr4": 18203,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 10274,
+      "totalGzip": 20644,
+      "totalRaw": 57560,
+      "totalBr4": 20629,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10274,
+      "totalGzip": 49256,
+      "totalRaw": 149680,
+      "totalBr4": 49432,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-split",
+      "journey": "searchFirst",
+      "coldGzip": 39602,
+      "totalGzip": 46042,
+      "totalRaw": 140598,
+      "totalBr4": 46240,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9394,
+      "totalGzip": 15834,
+      "totalRaw": 42091,
+      "totalBr4": 15762,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "partial-counter",
+      "journey": "reading",
+      "coldGzip": 12667,
+      "totalGzip": 23070,
+      "totalRaw": 63442,
+      "totalBr4": 23097,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 46859,
+      "totalRaw": 143352,
+      "totalBr4": 46938,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "partial-counter",
+      "journey": "searchFirst",
+      "coldGzip": 40084,
+      "totalGzip": 43628,
+      "totalRaw": 134219,
+      "totalBr4": 43733,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "partial-counter",
+      "journey": "counter",
+      "coldGzip": 7669,
+      "totalGzip": 16502,
+      "totalRaw": 43992,
+      "totalBr4": 16464,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "mixed-copy-study",
+      "journey": "reading",
+      "coldGzip": 7969,
+      "totalGzip": 18339,
+      "totalRaw": 52188,
+      "totalBr4": 18253,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7969,
+      "totalGzip": 47433,
+      "totalRaw": 144969,
+      "totalBr4": 47516,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "mixed-copy-study",
+      "journey": "searchFirst",
+      "coldGzip": 40084,
+      "totalGzip": 44219,
+      "totalRaw": 135887,
+      "totalBr4": 44324,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-body-1",
+      "role": "mixed-copy-study",
+      "journey": "counter",
+      "coldGzip": 7669,
+      "totalGzip": 11804,
+      "totalRaw": 32840,
+      "totalBr4": 11647,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 45183,
+      "totalRaw": 139272,
+      "totalBr4": 45280,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 44703,
+      "totalRaw": 138611,
+      "totalBr4": 44835,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5960,
+      "totalGzip": 45183,
+      "totalRaw": 139272,
+      "totalBr4": 45280,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 46868,
+      "totalRaw": 143375,
+      "totalBr4": 46969,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10274,
+      "totalGzip": 49267,
+      "totalRaw": 149703,
+      "totalBr4": 49478,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12667,
+      "totalGzip": 46868,
+      "totalRaw": 143375,
+      "totalBr4": 46969,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-root-words-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7969,
+      "totalGzip": 47442,
+      "totalRaw": 144992,
+      "totalBr4": 47547,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 5951,
+      "totalGzip": 15818,
+      "totalRaw": 46392,
+      "totalBr4": 15730,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9390,
+      "totalGzip": 11507,
+      "totalRaw": 32325,
+      "totalBr4": 11387,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 5951,
+      "totalGzip": 15818,
+      "totalRaw": 46392,
+      "totalBr4": 15730,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9390,
+      "totalGzip": 11507,
+      "totalRaw": 32325,
+      "totalBr4": 11387,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "strict-generated",
+      "journey": "reading",
+      "coldGzip": 5951,
+      "totalGzip": 15818,
+      "totalRaw": 46392,
+      "totalBr4": 15730,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-0",
+      "role": "strict-generated",
+      "journey": "counter",
+      "coldGzip": 7667,
+      "totalGzip": 9784,
+      "totalRaw": 28446,
+      "totalBr4": 9644,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 12661,
+      "totalGzip": 23067,
+      "totalRaw": 64302,
+      "totalBr4": 23102,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9390,
+      "totalGzip": 18217,
+      "totalRaw": 48381,
+      "totalBr4": 18192,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 10268,
+      "totalGzip": 20635,
+      "totalRaw": 58390,
+      "totalBr4": 20647,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9390,
+      "totalGzip": 15824,
+      "totalRaw": 42591,
+      "totalBr4": 15753,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "strict-generated",
+      "journey": "reading",
+      "coldGzip": 7963,
+      "totalGzip": 18330,
+      "totalRaw": 53018,
+      "totalBr4": 18271,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-off-1",
+      "role": "strict-generated",
+      "journey": "counter",
+      "coldGzip": 7667,
+      "totalGzip": 11796,
+      "totalRaw": 33340,
+      "totalBr4": 11634,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 20270,
+      "totalRaw": 65730,
+      "totalBr4": 20103,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 19790,
+      "totalRaw": 65059,
+      "totalBr4": 19675,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 20270,
+      "totalRaw": 65730,
+      "totalBr4": 20103,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 21966,
+      "totalRaw": 69893,
+      "totalBr4": 21794,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10280,
+      "totalGzip": 24363,
+      "totalRaw": 76191,
+      "totalBr4": 24317,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 21966,
+      "totalRaw": 69893,
+      "totalBr4": 21794,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-title-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7975,
+      "totalGzip": 22538,
+      "totalRaw": 71490,
+      "totalBr4": 22369,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 5963,
+      "totalGzip": 15852,
+      "totalRaw": 46572,
+      "totalBr4": 15779,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 45238,
+      "totalRaw": 141529,
+      "totalBr4": 45314,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-shared",
+      "journey": "searchFirst",
+      "coldGzip": 40141,
+      "totalGzip": 42270,
+      "totalRaw": 133003,
+      "totalBr4": 42382,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9401,
+      "totalGzip": 11530,
+      "totalRaw": 32445,
+      "totalBr4": 11427,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 5963,
+      "totalGzip": 15852,
+      "totalRaw": 46572,
+      "totalBr4": 15779,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 44757,
+      "totalRaw": 140858,
+      "totalBr4": 44862,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-split",
+      "journey": "searchFirst",
+      "coldGzip": 39660,
+      "totalGzip": 41789,
+      "totalRaw": 132332,
+      "totalBr4": 41930,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9401,
+      "totalGzip": 11530,
+      "totalRaw": 32445,
+      "totalBr4": 11427,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "partial-counter",
+      "journey": "reading",
+      "coldGzip": 5963,
+      "totalGzip": 15852,
+      "totalRaw": 46572,
+      "totalBr4": 15779,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 45238,
+      "totalRaw": 141529,
+      "totalBr4": 45314,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "partial-counter",
+      "journey": "searchFirst",
+      "coldGzip": 40141,
+      "totalGzip": 42270,
+      "totalRaw": 133003,
+      "totalBr4": 42382,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-0",
+      "role": "partial-counter",
+      "journey": "counter",
+      "coldGzip": 7677,
+      "totalGzip": 9806,
+      "totalRaw": 28566,
+      "totalBr4": 9677,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-shared",
+      "journey": "reading",
+      "coldGzip": 12672,
+      "totalGzip": 23104,
+      "totalRaw": 64482,
+      "totalBr4": 23167,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 46934,
+      "totalRaw": 145692,
+      "totalBr4": 47005,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-shared",
+      "journey": "searchFirst",
+      "coldGzip": 40141,
+      "totalGzip": 43690,
+      "totalRaw": 136239,
+      "totalBr4": 43781,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-shared",
+      "journey": "counter",
+      "coldGzip": 9401,
+      "totalGzip": 18239,
+      "totalRaw": 48501,
+      "totalBr4": 18234,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-split",
+      "journey": "reading",
+      "coldGzip": 10280,
+      "totalGzip": 20672,
+      "totalRaw": 58570,
+      "totalBr4": 20696,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10280,
+      "totalGzip": 49330,
+      "totalRaw": 151990,
+      "totalBr4": 49504,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-split",
+      "journey": "searchFirst",
+      "coldGzip": 39660,
+      "totalGzip": 46106,
+      "totalRaw": 142598,
+      "totalBr4": 46298,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "ordinary-split",
+      "journey": "counter",
+      "coldGzip": 9401,
+      "totalGzip": 15847,
+      "totalRaw": 42711,
+      "totalBr4": 15795,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "partial-counter",
+      "journey": "reading",
+      "coldGzip": 12672,
+      "totalGzip": 23104,
+      "totalRaw": 64482,
+      "totalBr4": 23167,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 46934,
+      "totalRaw": 145692,
+      "totalBr4": 47005,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "partial-counter",
+      "journey": "searchFirst",
+      "coldGzip": 40141,
+      "totalGzip": 43690,
+      "totalRaw": 136239,
+      "totalBr4": 43781,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "partial-counter",
+      "journey": "counter",
+      "coldGzip": 7677,
+      "totalGzip": 16515,
+      "totalRaw": 44622,
+      "totalBr4": 16484,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "mixed-copy-study",
+      "journey": "reading",
+      "coldGzip": 7975,
+      "totalGzip": 18367,
+      "totalRaw": 53198,
+      "totalBr4": 18320,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7975,
+      "totalGzip": 47506,
+      "totalRaw": 147289,
+      "totalBr4": 47580,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "mixed-copy-study",
+      "journey": "searchFirst",
+      "coldGzip": 40141,
+      "totalGzip": 44282,
+      "totalRaw": 137897,
+      "totalBr4": 44374,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-body-1",
+      "role": "mixed-copy-study",
+      "journey": "counter",
+      "coldGzip": 7677,
+      "totalGzip": 11818,
+      "totalRaw": 33460,
+      "totalBr4": 11669,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-0",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 45247,
+      "totalRaw": 141552,
+      "totalBr4": 45307,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-0",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 44766,
+      "totalRaw": 140881,
+      "totalBr4": 44846,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-0",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 5963,
+      "totalGzip": 45247,
+      "totalRaw": 141552,
+      "totalBr4": 45307,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-1",
+      "role": "ordinary-shared",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 46943,
+      "totalRaw": 145715,
+      "totalBr4": 46998,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-1",
+      "role": "ordinary-split",
+      "journey": "mixed",
+      "coldGzip": 10280,
+      "totalGzip": 49339,
+      "totalRaw": 152013,
+      "totalBr4": 49488,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-1",
+      "role": "partial-counter",
+      "journey": "mixed",
+      "coldGzip": 12672,
+      "totalGzip": 46943,
+      "totalRaw": 145715,
+      "totalBr4": 46998,
+      "finalRevisitGzip": 0
+    },
+    {
+      "site": "dist-plan-sub-words-1",
+      "role": "mixed-copy-study",
+      "journey": "mixed",
+      "coldGzip": 7975,
+      "totalGzip": 47515,
+      "totalRaw": 147312,
+      "totalBr4": 47573,
+      "finalRevisitGzip": 0
+    }
+  ]
+}
