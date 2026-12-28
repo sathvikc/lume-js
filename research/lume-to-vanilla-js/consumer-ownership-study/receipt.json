@@ -1,0 +1,410 @@
+{
+  "node": "v24.24.0",
+  "typescript": "5.9.3",
+  "esbuild": "0.25.12",
+  "scope": "Static lexical-owner references and direct call sites; source-only refusals, not runtime or full-app measurements.",
+  "apps": [
+    {
+      "repo": "linkedin-zip-puzzle",
+      "revision": "0cdb07eec1824edf27e5dd1edcd28e9fd49918fd",
+      "version": "0.1.0",
+      "lume": "1.0.0",
+      "authoredFiles": 3,
+      "ownerPropertyRefsByFile": {
+        "js/game.js": {
+          "gameState": 35
+        }
+      },
+      "ownerKeys": {
+        "gameState": {
+          "distinct": 5,
+          "references": 35,
+          "top": [
+            [
+              "path",
+              27
+            ],
+            [
+              "elapsedSeconds",
+              3
+            ],
+            [
+              "cells",
+              3
+            ],
+            [
+              "formattedTime",
+              1
+            ],
+            [
+              "cellsVisited",
+              1
+            ]
+          ]
+        }
+      },
+      "apiCallSites": {
+        "state": 1,
+        "bindDom": 1,
+        "effect": 4,
+        "computed": 1,
+        "repeat": 1
+      },
+      "directLumeImportModules": [
+        "js/game.js"
+      ],
+      "bindings": [
+        "cellsVisited",
+        "formattedTime"
+      ],
+      "refusals": [
+        {
+          "file": "js/game.js",
+          "sourceSha256": "cac7c47be993fe2b19f7c3a13aec320130cea8850b276f874fd7cb9423c3b007",
+          "results": {
+            "compileIsland": "app.js:1:26: Unsupported or repeated import \"effect\". Use canonical names; no other modules or addons.",
+            "compileRepeatStudy": "app.js:1:17: Expected batch in fixed repeat grammar",
+            "compileDeclarativeScript": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...).",
+            "compileClosedClone": "browser.js:1:1: Unsupported dynamic code/import/generated identifier"
+          }
+        }
+      ],
+      "assets": {
+        "kind": "Exact npm archive identity only; archive size is not browser payload",
+        "integrity": "sha512-+tqneB1jyehOmRhOUO19eG9tlY6T66UIngAt844JoT2L7UYLn/1bWOzvc+amvKMDdLRGJagnEp//AgkM7f8MBA==",
+        "archiveSha256": "dc097cc6a6aad7a6cd2b8ddd22a76eaf18ade72e1c580af4fb878fb12bf3a9ea",
+        "archiveBytes": 14075
+      },
+      "htmlSha256": "371cff4c26a64458d438670a25438443073b1d594e8b5267d0f14dfcc2f390a3"
+    },
+    {
+      "repo": "copilot-cost-analyzer",
+      "revision": "1a5ca8d024fe32b2098083c2f29260f34a2a287f",
+      "version": "0.9.0",
+      "lume": "2.2.1",
+      "authoredFiles": 14,
+      "ownerPropertyRefsByFile": {
+        "src/ui/app.js": {
+          "store": 34
+        },
+        "src/ui/components/dashboard.js": {
+          "store": 1
+        },
+        "src/ui/components/sessionDetail.js": {
+          "store": 15
+        },
+        "src/ui/components/sessionList.js": {
+          "store": 3
+        },
+        "src/ui/components/tabs.js": {
+          "store": 8
+        },
+        "src/ui/components/timeline.js": {
+          "store": 9
+        },
+        "src/ui/events.js": {
+          "store": 18
+        },
+        "src/ui/filters.js": {
+          "store": 24
+        }
+      },
+      "ownerKeys": {
+        "store": {
+          "distinct": 29,
+          "references": 112,
+          "top": [
+            [
+              "sessionDetail",
+              12
+            ],
+            [
+              "timePreset",
+              12
+            ],
+            [
+              "activeTab",
+              11
+            ],
+            [
+              "llmCalls",
+              9
+            ],
+            [
+              "sessions",
+              9
+            ],
+            [
+              "timeOffset",
+              8
+            ],
+            [
+              "selectedSessionId",
+              7
+            ],
+            [
+              "conversation",
+              4
+            ]
+          ]
+        }
+      },
+      "apiCallSites": {
+        "bindDom": 1,
+        "effect": 6,
+        "stateFn": 1
+      },
+      "directLumeImportModules": [],
+      "bindings": [
+        "filterSearch",
+        "filterWorkspace",
+        "filterDateFrom",
+        "filterDateTo",
+        "sessionCount",
+        "sessionCount",
+        "cardCalls",
+        "cardInput",
+        "cardCached",
+        "cardOutput",
+        "cardCacheHit",
+        "cardCost",
+        "cardAic"
+      ],
+      "refusals": [
+        {
+          "file": "src/ui/app.js",
+          "sourceSha256": "16c7613e30a150d12427e1fab12ff3d036a0546c18dc1abae4505cbf01ba2030",
+          "results": {
+            "compileIsland": "app.js:9:1: Only imports may precede the exported mount function.",
+            "compileRepeatStudy": "app.js:9:1: Expected import in fixed repeat grammar",
+            "compileDeclarativeScript": "Transform failed with 1 error:\napp.js:9:35: ERROR: Top-level await is not available in the configured target environment (\"es2020\")",
+            "compileClosedClone": "Transform failed with 1 error:\n<stdin>:9:35: ERROR: Top-level await is not available in the configured target environment (\"es2020\")"
+          }
+        },
+        {
+          "file": "src/ui/store.js",
+          "sourceSha256": "d82a313178f4a0e6890f4a1087b974a5ee2444d0b65c799fe3a32b28e52ce4f1",
+          "results": {
+            "compileIsland": "app.js:22:1: Only imports may precede the exported mount function.",
+            "compileRepeatStudy": "app.js:22:1: Expected import in fixed repeat grammar",
+            "compileDeclarativeScript": "app.js:22:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...).",
+            "compileClosedClone": "browser.js:22:1: Require one owned state and one bind site"
+          }
+        }
+      ],
+      "assets": {
+        "kind": "Exact npm archive identity only; archive size is not browser payload",
+        "integrity": "sha512-Fx/hTfDuF/MrPl/9C1Lk+UT73Pkxdu1W14sop+po4lt/N8FDnsjj5wh3gJHH4HItPNiRO37JA16orBjlU9FzDA==",
+        "archiveSha256": "b9e34a7bc1a066796a0dc08b0eaaa82e8a59e736f2ca8751ca3d1052922ebd62",
+        "archiveBytes": 104638,
+        "webviewRuntime": {
+          "file": "package/dist/index.min.mjs",
+          "sha256": "baa1e11b95300847c5433ab84bd6e9df2ef66467d3e9976e7a25b74d5b78dbef",
+          "raw": 5574,
+          "gzip6": 2279,
+          "brotli4": 2259,
+          "note": "Exact local webview module body, not measured HTTP or VS Code startup cost"
+        }
+      },
+      "htmlSha256": "7636cb538b3356542c97766682b554438d13b779a21d696456efb858b6f986c9"
+    },
+    {
+      "repo": "after-bills",
+      "revision": "71d40b3905171883a3af650b4831da0323bcc937",
+      "version": "0.64.0",
+      "lume": "2.7.0",
+      "authoredFiles": 30,
+      "ownerPropertyRefsByFile": {
+        "src/js/app.js": {
+          "ui": 2
+        },
+        "src/js/state/screen.js": {
+          "ui": 173,
+          "data": 9
+        },
+        "src/js/state/store.js": {
+          "ui": 43,
+          "data": 4
+        },
+        "src/js/ui/app-view.js": {
+          "ui": 12,
+          "data": 4
+        },
+        "src/js/ui/charts.js": {
+          "data": 11,
+          "ui": 37
+        },
+        "src/js/ui/components.js": {
+          "data": 2,
+          "ui": 3
+        },
+        "src/js/ui/editor.js": {
+          "data": 18
+        },
+        "src/js/ui/settings.js": {
+          "data": 2,
+          "ui": 23
+        },
+        "src/js/ui/toast.js": {
+          "ui": 9
+        },
+        "src/js/ui/transactions.js": {
+          "ui": 41
+        },
+        "src/js/ui/views.js": {
+          "data": 2,
+          "ui": 7
+        }
+      },
+      "ownerKeys": {
+        "ui": {
+          "distinct": 178,
+          "references": 350,
+          "top": [
+            [
+              "remoteError",
+              10
+            ],
+            [
+              "draftInclude",
+              10
+            ],
+            [
+              "page",
+              9
+            ],
+            [
+              "today",
+              9
+            ],
+            [
+              "dashboard",
+              8
+            ],
+            [
+              "lockCredential",
+              8
+            ],
+            [
+              "draftExclude",
+              8
+            ],
+            [
+              "chartId",
+              7
+            ]
+          ]
+        },
+        "data": {
+          "distinct": 1,
+          "references": 52,
+          "top": [
+            [
+              "book",
+              52
+            ]
+          ]
+        }
+      },
+      "apiCallSites": {
+        "batch": 8,
+        "effect": 16,
+        "state": 6,
+        "persist": 1,
+        "watch": 11,
+        "createCleanupGroup": 8,
+        "bindDom": 5,
+        "repeat": 22
+      },
+      "directLumeImportModules": [
+        "src/js/state/screen.js",
+        "src/js/state/store.js",
+        "src/js/ui/app-view.js",
+        "src/js/ui/charts.js",
+        "src/js/ui/editor.js",
+        "src/js/ui/filters.js",
+        "src/js/ui/settings.js",
+        "src/js/ui/toast.js",
+        "src/js/ui/transactions.js",
+        "src/js/ui/views.js"
+      ],
+      "bindings": [
+        "pageTitle",
+        "storageError",
+        "offlineError",
+        "lockError",
+        "title",
+        "error",
+        "removeLabel",
+        "saveLabel",
+        "toastAnnouncement",
+        "toastText"
+      ],
+      "refusals": [
+        {
+          "file": "src/js/ui/toast.js",
+          "sourceSha256": "7ede6c86b3391843d23ec1e9945b919993b3314db89ec55dea518af706e59ce7",
+          "results": {
+            "compileIsland": "app.js:1:10: Unsupported or repeated import \"repeat\". Use canonical names; no other modules or addons.",
+            "compileRepeatStudy": "app.js:1:10: Expected state in fixed repeat grammar",
+            "compileDeclarativeScript": "app.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...).",
+            "compileClosedClone": "browser.js:1:1: Unsupported dynamic code/import/generated identifier"
+          }
+        }
+      ],
+      "assets": {
+        "kind": "Six exact vendored modulepreload bodies, not measured network",
+        "files": [
+          {
+            "file": "vendor/lume-js/2.7.0/index.mjs",
+            "raw": 232,
+            "gzip6": 182,
+            "brotli4": 165,
+            "sha256": "d2ba4284f72ef3c99e790c1d45bb9144a611af2b3d940037d0dc5481d0e8b8a0"
+          },
+          {
+            "file": "vendor/lume-js/2.7.0/addons.mjs",
+            "raw": 28026,
+            "gzip6": 7610,
+            "brotli4": 7951,
+            "sha256": "91775bc786d2980dfa147dd6056f4d6441f66f1dae37c53b2223111d5458aa0a"
+          },
+          {
+            "file": "vendor/lume-js/2.7.0/handlers.mjs",
+            "raw": 4590,
+            "gzip6": 1699,
+            "brotli4": 1721,
+            "sha256": "1713874bb466b9138295de0e9feb47d56e2beaefb2afe753166cf070c17adce8"
+          },
+          {
+            "file": "vendor/lume-js/2.7.0/shared-B7DH9W4Q.mjs",
+            "raw": 9231,
+            "gzip6": 2937,
+            "brotli4": 3053,
+            "sha256": "df3458790902549256b4dc8b2c5bbed3df398b89ada3f759af8e06382f23f5b1"
+          },
+          {
+            "file": "vendor/lume-js/2.7.0/shared-BGPEGgc_.mjs",
+            "raw": 7460,
+            "gzip6": 2277,
+            "brotli4": 2347,
+            "sha256": "8860031e02747ac3096de7a17a30032902062a97aceabf969c83fdad30cb1c34"
+          },
+          {
+            "file": "vendor/lume-js/2.7.0/shared-DmpHYKx7.mjs",
+            "raw": 390,
+            "gzip6": 204,
+            "brotli4": 180,
+            "sha256": "cb610f8d5e01c8996d8b4f34f52bf530840c6eace2a98c6ebc80f641ea2b43fa"
+          }
+        ],
+        "total": {
+          "raw": 49929,
+          "gzip6": 14909,
+          "brotli4": 15417
+        }
+      },
+      "htmlSha256": "07a4df6e5584484a7594ad6e16bc97cd50c3b521bc8c4fbbb4a41f6c7e89910e"
+    }
+  ]
+}
