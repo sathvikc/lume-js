@@ -1,0 +1,416 @@
+[
+  {
+    "name": "actual copy",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_IDENTITY_MATCHED",
+    "message": "The supplied fingerprints match. Verify evidence provenance and host dependencies separately.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+      "htmlSha256": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
+      "generatedSha256": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2"
+    },
+    "evidenceReference": "closed-clone-study/manifest.json",
+    "proofTrust": "caller supplied; provenance not verified"
+  },
+  {
+    "name": "actual copy no proof",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "STATIC_CANDIDATE_UNVERIFIED",
+    "message": "The narrow check generated a candidate. Independent behavior and host graph evidence are still required.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+      "htmlSha256": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
+      "generatedSha256": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2"
+    }
+  },
+  {
+    "name": "actual copy missing graph assertion",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "verifiedExecutableGraph"
+    ]
+  },
+  {
+    "name": "actual copy same grammar modified source",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "0404022d75938b2bb3a7e21af25131dabb5e9ec544b5d21f1eda88baddc56b05",
+      "htmlSha256": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
+      "generatedSha256": "e93b2518550128573f1f9640cb1da21da1350dc2c51945fb0c8c349649ee5c67"
+    },
+    "mismatch": [
+      "sourceSha256",
+      "generatedSha256"
+    ]
+  },
+  {
+    "name": "actual copy wrong output proof",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c",
+      "htmlSha256": "056416578d6440a6853998044d5ba08f80de6c1a6f7c0a2e7a3ba577e2e5892b",
+      "generatedSha256": "f8cd472081492267b1d2896d9128af7bc532dd099439f1ffdee6fabb0767f1f2"
+    },
+    "mismatch": [
+      "generatedSha256"
+    ]
+  },
+  {
+    "name": "actual isolated counter",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_IDENTITY_MATCHED",
+    "message": "The supplied fingerprints match. Verify evidence provenance and host dependencies separately.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+      "htmlSha256": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+      "generatedSha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+    },
+    "evidenceReference": "route-admission-study/counter.generated.js; exact pinned Docs author markup",
+    "proofTrust": "caller supplied; provenance not verified"
+  },
+  {
+    "name": "actual isolated counter no proof",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "STATIC_CANDIDATE_UNVERIFIED",
+    "message": "The narrow check generated a candidate. Independent behavior and host graph evidence are still required.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+      "htmlSha256": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+      "generatedSha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+    }
+  },
+  {
+    "name": "actual isolated counter missing graph assertion",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "verifiedExecutableGraph"
+    ]
+  },
+  {
+    "name": "actual isolated counter same grammar modified source",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "8d2d6015908e84dd95832b68dc6ff973f855f1df82247660a1472fe648ad6e61",
+      "htmlSha256": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+      "generatedSha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+    },
+    "mismatch": [
+      "sourceSha256"
+    ]
+  },
+  {
+    "name": "actual isolated counter wrong output proof",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "61f35320f180fd396b20daac6c642bb2c43f2cdedf9ddf8d56fed9cc3fc22cd9",
+      "htmlSha256": "fe361f02a078520b2ecf0eefd693c350d94a07bf2fca1284ecee0ae12e6f5c89",
+      "generatedSha256": "b89658681b854d06a435dffc0460588c559c1a0fe3afb8eb7996af881dc12682"
+    },
+    "mismatch": [
+      "generatedSha256"
+    ]
+  },
+  {
+    "name": "actual search permutation",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_IDENTITY_MATCHED",
+    "message": "The supplied fingerprints match; this entry still requires Lume.",
+    "mode": "retained-runtime-specialization",
+    "identity": {
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "generatedSha256": "6c449417b4ce29fda8a9fd851974c442d022372e0c15de3ed84b9078888f049b"
+    },
+    "evidenceReference": "search-permutation-study/guard-receipt.json.gz",
+    "proofTrust": "caller supplied; provenance not verified"
+  },
+  {
+    "name": "actual search permutation no proof",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "STATIC_CANDIDATE_UNVERIFIED",
+    "message": "The narrow check generated a candidate. Independent behavior and host graph evidence are still required.",
+    "mode": "retained-runtime-specialization",
+    "identity": {
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "generatedSha256": "6c449417b4ce29fda8a9fd851974c442d022372e0c15de3ed84b9078888f049b"
+    }
+  },
+  {
+    "name": "actual search permutation missing graph assertion",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "verifiedExecutableGraph"
+    ]
+  },
+  {
+    "name": "actual search permutation same grammar modified source",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "retained-runtime-specialization",
+    "identity": {
+      "sourceSha256": "b6e2ee40b24a5bc3a9cda1250c6db1004459f58a315a931939854c2296917cb9",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "generatedSha256": "6c449417b4ce29fda8a9fd851974c442d022372e0c15de3ed84b9078888f049b"
+    },
+    "mismatch": [
+      "sourceSha256"
+    ]
+  },
+  {
+    "name": "actual search permutation wrong output proof",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_MISMATCH",
+    "message": "Existing evidence does not cover the exact input or candidate. Revalidate before using generated output.",
+    "mode": "retained-runtime-specialization",
+    "identity": {
+      "sourceSha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+      "htmlSha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+      "generatedSha256": "6c449417b4ce29fda8a9fd851974c442d022372e0c15de3ed84b9078888f049b"
+    },
+    "mismatch": [
+      "generatedSha256"
+    ]
+  },
+  {
+    "name": "unsupported profile",
+    "profile": "unknown",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROFILE_REQUIRED",
+    "message": "Choose an explicit supported research profile. Normal Lume remains available."
+  },
+  {
+    "name": "malformed source",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "SYNTAX_INVALID",
+    "message": "Variable declaration expected.",
+    "location": {
+      "file": "counter.js",
+      "line": 1,
+      "column": 7
+    }
+  },
+  {
+    "name": "connected counter",
+    "profile": "native-declarative",
+    "sourceName": "counter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "VALIDATION_NOT_ESTABLISHED",
+    "message": "The research check did not succeed. No candidate can be selected.",
+    "detail": "counter.js:1:1: Use exactly one private const store = Lume.state({...}), then Lume.bindDom(...)."
+  },
+  {
+    "name": "reflective copy",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "VALIDATION_NOT_ESTABLISHED",
+    "message": "The research check did not succeed. No candidate can be selected.",
+    "detail": "copy-code.js:46:1: Unproved alternate global runtime access"
+  },
+  {
+    "name": "computed permutation key",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "VALIDATION_NOT_ESTABLISHED",
+    "message": "The research check did not succeed. No candidate can be selected.",
+    "detail": "search-body.js:136: Only direct own item key"
+  },
+  {
+    "name": "search lacks closed key assurance",
+    "profile": "retained-permutation",
+    "sourceName": "search-body.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "closedKeys"
+    ]
+  },
+  {
+    "name": "renamed valid grammar, still no evidence",
+    "profile": "native-declarative",
+    "sourceName": "independent-meter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "STATIC_CANDIDATE_UNVERIFIED",
+    "message": "The narrow check generated a candidate. Independent behavior and host graph evidence are still required.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "6b7fca3ea06a41a303bcb112dcb716ee03299a2ffbebaf6b21deffb4ab612811",
+      "htmlSha256": "b670c3c43a3f9b595ac46c07a97e6cb2e839e20125a766711fa63ea7035db4c6",
+      "generatedSha256": "1180b71ff64be1d35388c5fbab3b0e9308d6bee0e17b0ac9f74e2d3a6b15e20e"
+    }
+  },
+  {
+    "name": "supplied fingerprints not provenance verification",
+    "profile": "native-declarative",
+    "sourceName": "independent-meter.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "PROOF_IDENTITY_MATCHED",
+    "message": "The supplied fingerprints match. Verify evidence provenance and host dependencies separately.",
+    "mode": "native-script-candidate",
+    "identity": {
+      "sourceSha256": "6b7fca3ea06a41a303bcb112dcb716ee03299a2ffbebaf6b21deffb4ab612811",
+      "htmlSha256": "b670c3c43a3f9b595ac46c07a97e6cb2e839e20125a766711fa63ea7035db4c6",
+      "generatedSha256": "1180b71ff64be1d35388c5fbab3b0e9308d6bee0e17b0ac9f74e2d3a6b15e20e"
+    },
+    "evidenceReference": "unverified caller record",
+    "proofTrust": "caller supplied; provenance not verified"
+  },
+  {
+    "name": "inherited assertion is not explicit",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "privateOwner",
+      "verifiedExecutableGraph"
+    ]
+  },
+  {
+    "name": "null assertion information",
+    "profile": "native-clone",
+    "sourceName": "copy-code.js",
+    "scope": "one entry; not a site-wide decision",
+    "contractEvidence": "caller assertions, not automatically verified",
+    "artifactWritten": false,
+    "siteRuntimeEliminated": false,
+    "code": "CALLER_CONTRACT_MISSING",
+    "message": "Cannot establish external ownership or executable dependencies from this entry alone.",
+    "missing": [
+      "privateOwner",
+      "verifiedExecutableGraph"
+    ]
+  }
+]
