@@ -1,0 +1,62 @@
+{
+  "docs-copy": {
+    "mode": "standalone-entry",
+    "graphSha256": "392d58aebfef646d0267ac838a41c3199dd5394df747d00eca74eaad39d6a02c",
+    "hostFiles": 33,
+    "output": [
+      [
+        "_lume/entry-proof-copy.js",
+        "6725c45beb4fe480ef08ab336ca1dd5a0b1e901d28cfab8c6445d89814936e71"
+      ],
+      [
+        "guide/install/index.html",
+        "4261090bf52405be71d8604b834fdc2b424df680794e13729f5b134a39800090"
+      ]
+    ],
+    "provenance": "independently approved corrected permutation 6b344d0a5e920719ac1b39d421e57bf06e2f4d41; exact root body copy script and scoped replay in entry-emitter-receipt.json.gz",
+    "retainsLumeImplementation": false
+  },
+  "docs-counter": {
+    "mode": "standalone-entry",
+    "graphSha256": "392d58aebfef646d0267ac838a41c3199dd5394df747d00eca74eaad39d6a02c",
+    "hostFiles": 33,
+    "output": [
+      [
+        "examples/counter/index.html",
+        "95986c938501d1bbf35a94d2263aa7c526d85d0fcdaee3f659c34b1901647697"
+      ]
+    ],
+    "provenance": "route-admission proof 6b8fd2b1bef3fdcba0a67478b549fa9aec61708d; exact sandbox/CSP recipe and scoped replay in entry-emitter-receipt.json.gz",
+    "retainsLumeImplementation": false
+  },
+  "docs-search": {
+    "mode": "selective-retained",
+    "graphSha256": "392d58aebfef646d0267ac838a41c3199dd5394df747d00eca74eaad39d6a02c",
+    "hostFiles": 33,
+    "output": [
+      [
+        "_lume/entry-proof-search.js",
+        "d00c0461a97217e2dc1eeca9162e606476368239d6ba764974b4c844e5a0ae98"
+      ],
+      [
+        "_search/index.html",
+        "8f5d32118aa8b2a57c2dc27e35681fcbb808315f02a615300f79b3155b1597bd"
+      ]
+    ],
+    "provenance": "independently approved corrected permutation 6b344d0a5e920719ac1b39d421e57bf06e2f4d41; exact body search script and scoped replay in entry-emitter-receipt.json.gz",
+    "retainsLumeImplementation": true
+  },
+  "renamed-meter": {
+    "mode": "standalone-entry",
+    "graphSha256": "b1d38b55a8124925d8101b2105cb897321f3ed4b33296490cbbd04465ee53659",
+    "hostFiles": 1,
+    "output": [
+      [
+        "index.html",
+        "40785c88b4a9b23201ed4c20241fd77cdf5b8d21f3b006b21eb9a84911787300"
+      ]
+    ],
+    "provenance": "independent authored renamed fixture and fresh actual browser parity in entry-emitter-receipt.json.gz",
+    "retainsLumeImplementation": false
+  }
+}
