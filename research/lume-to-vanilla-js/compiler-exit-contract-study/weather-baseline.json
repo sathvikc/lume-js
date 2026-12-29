@@ -1,0 +1,389 @@
+{
+  "sourceSha256": {
+    "index.html": "ccd6372659fc1f21d4255821ddc7a980d7b3df9911680b2c21eca3a7d6d4eb30",
+    "js/app.js": "1c8ab809dc0b75c0d8c0463b875ce343d9b5e58bf9b9b69cc885d70194a33938",
+    "js/weather-utils.js": "1d262f4f9ee49a9a8d4b4cc2b984a6b5d7df937546cd2aedeb4103368f60418e",
+    "js/weather-service.js": "0cfeace36bbde1579ddebce0dbe8d95607d7d4bbd250514825d58b1178833a4d"
+  },
+  "revision": "f43051c342b14f0d7e5af3989b338a1b1f2140a3",
+  "cdnSha256": "e1d48ce280e2feaa3ac9f839a7075afd49fbf68244aff758fa5f9f579dccdac3",
+  "fixtureSha256": "3d360df7dd34495c8187ffd1e3b7705299737c62788c817f0c628416150bd122",
+  "browser": "156.0.8078.4",
+  "requests": 10,
+  "external": [
+    "pinned-CDN-fulfilled-locally",
+    "pinned-CDN-fulfilled-locally"
+  ],
+  "errors": [],
+  "checks": [
+    {
+      "label": "initial repository mock",
+      "location": "London, United Kingdom",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "London",
+      "scrolls": [],
+      "geoAttempts": 0
+    },
+    {
+      "label": "keyboard expand",
+      "location": "London, United Kingdom",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": "View detailed forecast for Friday",
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "London",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "keyboard collapse",
+      "location": "London, United Kingdom",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": "View detailed forecast for Friday",
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "London",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "ordinary search loading",
+      "location": "London, United Kingdom",
+      "visible": false,
+      "loading": true,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Tokyo",
+      "button": "Loading...\n                            🌦️",
+      "saved": "London",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "Tokyo key reuse",
+      "location": "Tokyo, Japan",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Tokyo",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Tokyo",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0,
+      "allOriginalRows": true
+    },
+    {
+      "label": "invalid city error",
+      "location": "Tokyo, Japan",
+      "visible": false,
+      "loading": false,
+      "error": true,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Invalid123",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Tokyo",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "recover valid search",
+      "location": "Paris, France",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Paris",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Paris",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "late stale response ignored",
+      "location": "New York, United States",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Paris",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "New York",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "five-day response removes only two original nodes",
+      "location": "London, United Kingdom",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 5,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "London",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0,
+      "same": true,
+      "removed": true
+    },
+    {
+      "label": "removed row no longer reacts to index subscription",
+      "location": "London, United Kingdom",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 5,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "London",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0,
+      "retiredSubscriptionUnchanged": true
+    },
+    {
+      "label": "seven-day response restores fresh keys",
+      "location": "Tokyo, Japan",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Unable to find location. Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Tokyo",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Tokyo",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0,
+      "retained": true,
+      "fresh": true
+    },
+    {
+      "label": "mock HTTP error",
+      "location": "Tokyo, Japan",
+      "visible": false,
+      "loading": false,
+      "error": true,
+      "errorText": "Unable to load weather data\n                    Failed to load mock data",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "London",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Tokyo",
+      "scrolls": [
+        {
+          "label": "View detailed forecast for Friday",
+          "connected": true
+        }
+      ],
+      "geoAttempts": 0
+    },
+    {
+      "label": "reload saved location",
+      "location": "Tokyo, Japan",
+      "visible": true,
+      "loading": false,
+      "error": false,
+      "errorText": "Unable to load weather data\n                    Please check the city name and try again.",
+      "count": 7,
+      "active": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "focus": null,
+      "input": "Tokyo",
+      "button": "Get Weather\n                            🌦️",
+      "saved": "Tokyo",
+      "scrolls": [],
+      "geoAttempts": 0
+    }
+  ]
+}
