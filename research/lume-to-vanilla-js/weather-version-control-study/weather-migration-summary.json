@@ -1,0 +1,585 @@
+{
+  "revision": "f43051c342b14f0d7e5af3989b338a1b1f2140a3",
+  "browser": "156.0.8078.4",
+  "runOrder": [
+    "2.2.1-a",
+    "2.8.0-a",
+    "2.8.0-b",
+    "2.2.1-b"
+  ],
+  "checkpointsPerRun": 13,
+  "nonGeometryFieldsIdentical": true,
+  "previousBaselineFieldsIdentical": true,
+  "mockPressureMissing": true,
+  "observedPressure": "NaN hPa",
+  "runtimeBytes": {
+    "2.2.1": {
+      "raw": 16633,
+      "gzip6": 5978,
+      "brotli4": 6061
+    },
+    "2.8.0": {
+      "raw": 23239,
+      "gzip6": 8698,
+      "brotli4": 8922
+    }
+  },
+  "geometry": [
+    {
+      "label": "initial repository mock",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 0,
+          "locationTop": 348
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 0,
+          "locationTop": 348
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 0,
+          "locationTop": 348
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 0,
+          "locationTop": 348
+        }
+      ]
+    },
+    {
+      "label": "keyboard expand",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 739,
+          "locationTop": -391
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 739,
+          "locationTop": -391
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 739,
+          "locationTop": -391
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 739,
+          "locationTop": -391
+        }
+      ]
+    },
+    {
+      "label": "keyboard collapse",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 739,
+          "locationTop": -391
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 742,
+          "locationTop": -394
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 742,
+          "locationTop": -394
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 742,
+          "locationTop": -394
+        }
+      ]
+    },
+    {
+      "label": "ordinary search loading",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 147,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 0
+        }
+      ]
+    },
+    {
+      "label": "Tokyo key reuse",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 147,
+          "locationTop": 201
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 195
+        }
+      ]
+    },
+    {
+      "label": "invalid city error",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 0,
+          "locationTop": 0
+        }
+      ]
+    },
+    {
+      "label": "recover valid search",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 195
+        }
+      ]
+    },
+    {
+      "label": "late stale response ignored",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 195
+        }
+      ]
+    },
+    {
+      "label": "five-day response removes only two original nodes",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 0,
+          "locationTop": 348
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 0,
+          "locationTop": 348
+        }
+      ]
+    },
+    {
+      "label": "removed row no longer reacts to index subscription",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 0,
+          "locationTop": 348
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 0,
+          "locationTop": 348
+        }
+      ]
+    },
+    {
+      "label": "seven-day response restores fresh keys",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 195
+        }
+      ]
+    },
+    {
+      "label": "mock HTTP error",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 128,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 153,
+          "locationTop": 0
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 0,
+          "locationTop": 0
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 128,
+          "locationTop": 0
+        }
+      ]
+    },
+    {
+      "label": "reload saved location",
+      "runs": [
+        {
+          "name": "2.2.1-a",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.8.0-a",
+          "scrollY": 128,
+          "locationTop": 220
+        },
+        {
+          "name": "2.8.0-b",
+          "scrollY": 153,
+          "locationTop": 195
+        },
+        {
+          "name": "2.2.1-b",
+          "scrollY": 153,
+          "locationTop": 195
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "weather-migration-2.2.1-a-natural.png",
+      "sha256": "20113d8e4901e62101b1f1f95b47ae038ac139978573665861a9fadeb6314ee2",
+      "pixelSha256": "66f91854d96e80fb057c49e5a8f0cd4f0e2bbb565fd362e220c9a4fe7b425058",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.8.0-a-natural.png",
+      "sha256": "8810d817e4144a0b29b57505a6f9a6b0be8ed7e9eb4109813d13bbeb09c50675",
+      "pixelSha256": "f1948512a9eb1c05f5d815e883cb9d44d4317a19f025b045f8a8e9db4ac3228b",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.8.0-b-natural.png",
+      "sha256": "5648f87d6de11a5e276f8ef913bf3d10506e39f31aaa72884e837b53cb4a51a7",
+      "pixelSha256": "bf7a7173c3b256440e6579bb4d618931ddc9ddf8637eefcebfe7296eb9a17146",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.2.1-b-natural.png",
+      "sha256": "20113d8e4901e62101b1f1f95b47ae038ac139978573665861a9fadeb6314ee2",
+      "pixelSha256": "66f91854d96e80fb057c49e5a8f0cd4f0e2bbb565fd362e220c9a4fe7b425058",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.2.1-a-top.png",
+      "sha256": "9e7d3572f655ae4a2a3fdb0432bea30495eb5d60ff830dd260786ffafa7b25ef",
+      "pixelSha256": "eb9f99115938ce31e6e952f012b4747385b41a8739478af0bb73a5661be6a1ce",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.8.0-a-top.png",
+      "sha256": "9e7d3572f655ae4a2a3fdb0432bea30495eb5d60ff830dd260786ffafa7b25ef",
+      "pixelSha256": "eb9f99115938ce31e6e952f012b4747385b41a8739478af0bb73a5661be6a1ce",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.8.0-b-top.png",
+      "sha256": "9e7d3572f655ae4a2a3fdb0432bea30495eb5d60ff830dd260786ffafa7b25ef",
+      "pixelSha256": "eb9f99115938ce31e6e952f012b4747385b41a8739478af0bb73a5661be6a1ce",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "weather-migration-2.2.1-b-top.png",
+      "sha256": "9e7d3572f655ae4a2a3fdb0432bea30495eb5d60ff830dd260786ffafa7b25ef",
+      "pixelSha256": "eb9f99115938ce31e6e952f012b4747385b41a8739478af0bb73a5661be6a1ce",
+      "size": [
+        390,
+        844
+      ]
+    }
+  ],
+  "imageComparisons": [
+    {
+      "kind": "natural",
+      "a": "2.2.1-a",
+      "b": "2.8.0-a",
+      "pixelIdentical": false,
+      "differentBounds": [
+        0,
+        0,
+        390,
+        844
+      ]
+    },
+    {
+      "kind": "natural",
+      "a": "2.2.1-a",
+      "b": "2.8.0-b",
+      "pixelIdentical": false,
+      "differentBounds": [
+        12,
+        22,
+        390,
+        82
+      ]
+    },
+    {
+      "kind": "natural",
+      "a": "2.2.1-a",
+      "b": "2.2.1-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "natural",
+      "a": "2.8.0-a",
+      "b": "2.8.0-b",
+      "pixelIdentical": false,
+      "differentBounds": [
+        0,
+        0,
+        390,
+        844
+      ]
+    },
+    {
+      "kind": "natural",
+      "a": "2.8.0-a",
+      "b": "2.2.1-b",
+      "pixelIdentical": false,
+      "differentBounds": [
+        0,
+        0,
+        390,
+        844
+      ]
+    },
+    {
+      "kind": "natural",
+      "a": "2.8.0-b",
+      "b": "2.2.1-b",
+      "pixelIdentical": false,
+      "differentBounds": [
+        12,
+        22,
+        390,
+        82
+      ]
+    },
+    {
+      "kind": "top",
+      "a": "2.2.1-a",
+      "b": "2.8.0-a",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "top",
+      "a": "2.2.1-a",
+      "b": "2.8.0-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "top",
+      "a": "2.2.1-a",
+      "b": "2.2.1-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "top",
+      "a": "2.8.0-a",
+      "b": "2.8.0-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "top",
+      "a": "2.8.0-a",
+      "b": "2.2.1-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    },
+    {
+      "kind": "top",
+      "a": "2.8.0-b",
+      "b": "2.2.1-b",
+      "pixelIdentical": true,
+      "differentBounds": null
+    }
+  ],
+  "screenshotGeometry": [
+    {
+      "name": "2.2.1-a",
+      "natural": {
+        "scrollY": 153,
+        "locationTop": 195
+      },
+      "top": {
+        "scrollY": 0,
+        "locationTop": 348
+      }
+    },
+    {
+      "name": "2.8.0-a",
+      "natural": {
+        "scrollY": 128,
+        "locationTop": 220
+      },
+      "top": {
+        "scrollY": 0,
+        "locationTop": 348
+      }
+    },
+    {
+      "name": "2.8.0-b",
+      "natural": {
+        "scrollY": 153,
+        "locationTop": 195
+      },
+      "top": {
+        "scrollY": 0,
+        "locationTop": 348
+      }
+    },
+    {
+      "name": "2.2.1-b",
+      "natural": {
+        "scrollY": 153,
+        "locationTop": 195
+      },
+      "top": {
+        "scrollY": 0,
+        "locationTop": 348
+      }
+    }
+  ]
+}
