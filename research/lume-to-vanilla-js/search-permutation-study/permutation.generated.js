@@ -60,7 +60,8 @@ function adoptPermutation(container,store,arrayKey,options){
  let initialized=false;
  function validate(items){
    if(!Array.isArray(items)||items.length!==existing.length||
-      container.childNodes.length!==known.size||Array.from(container.children).some(el=>!known.has(el)))
+      container.childNodes.length!==known.size||container.children.length!==known.size||
+      Array.from(container.children).some(el=>!known.has(el)))
      throw Error('Closed permutation changed cardinality or DOM ownership');
    const keys=[],seen=new Set();
    for(const item of items){

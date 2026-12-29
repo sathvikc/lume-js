@@ -1,0 +1,58 @@
+[
+  {
+    "role": "old",
+    "type": "text",
+    "error": null,
+    "writes": 3,
+    "updates": 3,
+    "unchanged": false
+  },
+  {
+    "role": "old",
+    "type": "comment",
+    "error": null,
+    "writes": 3,
+    "updates": 3,
+    "unchanged": false
+  },
+  {
+    "role": "old",
+    "type": "element",
+    "error": "Closed permutation changed cardinality or DOM ownership",
+    "writes": 0,
+    "updates": 0,
+    "unchanged": true,
+    "recovered": true,
+    "cleaned": true
+  },
+  {
+    "role": "fixed",
+    "type": "text",
+    "error": "Closed permutation changed cardinality or DOM ownership",
+    "writes": 0,
+    "updates": 0,
+    "unchanged": true,
+    "recovered": true,
+    "cleaned": true
+  },
+  {
+    "role": "fixed",
+    "type": "comment",
+    "error": "Closed permutation changed cardinality or DOM ownership",
+    "writes": 0,
+    "updates": 0,
+    "unchanged": true,
+    "recovered": true,
+    "cleaned": true
+  },
+  {
+    "role": "fixed",
+    "type": "element",
+    "error": "Closed permutation changed cardinality or DOM ownership",
+    "writes": 0,
+    "updates": 0,
+    "unchanged": true,
+    "recovered": true,
+    "cleaned": true
+  }
+]

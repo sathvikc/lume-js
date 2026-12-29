@@ -1,0 +1,1659 @@
+{
+  "revision": "b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027",
+  "browser": "156.0.8078.4",
+  "receiptSha256": "9932eb85092d4b47c03a5bdfa4a56dd6528d76de8816aa5dbe937ca543a39f50",
+  "ordinaryExactContexts": 40,
+  "matchedSemanticContexts": 80,
+  "changedSpecializedAssetReceipts": 40,
+  "shared": {
+    "ordinary": {
+      "raw": 12820,
+      "gzip6": 5289,
+      "brotli4": 5408,
+      "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+    },
+    "specialized": {
+      "raw": 10524,
+      "gzip6": 4406,
+      "brotli4": 4485,
+      "sha256": "a2518d1a231ba2b96b0c9038a1831be3c795137fda3bf7f16a3ca0e5931dc4a3"
+    },
+    "excludedRepeatSource": "c28ddc0a2b8c17f82075746daba4bf088254ae9995c0ee211b3a44640dc7d948"
+  },
+  "contracts": [
+    {
+      "site": "dist-perm-root-title-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6020,
+        "brotli4": 6150
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "1cd9bef75e4523bc1b691b5439e666aa3bff69d16410253f422bb493e392d234"
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6020,
+        "brotli4": 6150
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "1cd9bef75e4523bc1b691b5439e666aa3bff69d16410253f422bb493e392d234"
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "d00c0461a97217e2dc1eeca9162e606476368239d6ba764974b4c844e5a0ae98"
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "d00c0461a97217e2dc1eeca9162e606476368239d6ba764974b4c844e5a0ae98"
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "792e3db9bc45c1dc81dca9f6c512d0d7f5f566fe04838f58eff6aa5ea6fbf9ff"
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "792e3db9bc45c1dc81dca9f6c512d0d7f5f566fe04838f58eff6aa5ea6fbf9ff"
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14638,
+        "gzip6": 6175,
+        "brotli4": 6313
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "cdb1b76df09eccacabf8372b7a7f7724e45742acc8406cc2fb6d292944893808"
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14638,
+        "gzip6": 6175,
+        "brotli4": 6313
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "cdb1b76df09eccacabf8372b7a7f7724e45742acc8406cc2fb6d292944893808"
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6020,
+        "brotli4": 6150
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "1cd9bef75e4523bc1b691b5439e666aa3bff69d16410253f422bb493e392d234"
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6020,
+        "brotli4": 6150
+      },
+      "ordinarySha256": "28b699f125d69d58b37a0e499d8a82a749ae20d00f61699d2983f93761e10ad7",
+      "specializedSha256": "1cd9bef75e4523bc1b691b5439e666aa3bff69d16410253f422bb493e392d234"
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "d00c0461a97217e2dc1eeca9162e606476368239d6ba764974b4c844e5a0ae98"
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "69f3766c76b3e46dc9d363ecfeb0c994f12aa6d89d3b0f1a0e8cb7c8abbeb9c4",
+      "specializedSha256": "d00c0461a97217e2dc1eeca9162e606476368239d6ba764974b4c844e5a0ae98"
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "792e3db9bc45c1dc81dca9f6c512d0d7f5f566fe04838f58eff6aa5ea6fbf9ff"
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14326,
+        "gzip6": 6021,
+        "brotli4": 6151
+      },
+      "ordinarySha256": "eb11ef21114c1bb9b716c7bc868c3ba3e1212f2ea4287393ce03ec5fa4710451",
+      "specializedSha256": "792e3db9bc45c1dc81dca9f6c512d0d7f5f566fe04838f58eff6aa5ea6fbf9ff"
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14638,
+        "gzip6": 6175,
+        "brotli4": 6313
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "cdb1b76df09eccacabf8372b7a7f7724e45742acc8406cc2fb6d292944893808"
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "baseline": "direct",
+      "specialized": {
+        "raw": 14638,
+        "gzip6": 6175,
+        "brotli4": 6313
+      },
+      "ordinarySha256": "73aaf684fb77f3befdbbc69a5750ce90fb9b5f4dc765ccebb11d27fbfdbcc19f",
+      "specializedSha256": "cdb1b76df09eccacabf8372b7a7f7724e45742acc8406cc2fb6d292944893808"
+    }
+  ],
+  "holdout": {
+    "contract": {
+      "kind": "closed adopted-key permutation; caller invariant and page lifetime explicit",
+      "key": "code",
+      "hidden": "off",
+      "container": "board",
+      "arrayKey": "parts",
+      "initialRows": 3,
+      "sourceSha256": "5347e5a158de4b05f76ea5fa95eb6f54556da2dcdc998f2cc013cef56d7c78a7",
+      "htmlSha256": "7a6f122eb4393a587d66e131a71159db209dd1d3a6ecbcf8dc95bb91b2ae3238"
+    },
+    "positive": {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "focus": "third",
+      "hidden": true,
+      "cursor": 3
+    },
+    "negatives": [
+      {
+        "name": "duplicate",
+        "error": "Closed permutation unknown or duplicate key"
+      },
+      {
+        "name": "new key",
+        "error": "Closed permutation unknown or duplicate key"
+      },
+      {
+        "name": "missing",
+        "error": "Closed permutation changed cardinality or DOM ownership"
+      },
+      {
+        "name": "flag type",
+        "error": "Closed permutation wants own primitive key and boolean flag"
+      },
+      {
+        "name": "getter",
+        "error": "Closed permutation wants own primitive key and boolean flag"
+      }
+    ],
+    "topology": [
+      {
+        "kind": "#text",
+        "error": "Closed permutation changed cardinality or DOM ownership",
+        "writes": 0,
+        "childNodes": 3,
+        "elements": 2
+      },
+      {
+        "kind": "#comment",
+        "error": "Closed permutation changed cardinality or DOM ownership",
+        "writes": 0,
+        "childNodes": 3,
+        "elements": 2
+      },
+      {
+        "kind": "DIV",
+        "error": "Closed permutation changed cardinality or DOM ownership",
+        "writes": 0,
+        "childNodes": 3,
+        "elements": 3
+      }
+    ],
+    "recovered": [
+      0,
+      1,
+      2
+    ],
+    "unsubscribed": true,
+    "remaining": 0
+  },
+  "mixedBudget": [
+    {
+      "site": "dist-perm-root-title-1",
+      "bestOrdinary": 25211,
+      "nativeCopyOrdinarySearch": 25320,
+      "nativeCopySpecializedSearch": 24418,
+      "savedGzip": 793,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "bestOrdinary": 50155,
+      "nativeCopyOrdinarySearch": 50263,
+      "nativeCopySpecializedSearch": 49360,
+      "savedGzip": 795,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "bestOrdinary": 50164,
+      "nativeCopyOrdinarySearch": 50274,
+      "nativeCopySpecializedSearch": 49371,
+      "savedGzip": 793,
+      "coldCopyOrdinary": 10272,
+      "coldCopySpecialized": 7969,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "bestOrdinary": 50745,
+      "nativeCopyOrdinarySearch": 50857,
+      "nativeCopySpecializedSearch": 49950,
+      "savedGzip": 795,
+      "coldCopyOrdinary": 10362,
+      "coldCopySpecialized": 8059,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "bestOrdinary": 25253,
+      "nativeCopyOrdinarySearch": 25364,
+      "nativeCopySpecializedSearch": 24462,
+      "savedGzip": 791,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "bestOrdinary": 50221,
+      "nativeCopyOrdinarySearch": 50331,
+      "nativeCopySpecializedSearch": 49428,
+      "savedGzip": 793,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "bestOrdinary": 50230,
+      "nativeCopyOrdinarySearch": 50340,
+      "nativeCopySpecializedSearch": 49437,
+      "savedGzip": 793,
+      "coldCopyOrdinary": 10278,
+      "coldCopySpecialized": 7975,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "bestOrdinary": 50802,
+      "nativeCopyOrdinarySearch": 50912,
+      "nativeCopySpecializedSearch": 50005,
+      "savedGzip": 797,
+      "coldCopyOrdinary": 10367,
+      "coldCopySpecialized": 8064,
+      "coldCopySaved": 2303,
+      "measuredMixedJourneyGate": true,
+      "searchRetainsRuntime": true
+    }
+  ],
+  "budget": [
+    {
+      "site": "dist-perm-root-title-0",
+      "bestOrdinary": 21185,
+      "bestSpecialized": 20283,
+      "savedGzip": 902,
+      "searchStepOrdinary": 14658,
+      "searchStepSpecialized": 13756,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "bestOrdinary": 25211,
+      "bestSpecialized": 24328,
+      "savedGzip": 883,
+      "searchStepOrdinary": 6017,
+      "searchStepSpecialized": 6017,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "bestOrdinary": 46128,
+      "bestSpecialized": 45225,
+      "savedGzip": 903,
+      "searchStepOrdinary": 39601,
+      "searchStepSpecialized": 38698,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "bestOrdinary": 50155,
+      "bestSpecialized": 49272,
+      "savedGzip": 883,
+      "searchStepOrdinary": 30961,
+      "searchStepSpecialized": 30961,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "bestOrdinary": 46139,
+      "bestSpecialized": 45236,
+      "savedGzip": 903,
+      "searchStepOrdinary": 39612,
+      "searchStepSpecialized": 38709,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "bestOrdinary": 50164,
+      "bestSpecialized": 49281,
+      "savedGzip": 883,
+      "searchStepOrdinary": 30970,
+      "searchStepSpecialized": 30970,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "bestOrdinary": 46632,
+      "bestSpecialized": 45725,
+      "savedGzip": 907,
+      "searchStepOrdinary": 40017,
+      "searchStepSpecialized": 39110,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "bestOrdinary": 50745,
+      "bestSpecialized": 49862,
+      "savedGzip": 883,
+      "searchStepOrdinary": 31374,
+      "searchStepSpecialized": 31374,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "bestOrdinary": 21223,
+      "bestSpecialized": 20321,
+      "savedGzip": 902,
+      "searchStepOrdinary": 14692,
+      "searchStepSpecialized": 13790,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "bestOrdinary": 25253,
+      "bestSpecialized": 24370,
+      "savedGzip": 883,
+      "searchStepOrdinary": 6050,
+      "searchStepSpecialized": 6050,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "bestOrdinary": 46190,
+      "bestSpecialized": 45287,
+      "savedGzip": 903,
+      "searchStepOrdinary": 39659,
+      "searchStepSpecialized": 38756,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "bestOrdinary": 50221,
+      "bestSpecialized": 49338,
+      "savedGzip": 883,
+      "searchStepOrdinary": 31018,
+      "searchStepSpecialized": 31018,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "bestOrdinary": 46199,
+      "bestSpecialized": 45296,
+      "savedGzip": 903,
+      "searchStepOrdinary": 39668,
+      "searchStepSpecialized": 38765,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "bestOrdinary": 50230,
+      "bestSpecialized": 49347,
+      "savedGzip": 883,
+      "searchStepOrdinary": 31027,
+      "searchStepSpecialized": 31027,
+      "coldSearchGate": null
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "bestOrdinary": 46682,
+      "bestSpecialized": 45775,
+      "savedGzip": 907,
+      "searchStepOrdinary": 40063,
+      "searchStepSpecialized": 39156,
+      "coldSearchGate": false
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "bestOrdinary": 50802,
+      "bestSpecialized": 49919,
+      "savedGzip": 883,
+      "searchStepOrdinary": 31421,
+      "searchStepSpecialized": 31421,
+      "coldSearchGate": null
+    }
+  ],
+  "journeys": [
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "shared-ordinary",
+      "before": 21667,
+      "after": 21667,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "shared-specialized",
+      "before": 20779,
+      "after": 20784,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "combined-ordinary",
+      "before": 21185,
+      "after": 21185,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-title-0",
+      "role": "combined-specialized",
+      "before": 20279,
+      "after": 20283,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "shared-ordinary",
+      "before": 25211,
+      "after": 25211,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "shared-specialized",
+      "before": 24323,
+      "after": 24328,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "combined-ordinary",
+      "before": 27623,
+      "after": 27623,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "combined-specialized",
+      "before": 26717,
+      "after": 26721,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 25320,
+      "after": 25320,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-title-1",
+      "role": "native-copy-combined-specialized",
+      "before": 24414,
+      "after": 24418,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "shared-ordinary",
+      "before": 46611,
+      "after": 46611,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "shared-specialized",
+      "before": 45723,
+      "after": 45728,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "combined-ordinary",
+      "before": 46128,
+      "after": 46128,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-body-0",
+      "role": "combined-specialized",
+      "before": 45222,
+      "after": 45225,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "shared-ordinary",
+      "before": 50155,
+      "after": 50155,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "shared-specialized",
+      "before": 49267,
+      "after": 49272,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "combined-ordinary",
+      "before": 52566,
+      "after": 52566,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "combined-specialized",
+      "before": 51660,
+      "after": 51663,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50263,
+      "after": 50263,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-body-1",
+      "role": "native-copy-combined-specialized",
+      "before": 49357,
+      "after": 49360,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "shared-ordinary",
+      "before": 46620,
+      "after": 46620,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "shared-specialized",
+      "before": 45732,
+      "after": 45737,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "combined-ordinary",
+      "before": 46139,
+      "after": 46139,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-words-0",
+      "role": "combined-specialized",
+      "before": 45232,
+      "after": 45236,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "shared-ordinary",
+      "before": 50164,
+      "after": 50164,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "shared-specialized",
+      "before": 49276,
+      "after": 49281,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "combined-ordinary",
+      "before": 52577,
+      "after": 52577,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "combined-specialized",
+      "before": 51670,
+      "after": 51674,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50274,
+      "after": 50274,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-words-1",
+      "role": "native-copy-combined-specialized",
+      "before": 49367,
+      "after": 49371,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "shared-ordinary",
+      "before": 47112,
+      "after": 47112,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "shared-specialized",
+      "before": 46224,
+      "after": 46229,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "combined-ordinary",
+      "before": 46632,
+      "after": 46632,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-arabic-0",
+      "role": "combined-specialized",
+      "before": 45720,
+      "after": 45725,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "shared-ordinary",
+      "before": 50745,
+      "after": 50745,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "shared-specialized",
+      "before": 49857,
+      "after": 49862,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "combined-ordinary",
+      "before": 53160,
+      "after": 53160,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "combined-specialized",
+      "before": 52248,
+      "after": 52253,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50857,
+      "after": 50857,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-root-arabic-1",
+      "role": "native-copy-combined-specialized",
+      "before": 49945,
+      "after": 49950,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "shared-ordinary",
+      "before": 21704,
+      "after": 21704,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "shared-specialized",
+      "before": 20816,
+      "after": 20821,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "combined-ordinary",
+      "before": 21223,
+      "after": 21223,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-title-0",
+      "role": "combined-specialized",
+      "before": 20317,
+      "after": 20321,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "shared-ordinary",
+      "before": 25253,
+      "after": 25253,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "shared-specialized",
+      "before": 24365,
+      "after": 24370,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "combined-ordinary",
+      "before": 27667,
+      "after": 27667,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "combined-specialized",
+      "before": 26761,
+      "after": 26765,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 25364,
+      "after": 25364,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-title-1",
+      "role": "native-copy-combined-specialized",
+      "before": 24458,
+      "after": 24462,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "shared-ordinary",
+      "before": 46672,
+      "after": 46672,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "shared-specialized",
+      "before": 45784,
+      "after": 45789,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "combined-ordinary",
+      "before": 46190,
+      "after": 46190,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-body-0",
+      "role": "combined-specialized",
+      "before": 45284,
+      "after": 45287,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "shared-ordinary",
+      "before": 50221,
+      "after": 50221,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "shared-specialized",
+      "before": 49333,
+      "after": 49338,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "combined-ordinary",
+      "before": 52634,
+      "after": 52634,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "combined-specialized",
+      "before": 51728,
+      "after": 51731,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50331,
+      "after": 50331,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-body-1",
+      "role": "native-copy-combined-specialized",
+      "before": 49425,
+      "after": 49428,
+      "delta": 3
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "shared-ordinary",
+      "before": 46681,
+      "after": 46681,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "shared-specialized",
+      "before": 45793,
+      "after": 45798,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "combined-ordinary",
+      "before": 46199,
+      "after": 46199,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-words-0",
+      "role": "combined-specialized",
+      "before": 45292,
+      "after": 45296,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "shared-ordinary",
+      "before": 50230,
+      "after": 50230,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "shared-specialized",
+      "before": 49342,
+      "after": 49347,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "combined-ordinary",
+      "before": 52643,
+      "after": 52643,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "combined-specialized",
+      "before": 51736,
+      "after": 51740,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50340,
+      "after": 50340,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-words-1",
+      "role": "native-copy-combined-specialized",
+      "before": 49433,
+      "after": 49437,
+      "delta": 4
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "shared-ordinary",
+      "before": 47163,
+      "after": 47163,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "shared-specialized",
+      "before": 46275,
+      "after": 46280,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "combined-ordinary",
+      "before": 46682,
+      "after": 46682,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-arabic-0",
+      "role": "combined-specialized",
+      "before": 45770,
+      "after": 45775,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "shared-ordinary",
+      "before": 50802,
+      "after": 50802,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "shared-specialized",
+      "before": 49914,
+      "after": 49919,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "combined-ordinary",
+      "before": 53215,
+      "after": 53215,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "combined-specialized",
+      "before": 52303,
+      "after": 52308,
+      "delta": 5
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "native-copy-combined-ordinary",
+      "before": 50912,
+      "after": 50912,
+      "delta": 0
+    },
+    {
+      "site": "dist-perm-sub-arabic-1",
+      "role": "native-copy-combined-specialized",
+      "before": 50000,
+      "after": 50005,
+      "delta": 5
+    }
+  ],
+  "timing": [
+    {
+      "round": 0,
+      "role": "combined-ordinary",
+      "samples": [
+        {
+          "mutate": 1.1999999999534339,
+          "frameProxy": 15.29999999993015
+        },
+        {
+          "mutate": 1.3000000000465661,
+          "frameProxy": 30.599999999976717
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 1.1000000000931323,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 37.29999999993015
+        },
+        {
+          "mutate": 1.1000000000931323,
+          "frameProxy": 30.300000000046566
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 32.300000000046566
+        },
+        {
+          "mutate": 0.8999999999068677,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.7000000000698492,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.7000000000698492,
+          "frameProxy": 33.300000000046566
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1250432,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1740588,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 793320,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 0,
+      "role": "combined-specialized",
+      "samples": [
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 16.900000000023283
+        },
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 33.20000000006985
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.7999999999301508,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 33.800000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 32.90000000002328
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.199999999953434
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1592596,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1251816,
+          "backingStorageSize": 15139
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1746144,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 794216,
+          "backingStorageSize": 15114
+        }
+      }
+    },
+    {
+      "round": 0,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 1.3000000000465661,
+          "frameProxy": 15.5
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1.1999999999534339,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1.1999999999534339,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1.6999999999534339,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.7999999999301508,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 1.1000000000931323,
+          "frameProxy": 33.300000000046566
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1415712,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1738620,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 793776,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "aa",
+      "samples": [
+        {
+          "mutate": 1.7999999999301508,
+          "frameProxy": 22.79999999993015
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 31.300000000046566
+        },
+        {
+          "mutate": 2.199999999953434,
+          "frameProxy": 34
+        },
+        {
+          "mutate": 2.300000000046566,
+          "frameProxy": 32.40000000002328
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 35.09999999997672
+        },
+        {
+          "mutate": 2.199999999953434,
+          "frameProxy": 31.099999999976717
+        },
+        {
+          "mutate": 2.599999999976717,
+          "frameProxy": 33.90000000002328
+        },
+        {
+          "mutate": 3.400000000023283,
+          "frameProxy": 32.40000000002328
+        },
+        {
+          "mutate": 24,
+          "frameProxy": 49.90000000002328
+        },
+        {
+          "mutate": 3.299999999930151,
+          "frameProxy": 33.699999999953434
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 49.5
+        },
+        {
+          "mutate": 23.5,
+          "frameProxy": 51.40000000002328
+        },
+        {
+          "mutate": 2.299999999930151,
+          "frameProxy": 31.699999999953434
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 33.20000000006985
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1251096,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1738620,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 795856,
+          "backingStorageSize": 17410
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "combined-specialized",
+      "samples": [
+        {
+          "mutate": 1.400000000023283,
+          "frameProxy": 9.099999999976717
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 33.199999999953434
+        },
+        {
+          "mutate": 1.2999999999301508,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 36.300000000046566
+        },
+        {
+          "mutate": 1.2999999999301508,
+          "frameProxy": 30.29999999993015
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 34.20000000006985
+        },
+        {
+          "mutate": 1.5,
+          "frameProxy": 32.40000000002328
+        },
+        {
+          "mutate": 1.599999999976717,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 1.3000000000465661,
+          "frameProxy": 33.800000000046566
+        },
+        {
+          "mutate": 1.2999999999301508,
+          "frameProxy": 33
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.09999999997672
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 1.3000000000465661,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 1.3999999999068677,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 1,
+          "frameProxy": 33.800000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 32.800000000046566
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1592596,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1415608,
+          "backingStorageSize": 15139
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1746148,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 795712,
+          "backingStorageSize": 15114
+        }
+      }
+    },
+    {
+      "round": 1,
+      "role": "combined-ordinary",
+      "samples": [
+        {
+          "mutate": 1,
+          "frameProxy": 17.099999999976717
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 33.20000000006985
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.8999999999068677,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 1.2000000000698492,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 1.099999999976717,
+          "frameProxy": 33.20000000006985
+        },
+        {
+          "mutate": 0.6999999999534339,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.5
+        },
+        {
+          "mutate": 0.5999999999767169,
+          "frameProxy": 33.20000000006985
+        },
+        {
+          "mutate": 1.1999999999534339,
+          "frameProxy": 33.29999999993015
+        },
+        {
+          "mutate": 0.8000000000465661,
+          "frameProxy": 33.40000000002328
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.300000000046566
+        },
+        {
+          "mutate": 0.8999999999068677,
+          "frameProxy": 33.39999999990687
+        },
+        {
+          "mutate": 0.9000000000232831,
+          "frameProxy": 33.300000000046566
+        }
+      ],
+      "initial": {
+        "dom": {
+          "documents": 1,
+          "nodes": 999,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1596840,
+          "totalSize": 2428928,
+          "embedderHeapUsedSize": 1249208,
+          "backingStorageSize": 17435
+        }
+      },
+      "final": {
+        "dom": {
+          "documents": 1,
+          "nodes": 879,
+          "jsEventListeners": 19
+        },
+        "heap": {
+          "usedSize": 1738620,
+          "totalSize": 2691072,
+          "embedderHeapUsedSize": 794424,
+          "backingStorageSize": 17410
+        }
+      }
+    }
+  ]
+}

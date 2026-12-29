@@ -4,6 +4,24 @@
 
 The exact input is public [Lume Docs 0.44.9](https://github.com/sathvikc/lume-docs/tree/b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027), with its original counter, ranking, navigation, copy source and docs content. Tested title/body/word/Arabic-word search, copy on/off and root/subpath mounts. The Arabic configuration localizes the actual site's presentation; the original docs content is not a new translated corpus. No library runtime, upstream app, compiler default, release or deployment was edited.
 
+## Guard correction and replay
+
+An independent reviewer found a hole in the experimental operator: replacing an owned element with a text or comment node preserved the overall child-node count, but the remaining elements still belonged to the known set. The old implementation could silently reconcile an invalid list. The original real Docs fixture does not mutate the list externally; its recorded positive results remain valid.
+
+The corrected implementation checks both counts and the identity of every element before reading item keys or writing the DOM. A renamed three-row jsdom fixture reproduced three mutation records and three update calls for **each** old text/comment replacement; the new operator rejects both before any update or mutation. Foreign-element replacement was already rejected. Actual Chromium also rejects all three replacements with zero operator writes, recovers the valid ordering after restoring the element, and unsubscribes and empties the list on the tested cleanup. This is rejection, not support for arbitrary external DOM mutation.
+
+All 80 actual Chromium contexts were replayed on the same pinned Docs and browser versions. All tested semantic traces matched the original (excluding the separately observed page cache flag); 40 ordinary contexts had identical asset receipts and totals. Only the specialized script receipts changed:
+
+| Actual root body mixed journey | Original | Corrected |
+| --- | ---: | ---: |
+| Best ordinary shared | 50,155 | 50,155 |
+| Specialized shared | 49,267 | 49,272 |
+| Native copy + specialized bundled search | 49,357 | 49,360 |
+
+Cold copy still saves 2,303 gzip bytes (22.4% vs the best ordinary root copy response); the mixed journey saves 795 bytes against ordinary, and across all eight tested copy-enabled configurations the saving is 791–797 bytes. Shared specialized script 4,401 → 4,406 gzip bytes; body combined specialized 6,018 → 6,021 gzip bytes. The same optional mixed-plan decision holds. No new speed, memory, default or whole-site vanilla claim.
+
+The [original checkpoint](https://github.com/sathvikc/lume-js/tree/8fb76ace4263d71af1a1a64238e71c0dce29d6c2/research/lume-to-vanilla-js/search-permutation-study) and its three receipts are preserved below. Current generated sources contain the correction; the earlier numerical tables describe the original checkpoint. [Corrected raw receipt](guard-receipt.json.gz), [comparison summary](guard-summary.json), [comparison script](summarize-guard.mjs), [independent red/green script](guard-regression.mjs) and [result](guard-regression.json). Replaying now needs only the current study's prepared output directories, not a prior study's build.
+
 ## One genuine blocker, not another synthetic compiler
 
 The original [search controller](https://github.com/sathvikc/lume-docs/blob/b4a9a137cfdba61e438f6564d6fc5ebfe6cf3027/src/search-client.js#L74-L119) already owns the list with public Lume APIs:
@@ -125,6 +143,8 @@ curl -fL https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/l
 echo 'c3e50596aef52c58f8fda3c6b3411c33d34c88b177b3ed1c2243359fd3b8ba20  chrome.zip' | sha256sum -c -
 unzip -q chrome.zip -d browser-shell
 (cd permutation-study && node prepare.mjs && node verify.mjs)
+# Preserve the original receipt.json.gz, then compare the new one:
+(cd permutation-study && gzip -n -9 -c receipt.json > guard-receipt.json.gz && node summarize-guard.mjs && node guard-regression.mjs)
 ~~~
 
 The verifier writes receipt.json and actual generated operator/runtime sources. [Summary](summary.json) and [raw final receipt](receipt.json.gz) retain exact source identities, caller proof, observed route requests, mutation traces and measured timing. The [first 64-context receipt](first-receipt.json.gz) and [preliminary mixed receipt](preliminary-mixed-receipt.json.gz) are preserved; the final 80-context receipt corrects the split comparator to bundle both copy and search. All 64 first-run and 80 preliminary semantic traces match the final. Asset sets/totals are identical for 48 and 64 unchanged-baseline contexts respectively (one parallel request order difference); the 16 copy-enabled combined roles intentionally changed to the stronger true-split baseline. [Summary generator](summarize.mjs) makes the comparison explicit. Tested Node 24.24.0, Chromium 156.0.8078.4, esbuild 0.27.0, TypeScript 5.9.3, jsdom 25.0.1, Docs Playwright 1.64.1. The original Lume MIT [license](LUME-2.8.0-LICENSE) is included.

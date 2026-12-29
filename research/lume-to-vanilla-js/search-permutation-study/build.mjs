@@ -10,7 +10,7 @@ export const sizes=x=>({raw:Buffer.byteLength(x),gzip6:gzipSync(x,{level:6}).len
 export const root=path.resolve('../docs-exact'),pkg=path.resolve('node_modules/lume-js');
 const vendor=fs.readFileSync(root+'/vendor/lume-js/lume.global.js','utf8');
 assert.equal(hash(vendor),'cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef');
-const sample=fs.readFileSync(root+'/dist-plan-root-body-0/_lume/search-body.js','utf8'),sampleHtml=fs.readFileSync(root+'/dist-plan-root-body-0/_search/index.html','utf8');
+const sample=fs.readFileSync(root+'/dist-perm-root-body-0/_lume/search-body.js','utf8'),sampleHtml=fs.readFileSync(root+'/dist-perm-root-body-0/_search/index.html','utf8');
 export const contract=provePermutation(sample,sampleHtml),operator=generateOperator(repeatSource,contract);
 const globals=[
     "export {state,batch,bindDom} from './src/index.js';",

@@ -203,7 +203,24 @@ try{
     ['getter',[a,b,{get code(){throw Error('getter executed')},off:false}]]
    ],negatives=[];
    for(const [name,parts] of invalid){const before=list.outerHTML;owner.parts=parts;let error;try{listen()}catch(e){error=e.message}if(!error||list.outerHTML!==before)throw Error(name+' not refused before DOM writes');negatives.push({name,error});}
-   stop();return {positive,negatives,unsubscribed:removed,remaining:list.children.length};
+   const topology=[];
+   // Preserve childNodes cardinality while replacing one owned element.
+   // The old guard accepted text and comments, then mutated the remaining rows.
+   for(const replacement of [document.createTextNode('foreign'),document.createComment('foreign'),document.createElement('div')]){
+    const target=nodes[0];target.replaceWith(replacement);
+    const before=list.outerHTML,children=[...list.childNodes],observer=new MutationObserver(()=>{});
+    observer.observe(list,{attributes:true,childList:true,subtree:true});
+    owner.parts=[{code:'b',off:false},{code:'a',off:true},c];
+    let error;try{listen()}catch(e){error=e.message}
+    const writes=observer.takeRecords().length;observer.disconnect();
+    if(!error?.includes('DOM ownership')||list.outerHTML!==before||writes||children.some((n,i)=>list.childNodes[i]!==n))throw Error('replacement not refused before writes: '+replacement.nodeName);
+    topology.push({kind:replacement.nodeName,error,writes,childNodes:list.childNodes.length,elements:list.children.length});
+    replacement.replaceWith(target);
+   }
+   owner.parts=[a,b,c];listen();
+   const recovered=[...list.children].map(x=>nodes.indexOf(x));
+   if(recovered.join(',')!=='0,1,2'||[...list.children].some(el=>el.hidden))throw Error('Valid topology not recovered');
+   stop();return {positive,negatives,topology,recovered,unsubscribed:removed,remaining:list.childNodes.length};
   });
   assert.deepEqual(holdResult.positive,{order:[2,0,1],focus:'third',hidden:true,cursor:3});assert.equal(holdResult.remaining,0);assert(holdResult.unsubscribed);assert(holdResult.negatives.every(x=>!x.error.includes('getter executed')));receipt.holdout={contract:hold,...holdResult};
  }finally{await hu.close()}
