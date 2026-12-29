@@ -1,0 +1,88 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "lume": "2.8.0",
+  "bundleSha256": "28478b667417353293a9f3a9feb96775899e8be3550abe85ebc6dc7291823f0d",
+  "out": [
+    {
+      "mode": "ordinary",
+      "receipt": [
+        {
+          "label": "plain before microtask",
+          "host": "0",
+          "owner": "0"
+        },
+        {
+          "label": "plain after microtask",
+          "host": "0",
+          "owner": "2"
+        },
+        {
+          "label": "inside batch",
+          "host": "0",
+          "owner": "2"
+        },
+        {
+          "label": "after outer batch",
+          "host": "3",
+          "owner": "4"
+        },
+        {
+          "label": "after batch microtask",
+          "host": "3",
+          "owner": "4"
+        },
+        {
+          "label": "after throwing batch",
+          "host": "5",
+          "owner": "5"
+        },
+        {
+          "label": "after throw microtask",
+          "host": "5",
+          "owner": "5"
+        }
+      ]
+    },
+    {
+      "mode": "plain-microtask",
+      "receipt": [
+        {
+          "label": "plain before microtask",
+          "host": "0",
+          "owner": "0"
+        },
+        {
+          "label": "plain after microtask",
+          "host": "0",
+          "owner": "2"
+        },
+        {
+          "label": "inside batch",
+          "host": "0",
+          "owner": "2"
+        },
+        {
+          "label": "after outer batch",
+          "host": "3",
+          "owner": "2"
+        },
+        {
+          "label": "after batch microtask",
+          "host": "3",
+          "owner": "4"
+        },
+        {
+          "label": "after throwing batch",
+          "host": "5",
+          "owner": "4"
+        },
+        {
+          "label": "after throw microtask",
+          "host": "5",
+          "owner": "5"
+        }
+      ]
+    }
+  ]
+}
